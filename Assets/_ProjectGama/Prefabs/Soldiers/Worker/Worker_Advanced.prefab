@@ -559,7 +559,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -1317
+  traversableTags: -1573
   tagPenalties: 000000000000000000000000204e0000a00f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -987,8 +987,10 @@ MonoBehaviour:
   buildCapacityTokens: 0
   buildDuration: 4
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 2592641596244273277}
   onDieEffect: {fileID: 0}
@@ -1059,6 +1061,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 30
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -1089,6 +1092,7 @@ MonoBehaviour:
   currentVisualsName: 
   transformationCoroutineRunning: 0
   defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
+  attackTargetVisualiser: {fileID: 0}
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -1110,6 +1114,9 @@ MonoBehaviour:
   isUnhappy: 0
   notifyPlayerWhenLevelUp: 0
   happinessMovementMul: 1
+  maxAttackers: 10
+  blockMovementOnMeleeAttackHitDuration: 0
+  maxDistanceToAutoAttackEnemy: 5
   onCarrySound: 
   onDropSound: 
   onCraftStartSound: WorkerCraftStart
@@ -1128,11 +1135,11 @@ MonoBehaviour:
   focus: 2
   maximumCarry: 50
   carrySlowDown: 1
-  harvestHitInterval: 1
-  woodHarvestHitInterval: 1
-  stoneHarvestHitInterval: 1
-  ironHarvestHitInterval: 1
-  explosiumHarvestHitInterval: 1
+  harvestHitInterval: 1.2
+  woodHarvestHitInterval: 1.2
+  stoneHarvestHitInterval: 1.2
+  ironHarvestHitInterval: 1.2
+  explosiumHarvestHitInterval: 1.2
   harvestDistance: 0.5
   workerConstructionSpeed: 1.3
   woodcuttingPolicy: 0

@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 907919875721912583}
   - component: {fileID: 9182830610595636077}
   - component: {fileID: 7050895408069469921}
-  - component: {fileID: 6703950044824037859}
   - component: {fileID: 3252051254449061071}
   m_Layer: 16
   m_Name: WerewolfPathBaitTile
@@ -30,8 +29,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children:
-  - {fileID: 2835971664951713156}
+  m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -112,24 +110,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.004016, y: 1.004016}
   m_EdgeRadius: 0
---- !u!114 &6703950044824037859
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4951417741800214609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &3252051254449061071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270,82 +250,9 @@ MonoBehaviour:
   buildCapacityTokens: 0
   buildDuration: 4
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   accessPoints: []
   parentPathBait: {fileID: 0}
---- !u!1001 &8425743138687530510
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 907919875721912583}
-    m_Modifications:
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.275
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.587
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784782, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-        type: 3}
-      propertyPath: m_Name
-      value: Healthbar
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
---- !u!4 &2835971664951713156 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5,
-    type: 3}
-  m_PrefabInstance: {fileID: 8425743138687530510}
-  m_PrefabAsset: {fileID: 0}

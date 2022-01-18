@@ -776,15 +776,15 @@ MonoBehaviour:
           specialType: 0
         - prefab: {fileID: 7315946960774672195, guid: 20ab17fa15b2396418dc3ede935258b2,
             type: 3}
-          minCount: 20
-          maxCount: 20
+          minCount: 30
+          maxCount: 30
           increaseWithRepetition: 0
           radius: 1
           specialType: 0
         - prefab: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d,
             type: 3}
-          minCount: 10
-          maxCount: 10
+          minCount: 20
+          maxCount: 20
           increaseWithRepetition: 0
           radius: 1
           specialType: 0
@@ -956,7 +956,7 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 1
-        countPerMinute: 9.542774
+        countPerMinute: 9.72748
         countPerMinuteFrom: 8
         countPerMinuteTo: 12
         hasUpdateCurve: 0
@@ -3141,7 +3141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   template:
     settings:
-      newState: 0
+      newState: 1
       displayName: DAY
       displayCountdownSeconds: 180
       displayNameColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3268,15 +3268,15 @@ MonoBehaviour:
           specialType: 0
         - prefab: {fileID: 7315946960774672195, guid: 20ab17fa15b2396418dc3ede935258b2,
             type: 3}
-          minCount: 30
-          maxCount: 30
+          minCount: 40
+          maxCount: 40
           increaseWithRepetition: 0
           radius: 1
           specialType: 0
         - prefab: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d,
             type: 3}
-          minCount: 15
-          maxCount: 15
+          minCount: 30
+          maxCount: 30
           increaseWithRepetition: 0
           radius: 1
           specialType: 0

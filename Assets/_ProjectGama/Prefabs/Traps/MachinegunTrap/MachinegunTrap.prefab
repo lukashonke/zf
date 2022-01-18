@@ -395,7 +395,6 @@ GameObject:
   - component: {fileID: 2775801344614722605}
   - component: {fileID: 4609867099861056740}
   - component: {fileID: 8836939977304326257}
-  - component: {fileID: 4501567493913717168}
   - component: {fileID: -427046386232852297}
   m_Layer: 8
   m_Name: MachinegunTrap
@@ -556,24 +555,6 @@ MonoBehaviour:
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
---- !u!114 &4501567493913717168
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8795879104090344160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &-427046386232852297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -893,8 +874,10 @@ MonoBehaviour:
   buildCapacityTokens: 1
   buildDuration: 4
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
@@ -965,6 +948,7 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
   meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -999,6 +983,7 @@ MonoBehaviour:
   workerAccessPoint: {fileID: 0}
   tiles: []
   reloadIndicator: {fileID: 0}
+  forcedIndicatorState: 4
   triggerTiles: []
   reloadTrapSpeed: 5
   reloadTrapSpeedMul: 1
@@ -1012,7 +997,6 @@ MonoBehaviour:
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  automaticReloadDuration: 0
   muzzle: {fileID: 0}
   shootingEffect: {fileID: 4099534640170459282}
   shotSound: 
@@ -1434,15 +1418,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c677b2c0676ad544b6a08c58b38824b, type: 3}
---- !u!198 &4099534640170459282 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 6154241085035783152, guid: 3c677b2c0676ad544b6a08c58b38824b,
-    type: 3}
-  m_PrefabInstance: {fileID: 7893746515115033442}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &955926755012229338 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6973853642480909240, guid: 3c677b2c0676ad544b6a08c58b38824b,
+    type: 3}
+  m_PrefabInstance: {fileID: 7893746515115033442}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &4099534640170459282 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6154241085035783152, guid: 3c677b2c0676ad544b6a08c58b38824b,
     type: 3}
   m_PrefabInstance: {fileID: 7893746515115033442}
   m_PrefabAsset: {fileID: 0}

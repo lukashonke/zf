@@ -315,8 +315,8 @@ GameObject:
   - component: {fileID: 6534181298495184310}
   - component: {fileID: 7732935112261547530}
   - component: {fileID: 1025106480785626491}
-  - component: {fileID: 2223672310996742605}
   - component: {fileID: 3458096851824522937}
+  - component: {fileID: 7486373367740802926}
   m_Layer: 13
   m_Name: DoorSprite
   m_TagString: Untagged
@@ -586,6 +586,7 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   spawnUnitPosition: {fileID: 0}
   tile: {fileID: 0}
   damageOverlay: {fileID: 4392106991865556175}
@@ -610,30 +611,14 @@ MonoBehaviour:
   isWalkable: 1
   buildingBoost: 0
   material: 0
+  experienceAwarded: 0
+  experienceAwardedRadius: 20
   isBuilding: 0
   openDirection: {x: 1, y: 0, z: 0}
   opened: 0
   targetOpened: 1
   forceOpened: 0
   openSpeed: 2
---- !u!114 &2223672310996742605
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6515342611598806725}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.5
-  forceDraw: 0
 --- !u!114 &3458096851824522937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -665,12 +650,25 @@ MonoBehaviour:
     invertX: 0
     invertY: 0
     depth: 1
-    spriteRenderer: {fileID: 0}
+    spriteRenderer: {fileID: 6534181298495184310}
   mainShape:
     shadowType: 2
     maskType: 1
     maskPivot: 0
     transform: {fileID: 4985866831698756294}
+--- !u!114 &7486373367740802926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6515342611598806725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1001 &1094146203075488361
 PrefabInstance:
   m_ObjectHideFlags: 0

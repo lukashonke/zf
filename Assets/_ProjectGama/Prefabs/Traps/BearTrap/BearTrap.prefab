@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 8986987417114124777}
   - component: {fileID: 2854070505937712600}
   - component: {fileID: 6221908149785065101}
-  - component: {fileID: 3735196418247172411}
   - component: {fileID: 4095955845178830200}
   m_Layer: 16
   m_Name: BearTrap
@@ -514,6 +513,7 @@ MonoBehaviour:
   buildCapacityTokens: 1
   buildDuration: 4
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   pushedByTrapTime: 0
@@ -650,24 +650,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anyDirty: 0
---- !u!114 &3735196418247172411
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7101245214731153500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!95 &4095955845178830200
 Animator:
   serializedVersion: 3

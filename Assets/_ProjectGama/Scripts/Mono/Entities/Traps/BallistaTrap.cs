@@ -44,9 +44,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Fire(target, targetEntity);
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
         }
 
         public override string GetUiStatsDescription()

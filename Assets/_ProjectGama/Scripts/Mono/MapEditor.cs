@@ -2072,13 +2072,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             MonstersNearby
         }
 
-        public bool IsUpgradingExistingEntity(out Entity upgradingEntity, Vector3Int tilePosition)
+        public bool IsUpgradingExistingEntity(BuildMenuItem activeBuildingItem, out Entity upgradingEntity,
+            Vector3Int tilePosition)
         {
             bool isUpgradingExistingEntity = false;
 
             upgradingEntity = null;
 
-            if (activeBuildingItem.upgrades != null && activeBuildingItem.upgrades.Any())
+            if (activeBuildingItem != null && activeBuildingItem.upgrades != null && activeBuildingItem.upgrades.Any())
             {
                 List<Vector3Int> toCheck = new List<Vector3Int>();
 
@@ -2230,7 +2231,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                var isUpgradingExistingEntity = IsUpgradingExistingEntity(out _, Gamesystem.Tilemap.WorldToCell(pos));
+                var isUpgradingExistingEntity = IsUpgradingExistingEntity(activeBuildingItem, out _, Gamesystem.Tilemap.WorldToCell(pos));
 
                 if (activeBuildingItem.buildOnGround && !activeBuildingItem.builtWithoutPosition && !isUpgradingExistingEntity) // check if there is no structure
                 {

@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7687938569408025023}
   - component: {fileID: 1652015628783207928}
-  - component: {fileID: -3653422504959609637}
   m_Layer: 0
   m_Name: Champion
   m_TagString: Untagged
@@ -47,7 +46,9 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 2100000, guid: 8b8738ec88d45b6429de7b33b0943b7b, type: 2}
+    - {fileID: 1602611137000911175, guid: 320fb1d50384c524a9578b6064f6d084, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -64,12 +65,21 @@ MonoBehaviour:
       Entry: 7
       Data: 1|Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.ChampionPrefabVariantType,
         Assembly-CSharp
+    - Name: chance
+      Entry: 3
+      Data: 100
     - Name: hpMul
       Entry: 4
-      Data: 3
-    - Name: copyComponentsFromPrefab
-      Entry: 5
-      Data: true
+      Data: 10
+    - Name: goldAwardMul
+      Entry: 4
+      Data: 20
+    - Name: materialToSet
+      Entry: 10
+      Data: 0
+    - Name: championLightPrefab
+      Entry: 10
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -77,6 +87,9 @@ MonoBehaviour:
       Entry: 7
       Data: 2|Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.PassivePrefabVariantType,
         Assembly-CSharp
+    - Name: chance
+      Entry: 3
+      Data: 100
     - Name: 
       Entry: 8
       Data: 
@@ -86,46 +99,3 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
---- !u!114 &-3653422504959609637
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1704287171415903980}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85a34663ca705a54eac3205e225a6d45, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lightPresetId: 0
-  nightLayer: 0
-  color: {r: 1, g: 0, b: 0.4837742, a: 0.381}
-  size: 1
-  coreSize: 0.5
-  spotAngle: 360
-  outerAngle: 15
-  litMode: 0
-  applyRotation: 0
-  textureSize: 5
-  meshMode:
-    enable: 1
-    alpha: 0.155
-    shader: 0
-    materials:
-    - {fileID: 0}
-    sortingLayer:
-      name: EntityShadow
-      Order: 0
-  bumpMap:
-    intensity: 1
-    depth: 1
-  whenInsideCollider: 1
-  lightSprite: 0
-  sprite: {fileID: 21300000, guid: 6592d6be03fd808449716a11558d506f, type: 3}
-  spriteFlipX: 0
-  spriteFlipY: 0
-  eventHandling:
-    enable: 0
-    useColliders: 1
-    useTilemapColliders: 0

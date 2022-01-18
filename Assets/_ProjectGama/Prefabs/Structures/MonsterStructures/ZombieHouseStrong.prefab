@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 4301589151745487145}
   - component: {fileID: 4506401718768188719}
   - component: {fileID: 3584083877841636977}
-  - component: {fileID: 5573105562508495716}
   - component: {fileID: 8214443461512752199}
+  - component: {fileID: 8470828907152388599}
   m_Layer: 25
   m_Name: ZombieHouseStrong
   m_TagString: Untagged
@@ -34,6 +34,7 @@ Transform:
   m_Children:
   - {fileID: 1298181121964337356}
   - {fileID: 6413434364161714249}
+  - {fileID: 4665421288432048936}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -253,7 +254,7 @@ MonoBehaviour:
       Data: 0
     - Name: $v
       Entry: 3
-      Data: 500
+      Data: 600
     - Name: 
       Entry: 8
       Data: 
@@ -277,7 +278,8 @@ MonoBehaviour:
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
-  minimapBlipPrefab: {fileID: 0}
+  minimapBlipPrefab: {fileID: 683858672802971051, guid: ca25ecf44df57cf4a88af3bf240acf1d,
+    type: 3}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -308,7 +310,8 @@ MonoBehaviour:
   HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
-  spawnUnitPosition: {fileID: 0}
+  pushedByTrapTime: 0
+  spawnUnitPosition: {fileID: 8067375383358276155}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
   damageOverlayMask: {fileID: 0}
@@ -331,6 +334,8 @@ MonoBehaviour:
   isWalkable: 1
   buildingBoost: 0
   material: 0
+  experienceAwarded: 0
+  experienceAwardedRadius: 20
   isBuilding: 1
   spawnEntitySettings:
   - entitiesToSpawn:
@@ -371,24 +376,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 3.9, y: 3.9}
   m_EdgeRadius: 0
---- !u!114 &5573105562508495716
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4301589151745487146}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &8214443461512752199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -450,6 +437,19 @@ MonoBehaviour:
     - {x: -0.4999999, y: -0.86602545}
   drawingEnabled: 1
   drawingTranslucencyEnabled: 0
+--- !u!114 &8470828907152388599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4301589151745487146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1 &6031346367584352770
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,6 +532,36 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &8067375383358276155
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4665421288432048936}
+  m_Layer: 25
+  m_Name: Spawnpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4665421288432048936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8067375383358276155}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.34, y: -2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4301589151745487144}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4733623301735170886
 PrefabInstance:
   m_ObjectHideFlags: 0

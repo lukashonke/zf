@@ -570,6 +570,7 @@ MonoBehaviour:
   buildCapacityTokens: 0
   buildDuration: 4
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   pushedByTrapTime: 0
@@ -683,7 +684,7 @@ MonoBehaviour:
   experienceAwardedRadius: 20
   randomAggressivityEnable: 1
   randomAggressivityScheduleWanderToBuildingsMinTime: 60
-  randomAggressivityScheduleWanderToBuildingsMaxTime: 1800
+  randomAggressivityScheduleWanderToBuildingsMaxTime: 3600
   randomAggressivityDoSlowlyWanderCloserToPlayer: 0
   randomAggressivityDoSlowlyWanderToAnyBuildings: 1
   randomAggressivityChancePerSecondToAttackInsteadOfCrawl: 10

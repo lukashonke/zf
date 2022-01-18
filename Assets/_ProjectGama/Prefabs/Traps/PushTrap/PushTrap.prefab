@@ -281,7 +281,6 @@ GameObject:
   - component: {fileID: -254675638674645140}
   - component: {fileID: 6681634270365891811}
   - component: {fileID: -1320153864948276955}
-  - component: {fileID: -5542279438112209143}
   m_Layer: 8
   m_Name: PushTrap
   m_TagString: Untagged
@@ -697,6 +696,7 @@ MonoBehaviour:
   buildCapacityTokens: 1
   buildDuration: 3
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   pushedByTrapTime: 0
@@ -805,6 +805,7 @@ MonoBehaviour:
   workerAccessPoint: {fileID: 0}
   tiles: []
   reloadIndicator: {fileID: 0}
+  forcedIndicatorState: 4
   triggerTiles: []
   reloadTrapSpeed: 7
   reloadTrapSpeedMul: 1
@@ -884,24 +885,6 @@ MonoBehaviour:
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
---- !u!114 &-5542279438112209143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8795879104090344160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!1001 &1216468531585521632
 PrefabInstance:
   m_ObjectHideFlags: 0

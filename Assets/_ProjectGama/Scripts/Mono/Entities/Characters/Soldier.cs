@@ -317,9 +317,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         // Update is called once per frame
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             //TODO optimize call less often?
             RecalculateMovementSpeed();

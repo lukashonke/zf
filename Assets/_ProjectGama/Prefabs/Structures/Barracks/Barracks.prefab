@@ -43,8 +43,8 @@ GameObject:
   - component: {fileID: 4211566127390255730}
   - component: {fileID: 89692885495257803}
   - component: {fileID: 1879318968841195348}
-  - component: {fileID: 6021894657813744338}
   - component: {fileID: 4133108984941617620}
+  - component: {fileID: 8542878688071024476}
   m_Layer: 25
   m_Name: Sprite
   m_TagString: Untagged
@@ -306,8 +306,10 @@ MonoBehaviour:
   buildCapacityTokens: 0
   buildDuration: 25
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   spawnUnitPosition: {fileID: 5535067514957306231}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
@@ -331,25 +333,9 @@ MonoBehaviour:
   isWalkable: 1
   buildingBoost: 0
   material: 0
+  experienceAwarded: 0
+  experienceAwardedRadius: 20
   isBuilding: 1
---- !u!114 &6021894657813744338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1961525441505700098}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &4133108984941617620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -411,6 +397,19 @@ MonoBehaviour:
     - {x: -0.4999999, y: -0.86602545}
   drawingEnabled: 1
   drawingTranslucencyEnabled: 0
+--- !u!114 &8542878688071024476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961525441505700098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1 &2222576652859453822
 GameObject:
   m_ObjectHideFlags: 0

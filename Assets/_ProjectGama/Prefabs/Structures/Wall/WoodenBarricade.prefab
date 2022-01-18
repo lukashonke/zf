@@ -126,7 +126,7 @@ GameObject:
   - component: {fileID: 2125160820391264846}
   - component: {fileID: 4841370737447854544}
   - component: {fileID: 5951466577213967966}
-  - component: {fileID: 2789446455793026543}
+  - component: {fileID: 1116947291291464909}
   m_Layer: 8
   m_Name: Sprite
   m_TagString: Untagged
@@ -419,7 +419,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &2789446455793026543
+--- !u!114 &1116947291291464909
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -428,15 +428,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6382595962929755651}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.5
-  forceDraw: 0
+  anyDirty: 0
 --- !u!1001 &6103917477301493910
 PrefabInstance:
   m_ObjectHideFlags: 0

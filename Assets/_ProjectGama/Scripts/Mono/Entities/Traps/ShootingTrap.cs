@@ -136,9 +136,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return CanAutoAim() && (Gamesystem.Instance.upgradableConstants.automaticTrapReload || assignedWorkers.Count > 0);
         }
 
-        public override void FixedUpdate()
+        public override void DoFixedUpdate()
         {
-            base.FixedUpdate();
+            base.DoFixedUpdate();
 
             if (CanAutoAim())
             {

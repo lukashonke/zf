@@ -93,8 +93,8 @@ GameObject:
   - component: {fileID: 8100728291685034356}
   - component: {fileID: 8100728291685034359}
   - component: {fileID: 4675731991645147390}
-  - component: {fileID: 3511293821490039402}
   - component: {fileID: 6163683045646748420}
+  - component: {fileID: 7018217568506128001}
   m_Layer: 10
   m_Name: TreasureChest
   m_TagString: Untagged
@@ -195,24 +195,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.95595485, y: 0.6115308}
   m_EdgeRadius: 0
---- !u!114 &3511293821490039402
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8100728291685034358}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &6163683045646748420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,8 +391,10 @@ MonoBehaviour:
   buildCapacityTokens: 0
   buildDuration: 4
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   spawnUnitPosition: {fileID: 0}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
@@ -439,6 +423,19 @@ MonoBehaviour:
   isBuilding: 0
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068,
     type: 3}
+--- !u!114 &7018217568506128001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100728291685034358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1001 &3095588560273963298
 PrefabInstance:
   m_ObjectHideFlags: 0

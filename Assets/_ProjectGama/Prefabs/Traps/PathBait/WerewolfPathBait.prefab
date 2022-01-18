@@ -42,8 +42,8 @@ GameObject:
   - component: {fileID: 6718948209164704150}
   - component: {fileID: 4211566127390255730}
   - component: {fileID: 89692885495257803}
-  - component: {fileID: 1017577412705911999}
   - component: {fileID: 2513063790836763710}
+  - component: {fileID: 2805287420836167442}
   m_Layer: 11
   m_Name: Sprite
   m_TagString: Untagged
@@ -145,24 +145,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1017577412705911999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1961525441505700098}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &2513063790836763710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331,6 +313,7 @@ MonoBehaviour:
   buildCapacityTokens: 0
   buildDuration: 4
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   pushedByTrapTime: 0
@@ -366,6 +349,19 @@ MonoBehaviour:
   tilesFloodedOnlyLineOfSight: 1
   tileFloodPrefab: {fileID: 4951417741800214609, guid: 1be539d7188adf84ba4b0c0282f249ee,
     type: 3}
+--- !u!114 &2805287420836167442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961525441505700098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1 &2222576652859453822
 GameObject:
   m_ObjectHideFlags: 0

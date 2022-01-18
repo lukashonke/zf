@@ -178,7 +178,6 @@ GameObject:
   - component: {fileID: 4609867099861056740}
   - component: {fileID: -2338341818959282176}
   - component: {fileID: -2455651275016610540}
-  - component: {fileID: 2996003631053685742}
   m_Layer: 8
   m_Name: RotatingArrowTrap
   m_TagString: Untagged
@@ -647,6 +646,7 @@ MonoBehaviour:
   buildCapacityTokens: 1
   buildDuration: 12
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   pushedByTrapTime: 0
@@ -755,6 +755,7 @@ MonoBehaviour:
   workerAccessPoint: {fileID: 0}
   tiles: []
   reloadIndicator: {fileID: 0}
+  forcedIndicatorState: 4
   triggerTiles: []
   reloadTrapSpeed: 1.75
   reloadTrapSpeedMul: 1
@@ -794,24 +795,6 @@ MonoBehaviour:
   nextCanResetRotationTime: 0
   IsReloaded: 0
   muzzles: []
---- !u!114 &2996003631053685742
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8795879104090344160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

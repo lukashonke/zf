@@ -200,3 +200,6 @@ MonoBehaviour:
   - variant: {fileID: 6034484321771803711, guid: 2c2d8876b642d1e41aeeadac10627b27,
       type: 3}
     description: No special behaviour
+  - variant: {fileID: 6034484321771803711, guid: a5226eb620e02904db0677cfab154c48,
+      type: 3}
+    description: 4% chance to become champion, otherwise passive

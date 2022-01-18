@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types;
+using Assets._ProjectGama.Scripts.Util;
 using FunkyCode;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -31,13 +32,7 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
                 ApplyOnStart(child.gameObject);    
             }
             
-            var light = this.gameObject.GetComponent<Light2D>();
-            if (light != null) // workaround - light not being disabled when object is destroyed
-            {
-                light.enabled = false;
-            }
-
-            Destroy(this);
+            Destroy(gameObject);
         }
 
         public void ApplyOnStart(GameObject e)
@@ -48,7 +43,10 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
                 {
                     if (variantType != null)
                     {
-                        variantType.ApplyOnStart(this.gameObject, e);
+                        if (Utils.ChanceCheck(variantType.chance))
+                        {
+                            variantType.ApplyOnStart(this.gameObject, e);
+                        }
                     }
                     else
                     {

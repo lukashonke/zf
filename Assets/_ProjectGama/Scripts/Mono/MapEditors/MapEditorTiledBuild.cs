@@ -30,7 +30,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                         {
                             MapEditor.Buy(activeBuildingItem);
 
-                            MapEditor.IsUpgradingExistingEntity(out var entityToUpgrade, tilePos);
+                            MapEditor.IsUpgradingExistingEntity(activeBuildingItem, out var entityToUpgrade, tilePos);
 
                             MapEditor.SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem, entityToUpgrade);
 
@@ -199,7 +199,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                             GameObject lastGo = null;
                             foreach (Vector3Int vector3Int in toBuildOn)
                             {
-                                MapEditor.IsUpgradingExistingEntity(out var entityToUpgrade, vector3Int);
+                                MapEditor.IsUpgradingExistingEntity(activeBuildingItem, out var entityToUpgrade, vector3Int);
                                 
                                 lastGo = MapEditor.SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem, entityToUpgrade);
                             }

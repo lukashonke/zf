@@ -170,7 +170,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// saved material of this entity
         /// </summary>
-        protected Material defaultMaterial;
+        public Material defaultMaterial;
         
         protected PlayerAiming aiming;
         
@@ -282,7 +282,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                     healthBar.value = hp;
                 }
             }
-
+            
             fowEvents = this.gameObject.GetComponent<FogOfWarEvents>();
             
             OnEnvironmentStateChange(Gamestatus.Instance.environmentState);
@@ -309,19 +309,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (CanRegisterObject())
             {
                 OnEntityCreated();
+                
+                GameobjectHolder.Instance.entities.Add(this);
             }
         }
 
-        public virtual void FixedUpdate()
+        public virtual void DoFixedUpdate()
         {
-            if (this.carriedBy != null)
-            {
-                this.transform.position = carriedBy.GetCarryObjectsHoldingPoint();
-            }
         }
 
         // Update is called once per frame
-        public virtual void Update()
+        public virtual void DoUpdate()
         {
             //Debug.DrawLine(this.transform.position, this.transform.position + GetForwardVector(), Color.red, 1f);
 
@@ -794,6 +792,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 UnregisterObject();
                 OnEntityDestroyed();
+                
+                GameobjectHolder.Instance.entities.Remove(this);
             }
 
             Clear();

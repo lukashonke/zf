@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: -4507696226585499712}
   - component: {fileID: 6713588047526161907}
   - component: {fileID: -1375155412444295016}
-  - component: {fileID: 8332407236808499273}
   - component: {fileID: 6994607526631511258}
   - component: {fileID: 4867196614872278472}
+  - component: {fileID: 5011078714124319057}
   m_Layer: 8
   m_Name: StoneWall
   m_TagString: Untagged
@@ -309,24 +309,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &8332407236808499273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3494488319911573077}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.5
-  forceDraw: 0
 --- !u!114 &6994607526631511258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -394,6 +376,19 @@ MonoBehaviour:
     maskType: 1
     maskPivot: 0
     transform: {fileID: 5456922204216517019}
+--- !u!114 &5011078714124319057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3494488319911573077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1 &3847229056570191074
 GameObject:
   m_ObjectHideFlags: 0

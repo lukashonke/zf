@@ -123,9 +123,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             };
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             if(IsTriggered)
             {
@@ -183,9 +183,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void FixedUpdate()
+        public override void DoFixedUpdate()
         {
-            base.FixedUpdate();
+            base.DoFixedUpdate();
         }
 
         public override bool CanReload()

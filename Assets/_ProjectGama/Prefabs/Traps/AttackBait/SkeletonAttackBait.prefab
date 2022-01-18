@@ -95,10 +95,10 @@ GameObject:
   - component: {fileID: 4221405765708741742}
   - component: {fileID: 4221405765708741741}
   - component: {fileID: 4221405765708741740}
-  - component: {fileID: -1495089131030531666}
   - component: {fileID: 117920973474150408}
   - component: {fileID: 1126565987860292041}
   - component: {fileID: 7043351279694525367}
+  - component: {fileID: -818573832127084114}
   m_Layer: 11
   m_Name: SkeletonAttackBait
   m_TagString: Untagged
@@ -515,6 +515,7 @@ MonoBehaviour:
   buildCapacityTokens: 0
   buildDuration: 12
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   pushedByTrapTime: 0
@@ -627,24 +628,6 @@ MonoBehaviour:
   innerRange: 10
   outerRange: 0
   generateHate: 1
---- !u!114 &-1495089131030531666
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4221405765708741739}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &117920973474150408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -727,6 +710,19 @@ MonoBehaviour:
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
+--- !u!114 &-818573832127084114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4221405765708741739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1 &5998846329259366225
 GameObject:
   m_ObjectHideFlags: 0

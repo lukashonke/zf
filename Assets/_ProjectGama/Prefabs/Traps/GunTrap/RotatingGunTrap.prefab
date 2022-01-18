@@ -209,7 +209,6 @@ GameObject:
   - component: {fileID: 4609867099861056740}
   - component: {fileID: 8836939977304326257}
   - component: {fileID: -7990579810304535798}
-  - component: {fileID: 6568586468653286134}
   - component: {fileID: 3788931180319768674}
   m_Layer: 8
   m_Name: RotatingGunTrap
@@ -680,6 +679,7 @@ MonoBehaviour:
   buildCapacityTokens: 1
   buildDuration: 4
   HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   pushedByTrapTime: 0
@@ -788,6 +788,7 @@ MonoBehaviour:
   workerAccessPoint: {fileID: 0}
   tiles: []
   reloadIndicator: {fileID: 0}
+  forcedIndicatorState: 4
   triggerTiles: []
   reloadTrapSpeed: 1.5
   reloadTrapSpeedMul: 1
@@ -830,24 +831,6 @@ MonoBehaviour:
   - {fileID: 3877611198071934966}
   shootingEffects:
   - {fileID: 4099534640170459282}
---- !u!114 &6568586468653286134
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8795879104090344160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!95 &3788931180319768674
 Animator:
   serializedVersion: 3

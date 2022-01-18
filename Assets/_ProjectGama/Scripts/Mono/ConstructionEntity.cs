@@ -22,7 +22,9 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public GameObject prefab;
         public bool prefabEntityHasParent;
-        public Healthbar healthbar;
+        
+        private Statusbar statusbar;
+        public StatusbarData statusHealthbar;
 
         public Entity entityToReplaceWhenBuilt;
         
@@ -60,7 +62,14 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Awake()
         {
             triggerCollider = this.gameObject.GetComponentInChildren<Collider2D>();
-            healthbar = this.gameObject.GetComponentInChildren<Healthbar>();
+            
+            statusbar = this.gameObject.GetComponent<Statusbar>();
+            if (statusbar != null)
+            {
+                GameobjectHolder.Instance.AddStatusBar(statusbar);
+                
+                statusHealthbar = statusbar.LoadBar(StatusbarTypes.Health, false);
+            }
 
             initialized = false;
 
@@ -71,13 +80,13 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Start()
         {
-            if (healthbar != null)
+            if (statusHealthbar != null)
             {
-                healthbar.SetMaxHp((int)(buildDuration * 1000));
-                healthbar.SetHp(1);
-
-                healthbarPreviousVisibleThreshold = healthbar.displayThresholdPercent;
-                healthbar.displayThresholdPercent = 0.99f;
+                statusHealthbar.maxValue = (int)(buildDuration * 1000);
+                statusHealthbar.value = 1;
+                statusHealthbar.show = true;
+                
+                statusbar.Recalculate(statusHealthbar);
             }
 
             if (Gamesystem.Instance.MapEditor.automaticContinousConstruction)
@@ -191,18 +200,14 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             buildingFor += duration / distancePenalty;
 
-            if (healthbar != null)
+            if (statusHealthbar != null)
             {
-                healthbar.SetHp(Math.Max((int) (buildingFor * 1000), 1));
+                statusHealthbar.value = Math.Max((int) (buildingFor * 1000), 1);
+                statusbar.DoRecalculate(statusHealthbar);
             }
 
             if (buildingFor > buildDuration)
             {
-                if (healthbar != null)
-                {
-                    healthbar.displayThresholdPercent = healthbarPreviousVisibleThreshold;
-                }
-
                 Finish();
                 buildFinished = true;
             }
@@ -252,9 +257,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             isFinished = true;
             markedToBeConstructedBy = null;
 
-            if (healthbar != null)
+            if (statusbar != null)
             {
-                healthbar.DeleteMe();
+                GameobjectHolder.Instance.RemoveStatusBar(statusbar);
+                
+                statusbar.DeleteMe();
             }
             
             onFinishCallback?.Invoke(this, go);
@@ -286,9 +293,11 @@ namespace Assets._ProjectGama.Scripts.Mono
             isAborted = true;
             markedToBeConstructedBy = null;
 
-            if (healthbar != null)
+            if (statusbar != null)
             {
-                healthbar.DeleteMe();
+                GameobjectHolder.Instance.RemoveStatusBar(statusbar);
+
+                statusbar.DeleteMe();
             }
 
             UnregisterObject();

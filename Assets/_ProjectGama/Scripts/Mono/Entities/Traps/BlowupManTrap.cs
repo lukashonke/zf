@@ -73,9 +73,9 @@ public class BlowupManTrap : DecoyTrap
         nextHpToShotOutProjectiles = maxHp;
     }
 
-    public override void Update()
+    public override void DoUpdate()
     {
-        base.Update();
+        base.DoUpdate();
 
         if (this.IsTriggered)
         {

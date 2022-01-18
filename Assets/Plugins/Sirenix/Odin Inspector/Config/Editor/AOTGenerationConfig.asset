@@ -16,7 +16,7 @@ MonoBehaviour:
   deleteDllAfterBuilds: 1
   AutomateForAllAOTPlatforms: 1
   automateForPlatforms: 1300000005000000
-  lastScan: 637779500416401280
+  lastScan: 637781427083464070
   supportSerializedTypes:
   - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType,
       Assembly-CSharp
@@ -485,6 +485,10 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Actions.PlayerOrder,
+      Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
       Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1

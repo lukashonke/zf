@@ -143,6 +143,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         },
                         description = "Basic gate to guard against monsters.",
                         additionalDescription = new List<string>() { },
+                        upgrades = new List<PrefabIds>() {PrefabIds.ThinWoodenWall, PrefabIds.WoodenWall, PrefabIds.StoneThinWall, PrefabIds.StoneWall },
                         buildOnGround = true
                     },
                     woodenBarricadeSeeThrough,
@@ -162,7 +163,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         description = "Strong gate to guard against monsters.",
                         additionalDescription = new List<string>() { },
                         buildOnGround = true,
-                        upgrades = new List<PrefabIds>() {PrefabIds.WoodenDoor}
+                        upgrades = new List<PrefabIds>() {PrefabIds.WoodenDoor, PrefabIds.ThinWoodenWall, PrefabIds.WoodenWall, PrefabIds.StoneThinWall, PrefabIds.StoneWall }
                     },
                     new BuildMenuItem
                     {

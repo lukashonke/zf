@@ -151,9 +151,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             lastOpenWasPlayersOrder = true;
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             if (isMoving && Time.time > nextTimeDoorCanChange && isAlive)
             {

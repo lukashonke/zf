@@ -62,6 +62,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 case TrapIndicatorState.Upgrade2:
                     this.renderer.sprite = Gamesystem.Instance.references.trapIndicatorUpgrade2;
                     break;
+                case TrapIndicatorState.Unknown:
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException();
             }

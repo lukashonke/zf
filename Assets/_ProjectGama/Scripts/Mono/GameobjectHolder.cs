@@ -30,6 +30,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public static GameobjectHolder Instance;
 
         public Dictionary<long, Entity> references = new Dictionary<long, Entity>();
+        public List<Entity> entities = new List<Entity>();
 
         public List<FowUnmask> fowDrawInfos = new List<FowUnmask>();
 
@@ -77,12 +78,40 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Update()
         {
             projectilesJob.Update(interpolatedProjectiles);
+
+            for (var index = entities.Count - 1; index >= 0; index--)
+            {
+                Entity entity = entities[index];
+
+                try
+                {
+                    entity.DoUpdate();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError("Error in Update: " + e);
+                }
+            }
         }
 
         public void FixedUpdate()
         {
             gamaPathJob.FixedUpdate();
             projectilesJob.FixedUpdate(interpolatedProjectiles);
+            
+            for (var index = entities.Count - 1; index >= 0; index--)
+            {
+                Entity entity = entities[index];
+                
+                try
+                {
+                    entity.DoFixedUpdate();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError("Error in FixedUpdate: " + e);
+                }
+            }
         }
 
         public void LateUpdate()

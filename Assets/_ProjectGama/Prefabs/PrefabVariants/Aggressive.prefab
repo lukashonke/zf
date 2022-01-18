@@ -63,6 +63,9 @@ MonoBehaviour:
       Entry: 7
       Data: 1|Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AggressivePrefabVariantType,
         Assembly-CSharp
+    - Name: chance
+      Entry: 3
+      Data: 100
     - Name: multiplyWanderTowardsPlayerSpeed
       Entry: 4
       Data: 1

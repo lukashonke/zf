@@ -32,6 +32,7 @@ using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
+using QFSW.QC.Containers;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -340,6 +341,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual void SetHarvestTarget(Entity target)
         {
             this.harvestTarget = target;
+        }
+        
+        public override void DoFixedUpdate()
+        {
+            if (carrying != null)
+            {
+                for (var index = 0; index < carrying.Count; index++)
+                {
+                    Entity entity = carrying[index];
+                    
+                    entity.transform.position = GetCarryObjectsHoldingPoint();
+                }
+            }
         }
 
         public override void OnKill(Entity target)
@@ -935,9 +949,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         // Update is called once per frame
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
         }
 
         public override void DeleteMe()

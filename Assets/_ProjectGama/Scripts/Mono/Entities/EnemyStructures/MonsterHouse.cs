@@ -111,7 +111,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
             foreach (AttackWaveGroupEntity entity in attackSpawnGroup.entitiesToSpawn)
             {
                 //var pos = Utils.GenerateRandomPositionWithinBounds(triggerCollider.bounds);
-                var pos = triggerCollider.bounds.center;
+                var pos = Utils.GenerateRandomPositionAround(spawnUnitPosition.transform.position, 0.1f, 0.5f);
 
                 if (dealer != null)
                 {

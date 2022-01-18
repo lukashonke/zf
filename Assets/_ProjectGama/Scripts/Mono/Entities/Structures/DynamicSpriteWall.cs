@@ -124,19 +124,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 {
                     rotation = 0;
                     move = new Vector3(0, .125f, 0);
-                    return StructureSpriteType.ThreeSection;
+                    return StructureSpriteType.ThreeSectionU;
                 }
                 else if (hasDown)
                 {
-                    rotation = 180;
+                    rotation = 0;
                     move = new Vector3(0, -.125f, 0);
-                    return StructureSpriteType.ThreeSection;
+                    return StructureSpriteType.ThreeSectionD;
                 }
                 else
                 {
                     rotation = 0;
                     move = Vector3.zero;
-                    return StructureSpriteType.Line;
+                    return StructureSpriteType.LineHorizontal;
                 }
             }
 
@@ -144,22 +144,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 if (hasRight)
                 {
-                    rotation = 270;
+                    rotation = 0;
                     move = new Vector3(0.125f, 0, 0);
 
-                    return StructureSpriteType.ThreeSection;
+                    return StructureSpriteType.ThreeSectionR;
                 }
                 else if (hasLeft)
                 {
-                    rotation = 90;
+                    rotation = 0;
                     move = new Vector3(-0.125f, 0, 0);
-                    return StructureSpriteType.ThreeSection;
+                    return StructureSpriteType.ThreeSectionL;
                 }
                 else
                 {
-                    rotation = 90;
+                    rotation = 0;
                     move = Vector3.zero;
-                    return StructureSpriteType.Line;
+                    return StructureSpriteType.LineVertical;
                 }
             }
 
@@ -167,42 +167,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 rotation = null;
                 move = Vector3.zero;
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineHorizontal;
             }
 
             if (hasLeft && hasDown)
             {
-                rotation = 90;
+                rotation = 0;
                 move = new Vector3(-0.125f, -0.125f, 0);
-                return StructureSpriteType.Turn;
+                return StructureSpriteType.TurnLD;
             }
 
             if (hasLeft && hasUp)
             {
                 rotation = 0;
                 move = new Vector3(-0.125f, 0.125f, 0);
-                return StructureSpriteType.Turn;
+                return StructureSpriteType.TurnLU;
             }
 
             if (hasRight && hasDown)
             {
-                rotation = 180;
+                rotation = 0;
                 move = new Vector3(0.125f, -0.125f, 0);
-                return StructureSpriteType.Turn;
+                return StructureSpriteType.TurnRD;
             }
 
             if (hasRight && hasUp)
             {
-                rotation = 270;
+                rotation = 0;
                 move = new Vector3(0.125f, 0.125f, 0);
-                return StructureSpriteType.Turn;
+                return StructureSpriteType.TurnRU;
             }
 
             if (hasLeft)
             {
                 rotation = 0;
                 move = Vector3.zero;
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineHorizontal;
             }
 
             if (hasRight)
@@ -210,27 +210,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 rotation = 0;
                 move = Vector3.zero;
 
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineHorizontal;
             }
 
             if (hasUp)
             {
-                rotation = 90;
+                rotation = 0;
                 move = Vector3.zero;
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineVertical;
             }
 
             if (hasDown)
             {
-                rotation = 90;
+                rotation = 0;
                 move = Vector3.zero;
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineVertical;
             }
             
             rotation = null;
             move = Vector3.zero;
 
-            return StructureSpriteType.Line;
+            return StructureSpriteType.LineHorizontal;
         }
 
         public override void DeleteMe()

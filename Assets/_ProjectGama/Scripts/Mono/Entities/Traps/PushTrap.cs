@@ -96,9 +96,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             fired = false;
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             if (IsTriggered && isAlive)
             {
@@ -109,9 +109,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void FixedUpdate()
+        public override void DoFixedUpdate()
         {
-            base.FixedUpdate();
+            base.DoFixedUpdate();
 
             if (isShootingForward || isRetracting)
             {

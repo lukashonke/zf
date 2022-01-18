@@ -32,9 +32,9 @@ public class FlamethrowerTrap : ShootingTrap
     }
 
     // Update is called once per frame
-    public override void Update()
+    public override void DoUpdate()
     {
-        base.Update();
+        base.DoUpdate();
         if (IsTriggered && CanFire(Vector3.zero))
         {
             fireEffect.Play(true);

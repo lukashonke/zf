@@ -521,9 +521,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
         
-        public override void FixedUpdate()
+        public override void DoFixedUpdate()
         {
-            base.FixedUpdate();
+            base.DoFixedUpdate();
 
             if (!isAlive)
             {
@@ -622,7 +622,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private bool firstTilePositionSet = false;
 
-        public override void Update()
+        public override void DoUpdate()
         {
 #if GAMA_DEBUG_STATE
             if (Constants.ShowDebugState)
@@ -636,7 +636,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 return;
             }
 
-            base.Update();
+            base.DoUpdate();
 
             if (Ai != null)
             {
@@ -743,15 +743,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                             {
                                 animator.SetFloat("MovementSpeed", 0);
                                 animator.SetSpeed(0);
-
-                                HandleFootesteps(false);
                             }
                             else
                             {
                                 animator.SetFloat("MovementSpeed", GetMoveSpeed());
                                 animator.SetSpeed(Mathf.Max(0.6f, gamaPath.velocity.magnitude));
-
-                                HandleFootesteps(true);
                             }
                         }
                     }
@@ -759,8 +755,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         animator.SetFloat("MovementSpeed", 0);
                         animator.SetSpeed(1);
-
-                        HandleFootesteps(false);
                     }
                 }
             }
@@ -769,63 +763,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         private bool isPlayingFootsteps = false;
         private float nextStepTime = 0;
         private float stepTimeInterval = 0.4f;
-
-        private const bool playFootsteps = true;
-
-        private void PlayFootstep()
-        {
-            if (this is Player && playFootsteps)
-            {
-                var tilemap = Gamesystem.Instance.CustomFloorsTilemap;
-                var tilePos = tilemap.WorldToCell(GetPosition());
-
-                var structure = TilemapUtils.GetStructureAtTile(Gamesystem.Instance.GridInformation, tilePos);
-
-                if (structure != null && structure.GetMaterial() == StructureMaterial.Mud)
-                {
-                    MasterAudio.PlaySound3DAtTransformAndForget(footstepsMud, this.transform);
-                    return;
-                }
-
-                var customFloor = tilemap.GetTile(tilePos);
-
-                if (customFloor == null)
-                {
-                    MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
-                }
-                else
-                {
-                    if (customFloor == Gamesystem.References.woodenFloorTile)
-                    {
-                        MasterAudio.PlaySound3DAtTransformAndForget(footstepsGrass, this.transform);
-                    }
-                    else
-                    {
-                        MasterAudio.PlaySound3DAtTransformAndForget(footstepsStone, this.transform);
-                    }
-                }
-            }
-        }
-
-        private void HandleFootesteps(bool isMoving)
-        {
-            if (isMoving)
-            {
-                isPlayingFootsteps = true;
-
-                if (nextStepTime < Time.time)
-                {
-                    nextStepTime = Time.time + stepTimeInterval;
-                    PlayFootstep();
-                }
-            }
-            else if (isPlayingFootsteps)
-            {
-                isPlayingFootsteps = false;
-
-                MasterAudio.FadeOutSoundGroupOfTransform(this.transform, footstepsStone, 0.25f);
-            }
-        }
 
         /// <summary>
         /// movement speed is multiplied by this value if entity is carrying any other entites (such as carrying wood or dead body).
