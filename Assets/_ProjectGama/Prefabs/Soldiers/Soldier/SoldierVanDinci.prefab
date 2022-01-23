@@ -724,10 +724,6 @@ MonoBehaviour:
   reloadSound: '[None]'
   reloadFinishSound: '[None]'
   skills:
-  - skill: {fileID: 11400000, guid: 41c8c79a4579e9f40a9b82942486f337, type: 2}
-    isVisibleInGrid: 0
-    hotkey: 0
-    actionGridSlot: 0
   - skill: {fileID: 11400000, guid: b8a9f2f171da76146a48d5e2fed2add9, type: 2}
     isVisibleInGrid: 1
     hotkey: 113

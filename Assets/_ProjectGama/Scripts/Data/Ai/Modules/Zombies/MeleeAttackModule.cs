@@ -29,18 +29,21 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             if (character.attackingDisabled) return;
 
-            if (character.attackTarget != null && character.attackTarget.isAlive && character.CanBeginMeleeAttack(character.attackTarget.gameObject))
+            if (character.attackTarget != null && character.attackTarget.isAlive)
             {
-                var dist = Utils.Dist2(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
-
-                if (character.combat.IsWithinAttackRange(dist, true))
+                if (character.CanBeginMeleeAttack(character.attackTarget.gameObject))
                 {
-                    if (character.nextMeleeAttackTime < Time.time)
-                    {
-                        //character.SetMovementAutorotation(false);
-                        //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
+                    var dist = Utils.Dist2(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
-                        character.BeginMeleeAttack(character.attackTarget.gameObject);
+                    if (character.combat.IsWithinAttackRange(dist, true))
+                    {
+                        if (character.nextMeleeAttackTime < Time.time)
+                        {
+                            //character.SetMovementAutorotation(false);
+                            //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
+
+                            character.BeginMeleeAttack(character.attackTarget.gameObject);
+                        }
                     }
                 }
             }

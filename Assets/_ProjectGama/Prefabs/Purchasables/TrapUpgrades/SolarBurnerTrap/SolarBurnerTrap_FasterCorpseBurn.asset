@@ -45,7 +45,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Burning Ray
-  shortDescription: Trap burns corpses faster.
+  shortDescription: Trap burns corpses twice as fast.
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 

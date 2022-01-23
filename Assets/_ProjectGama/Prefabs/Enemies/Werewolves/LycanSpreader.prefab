@@ -638,7 +638,7 @@ MonoBehaviour:
   essenceAwarded: 100
   essenceAwardedBoostPercent: 0
   extractEssenceDuration: 5
-  burnDuration: 7
+  burnDuration: 6
   burnGoldAwarded: 100
   predictTargetMovement: 1
   isZombieLeader: 0
