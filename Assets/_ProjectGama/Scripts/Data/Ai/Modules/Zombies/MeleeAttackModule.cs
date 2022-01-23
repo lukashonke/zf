@@ -1,4 +1,7 @@
-﻿using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+﻿using System.Linq;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 
@@ -38,6 +41,22 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                         //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
 
                         character.BeginMeleeAttack(character.attackTarget.gameObject);
+                    }
+                }
+            }
+            else if (character is Zombie z && character.isBlockedInCrowd && (Time.time - character.blockedTime > Gamesystem.Instance.pathfindingSettings.minStuckedInGroupDurationToAttackNearbyStructure))
+            {
+                if (z.nearbyStructures.Any() && character.nextMeleeAttackTime < Time.time)
+                {
+                    for (var index = 0; index < z.nearbyStructures.Count; index++)
+                    {
+                        Structure structure = z.nearbyStructures[index];
+                        var dist = Utils.Dist2(structure.GetBoundsPosition(character.GetPosition()), character.GetPosition());
+
+                        if (character.combat.IsWithinAttackRange(dist, true))
+                        {
+                            character.BeginMeleeAttack(structure.gameObject);
+                        }
                     }
                 }
             }

@@ -1850,6 +1850,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return projectileCollideWithDeadBodyAlterMul;
         }
 
+        [NonSerialized] public bool isBlockedInCrowd;
+        [NonSerialized] public float blockedTime;
+
+        public void SetBlockedInCrowd(bool blocked)
+        {
+            if (isBlockedInCrowd == blocked) return;
+
+            isBlockedInCrowd = blocked;
+
+            if (blocked)
+            {
+                blockedTime = Time.time;
+            }
+        }
+
+        /*private float nextMessageTime;
+
+        public void MessageThrottled(string m)
+        {
+            if (Time.time > nextMessageTime)
+            {
+                nextMessageTime = Time.time + Random.Range(0.5f, 1.5f);
+                Message(m, 2f);
+            }
+        }*/
+
         /// <summary>
         /// sets this entity is randomly wandering the map
         /// </summary>

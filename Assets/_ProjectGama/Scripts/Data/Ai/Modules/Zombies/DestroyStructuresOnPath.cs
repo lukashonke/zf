@@ -24,14 +24,16 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
         private const int aggroGenerated = 4;
 
-        private List<Structure> structures = new List<Structure>();
-
         public DestroyStructuresOnPath(float updateInterval) : base(updateInterval)
         {
         }
 
         public override void OnStart(Character character)
         {
+            if (character is Zombie z)
+            {
+                z.nearbyStructures = new List<Structure>();
+            }
         }
 
         public override bool CanUpdate(Character character)
@@ -51,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
         private void GetNearestStructures(Zombie zombie)
         {
-            structures.Clear();
+            zombie.nearbyStructures.Clear();
             var nearbyCount = Utils.GetObjectsAtPosition(zombie.GetPosition(), buffer, 2f);
 
             for (int i = 0; i < nearbyCount; i++)
@@ -62,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 {
                     if (!structure.IsFriendly(zombie) && Utils.CanBeAttackedByZombie(structure, zombie))
                     {
-                        structures.Add(structure);
+                        zombie.nearbyStructures.Add(structure);
                     }
                 }
             }
@@ -95,13 +97,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 GetNearestStructures(zombie);
             }
 
-            if (structures.Any())
+            if (zombie.nearbyStructures.Any())
             {
                 Entity attackTarget = null;
 
-                structures.RemoveAll(s => s == null || !s.isAlive);
+                zombie.nearbyStructures.RemoveAll(s => s == null || !s.isAlive);
 
-                foreach (Structure structure in structures.OrderBy(s => Utils.Dist2(s.GetPosition(), zombiePos)))
+                foreach (Structure structure in zombie.nearbyStructures.OrderBy(s => Utils.Dist2(s.GetPosition(), zombiePos)))
                 {
                     var nearest = (GridNode) AstarPath.active.GetNearest(structure.GetPosition()).node;
 

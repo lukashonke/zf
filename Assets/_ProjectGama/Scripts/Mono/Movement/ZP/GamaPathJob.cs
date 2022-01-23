@@ -75,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                     rvoCalculatedTargetPoint = hasRvo ? (float3) character.rvoController.rvoAgent.CalculatedTargetPoint : float3.zero,
                     
                     outputPositions = new NativeArray<float3>(3, Allocator.TempJob),
-                    outputs = new NativeArray<bool>(5, Allocator.TempJob),
+                    outputs = new NativeArray<bool>(6, Allocator.TempJob),
                     outputWaypoints = new NativeArray<int>(1, Allocator.TempJob),
                     outputRotation = new NativeArray<quaternion>(1, Allocator.TempJob),
                 };
@@ -132,6 +132,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                             character.rvoController.SetTarget(data.outputPositions[2], character.gamaPath.maxSpeed, character.gamaPath.maxSpeed * 1.2f);
                         }
                     }
+                    
+                    character.SetBlockedInCrowd(data.outputs[5]);
                 }
 
                 if (data.rotate)
@@ -247,6 +249,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
                             var delta = (rvoCalculatedTargetPoint - position);
 
                             moveDelta = ClampMagnitude(delta, rvoCalculatedSpeed * deltaTime);
+
+                            var difference = math.abs(desiredPosition - rvoCalculatedTargetPoint);
+                            
+                            // the difference between character target and the target chosen by RVO controller is more than 0.6 * 0.6
+                            // -> mark him as stuck in crowd (crowd is affecting where he moves)
+                            outputs[5] = math.lengthsq(difference) > 0.36f;
                         }
                         else
                         {

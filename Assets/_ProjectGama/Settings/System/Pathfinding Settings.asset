@@ -28,3 +28,5 @@ MonoBehaviour:
   corpsesCountBeforeUnwalkable: 10
   maxDistanceToClaimNode2: 36
   pathfindingDefaultPenaltyIgnoreTag: 12
+  rvoControllerFlow: 0
+  minStuckedInGroupDurationToAttackNearbyStructure: 2

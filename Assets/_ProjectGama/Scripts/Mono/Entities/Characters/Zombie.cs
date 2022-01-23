@@ -235,6 +235,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Main")] [Tooltip("TODO")]
         public bool hasDrainedSoul = false;
 
+        [NonSerialized] public List<Structure> nearbyStructures;
+
         public Zombie()
         {
             this.team = Team.Zombies;
@@ -263,10 +265,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.Start();
 
-            if (hasRvoController)
+            if (hasRvoController && Gamesystem.Instance.pathfindingSettings.rvoControllerFlow > 0)
             {
-                //TODO what does this do? 
-                rvoController.flowFollowingStrength = 1.0f;
+                rvoController.flowFollowingStrength = Gamesystem.Instance.pathfindingSettings.rvoControllerFlow;
             }
 
             if (statusbar != null)

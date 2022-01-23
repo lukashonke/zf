@@ -61,7 +61,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public const int stairsLayer = 8;
 
         public int pathfindingDefaultPenaltyIgnoreTag;
-        
+
+        // 0-1
+        public float rvoControllerFlow;
+
+        public float minStuckedInGroupDurationToAttackNearbyStructure = 0.7f;
+
 
         //public uint PenaltyReducePerClaimed = 100 * 10;
         //public int unwalkableWallLayer = 2;

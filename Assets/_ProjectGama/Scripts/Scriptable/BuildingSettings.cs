@@ -1436,6 +1436,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                                         behaviour = AttackWaveGroupBehaviour.MoveToPlayer
                                     });
                                 }
+                                
+                                go.GetZombie().SetScriptedBehaviour(new AttackWaveGroupBehaviourStep()
+                                {
+                                    behaviour = AttackWaveGroupBehaviour.MoveToPlayer
+                                });
                             }
                         },
                         ignoreBuildChecks = true
