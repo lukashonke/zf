@@ -3159,7 +3159,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   template:
     settings:
-      newState: 0
+      newState: 1
       displayName: DAY
       displayCountdownSeconds: 180
       displayNameColor: {r: 1, g: 1, b: 1, a: 1}
