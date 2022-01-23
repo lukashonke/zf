@@ -148,6 +148,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public PlayerTraversalProvider playerTraversalProvider;
+        [HideInInspector] public PathVisualiserTraversalProvider pathVisualiserTraversalProvider;
 
         private Dictionary<Vector3Int, BlockedPath> blockedPathsByPosition = new Dictionary<Vector3Int, BlockedPath>();
 
@@ -161,6 +162,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             
             ZombieTraversalProvider = new ZombieTraversalProvider();
             playerTraversalProvider = new PlayerTraversalProvider();
+            pathVisualiserTraversalProvider = new PathVisualiserTraversalProvider();
 
             GamespaceCanvas = GameObject.Find("GamespaceCanvas").GetComponent<GamespaceCanvas>();
             ContextMenuManager = GameObject.Find("ContextMenuManager").GetComponent<ContextMenuManager>();
@@ -243,7 +245,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.stoneResource, references.defaultStoneBulletResource, references.explosiumResource, references.wheatResource,
                 references.monsterExtractor,
                 references.corpseResource,
-                references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor,
+                references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor, references.vampireRepulsor, references.woodDemonRepulsor,
                 references.corpsePullTrap,
                 references.obelisk,
                 references.zombieHouse,

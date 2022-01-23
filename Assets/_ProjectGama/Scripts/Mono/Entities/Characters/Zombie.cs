@@ -263,6 +263,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.Start();
 
+            if (hasRvoController)
+            {
+                //TODO what does this do? 
+                rvoController.flowFollowingStrength = 1.0f;
+            }
+
             if (statusbar != null)
             {
                 zombieRageBar = statusbar.LoadBar(StatusbarTypes.ZombieRage, false);
@@ -316,10 +322,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Ai.Modules.Add(new MeleeAttackModule(0.2f));
             }
 
-            if (canRampage)
+            /*if (canRampage)
             {
                 Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval));
-            }
+            }*/
 
             Ai.Modules.Add(new ScriptedAiModule(aiUpdateInterval));
 

@@ -179,7 +179,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                     ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, Color.gray), 1f, this.gameObject, false, NotificationConstants.VisualiseZombieBaitPath.ToString());
                     ShapesDrawer.Draw(() => Shapes.Draw.Text(this.gameObject.transform.position + Vector3.up, "L: " + path.GetTotalLength() + " C: " + path.GetTotalCost(), 2f, Draw.Font, Color.white), 1f, this.gameObject, false, NotificationConstants.VisualiseZombiebaitPathLength.ToString());
-                }));
+                }, this.GetEntityId()));
 
                 //Destroy(newPlaceholder);
             }

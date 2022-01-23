@@ -194,6 +194,10 @@ MonoBehaviour:
     type: 3}
   skeletonRepulsor: {fileID: 1302649538763812383, guid: b95d41a4f7f41b64ab1190fc2173b1f9,
     type: 3}
+  woodDemonRepulsor: {fileID: 1302649538763812383, guid: 3902789b21f5e6048aff346340250648,
+    type: 3}
+  vampireRepulsor: {fileID: 1302649538763812383, guid: 2023c92bc037bdf44bf545e69337d045,
+    type: 3}
   obelisk: {fileID: 3494488319911573077, guid: 93c351a1907d528429f37b6b2ea02cb0, type: 3}
   miniObelisk: {fileID: 2306889248763664602, guid: 69b74e3ce12eec646942f8e831dfc871,
     type: 3}

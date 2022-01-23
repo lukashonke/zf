@@ -127,10 +127,10 @@ namespace Pathfinding {
 		}
 		
 		public ConcurrentDictionary<long, bool> claimed = new ConcurrentDictionary<long, bool>();
-		//public ConcurrentDictionary<long, bool> deadBodies = new ConcurrentDictionary<long, bool>();
+		public ConcurrentDictionary<long, bool> claimedPathVisualiser = new ConcurrentDictionary<long, bool>();
 
 		public int claimedCount;
-		//public int deadBodyCount;
+		public int claimedCountPathVisualiser;
 
 		public void AddClaimed(long obj, uint penalty)
 		{
@@ -152,10 +152,26 @@ namespace Pathfinding {
 		{
 			return claimed.ContainsKey(obj);
 		}
-
-		public uint ClaimedPenalty()
+		
+		public void AddClaimedPathVisualiser(long obj, uint penalty)
 		{
-			return (uint) claimed.Count;
+			if (claimedPathVisualiser.TryAdd(obj, false))
+			{
+				Interlocked.Increment(ref claimedCountPathVisualiser);
+			}
+		}
+
+		public void RemoveClaimedPathVisualiser(long obj, uint penalty)
+		{
+			if (claimedPathVisualiser.TryRemove(obj, out _))
+			{
+				Interlocked.Decrement(ref claimedCountPathVisualiser);
+			}
+		}
+
+		public bool HasClaimedPathVisualiser(long obj)
+		{
+			return claimedPathVisualiser.ContainsKey(obj);
 		}
 
 		/// <summary>

@@ -54,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                     yield return null;
                 }
                 
-                if (MapEditor.CanBuildAtPosition(activeBuildingItem, targetPos, false, true))
+                if (MapEditor.CanBuildAtPosition(activeBuildingItem, targetPos, false, true, builder: buildQueue))
                 {
                     if (MapEditor.CanBuy(activeBuildingItem))
                     {

@@ -343,7 +343,7 @@ MonoBehaviour:
   experienceAwarded: 0
   experienceAwardedRadius: 20
   isBuilding: 0
-  strength: 25000
+  strength: 150000
   classes: 02000000
 --- !u!114 &1129749791942195486
 MonoBehaviour:

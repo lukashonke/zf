@@ -441,6 +441,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public string name;
 
         public Sprite icon;
+
+        public MonsterClass simulatedMonsterClass;
     }
     
     [Serializable]

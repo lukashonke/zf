@@ -487,6 +487,7 @@ MonoBehaviour:
   experienceAwarded: 0
   experienceAwardedRadius: 20
   isBuilding: 1
+  baseCenterPathfindingTag: 12
 --- !u!114 &4118172859368865124
 MonoBehaviour:
   m_ObjectHideFlags: 0

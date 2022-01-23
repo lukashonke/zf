@@ -9,6 +9,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -398,6 +399,36 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                         buildOnGround = true,
                         ignoreNearbyMonstersChecks = true,
                         description = "Skeletons will do their best to not step on this object",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.VampireRepulsor,
+                        label = "Repulsor (Vampire)",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.vampireRepulsor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
+                        description = "Vampires will do their best to not step on this object",
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.WoodDemonRepulsor,
+                        label = "Repulsor (Wood Demon)",
+                        priceItems = new ItemCost[]{new ItemCost(GameResource.Money, 50)},
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity
+                        {
+                            prefab = Gamesystem.References.woodDemonRepulsor,
+                            snapToTileCenter = true
+                        },
+                        buildOnGround = true,
+                        ignoreNearbyMonstersChecks = true,
+                        description = "Wood Demons will do their best to not step on this object",
                     },
                 }},
                 new BuildMenuCategory { label = "Buildings", items = new List<BuildMenuItem>()
@@ -1378,6 +1409,32 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                                 {
                                     var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
                                     Gamesystem.CreateObject(Gamesystem.References.zombieCrippledPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                }
+                            }
+                        },
+                        ignoreBuildChecks = true
+                    },
+                    new BuildMenuItem
+                    {
+                        id = PrefabIds.Zombie,
+                        label = "10 Aggressive Zombies",
+                        hiddenInPriceSettings = true,
+                        priceItems = new ItemCost[0],
+                        priceDaily = new ItemCost[0],
+                        action = BuildAction.Buy,
+                        entity = new SpawnBuildEntity()
+                        {
+                            prefab = Gamesystem.References.zombieSkinnyPrefab,
+                            onSpawnAction = go =>
+                            {
+                                for (int i = 0; i < 10; i++)
+                                {
+                                    var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                                    var z = Gamesystem.CreateObject(Gamesystem.References.zombieSkinnyPrefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                                    z.GetZombie().SetScriptedBehaviour(new AttackWaveGroupBehaviourStep()
+                                    {
+                                        behaviour = AttackWaveGroupBehaviour.MoveToPlayer
+                                    });
                                 }
                             }
                         },

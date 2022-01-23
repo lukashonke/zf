@@ -26,18 +26,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             if (character.attackingDisabled) return;
 
-            /*if (character.isCurrentlyMeleeAttacking)
-            {
-                if (character.nextMeleeAttackTime < Time.time)
-                {
-                    //TODO this might not be needed anymore, handled by Invoke(ResetCombat)
-                    character.ResetMeleeAttack();
-                    Debug.LogError($"Melee attack got stuck, had to clean it up.");
-                }
-
-                return;
-            }*/
-
             if (character.attackTarget != null && character.attackTarget.isAlive && character.CanBeginMeleeAttack(character.attackTarget.gameObject))
             {
                 var dist = Utils.Dist2(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());

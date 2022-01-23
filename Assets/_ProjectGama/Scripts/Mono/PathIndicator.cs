@@ -9,7 +9,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public ABPath path;
 
-        public Action pathFinishedCallback;
+        public Action<ABPath> pathFinishedCallback;
 
         public float speed = 3;
         
@@ -44,7 +44,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     else
                     {
                         reachedEndOfPath = true;
-                        pathFinishedCallback.Invoke();
+                        pathFinishedCallback(path);
+                        path = null;
                         Destroy(this.gameObject);
                         break;
                     }
@@ -54,11 +55,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                     break;
                 }
             }
-            
-            Vector3 dir = (path.vectorPath[currentWaypoint] - transform.position).normalized;
-            Vector3 velocity = dir * speed * Time.fixedDeltaTime;
 
-            transform.position += velocity;
+            if (path != null)
+            {
+                Vector3 dir = (path.vectorPath[currentWaypoint] - transform.position).normalized;
+                Vector3 velocity = dir * speed * Time.fixedDeltaTime;
+
+                transform.position += velocity;
+            }
         }
     }
 }

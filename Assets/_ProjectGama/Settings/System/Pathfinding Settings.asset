@@ -22,7 +22,9 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   penaltyPerClaimedNode: 100
-  penaltyPerDeadBody: 300
-  defaultTilePenalty: 2000
+  penaltyPerClaimedNodePathVisualiser: 2000
+  penaltyPerDeadBody: 400
+  defaultTilePenalty: 4000
   corpsesCountBeforeUnwalkable: 10
   maxDistanceToClaimNode2: 36
+  pathfindingDefaultPenaltyIgnoreTag: 12

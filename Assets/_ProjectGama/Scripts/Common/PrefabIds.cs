@@ -222,6 +222,9 @@ namespace Assets._ProjectGama.Scripts.Common
         WoodDemonPathVisualiser = 153,
         
         VodyanoyMiniBoss = 154,
+        
+        VampireRepulsor = 155,
+        WoodDemonRepulsor = 156,
     } // pro lepsi mergovani, na konci radku vzdy carku
 
     public enum PrefabIdType

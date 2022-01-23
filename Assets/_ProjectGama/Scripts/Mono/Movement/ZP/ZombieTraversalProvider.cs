@@ -71,12 +71,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         
         private uint NegativeBasePenalty(Path path, GridNode node)
         {
+            if (node.Tag == PathfindingSettings.pathfindingDefaultPenaltyIgnoreTagStatic)
+            {
+                return 0;
+            }
+            
             if (node.pathBaitEntityClasses != null && node.pathBaitEntityClasses.ContainsKey(path.entityClass))
             {
                 return 0;
             }
 
             return PathfindingSettings.defaultTilePenaltyStatic;
+            //return Gamesystem.Instance.pathfindingSettings.defaultTilePenalty;
         }
 
         private static uint GetRepulsorPenalty(GridNode node, int entityClass)

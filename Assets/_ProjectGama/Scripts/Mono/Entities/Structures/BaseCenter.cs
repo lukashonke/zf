@@ -20,10 +20,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class BaseCenter : Structure
     {
+        public int baseCenterPathfindingTag;
+        
         public BaseCenter()
         {
         }
-        
+
+        public override int GetStructurePathfindingTag()
+        {
+            return baseCenterPathfindingTag;
+        }
+
         public override bool HasSpawnWaypoint()
         {
             return true;

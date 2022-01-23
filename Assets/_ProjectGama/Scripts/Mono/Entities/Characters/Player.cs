@@ -131,7 +131,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 meleeBar = statusbar.LoadBar(StatusbarTypes.MeleeBar, false);
             }
 
-            Gamestatus.Instance.OnPlayersChange();
+            Gamestatus.Instance.RecalculatePlayerPopulation();
         }
 
         /// <summary>
@@ -470,14 +470,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
             }
 
-            Gamestatus.Instance.OnPlayersChange();
+            Gamestatus.Instance.RecalculatePlayerPopulation();
         }
 
         public override void DeleteMe()
         {
             base.DeleteMe();
 
-            Gamestatus.Instance.OnPlayersChange();
+            Gamestatus.Instance.RecalculatePlayerPopulation();
         }
 
         public void ResurrectSoldierAsZombie()

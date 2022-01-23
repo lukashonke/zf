@@ -623,26 +623,28 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
-        public static IEnumerator FindEnemyInfoPath(Entity owner, Seeker seeker, Vector3 from, Vector3 to, Action<ABPath> result)
+        public static IEnumerator FindEnemyInfoPath(Entity owner, Seeker seeker, Vector3 from, Vector3 to, Action<ABPath> result, long entityId)
         {
             var path = ABPath.Construct(from, to, null);
 
-            path.claimedObject = owner.GetEntityId();
+            path.claimedObject = entityId;
 
             if (owner is Zombie zombie)
             {
                 path.entityClass = (int) zombie.zombieClass;
+                path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
             }
             else if (owner is ZombieBait bait)
             {
                 path.entityClass = (int)bait.monsterClasses.First();
+                path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
             }
             else if (owner is PathVisualiser visualiser)
             {
                 path.entityClass = (int) visualiser.simulatedMonsterClass;
+                path.traversalProvider = Gamesystem.Instance.pathVisualiserTraversalProvider;
             }
 
-            path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
             path.nnConstraint.graphMask = seeker.graphMask;
             path.tagPenalties = seeker.tagPenalties;
             path.enabledTags = seeker.traversableTags;
@@ -651,16 +653,16 @@ namespace Assets._ProjectGama.Scripts.Util
 
             yield return owner.StartCoroutine(path.WaitForPath());
 
-            if(owner is ZombieBait)
-                Debug.Log("cost-pre: " + path.GetTotalCost());
+            /*if(owner is ZombieBait)
+                Debug.Log("cost-pre: " + path.GetTotalCost());*/
 
             if (owner is Character ownerCharacter)
             {
                 ownerCharacter.PathFindFinishedCallback(path);
             }
 
-            if (owner is ZombieBait)
-                Debug.Log("cost-post: " + path.GetTotalCost());
+            /*if (owner is ZombieBait)
+                Debug.Log("cost-post: " + path.GetTotalCost());*/
 
             result(path);
         }

@@ -9,7 +9,7 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: LineDefault
   m_Shader: {fileID: 4800000, guid: a36b7719ff0465b42ab1407d67672c5f, type: 3}
-  m_ShaderKeywords: ETC1_EXTERNAL_ALPHA GHOST_ON WAVEUV_ON WIND_ON
+  m_ShaderKeywords: ETC1_EXTERNAL_ALPHA WAVEUV_ON WIND_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -90,7 +90,7 @@ Material:
     - _FlickerFreq: 0.2
     - _FlickerPercent: 0.052
     - _GhostColorBoost: 1
-    - _GhostTransparency: 0.2
+    - _GhostTransparency: 0.204
     - _GlitchAmount: 5.44
     - _GlitchSize: 1
     - _Glow: 10

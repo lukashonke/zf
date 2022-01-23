@@ -359,7 +359,7 @@ MonoBehaviour:
   experienceAwarded: 0
   experienceAwardedRadius: 20
   isBuilding: 0
-  pathfindingTag: 8
+  pathfindingTag: 11
 --- !u!61 &-1375155412444295016
 BoxCollider2D:
   m_ObjectHideFlags: 0

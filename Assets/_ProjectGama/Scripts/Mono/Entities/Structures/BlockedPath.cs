@@ -29,11 +29,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         [JsonProperty][FoldoutGroup("Blocked Path")]
         public int corpsesCount = 0;
-        [JsonProperty][FoldoutGroup("Blocked Path")]
-        public float slowDownPerCorpse = .05f;
-
-        [FoldoutGroup("Blocked Path")]
-        public List<Entity> affectedList;
 
         public override void Awake()
         {
@@ -62,11 +57,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             character.linkedPathBlockId = this.GetEntityId();
 
             UpdateBlockedPath(out canBeDeleted);
-
-            if (canBeDeleted)
-            {
-
-            }
         }
 
         public void UnregisterCharacterInPathblock(Character character, out bool canBeDeleted)
@@ -195,7 +185,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return dead;
         }
 
-        public override List<Entity> GetAffectedList()
+        /*public override List<Entity> GetAffectedList()
         {
             return affectedList;
         }
@@ -212,12 +202,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (affectedList == null) return;
 
             affectedList.Remove(entity);
-        }
+        }*/
 
         /// <summary>
         /// applies slowdown to all entities passing through this object
         /// </summary>
-        public override void ApplyAffectedBonuses(Entity entity, bool affected)
+        /*public override void ApplyAffectedBonuses(Entity entity, bool affected)
         {
             var collisionChar = (Character)entity;
 
@@ -251,9 +241,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 collisionChar.RecalculateMovementSpeed();
             }
-        }
+        }*/
 
-        public override void OnTriggerEnter2D(Collider2D collider)
+        /*public override void OnTriggerEnter2D(Collider2D collider)
         {
             base.OnTriggerEnter2D(collider);
 
@@ -266,9 +256,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 AddAffected(collisionChar);
                 StartCheckAffectedValidityCoroutine();
             }
-        }
+        }*/
 
-        public float velocitySlowdownPerCorpse = 0.05f;
+        /*public float velocitySlowdownPerCorpse = 0.05f;
         public int minCorpsesForVelocitySlowdown = 1;
 
         public void SlowDownEntityWithVelocity(Character character)
@@ -302,9 +292,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 yield return waitForFixedUpdate;
             }
-        }
+        }*/
 
-        public override bool IsStillAffectedByThis(Entity entity)
+        /*public override bool IsStillAffectedByThis(Entity entity)
         {
             if (!entity.isAlive) return false;
 
@@ -338,7 +328,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 RemoveAffected(collisionChar);
             }
-        }
+        }*/
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
@@ -361,39 +351,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 node.corpseCount = destroying ? 0 : (uint) corpsesCount;
             });
-            
-            /*var update = new GraphUpdateObject(bounds);
-            
-            if (corpsesCount >= PathfindingSettings.corpsesCountBeforeUnwalkableStatic && !destroying)
-            {
-                update.modifyTag = true;
-                update.setTag = 3;
-
-                update.modifyTagOnlyIfItHasTag = true;
-                update.modifyTagOnlyIfItHasTagValue = 0;
-            }
-            else
-            {
-                update.modifyTag = true;
-                update.setTag = 0;
-                
-                update.modifyTagOnlyIfItHasTag = true;
-                update.modifyTagOnlyIfItHasTagValue = 3;
-            }
-
-            update.setCorpseCount = true;
-            update.corpseCount = destroying ? 0 : (uint) corpsesCount;
-
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
 
-        public float blockChancePerDeadBody = 2f;
-        public int blockChanceDeadBodyDecrease = 2;
+        //public float blockChancePerDeadBody = 2f;
+        //public int blockChanceDeadBodyDecrease = 2;
 
-        public int GetBlockProjectileChance()
+        /*public int GetBlockProjectileChance()
         {
             return (int) Math.Round((corpsesCount - blockChanceDeadBodyDecrease) * blockChancePerDeadBody * blockChancePerDeadBody);
-        }
+        }*/
 
         public override bool AllowTriggerOnTiles()
         {

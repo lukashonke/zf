@@ -413,7 +413,7 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 4
-        countPerMinute: 6
+        countPerMinute: 4.0097075
         countPerMinuteFrom: 4
         countPerMinuteTo: 8
         hasUpdateCurve: 0
@@ -469,7 +469,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 2
-        countPerMinute: 33
+        countPerMinute: 30.01456
         countPerMinuteFrom: 30
         countPerMinuteTo: 36
         hasUpdateCurve: 0
@@ -525,7 +525,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 13
-        countPerMinute: 10
+        countPerMinute: 8.009707
         countPerMinuteFrom: 8
         countPerMinuteTo: 12
         hasUpdateCurve: 0
@@ -635,8 +635,10 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -675,8 +677,10 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -891,8 +895,10 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -922,7 +928,7 @@ MonoBehaviour:
     settings:
       newState: 0
       displayName: NIGHT
-      displayCountdownSeconds: 450
+      displayCountdownSeconds: 420
       displayNameColor: {r: 0.8509804, g: 0, b: 0, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Night begins...
@@ -931,6 +937,7 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -956,7 +963,7 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 1
-        countPerMinute: 9.72748
+        countPerMinute: 8.48199
         countPerMinuteFrom: 8
         countPerMinuteTo: 12
         hasUpdateCurve: 0
@@ -1032,7 +1039,7 @@ MonoBehaviour:
     settings:
       newState: 1
       displayName: DAY
-      displayCountdownSeconds: 180
+      displayCountdownSeconds: 420
       displayNameColor: {r: 1, g: 1, b: 1, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Day begins...
@@ -1041,8 +1048,10 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -1072,7 +1081,7 @@ MonoBehaviour:
     settings:
       newState: 1
       displayName: DAY
-      displayCountdownSeconds: 180
+      displayCountdownSeconds: 420
       displayNameColor: {r: 1, g: 1, b: 1, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Day begins...
@@ -1081,6 +1090,7 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -1106,7 +1116,7 @@ MonoBehaviour:
     settings:
       newState: 1
       displayName: DAY
-      displayCountdownSeconds: 180
+      displayCountdownSeconds: 420
       displayNameColor: {r: 1, g: 1, b: 1, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Day begins...
@@ -1115,8 +1125,10 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -1146,7 +1158,7 @@ MonoBehaviour:
     settings:
       newState: 0
       displayName: NIGHT
-      displayCountdownSeconds: 450
+      displayCountdownSeconds: 420
       displayNameColor: {r: 0.8509804, g: 0, b: 0, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Night begins...
@@ -1155,8 +1167,10 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -1211,6 +1225,7 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -2659,10 +2674,13 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       - name: Werewolves
         icon: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
+        simulatedMonsterClass: 4
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -3141,7 +3159,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   template:
     settings:
-      newState: 1
+      newState: 0
       displayName: DAY
       displayCountdownSeconds: 180
       displayNameColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3152,6 +3170,7 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -3186,10 +3205,13 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       - name: Werewolves
         icon: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
+        simulatedMonsterClass: 4
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -3960,6 +3982,7 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
+        simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -4473,7 +4496,7 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 2
-        countPerMinute: 11.5
+        countPerMinute: 10
         countPerMinuteFrom: 10
         countPerMinuteTo: 13
         hasUpdateCurve: 0
@@ -4529,7 +4552,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 11
-        countPerMinute: 1.5
+        countPerMinute: 1
         countPerMinuteFrom: 1
         countPerMinuteTo: 2
         hasUpdateCurve: 0
@@ -4585,7 +4608,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 1
-        countPerMinute: 11.5
+        countPerMinute: 10
         countPerMinuteFrom: 10
         countPerMinuteTo: 13
         hasUpdateCurve: 0
@@ -4670,10 +4693,13 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
+        simulatedMonsterClass: 2
       - name: Skeletons
         icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
+        simulatedMonsterClass: 5
       - name: Werewolves
         icon: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
+        simulatedMonsterClass: 4
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
@@ -4716,6 +4742,7 @@ MonoBehaviour:
       descriptors:
       - name: Zombies
         icon: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
+        simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
         prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,

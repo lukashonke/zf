@@ -104,6 +104,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieRepulsor;
         [FoldoutGroup("Prefabs Structures")] public GameObject werewolfRepulsor;
         [FoldoutGroup("Prefabs Structures")] public GameObject skeletonRepulsor;
+        [FoldoutGroup("Prefabs Structures")] public GameObject woodDemonRepulsor;
+        [FoldoutGroup("Prefabs Structures")] public GameObject vampireRepulsor;
         [FoldoutGroup("Prefabs Structures")] public GameObject obelisk;
         [FoldoutGroup("Prefabs Structures")] public GameObject miniObelisk;
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouse;

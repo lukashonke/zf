@@ -553,6 +553,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 UpdateCurrentResources(false);
 
+                RecalculatePlayerPopulation();
+
                 yield return updateStatusTextWait;
             }
         }
@@ -702,7 +704,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             // TODO skryvat i horizontal picker kdyz neni autobuy oznacen
         }
 
-        public void OnPlayersChange()
+        public void RecalculatePlayerPopulation()
         {
             if (Gamesystem.Instance.resourceSettings.automaticWorkerManagement)
             {
@@ -791,9 +793,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             return Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
         }
 
-        public int GetFreePopulationLimit()
+        public int GetFreePopulationLimit(int populationInBuildQueue)
         {
-            return populationLimit - playerPopulation;
+            return populationLimit - playerPopulation - populationInBuildQueue;
         }
 
         public void AddGlobalUpgrade(ScriptableUpgrade upgrade, bool apply=true, Entity noApply=null)
@@ -996,6 +998,15 @@ namespace Assets._ProjectGama.Scripts.Mono
                     var prefab = Instantiate(Gamesystem.Instance.MapEditor.environmentStateIconPrefab, iconsParent);
                     prefab.GetComponent<Image>().sprite = stateIcon.icon;
                     prefab.GetComponent<Image>().enabled = true;
+
+                    var btn = prefab.GetComponent<Button>();
+                    
+                    btn.onClick.RemoveAllListeners();
+                    btn.onClick.AddListener(() =>
+                    {
+                        Gamesystem.Instance.MapEditor.TogglePathVisualiser(stateIcon.simulatedMonsterClass);
+                    });
+                    
                     prefab.SetActive(true);
                 }
             }

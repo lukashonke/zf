@@ -71,10 +71,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         public override void OnUpdate(Character character)
         {
             var zombie = (Zombie) character;
-
+            
             if (zombie.GetCurrentPath() == null)
             {
                 return;
+            }
+
+            if (zombie.hasRvoController)
+            {
+                //zombie.rvoController.rvoAgent.FlowFollowingStrength
             }
 
             var zombiePos = zombie.GetPosition();

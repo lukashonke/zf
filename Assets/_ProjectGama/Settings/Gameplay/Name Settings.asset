@@ -785,7 +785,7 @@ MonoBehaviour:
   - preview: {fileID: 0}
     prefabId: 73
     name: Zombie Repulsor
-    shortDescription: A tile which all Zzombies will try to avoid at all costs.
+    shortDescription: A tile which all Zombies will try to avoid at all costs.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 74
@@ -902,4 +902,14 @@ MonoBehaviour:
     prefabId: 154
     name: Glitchy Vodyanoy
     shortDescription: Unknown demon. Propably extremely dangerous.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 155
+    name: Vampire Repulsor
+    shortDescription: A tile which all Vampires will try to avoid at all costs.
+    additionalDescription: 
+  - preview: {fileID: 0}
+    prefabId: 156
+    name: Wood Demon Repulsor
+    shortDescription: A tile which all Wood Demons will try to avoid at all costs.
     additionalDescription: 

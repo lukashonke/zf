@@ -343,8 +343,8 @@ MonoBehaviour:
   experienceAwarded: 0
   experienceAwardedRadius: 20
   isBuilding: 0
-  strength: 25000
-  classes: 00000000
+  strength: 150000
+  classes: 00000000010000000200000003000000
 --- !u!114 &3505314681800654250
 MonoBehaviour:
   m_ObjectHideFlags: 0

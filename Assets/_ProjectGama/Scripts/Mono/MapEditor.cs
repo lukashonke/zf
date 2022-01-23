@@ -138,6 +138,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public ResearchManager researchManager;
 
         public BuildMenuItem placeWallBelowPrefab;
+
+        [NonSerialized] public bool pathIndicatorsEnabled = true;
         
         public class EntityClickInfoCache
         {
@@ -188,6 +190,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             codexWindow.SetActive(false);
 
             researchManager = new ResearchManager();
+
+            foreach (MonsterClass monsterClass in Enum.GetValues(typeof(MonsterClass)))
+            {
+                if (!pathVisualisersPerClass.ContainsKey(monsterClass))
+                {
+                    pathVisualisersPerClass.Add(monsterClass, true);
+                }
+            }
         }
 
         private void Start()
@@ -305,7 +315,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
                 else
                 {
-                    StopTime();
+                    StopTime(false);
                 }
 
                 return;
@@ -459,16 +469,32 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void StopTime()
+        [NonSerialized] private float previousTimeScale = 1f;
+
+        public void StopTime(bool rememberTimeScaleForResume)
         {
             if (roomBuildWizard != null) return;
+
+            if (Time.timeScale == 0) return;
+
+            if (rememberTimeScaleForResume)
+            {
+                previousTimeScale = Time.timeScale;
+
+                if (previousTimeScale < 0.01f) previousTimeScale = 1f;
+            }
+            else
+            {
+                previousTimeScale = 1;
+            }
+            
             Time.timeScale = 0;
         }
 
         public void ResumeTime()
         {
             if (roomBuildWizard != null) return;
-            Time.timeScale = 1;
+            Time.timeScale = previousTimeScale;
         }
 
         public void SpeedupTime()
@@ -1001,7 +1027,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
             else
             {
-                StopTime();
+                StopTime(true);
                 buildingModeIndicator.SetActive(true);
             }
         }
@@ -2058,9 +2084,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         }
 
         public bool CanBuildAtPosition(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting,
-            bool sendMsg = false, bool forPlaceholder = false)
+            bool sendMsg = false, bool forPlaceholder = false, ICanQueueBuild builder = null)
         {
-            return CanBuildAtPositionDetailed(activeBuildingItem, pos, isDeleting, sendMsg, forPlaceholder) == CanBuildAtPositionResult.Yes;
+            return CanBuildAtPositionDetailed(activeBuildingItem, pos, isDeleting, sendMsg, forPlaceholder, builder) == CanBuildAtPositionResult.Yes;
         }
 
         enum CanBuildAtPositionResult
@@ -2110,7 +2136,37 @@ namespace Assets._ProjectGama.Scripts.Mono
             return isUpgradingExistingEntity;
         }
 
-        private CanBuildAtPositionResult CanBuildAtPositionDetailed(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting, bool sendMsg=false, bool forPlaceholder=false)
+        private int GetInProgressBuildsPopulationLimitSum(ICanQueueBuild builder)
+        {
+            int retValue = 0;
+            var scheduled = builder.GetScheduledBuilds();
+            if (scheduled != null)
+            {
+                foreach (ScheduledBuild scheduledBuild in scheduled)
+                {
+                    if (scheduledBuild.menuItem?.entity is SpawnBuildEntity spawnBuildEntity && spawnBuildEntity.prefab.GetEntity() is Player)
+                    {
+                        retValue++;
+                    }
+                }
+            }
+            
+            /*var inProgress = builder.GetInProgressBuilds();
+            if (inProgress != null)
+            {
+                foreach (ScheduledBuild scheduledBuild in inProgress)
+                {
+                    if (scheduledBuild.menuItem?.entity is SpawnBuildEntity spawnBuildEntity && spawnBuildEntity.prefab.GetEntity() is Player)
+                    {
+                        retValue++;
+                    }
+                }
+            }*/
+
+            return retValue;
+        }
+
+        private CanBuildAtPositionResult CanBuildAtPositionDetailed(BuildMenuItem activeBuildingItem, Vector3 pos, bool isDeleting, bool sendMsg=false, bool forPlaceholder=false, ICanQueueBuild builder = null)
         {
             if (activeBuildingItem != null && activeBuildingItem.ignoreBuildChecks) return CanBuildAtPositionResult.Yes;
 
@@ -2126,7 +2182,8 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 if (activeBuildingItem.consumesPopulationLimit)
                 {
-                    if (Gamestatus.Instance.GetFreePopulationLimit() <= 0)
+                    int queuedCapacity = builder == null ? 0 : GetInProgressBuildsPopulationLimitSum(builder);
+                    if (Gamestatus.Instance.GetFreePopulationLimit(queuedCapacity) <= 0)
                     {
                         if (sendMsg) Gamesystem.Instance.GamespaceCanvas.AddResourceMessage("No population limit.", false);
                         return CanBuildAtPositionResult.Poplimit;
@@ -2966,7 +3023,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void OpenCodex()
         {
-            StopTime();
+            StopTime(true);
             
             codexWindow.SetActive(true);
         }
@@ -2980,8 +3037,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void OpenPopupPage(Page page)
         {
-            StopTime();
-            
+            StopTime(true);
 
             var headerGo = popupPage.GetChildByNameRecursively("PopupPageHeadlineText").GetComponent<TextMeshProUGUI>();
             var child = popupPage.GetChildByNameRecursively("PopupPageContentPanel");
@@ -3082,6 +3138,61 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
 
             return true;
+        }
+
+        public void TogglePathVisualisers()
+        {
+            pathIndicatorsEnabled = !pathIndicatorsEnabled;
+            
+            foreach (PathVisualiser visualiser in pathVisualisers)
+            {
+                visualiser.OnPathVisualisationSettingsChange();
+            }
+        }
+
+        public void RefreshPathVisualisers()
+        {
+            foreach (PathVisualiser visualiser in pathVisualisers)
+            {
+                visualiser.RefreshPathVisualiser();
+            }
+        }
+
+        [NonSerialized]
+        public Dictionary<MonsterClass, bool> pathVisualisersPerClass = new Dictionary<MonsterClass, bool>();
+
+        [NonSerialized] public List<PathVisualiser> pathVisualisers = new List<PathVisualiser>();
+
+        public void TogglePathVisualiser(MonsterClass monsterClass, bool b)
+        {
+            pathVisualisersPerClass[monsterClass] = b;
+
+            foreach (PathVisualiser visualiser in pathVisualisers)
+            {
+                visualiser.OnPathVisualisationSettingsChange();
+            }
+        }
+        
+        public void TogglePathVisualiser(MonsterClass monsterClass)
+        {
+            pathVisualisersPerClass[monsterClass] = !pathVisualisersPerClass[monsterClass];
+            
+            foreach (PathVisualiser visualiser in pathVisualisers)
+            {
+                visualiser.OnPathVisualisationSettingsChange();
+            }
+        }
+
+        public bool IsPathVisualiserEnabled(MonsterClass monsterClass)
+        {
+            if (!pathIndicatorsEnabled) return false;
+
+            if (!pathVisualisersPerClass.ContainsKey(monsterClass))
+            {
+                pathVisualisersPerClass.Add(monsterClass, true);
+            }
+
+            return pathVisualisersPerClass[monsterClass];
         }
 
         public void UpdateInProgressBuilds()

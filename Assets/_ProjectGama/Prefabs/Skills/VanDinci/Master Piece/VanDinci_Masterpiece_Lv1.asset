@@ -68,10 +68,8 @@ MonoBehaviour:
   defaultIcon: {fileID: 21300000, guid: 88ca89629c6993449b7e8534c0522627, type: 3}
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 0}
-  onCastBehaviourTree: {fileID: 0}
-  onCastBehaviourTreeRepeated: 0
   canAbortByMoving: 1
   continueProgressOnAbort: 1
   restartWhenFinished: 1
-  messageWhenDone: Hotovo!
+  messageWhenDone: Painting done & sold!
   visualSettingsName: painting

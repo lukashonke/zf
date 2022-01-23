@@ -189,14 +189,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 UpdateNeighbours();
                 
                 StartCoroutine(RegenerateHpCoroutine());
+                
+                Gamesystem.Instance.MapEditor.RefreshPathVisualisers();
             }
+        }
+
+        public virtual int GetStructurePathfindingTag()
+        {
+            return Utils.pathfindingBuildingTag;
         }
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             if (isBuilding)
             {
-                Utils.UpdatePathfindingGraph(physicsCollider.bounds, (node) => node.Tag = (uint) (destroying ? 0 : Utils.pathfindingBuildingTag));
+                Utils.UpdatePathfindingGraph(physicsCollider.bounds, (node) => node.Tag = (uint) (destroying ? 0 : GetStructurePathfindingTag()));
                 
                 /*var update = new GraphUpdateObject(physicsCollider.bounds);
                 
@@ -475,6 +482,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             UpdatePathfindingGraph(bounds, true);
 
             RefreshTrapTriggers();
+            
+            Gamesystem.Instance.MapEditor.RefreshPathVisualisers();
             
             base.DeleteMe();
         }
