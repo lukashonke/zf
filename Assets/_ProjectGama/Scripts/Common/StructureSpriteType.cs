@@ -9,9 +9,16 @@ namespace Assets._ProjectGama.Scripts.Common
 {
     public enum StructureSpriteType
     {
-        Line,
-        Turn,
-        ThreeSection,
+        LineHorizontal,
+        LineVertical,
+        TurnLU,
+        TurnRU,
+        TurnRD,
+        TurnLD,
+        ThreeSectionU,
+        ThreeSectionR,
+        ThreeSectionL,
+        ThreeSectionD,
         FourSection,
         TrapOnTop
     }

@@ -104,10 +104,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieRepulsor;
         [FoldoutGroup("Prefabs Structures")] public GameObject werewolfRepulsor;
         [FoldoutGroup("Prefabs Structures")] public GameObject skeletonRepulsor;
+        [FoldoutGroup("Prefabs Structures")] public GameObject woodDemonRepulsor;
+        [FoldoutGroup("Prefabs Structures")] public GameObject vampireRepulsor;
         [FoldoutGroup("Prefabs Structures")] public GameObject obelisk;
         [FoldoutGroup("Prefabs Structures")] public GameObject miniObelisk;
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouse;
         [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouseStrong;
+        [FoldoutGroup("Prefabs Structures")] public GameObject zombieHouseVeryStrong;
         [FoldoutGroup("Prefabs Structures")] public GameObject farm;
         [FoldoutGroup("Prefabs Structures")] public GameObject stairs;
         [FoldoutGroup("Prefabs Structures")] public GameObject woodenBunker;
@@ -149,8 +152,20 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject vampireBaitPrefab;
         [Required] [FoldoutGroup("Prefabs Traps")] public GameObject woodDemonBaitPrefab;
         
-        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject pathBaitTileTrap;
-        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject pathBaitTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombiePathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject zombiePathBaitTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject skeletonPathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject skeletonPathBaitTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject werewolfPathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject werewolfPathBaitTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject vampirePathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject vampirePathBaitTrap;
+        
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject woodDemonPathBaitTileTrap;
+        [Required] [FoldoutGroup("Prefabs Traps")] public GameObject woodDemonPathBaitTrap;
 
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierSpearmanPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierKnightPrefab;
@@ -159,6 +174,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierMagePrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject soldierMachinegunPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject workerPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject heroVanDinci;
 
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieCrippledPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject zombieCrippledFatPrefab;
@@ -177,6 +193,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject leshyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject demonicLeshyPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject vodyanoyPrefab;
+        [Required] [FoldoutGroup("Prefabs Characters")] public GameObject vodyanoyMiniBossPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject armoredSkeleton;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject shootingTargetPrefab;
         [Required] [FoldoutGroup("Prefabs Characters")] public GameObject skeleton;
@@ -287,6 +304,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorRed;
         [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorYellow;
         [Required] [FoldoutGroup("Sprites")] public Sprite reloadIndicatorGreen;
+        [Required] [FoldoutGroup("Sprites")] public Sprite trapIndicatorDefault;
+        [Required] [FoldoutGroup("Sprites")] public Sprite trapIndicatorUpgrade1;
+        [Required] [FoldoutGroup("Sprites")] public Sprite trapIndicatorUpgrade2;
 
 
         public Dictionary<string, GameObject> dynamicReference = new Dictionary<string, GameObject>();

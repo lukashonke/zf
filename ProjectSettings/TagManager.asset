@@ -73,7 +73,7 @@ TagManager:
   - name: Entity
     uniqueID: 41196777
     locked: 0
-  - name: Tree
+  - name: TerrainObjects
     uniqueID: 1733145279
     locked: 0
   - name: Lighting

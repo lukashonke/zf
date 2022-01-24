@@ -3,7 +3,17 @@ using UnityEngine;
 using System.Collections.Generic;
 
 namespace Pathfinding {
+	using Pathfinding.Drawing;
+	using Pathfinding.Util;
+	using Unity.Burst;
+	using Unity.Collections;
+	using Unity.Mathematics;
+	using Unity.Jobs;
+	using Unity.Collections.LowLevel.Unsafe;
+	using static Pathfinding.NavmeshCut;
+
 	/// <summary>Base class for the NavmeshCut and NavmeshAdd components</summary>
+	[ExecuteAlways]
 	public abstract class NavmeshClipper : VersionedMonoBehaviour {
 		/// <summary>Called every time a NavmeshCut/NavmeshAdd component is enabled.</summary>
 		static System.Action<NavmeshClipper> OnEnableCallback;
@@ -13,6 +23,19 @@ namespace Pathfinding {
 
 		static readonly List<NavmeshClipper> all = new List<NavmeshClipper>();
 		int listIndex = -1;
+
+		/// <summary>
+		/// Which graphs that are affected by this component.
+		///
+		/// You can use this to make a graph ignore a particular navmesh cut altogether.
+		///
+		/// Note that navmesh cuts can only affect navmesh/recast graphs.
+		///
+		/// If you change this field during runtime you must disable the component and enable it again for the changes to be detected.
+		///
+		/// See: \reflink{NavmeshBase.enableNavmeshCutting}
+		/// </summary>
+		public GraphMask graphMask = GraphMask.everything;
 
 		public static void AddEnableCallback (System.Action<NavmeshClipper> onEnable,  System.Action<NavmeshClipper> onDisable) {
 			OnEnableCallback += onEnable;
@@ -32,12 +55,16 @@ namespace Pathfinding {
 		public static List<NavmeshClipper> allEnabled { get { return all; } }
 
 		protected virtual void OnEnable () {
-			listIndex = all.Count;
+			if (!Application.isPlaying) return;
+
 			if (OnEnableCallback != null) OnEnableCallback(this);
+			listIndex = all.Count;
 			all.Add(this);
 		}
 
 		protected virtual void OnDisable () {
+			if (!Application.isPlaying) return;
+
 			// Efficient removal (the list doesn't need to be ordered).
 			// Move the last item in the list to the slot occupied by this item
 			// and then remove the last slot.
@@ -48,10 +75,10 @@ namespace Pathfinding {
 			if (OnDisableCallback != null) OnDisableCallback(this);
 		}
 
-		internal abstract void NotifyUpdated ();
-		internal abstract Rect GetBounds (Pathfinding.Util.GraphTransform transform);
-		public abstract bool RequiresUpdate ();
-		public abstract void ForceUpdate ();
+		internal abstract void NotifyUpdated(GridLookup<NavmeshClipper>.Root previousState);
+		public abstract Rect GetBounds(GraphTransform transform, float radiusMargin);
+		public abstract bool RequiresUpdate(GridLookup<NavmeshClipper>.Root previousState);
+		public abstract void ForceUpdate();
 	}
 
 	/// <summary>
@@ -67,10 +94,13 @@ namespace Pathfinding {
 	///
 	/// [Open online documentation to see images]
 	///
-	/// The NavmeshCut component uses a 2D shape to cut the navmesh with. A rectangle and a circle shape is built in, but you can also specify a custom mesh to use.
+	/// The NavmeshCut component uses a 2D shape to cut the navmesh with. This shape can be produced by either one of the built-in 2D shapes (rectangle/circle) or one of the 3D shapes (cube/sphere/capsule)
+	/// which will be projected down to a 2D shape when cutting happens. You can also specify a custom 2D mesh to use as a cut.
+	///
 	/// [Open online documentation to see images]
 	///
-	/// Note that the shape is not 3D so if you rotate the cut you will see that the 2D shape will be rotated and then just projected down on the XZ plane.
+	/// Note that the rectangle/circle shapes are not 3D so if you rotate them you will see that the 2D shape will be rotated and then just projected down on the XZ plane.
+	/// Therefore it is recommended to use the 3D shapes (cube/sphere/capsule) in most cases since those are easier to use.
 	///
 	/// In the scene view the NavmeshCut looks like an extruded 2D shape because a navmesh cut also has a height. It will only cut the part of the
 	/// navmesh which it touches. For performance reasons it only checks the bounding boxes of the triangles in the navmesh, so it may cut triangles
@@ -82,7 +112,6 @@ namespace Pathfinding {
 	/// (however note that the GraphUpdateScene component will not automatically reapply the penalty if the graph is updated again).
 	///
 	/// By default the navmesh cut does not take rotation or scaling into account. If you want to do that, you can set the <see cref="useRotationAndScale"/> field to true.
-	/// This is a bit slower, but it is not a very large difference.
 	///
 	/// Version: In 3.x navmesh cutting could only be used with recast graphs, but in 4.x they can be used with both recast and navmesh graphs.
 	///
@@ -134,17 +163,42 @@ namespace Pathfinding {
 	/// See: http://www.arongranberg.com/2013/08/navmesh-cutting/
 	/// </summary>
 	[AddComponentMenu("Pathfinding/Navmesh/Navmesh Cut")]
+	[ExecuteAlways]
 	[HelpURL("http://arongranberg.com/astar/docs/class_pathfinding_1_1_navmesh_cut.php")]
 	public class NavmeshCut : NavmeshClipper {
 		public enum MeshType {
+			/// <summary>A 2D rectangle</summary>
 			Rectangle,
+			/// <summary>A 2D circle</summary>
 			Circle,
-			CustomMesh
+			CustomMesh,
+			/// <summary>A 3D box which will be projected down to a 2D outline</summary>
+			Box,
+			/// <summary>A 3D sphere which will be projected down to a 2D outline</summary>
+			Sphere,
+			/// <summary>A 3D capsule which will be projected down to a 2D outline</summary>
+			Capsule,
+		}
+
+		public enum RadiusExpansionMode {
+			/// <summary>
+			/// If DontExpand is used then the cut will be exactly as specified with no modifications.
+			/// It will be the same for all graphs.
+			/// </summary>
+			DontExpand,
+			/// <summary>
+			/// If ExpandByAgentRadius is used then the cut will be expanded by the agent's radius (set in the recast graph settings)
+			/// in every direction. For navmesh graphs (which do not have a character radius) this is equivalent to DontExpand.
+			///
+			/// This is especially useful if you have multiple graphs for different unit sizes and want the cuts to be sized according to
+			/// the different units.
+			/// </summary>
+			ExpandByAgentRadius,
 		}
 
 		/// <summary>Shape of the cut</summary>
 		[Tooltip("Shape of the cut")]
-		public MeshType type;
+		public MeshType type = MeshType.Box;
 
 		/// <summary>
 		/// Custom mesh to use.
@@ -191,6 +245,14 @@ namespace Pathfinding {
 		public bool isDual;
 
 		/// <summary>
+		/// If the cut should be expanded by the agent radius or not.
+		///
+		/// See \reflink{RadiusExpansionMode} for more details.
+		/// </summary>
+
+		public RadiusExpansionMode radiusExpansionMode = RadiusExpansionMode.ExpandByAgentRadius;
+
+		/// <summary>
 		/// Cuts geometry added by a NavmeshAdd component.
 		/// You rarely need to change this
 		/// </summary>
@@ -213,23 +275,26 @@ namespace Pathfinding {
 		[UnityEngine.Serialization.FormerlySerializedAsAttribute("useRotation")]
 		public bool useRotationAndScale;
 
-		Vector3[][] contours;
+		NativeList<float3> meshContourVertices;
+		NativeList<ContourBurst> meshContours;
 
 		/// <summary>cached transform component</summary>
 		protected Transform tr;
 		Mesh lastMesh;
-		Vector3 lastPosition;
-		Quaternion lastRotation;
 
 		protected override void Awake () {
 			base.Awake();
 			tr = transform;
 		}
 
-		protected override void OnEnable () {
-			base.OnEnable();
-			lastPosition = new Vector3(float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity);
-			lastRotation = tr.rotation;
+		protected override void OnDisable () {
+			// This needs to run in the editor as well which is why it is in OnDisable.
+			// OnDestroy will not necessarily get called in editor mode.
+			if (this.meshContourVertices.IsCreated) this.meshContourVertices.Dispose();
+			if (this.meshContours.IsCreated) this.meshContours.Dispose();
+			lastMesh = null;
+
+			base.OnDisable();
 		}
 
 		/// <summary>Cached variable, to avoid allocations</summary>
@@ -245,7 +310,7 @@ namespace Pathfinding {
 		/// See: <see cref="Pathfinding.NavmeshUpdates.ForceUpdate()"/>
 		/// </summary>
 		public override void ForceUpdate () {
-			lastPosition = new Vector3(float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity);
+			AstarPath.active.navmeshUpdates.ForceUpdateAround(this);
 		}
 
 		/// <summary>
@@ -253,8 +318,8 @@ namespace Pathfinding {
 		/// When an update to the navmesh has been done, call NotifyUpdated to be able to get
 		/// relavant output from this method again.
 		/// </summary>
-		public override bool RequiresUpdate () {
-			return (tr.position-lastPosition).sqrMagnitude > updateDistance*updateDistance || (useRotationAndScale && (Quaternion.Angle(lastRotation, tr.rotation) > updateRotationDistance));
+		public override bool RequiresUpdate (GridLookup<NavmeshClipper>.Root previousState) {
+			return (tr.position-previousState.previousPosition).sqrMagnitude > updateDistance*updateDistance || (useRotationAndScale && (Quaternion.Angle(previousState.previousRotation, tr.rotation) > updateRotationDistance));
 		}
 
 		/// <summary>
@@ -266,11 +331,11 @@ namespace Pathfinding {
 		}
 
 		/// <summary>Internal method to notify the NavmeshCut that it has just been used to update the navmesh</summary>
-		internal override void NotifyUpdated () {
-			lastPosition = tr.position;
+		internal override void NotifyUpdated (GridLookup<NavmeshClipper>.Root previousState) {
+			previousState.previousPosition = tr.position;
 
 			if (useRotationAndScale) {
-				lastRotation = tr.rotation;
+				previousState.previousRotation = tr.rotation;
 			}
 		}
 
@@ -304,14 +369,13 @@ namespace Pathfinding {
 				}
 			}
 
-			var contourBuffer = new List<Vector3[]>();
-
-			List<Vector3> buffer = Pathfinding.Util.ListPool<Vector3>.Claim ();
+			var contourVertexBuffer = new NativeList<float3>(Allocator.Persistent);
+			var contourBuffer = new NativeList<ContourBurst>(Allocator.Persistent);
 
 			// Follow edge pointers to generate the contours
 			for (int i = 0; i < verts.Length; i++) {
 				if (pointers.ContainsKey(i)) {
-					buffer.Clear();
+					var startIndex = contourVertexBuffer.Length;
 
 					int s = i;
 					do {
@@ -321,7 +385,7 @@ namespace Pathfinding {
 						if (tmp == -1) break;
 
 						pointers[s] = -1;
-						buffer.Add(verts[s]);
+						contourVertexBuffer.Add(verts[s]);
 						s = tmp;
 
 						if (s == -1) {
@@ -330,14 +394,21 @@ namespace Pathfinding {
 						}
 					} while (s != i);
 
-					if (buffer.Count > 0) contourBuffer.Add(buffer.ToArray());
+					if (contourVertexBuffer.Length != startIndex) {
+						contourBuffer.Add(new ContourBurst {
+							startIndex = startIndex,
+							endIndex = contourVertexBuffer.Length,
+							ymin = 0,
+							ymax = 0,
+						});
+					}
 				}
 			}
 
-			// Return lists to the pool
-			Pathfinding.Util.ListPool<Vector3>.Release (ref buffer);
-
-			contours = contourBuffer.ToArray();
+			if (this.meshContourVertices.IsCreated) this.meshContourVertices.Dispose();
+			if (this.meshContours.IsCreated) this.meshContours.Dispose();
+			this.meshContourVertices = contourVertexBuffer;
+			this.meshContours = contourBuffer;
 		}
 
 		/// <summary>
@@ -345,164 +416,624 @@ namespace Pathfinding {
 		/// The transformation will typically transform the vertices to graph space and this is used to
 		/// figure out which tiles the cut intersects.
 		/// </summary>
-		internal override Rect GetBounds (Pathfinding.Util.GraphTransform inverseTransform) {
-			var buffers = Pathfinding.Util.ListPool<List<Vector3> >.Claim ();
+		public override Rect GetBounds (GraphTransform inverseTransform, float radiusMargin) {
+			var buffers = ListPool<Contour>.Claim();
 
-			GetContour(buffers);
+			GetContour(buffers, inverseTransform.inverseMatrix, radiusMargin);
 
 			Rect r = new Rect();
 			for (int i = 0; i < buffers.Count; i++) {
-				var buffer = buffers[i];
+				var buffer = buffers[i].contour;
 				for (int k = 0; k < buffer.Count; k++) {
-					var p = inverseTransform.InverseTransform(buffer[k]);
+					var p = buffer[k];
 					if (k == 0) {
-						r = new Rect(p.x, p.z, 0, 0);
+						r = new Rect(p.x, p.y, 0, 0);
 					} else {
 						r.xMax = System.Math.Max(r.xMax, p.x);
-						r.yMax = System.Math.Max(r.yMax, p.z);
+						r.yMax = System.Math.Max(r.yMax, p.y);
 						r.xMin = System.Math.Min(r.xMin, p.x);
-						r.yMin = System.Math.Min(r.yMin, p.z);
+						r.yMin = System.Math.Min(r.yMin, p.y);
 					}
 				}
+				ListPool<Vector2>.Release(ref buffer);
 			}
 
-			Pathfinding.Util.ListPool<List<Vector3> >.Release (ref buffers);
+			ListPool<Contour>.Release(ref buffers);
 			return r;
 		}
 
+		public struct Contour {
+			public float ymin;
+			public float ymax;
+			public List<Vector2> contour;
+		}
+
+		public struct ContourBurst {
+			public int startIndex;
+			public int endIndex;
+			public float ymin;
+			public float ymax;
+		}
+
+		Matrix4x4 contourTransformationMatrix {
+			get {
+				// Take rotation and scaling into account
+				if (useRotationAndScale) {
+					return tr.localToWorldMatrix * Matrix4x4.Translate(center);
+				} else {
+					return Matrix4x4.Translate(tr.position + center);
+				}
+			}
+		}
+
 		/// <summary>
-		/// World space contour of the navmesh cut.
+		/// Contour of the navmesh cut.
 		/// Fills the specified buffer with all contours.
 		/// The cut may contain several contours which is why the buffer is a list of lists.
 		/// </summary>
-		public void GetContour (List<List<Vector3> > buffer) {
-			if (circleResolution < 3) circleResolution = 3;
+		/// <param name="buffer">Will be filled with the result</param>
+		/// <param name="transform">All points will be transformed using this matrix. They are in world space before the transformation. Typically this a transform that maps from world space to graph space.</param>
+		/// <param name="radiusMargin">The obstacle will be expanded by this amount. Typically this is the character radius for the graph. The MeshType.CustomMesh does not support this.
+		/// If #radiusExpansionMode is RadiusExpansionMode.DontExpand then this parameter is ignored.</param>
+		public void GetContour (List<Contour> buffer, Matrix4x4 matrix, float radiusMargin) {
+			var outputVertices = new UnsafeList<float2>(0, Allocator.Temp);
+			var outputContours = new UnsafeList<ContourBurst>(1, Allocator.Temp);
 
-			bool reverse;
-			switch (type) {
-			case MeshType.Rectangle:
-				List<Vector3> buffer0 = Pathfinding.Util.ListPool<Vector3>.Claim ();
-
-				buffer0.Add(new Vector3(-rectangleSize.x, 0, -rectangleSize.y)*0.5f);
-				buffer0.Add(new Vector3(rectangleSize.x, 0, -rectangleSize.y)*0.5f);
-				buffer0.Add(new Vector3(rectangleSize.x, 0, rectangleSize.y)*0.5f);
-				buffer0.Add(new Vector3(-rectangleSize.x, 0, rectangleSize.y)*0.5f);
-
-				reverse = (rectangleSize.x < 0) ^ (rectangleSize.y < 0);
-				TransformBuffer(buffer0, reverse);
-				buffer.Add(buffer0);
-				break;
-			case MeshType.Circle:
-				buffer0 = Pathfinding.Util.ListPool<Vector3>.Claim (circleResolution);
-
-				for (int i = 0; i < circleResolution; i++) {
-					buffer0.Add(new Vector3(Mathf.Cos((i*2*Mathf.PI)/circleResolution), 0, Mathf.Sin((i*2*Mathf.PI)/circleResolution))*circleRadius);
-				}
-
-				reverse = circleRadius < 0;
-				TransformBuffer(buffer0, reverse);
-				buffer.Add(buffer0);
-				break;
-			case MeshType.CustomMesh:
-				if (mesh != lastMesh || contours == null) {
-					CalculateMeshContour();
-					lastMesh = mesh;
-				}
-
-				if (contours != null) {
-					reverse = meshScale < 0;
-
-					for (int i = 0; i < contours.Length; i++) {
-						Vector3[] contour = contours[i];
-
-						buffer0 = Pathfinding.Util.ListPool<Vector3>.Claim (contour.Length);
-						for (int x = 0; x < contour.Length; x++) {
-							buffer0.Add(contour[x]*meshScale);
-						}
-
-						TransformBuffer(buffer0, reverse);
-						buffer.Add(buffer0);
-					}
-				}
-				break;
+			unsafe {
+				GetContourBurst(&outputVertices, &outputContours, matrix, radiusMargin);
 			}
+			for (int i = 0; i < outputContours.Length; i++) {
+				var list = ListPool<Vector2>.Claim();
+
+				var contour = outputContours[i];
+				for (int j = contour.startIndex; j < contour.endIndex; j++) {
+					list.Add(outputVertices[j]);
+				}
+				buffer.Add(new Contour {
+					ymin = contour.ymin,
+					ymax = contour.ymax,
+					contour = list,
+				});
+			}
+			outputVertices.Dispose();
+			outputContours.Dispose();
 		}
 
-		void TransformBuffer (List<Vector3> buffer, bool reverse) {
-			var offset = center;
-
-			// Take rotation and scaling into account
-			if (useRotationAndScale) {
-				var local2world = tr.localToWorldMatrix;
-				for (int i = 0; i < buffer.Count; i++) buffer[i] = local2world.MultiplyPoint3x4(buffer[i] + offset);
-				reverse ^= VectorMath.ReversesFaceOrientationsXZ(local2world);
-			} else {
-				offset += tr.position;
-				for (int i = 0; i < buffer.Count; i++) buffer[i] += offset;
+		/// <summary>
+		/// Contour of the navmesh cut.
+		/// Fills the specified buffer with all contours.
+		/// The cut may contain several contours.
+		/// </summary>
+		/// <param name="outputVertices">Will be filled with all vertices</param>
+		/// <param name="outputContours">Will be filled with all contours that reference the outputVertices list.</param>
+		/// <param name="transform">All points will be transformed using this matrix. They are in world space before the transformation. Typically this a transform that maps from world space to graph space.</param>
+		/// <param name="radiusMargin">The obstacle will be expanded by this amount. Typically this is the character radius for the graph. The MeshType.CustomMesh does not support this.</param>
+		public unsafe void GetContourBurst (UnsafeList<float2>* outputVertices, UnsafeList<ContourBurst>* outputContours, Matrix4x4 matrix, float radiusMargin) {
+			if (radiusExpansionMode == RadiusExpansionMode.DontExpand) {
+				radiusMargin = 0;
 			}
 
-			if (reverse) buffer.Reverse();
+			if (type == MeshType.CustomMesh && (mesh != lastMesh || !meshContours.IsCreated || !meshContourVertices.IsCreated)) {
+				CalculateMeshContour();
+				lastMesh = mesh;
+			}
+
+			var job = new NavmeshCutJobs.JobCalculateContour {
+				outputVertices = outputVertices,
+				outputContours = outputContours,
+				matrix = matrix,
+				localToWorldMatrix = contourTransformationMatrix,
+				radiusMargin = radiusMargin,
+				circleResolution = circleResolution,
+				circleRadius = circleRadius,
+				rectangleSize = rectangleSize,
+				height = height,
+				meshType = type,
+				meshContours = (UnsafeList<ContourBurst>*) this.meshContours.GetUnsafeList(),
+				meshContourVertices = (UnsafeList<float3>*) this.meshContourVertices.GetUnsafeList(),
+				meshScale = meshScale,
+			};
+
+			NavmeshCutJobsCached.CalculateContourBurst(&job);
 		}
 
 		public static readonly Color GizmoColor = new Color(37.0f/255, 184.0f/255, 239.0f/255);
+		public static readonly Color GizmoColor2 = new Color(169.0f/255, 92.0f/255, 242.0f/255);
 
-		public void OnDrawGizmos () {
+		public override void DrawGizmos () {
 			if (tr == null) tr = transform;
 
-			var buffer = Pathfinding.Util.ListPool<List<Vector3> >.Claim ();
-			GetContour(buffer);
-			Gizmos.color = GizmoColor;
-
-			// Draw all contours
-			for (int i = 0; i < buffer.Count; i++) {
-				var cont = buffer[i];
-				for (int j = 0; j < cont.Count; j++) {
-					Vector3 p1 = cont[j];
-					Vector3 p2 = cont[(j+1) % cont.Count];
-					Gizmos.DrawLine(p1, p2);
-				}
-			}
-
-			Pathfinding.Util.ListPool<List<Vector3> >.Release (ref buffer);
-		}
-
-		/// <summary>Y coordinate of the center of the bounding box in graph space</summary>
-		internal float GetY (Pathfinding.Util.GraphTransform transform) {
-			return transform.InverseTransform(useRotationAndScale ? tr.TransformPoint(center) : tr.position + center).y;
-		}
-
-		public void OnDrawGizmosSelected () {
-			var buffer = Pathfinding.Util.ListPool<List<Vector3> >.Claim ();
-
-			GetContour(buffer);
-			var col = Color.Lerp(GizmoColor, Color.white, 0.5f);
-			col.a *= 0.5f;
-			Gizmos.color = col;
+			bool selected = GizmoContext.InActiveSelection(tr);
 
 			var graph = AstarPath.active != null ? (AstarPath.active.data.recastGraph as NavmeshBase ?? AstarPath.active.data.navmesh) : null;
-			var transform = graph != null ? graph.transform : Pathfinding.Util.GraphTransform.identityTransform;
-			float ymid = GetY(transform);
-			float ymin = ymid - height*0.5f;
-			float ymax = ymid + height*0.5f;
+			var matrix = graph != null ? graph.transform : GraphTransform.identityTransform;
 
-			// Draw all contours
-			for (int i = 0; i < buffer.Count; i++) {
-				var cont = buffer[i];
-				for (int j = 0; j < cont.Count; j++) {
-					Vector3 p1 = transform.InverseTransform(cont[j]);
-					Vector3 p2 = transform.InverseTransform(cont[(j+1) % cont.Count]);
+			var characterRadius = 0.0f;
+			if (graph is RecastGraph recastGraph) {
+				characterRadius = recastGraph.characterRadius;
+			}
+			var contourVertices = new UnsafeList<float2>(0, Allocator.Temp);
+			var contours = new UnsafeList<NavmeshCut.ContourBurst>(0, Allocator.Temp);
+			unsafe {
+				GetContourBurst(&contourVertices, &contours, matrix.inverseMatrix, characterRadius);
+			}
 
-					Vector3 p1low = p1, p2low = p2, p1high = p1, p2high = p2;
-					p1low.y = p2low.y = ymin;
-					p1high.y = p2high.y = ymax;
+			var col = Color.Lerp(GizmoColor, Color.white, 0.5f);
+			col.a *= 0.5f;
+			using (Draw.WithColor(col)) {
+				// Draw all contours
+				for (int i = 0; i < contours.Length; i++) {
+					var contour = contours[i];
+					var ymid = (contour.ymin + contour.ymax)*0.5f;
+					var count = contour.endIndex - contour.startIndex;
+					for (int j = 0; j < count; j++) {
+						var v1 = contourVertices[contour.startIndex + j];
+						var v2 = contourVertices[contour.startIndex + (j+1) % count];
+						var p1 = new Vector3(v1.x, ymid, v1.y);
+						var p2 = new Vector3(v2.x, ymid, v2.y);
+						// Note: Drawn with a stronger color
+						Draw.Line(matrix.Transform(p1), matrix.Transform(p2), GizmoColor);
 
-					Gizmos.DrawLine(transform.Transform(p1low), transform.Transform(p2low));
-					Gizmos.DrawLine(transform.Transform(p1high), transform.Transform(p2high));
-					Gizmos.DrawLine(transform.Transform(p1low), transform.Transform(p1high));
+						if (selected) {
+							Vector3 p1low = p1, p2low = p2, p1high = p1, p2high = p2;
+							p1low.y = p2low.y = contour.ymin;
+							p1high.y = p2high.y = contour.ymax;
+
+							Draw.Line(matrix.Transform(p1low), matrix.Transform(p2low));
+							Draw.Line(matrix.Transform(p1high), matrix.Transform(p2high));
+							Draw.Line(matrix.Transform(p1low), matrix.Transform(p1high));
+						}
+					}
 				}
 			}
 
-			Pathfinding.Util.ListPool<List<Vector3> >.Release (ref buffer);
+			if (selected) {
+				switch (type) {
+				case MeshType.Box:
+					using (Draw.WithMatrix(contourTransformationMatrix * Matrix4x4.Scale(new Vector3(rectangleSize.x, height, rectangleSize.y)))) {
+						Draw.WireBox(Vector3.zero, Vector3.one, GizmoColor2);
+					}
+					break;
+				case MeshType.Capsule: {
+					var m = contourTransformationMatrix;
+					var height = Mathf.Max(this.height, circleRadius * 2);
+					var scaleFactorX = math.length(m.GetColumn(0));
+					var scaleFactorZ = math.length(m.GetColumn(2));
+					var radius = this.circleRadius * math.max(scaleFactorX, scaleFactorZ);
+					var mainAxis = ((Vector3)m.GetColumn(1)).normalized;
+					var hemispherePos1 = contourTransformationMatrix.MultiplyPoint3x4(new Vector3(0, height*0.5f, 0)) - mainAxis * radius;
+					var hemispherePos2 = contourTransformationMatrix.MultiplyPoint3x4(-new Vector3(0, height*0.5f, 0)) + mainAxis * radius;
+					Draw.WireCapsule(hemispherePos1, hemispherePos2, radius, GizmoColor2);
+					break;
+				}
+				case MeshType.Sphere: {
+					var sphereMatrix = Matrix4x4.TRS(tr.position, tr.rotation, Vector3.one) * Matrix4x4.Translate(center);
+					var r = circleRadius * math.cmax(tr.lossyScale);
+					using (Draw.WithMatrix(sphereMatrix)) {
+						Draw.WireSphere(Vector3.zero, r, GizmoColor2);
+					}
+					break;
+				}
+				case MeshType.CustomMesh: {
+					if (mesh != null) {
+						using (Draw.WithMatrix(contourTransformationMatrix * Matrix4x4.Scale(Vector3.one * meshScale))) {
+							Draw.WireMesh(mesh, GizmoColor2);
+						}
+					}
+					break;
+				}
+				}
+			}
+
+			contourVertices.Dispose();
+			contours.Dispose();
+		}
+
+		protected override int OnUpgradeSerializedData (int version, bool unityThread) {
+			if (version < 2) {
+				this.radiusExpansionMode = RadiusExpansionMode.DontExpand;
+			}
+			return 2;
+		}
+	}
+
+	internal static class NavmeshCutJobsCached {
+		/// <summary>Cached delegate to a burst function pointer for running \reflink{NavmeshCutJobs.CalculateContour}</summary>
+		public readonly static unsafe NavmeshCutJobs.CalculateContourDelegate CalculateContourBurst = BurstCompiler.CompileFunctionPointer<NavmeshCutJobs.CalculateContourDelegate>(NavmeshCutJobs.CalculateContour).Invoke;
+	}
+
+	[BurstCompile]
+	internal static class NavmeshCutJobs {
+		public unsafe delegate void CalculateContourDelegate(JobCalculateContour* job);
+
+		[BurstCompile(FloatPrecision.Standard, FloatMode.Fast)]
+		[AOT.MonoPInvokeCallback(typeof(CalculateContourDelegate))]
+		public static unsafe void CalculateContour (JobCalculateContour* job) {
+			job->Execute();
+		}
+
+		static readonly float4[] BoxCorners = new float4[] {
+			new float4(-0.5f, -0.5f, -0.5f, 1.0f),
+			new float4(+0.5f, -0.5f, -0.5f, 1.0f),
+			new float4(-0.5f, +0.5f, -0.5f, 1.0f),
+			new float4(+0.5f, +0.5f, -0.5f, 1.0f),
+			new float4(-0.5f, -0.5f, +0.5f, 1.0f),
+			new float4(+0.5f, -0.5f, +0.5f, 1.0f),
+			new float4(-0.5f, +0.5f, +0.5f, 1.0f),
+			new float4(+0.5f, +0.5f, +0.5f, 1.0f),
+		};
+
+		public struct JobCalculateContour {
+			public unsafe Unity.Collections.LowLevel.Unsafe.UnsafeList<float2>* outputVertices;
+			public unsafe Unity.Collections.LowLevel.Unsafe.UnsafeList<NavmeshCut.ContourBurst>* outputContours;
+			public unsafe Unity.Collections.LowLevel.Unsafe.UnsafeList<NavmeshCut.ContourBurst>* meshContours;
+			public unsafe Unity.Collections.LowLevel.Unsafe.UnsafeList<float3>* meshContourVertices;
+			public float4x4 matrix;
+			public float4x4 localToWorldMatrix;
+			public float radiusMargin;
+			public int circleResolution;
+			public float circleRadius;
+			public float2 rectangleSize;
+			public float height;
+			public float meshScale;
+			public MeshType meshType;
+
+			public unsafe void Execute () {
+				circleResolution = math.max(circleResolution, 3);
+
+				// Take rotation and scaling into account
+				var localToGraphMatrix = math.mul(this.matrix, this.localToWorldMatrix);
+
+				// radiusMargin should not be affected by the matrices at all. So we need to compensate for that.
+				var scaleFactorX = math.length(localToGraphMatrix.c0);
+				var scaleFactorY = math.length(localToGraphMatrix.c1);
+				var scaleFactorZ = math.length(localToGraphMatrix.c2);
+
+				switch (meshType) {
+				case MeshType.Rectangle: {
+					rectangleSize = new float2(math.abs(rectangleSize.x), math.abs(rectangleSize.y));
+					var size = rectangleSize + new float2(radiusMargin*2/scaleFactorX, radiusMargin*2/scaleFactorZ);
+					outputVertices->Add(math.transform(localToGraphMatrix, new float3(-rectangleSize.x, 0, -rectangleSize.y)*0.5f).xz);
+					outputVertices->Add(math.transform(localToGraphMatrix, new float3(rectangleSize.x, 0, -rectangleSize.y)*0.5f).xz);
+					outputVertices->Add(math.transform(localToGraphMatrix, new float3(rectangleSize.x, 0, rectangleSize.y)*0.5f).xz);
+					outputVertices->Add(math.transform(localToGraphMatrix, new float3(-rectangleSize.x, 0, rectangleSize.y)*0.5f).xz);
+
+					// matrix.c3.y is just the y coordinate of the translation part of the matrix
+					var y0 = localToGraphMatrix.c3.y;
+					outputContours->Add(new NavmeshCut.ContourBurst {
+							// Make sure the height of the cut is also increased if the user scales the object along the y axis
+							ymin = y0 - this.height * 0.5f / scaleFactorY,
+							ymax = y0 + this.height * 0.5f / scaleFactorY,
+							startIndex = outputVertices->Length - 4,
+							endIndex = outputVertices->Length,
+						});
+					break;
+				}
+				case MeshType.Sphere: {
+					circleRadius = math.abs(circleRadius);
+
+					// For a sphere we ignore all rotation and non-uniform scaling.
+					// Instead we only use the translation part of the localToWorldMatrix
+					localToGraphMatrix = math.mul(this.matrix, float4x4.Translate(this.localToWorldMatrix.c3.xyz));
+					// Then we scale using a uniform scaling.
+					// This corresponds to what for example the unity sphere collider does when the object is scaled
+					// using a non-uniform scale.
+					var uniformScaleFactor = math.max(scaleFactorX, math.max(scaleFactorY, scaleFactorZ));
+					scaleFactorX = scaleFactorY = scaleFactorZ = uniformScaleFactor;
+
+					localToGraphMatrix = math.mul(localToGraphMatrix, float4x4.Scale(uniformScaleFactor));
+					var radius = circleRadius + radiusMargin/uniformScaleFactor;
+					radius = ApproximateCircleWithPolylineRadius(radius, circleResolution);
+
+					var step = (2*Mathf.PI)/circleResolution;
+
+					for (int i = 0; i < circleResolution; i++) {
+						math.sincos(i*step, out float sin, out float cos);
+						outputVertices->Add(math.transform(localToGraphMatrix, new float3(cos * radius, 0, sin*radius)).xz);
+					}
+
+					var y0 = localToGraphMatrix.c3.y;
+					outputContours->Add(new NavmeshCut.ContourBurst {
+							ymin = y0 - radius * uniformScaleFactor,
+							ymax = y0 + radius * uniformScaleFactor,
+							startIndex = outputVertices->Length - circleResolution,
+							endIndex = outputVertices->Length,
+						});
+					break;
+				}
+				case MeshType.Circle: {
+					circleRadius = math.abs(circleRadius);
+
+					var height = this.height + radiusMargin/scaleFactorY;
+					var radiusX = circleRadius + radiusMargin/scaleFactorX;
+					var radiusZ = circleRadius + radiusMargin/scaleFactorZ;
+
+					var step = (2*Mathf.PI)/circleResolution;
+
+					for (int i = 0; i < circleResolution; i++) {
+						math.sincos(i*step, out float sin, out float cos);
+						outputVertices->Add(math.transform(localToGraphMatrix, new float3(cos * radiusX, 0, sin*radiusZ)).xz);
+					}
+
+					var y0 = localToGraphMatrix.c3.y;
+					outputContours->Add(new NavmeshCut.ContourBurst {
+							ymin = y0 - height * 0.5f * scaleFactorY,
+							ymax = y0 + height * 0.5f * scaleFactorY,
+							startIndex = outputVertices->Length - circleResolution,
+							endIndex = outputVertices->Length,
+						});
+					break;
+				}
+				case MeshType.CustomMesh: {
+					if (meshContours != null && meshContourVertices != null && meshScale > 0) {
+						localToGraphMatrix = math.mul(localToGraphMatrix, float4x4.Scale(new float3(meshScale)));
+
+						var startIndex = outputVertices->Length;
+						for (int i = 0; i < meshContourVertices->Length; i++) {
+							outputVertices->Add(math.transform(localToGraphMatrix, meshContourVertices->ElementAt(i)).xz);
+						}
+						var y0 = localToGraphMatrix.c3.y;
+						for (int i = 0; i < meshContours->Length; i++) {
+							outputContours->Add(new NavmeshCut.ContourBurst {
+									ymin = y0 - this.height * 0.5f / scaleFactorY,
+									ymax = y0 + this.height * 0.5f / scaleFactorY,
+									startIndex = startIndex + meshContours->ElementAt(i).startIndex,
+									endIndex = startIndex + meshContours->ElementAt(i).endIndex,
+								});
+						}
+					}
+					break;
+				}
+				case MeshType.Box: {
+					// radiusMargin should not be affected by the matrices at all. So we need to compensate for that.
+					var boxSize = new float3(rectangleSize.x, height, rectangleSize.y) + math.rcp(new float3(scaleFactorX, scaleFactorY, scaleFactorZ))*radiusMargin*2;
+
+					localToGraphMatrix = math.mul(localToGraphMatrix, float4x4.Scale(boxSize));
+					NavmeshCutJobs.BoxConvexHullXZ(localToGraphMatrix, outputVertices, out int numPoints, out float ymin, out float ymax);
+					outputContours->Add(new NavmeshCut.ContourBurst {
+							ymin = ymin,
+							ymax = ymax,
+							startIndex = outputVertices->Length - numPoints,
+							endIndex = outputVertices->Length,
+						});
+					break;
+				}
+				case MeshType.Capsule: {
+					circleResolution = math.max(circleResolution, 6);
+
+					var r = this.circleRadius;
+					float h;
+					if (meshType == MeshType.Sphere) {
+						// Spheres always use a uniform scaling
+						// matrix = Matrix4x4.TRS(tr.position, tr.rotation, Vector3.one) * Matrix4x4.Translate(center);
+						// r *= tr.lossyScale.magnitude;
+						h = r * 2;
+					} else {
+						// Capsule
+						h = this.height;
+						// When scaling along the Y axis we apply this as a height to the capsule instead of just doing a raw scale.
+						// This matches what the capsule collider in unity does.
+						h *= scaleFactorY;
+						localToGraphMatrix = math.mul(localToGraphMatrix, float4x4.Scale(new float3(1.0f, 1.0f/scaleFactorY, 1.0f)));
+					}
+
+					NavmeshCutJobs.CapsuleConvexHullXZ(localToGraphMatrix, outputVertices, h, r, radiusMargin, circleResolution, out int numPoints, out float ymin, out float ymax);
+					outputContours->Add(new NavmeshCut.ContourBurst {
+							ymin = ymin,
+							ymax = ymax,
+							startIndex = outputVertices->Length - numPoints,
+							endIndex = outputVertices->Length,
+						});
+					break;
+				}
+				}
+
+				for (int i = 0; i < outputContours->Length; i++) {
+					var contour = outputContours->ElementAt(i);
+					WindCounterClockwise(outputVertices, contour.startIndex, contour.endIndex);
+				}
+			}
+
+			/// <summary>Winds the vertices correctly. The particular winding doesn't matter, but all cuts must have the same winding order.</summary>
+			private unsafe void WindCounterClockwise (UnsafeList<float2>* vertices, int startIndex, int endIndex) {
+				int leftmostIndex = 0;
+				float2 leftmost = new float2(float.PositiveInfinity, float.PositiveInfinity);
+
+				for (int i = startIndex; i < endIndex; i++) {
+					float2 p = vertices->ElementAt(i);
+					if (p.x < leftmost.x || (p.x == leftmost.x && p.y < leftmost.y)) {
+						leftmostIndex = i;
+						leftmost = p;
+					}
+				}
+
+				var len = endIndex - startIndex;
+				var a = (*vertices)[((leftmostIndex-1 - startIndex + len) % len) + startIndex];
+				var b = leftmost;
+				var c = (*vertices)[((leftmostIndex+1 - startIndex) % len) + startIndex];
+
+				var clockwise = (b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y) > 0;
+				if (clockwise) {
+					// Reverse vertices
+					for (int i = startIndex, j = endIndex - 1; i < j; i++, j--) {
+						var tmp = vertices->ElementAt(i);
+						vertices->ElementAt(i) = vertices->ElementAt(j);
+						vertices->ElementAt(j) = tmp;
+					}
+				}
+			}
+		}
+
+		/// <summary>
+		/// Adjust the radius so that the contour better approximates a circle.
+		/// Instead of all points laying exactly on the circle, which means all of the contour is inside the circle,
+		/// we change it so that half of the contour is inside and half is outside.
+		///
+		/// Returns the new radius
+		/// </summary>
+		static float ApproximateCircleWithPolylineRadius (float radius, int resolution) {
+			return radius * (1 - (1 - math.cos(math.PI / resolution)) * 0.5f);
+		}
+
+		public static unsafe void CapsuleConvexHullXZ (float4x4 matrix, UnsafeList<float2>* points, float height, float radius, float radiusMargin, int circleResolution, out int numPoints, out float minY, out float maxY) {
+			// Calculate the points of the capsule and project them to the XZ plane
+			height = math.max(height, radius*2);
+
+			// The contour is split into 2 semicircles.
+			var halfRes = circleResolution/2;
+			radius = ApproximateCircleWithPolylineRadius(radius, halfRes*2);
+
+			// Figure out the scale factors for the x/z dimensions (width) of the capsule.
+			// Pick the largest one in case it is non-uniformly scaled.
+			var scaleFactorX = math.length(matrix.c0.xyz);
+			var scaleFactorZ = math.length(matrix.c2.xyz);
+			radius *= math.max(scaleFactorX, scaleFactorZ);
+
+			var mainAxis = math.normalizesafe(matrix.c1.xyz);
+			var start = math.transform(matrix, new float3(0, -height*0.5f, 0)) + mainAxis * radius;
+			var end = math.transform(matrix, new float3(0, height*0.5f, 0)) - mainAxis * radius;
+
+			var startXZ = start.xz;
+			var endXZ = end.xz;
+			float2 axis1;
+
+			bool circle = false;
+			if (math.lengthsq(startXZ - endXZ) < 0.005f) {
+				// Circle
+				axis1 = new float2(1.0f, 0.0f);
+				circle = true;
+			} else {
+				axis1 = math.normalize(endXZ - startXZ);
+			}
+
+			var axis2 = new float2(-axis1.y, axis1.x);
+
+			// The additional margin is applied last. This will be in graph space.
+			radius += radiusMargin;
+
+			axis1 *= radius;
+			axis2 *= radius;
+
+			minY = math.min(start.y, end.y) - radius;
+			maxY = math.max(start.y, end.y) + radius;
+
+			var step = math.PI / halfRes;
+
+			if (circle) {
+				// Special case the circle to avoid multiple vertices being placed at the same spot
+				numPoints = halfRes*2;
+				var startIndex = points->Length;
+				points->Resize(points->Length + numPoints, NativeArrayOptions.UninitializedMemory);
+				for (int i = 0; i < halfRes; i++) {
+					var t = i * step;
+					math.sincos(t, out float sin, out float cos);
+					var dir = sin * axis1 + cos * axis2;
+					var p1 = startXZ - dir;
+					var p2 = endXZ + dir;
+					points->ElementAt(startIndex + i) = p1;
+					points->ElementAt(startIndex + i + halfRes) = p2;
+				}
+			} else {
+				// We split into two semicircles.
+				// We need to duplicate 2 points for this to work
+				numPoints = (halfRes+1)*2;
+				var startIndex = points->Length;
+				points->Resize(points->Length + numPoints, NativeArrayOptions.UninitializedMemory);
+				for (int i = 0; i < halfRes + 1; i++) {
+					var t = i * step;
+					math.sincos(t, out float sin, out float cos);
+					var dir = sin * axis1 + cos * axis2;
+					var p1 = startXZ - dir;
+					var p2 = endXZ + dir;
+					points->ElementAt(startIndex + i) = p1;
+					points->ElementAt(startIndex + i + halfRes + 1) = p2;
+				}
+			}
+		}
+
+		public static unsafe void BoxConvexHullXZ (float4x4 matrix, UnsafeList<float2>* points, out int numPoints, out float minY, out float maxY) {
+			// Calculate the 8 points of the box and project them to the XZ plane
+			minY = float.PositiveInfinity;
+			maxY = float.NegativeInfinity;
+			var startIndex = points->Length;
+			points->Resize(points->Length + BoxCorners.Length, NativeArrayOptions.UninitializedMemory);
+			for (int i = 0; i < BoxCorners.Length; i++) {
+				var p = math.mul(matrix, BoxCorners[i]);
+				minY = math.min(minY, p.y);
+				maxY = math.max(maxY, p.y);
+				points->ElementAt(startIndex + i) = p.xz;
+			}
+			numPoints = ConvexHull(points->Ptr + startIndex, BoxCorners.Length, 0.01f);
+			// Remove garbage at the end
+			points->Length = startIndex + numPoints;
+		}
+
+		struct AngleComparator : IComparer<float2> {
+			public float2 origin;
+			public int Compare (float2 lhs, float2 rhs) {
+				// cross product of (lhs - origin) and (rhs - origin)
+				var a = lhs - origin;
+				var b = rhs - origin;
+				var cross = a.x*b.y - a.y*b.x;
+
+				if (cross == 0) {
+					return math.lengthsq(b) < math.lengthsq(a) ? 1 : -1;
+				} else {
+					return cross < 0 ? 1 : -1;
+				}
+			}
+		}
+
+		/// <summary>
+		/// Calculates the convex hull of a point set using the graham scan algorithm.
+		///
+		/// The `points` array will be modified to contain the convex hull.
+		/// The number of vertices on the hull is returned by this function.
+		///
+		/// Vertices on the hull closer than `vertexMergeDistance` will be merged together.
+		///
+		/// From KTH ACM Contest Template Library (2015 version)
+		/// </summary>
+		public static unsafe int ConvexHull (float2* points, int nPoints, float vertexMergeDistance) {
+			var vertexMergeDistanceSq = vertexMergeDistance*vertexMergeDistance;
+
+			// Point with lowest x coordinate. Breaks ties along the y axis.
+			var startingIndex = 0;
+
+			for (int i = 0; i < nPoints; i++) {
+				if (points[i].x < points[startingIndex].x || (points[i].x == points[startingIndex].x && points[i].y < points[startingIndex].y)) {
+					startingIndex = i;
+				}
+			}
+
+			NativeSortExtension.Sort(points, nPoints, new AngleComparator {
+				origin = points[startingIndex]
+			});
+
+			var writeIndex = 0;
+
+			for (int i = 0; i < nPoints; i++) {
+				var p = points[i];
+				while (writeIndex >= 2) {
+					var a = points[writeIndex-1] - p;
+					var b = points[writeIndex-2] - p;
+					var cross = a.x*b.y - a.y*b.x;
+					if (cross >= 0 || math.lengthsq(a) < vertexMergeDistance) {
+						writeIndex--;
+					} else {
+						break;
+					}
+				}
+				// Important to make sure 2 identical points at the start don't end up in the output
+				if (writeIndex == 1 && math.lengthsq(points[writeIndex-1] - p) < vertexMergeDistance) {
+					writeIndex--;
+				}
+
+				points[writeIndex] = p;
+				writeIndex++;
+			}
+
+			return writeIndex;
 		}
 	}
 }

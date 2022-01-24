@@ -1,9 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
+using FunkyCode;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -17,13 +19,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public Dictionary<StructureSpriteType, Sprite> shadowSprite = new Dictionary<StructureSpriteType, Sprite>();
 
-        public Vector3 originalPosition; 
+        public Vector3 originalPosition;
+        [NonSerialized] private bool originalPositionSet;
 
         public override void Start()
         {
             base.Start();
 
             this.originalPosition = this.transform.position;
+
+            originalPositionSet = true;
 
             UpdateCurrentSprite();
         }
@@ -44,8 +49,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public void UpdateCurrentSprite()
         {
+            if (!originalPositionSet) return; // not yet initialized
+            
             var renderer = GetComponent<SpriteRenderer>();
-            var collider = GetComponent<BoxCollider2D>();
 
             var shadow = gameObject.transform.parent.Find("Shadow");
             var shadowRenderer = shadow.GetComponent<SpriteRenderer>();
@@ -58,15 +64,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             if (rotation != null)
             {
                 this.transform.rotation = Quaternion.Euler(0, 0, rotation.Value);
-                shadow.transform.rotation = this.transform.rotation;
+                //shadow.transform.rotation = this.transform.rotation;
             }
-
+            
             this.transform.position = originalPosition + move;
-            shadow.transform.position = this.transform.position + Gamesystem.Instance.visualSettings.shadowPosition[ShadowType.Wall];
+            shadow.transform.localPosition = Vector3.zero;
+            //shadow.transform.position = this.transform.position + Gamesystem.Instance.visualSettings.shadowPosition[ShadowType.Wall];
 
-            Vector2 size = renderer.sprite.bounds.size;
-            collider.size = size;
-            collider.offset = renderer.sprite.bounds.center;
+            //Vector2 size = renderer.sprite.bounds.size;
+            //collider.size = size;
+            //collider.offset = renderer.sprite.bounds.center;
 
             var lightCollider = GetComponent<LightCollider2D>();
             if (lightCollider != null)
@@ -117,19 +124,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 {
                     rotation = 0;
                     move = new Vector3(0, .125f, 0);
-                    return StructureSpriteType.ThreeSection;
+                    return StructureSpriteType.ThreeSectionU;
                 }
                 else if (hasDown)
                 {
-                    rotation = 180;
+                    rotation = 0;
                     move = new Vector3(0, -.125f, 0);
-                    return StructureSpriteType.ThreeSection;
+                    return StructureSpriteType.ThreeSectionD;
                 }
                 else
                 {
                     rotation = 0;
                     move = Vector3.zero;
-                    return StructureSpriteType.Line;
+                    return StructureSpriteType.LineHorizontal;
                 }
             }
 
@@ -137,22 +144,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 if (hasRight)
                 {
-                    rotation = 270;
+                    rotation = 0;
                     move = new Vector3(0.125f, 0, 0);
 
-                    return StructureSpriteType.ThreeSection;
+                    return StructureSpriteType.ThreeSectionR;
                 }
                 else if (hasLeft)
                 {
-                    rotation = 90;
+                    rotation = 0;
                     move = new Vector3(-0.125f, 0, 0);
-                    return StructureSpriteType.ThreeSection;
+                    return StructureSpriteType.ThreeSectionL;
                 }
                 else
                 {
-                    rotation = 90;
+                    rotation = 0;
                     move = Vector3.zero;
-                    return StructureSpriteType.Line;
+                    return StructureSpriteType.LineVertical;
                 }
             }
 
@@ -160,42 +167,42 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 rotation = null;
                 move = Vector3.zero;
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineHorizontal;
             }
 
             if (hasLeft && hasDown)
             {
-                rotation = 90;
+                rotation = 0;
                 move = new Vector3(-0.125f, -0.125f, 0);
-                return StructureSpriteType.Turn;
+                return StructureSpriteType.TurnLD;
             }
 
             if (hasLeft && hasUp)
             {
                 rotation = 0;
                 move = new Vector3(-0.125f, 0.125f, 0);
-                return StructureSpriteType.Turn;
+                return StructureSpriteType.TurnLU;
             }
 
             if (hasRight && hasDown)
             {
-                rotation = 180;
+                rotation = 0;
                 move = new Vector3(0.125f, -0.125f, 0);
-                return StructureSpriteType.Turn;
+                return StructureSpriteType.TurnRD;
             }
 
             if (hasRight && hasUp)
             {
-                rotation = 270;
+                rotation = 0;
                 move = new Vector3(0.125f, 0.125f, 0);
-                return StructureSpriteType.Turn;
+                return StructureSpriteType.TurnRU;
             }
 
             if (hasLeft)
             {
                 rotation = 0;
                 move = Vector3.zero;
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineHorizontal;
             }
 
             if (hasRight)
@@ -203,27 +210,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 rotation = 0;
                 move = Vector3.zero;
 
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineHorizontal;
             }
 
             if (hasUp)
             {
-                rotation = 90;
+                rotation = 0;
                 move = Vector3.zero;
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineVertical;
             }
 
             if (hasDown)
             {
-                rotation = 90;
+                rotation = 0;
                 move = Vector3.zero;
-                return StructureSpriteType.Line;
+                return StructureSpriteType.LineVertical;
             }
             
             rotation = null;
             move = Vector3.zero;
 
-            return StructureSpriteType.Line;
+            return StructureSpriteType.LineHorizontal;
         }
 
         public override void DeleteMe()

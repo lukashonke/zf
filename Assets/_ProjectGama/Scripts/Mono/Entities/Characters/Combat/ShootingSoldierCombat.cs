@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         {
             base.InitializeAiModules();
 
-            var smartFireAutoAttack = new SmartAutoFireAttackModule(.1f, false);
+            var smartFireAutoAttack = new SmartAutoFireAttackModule(.1f, true);
             combatModules.Add(smartFireAutoAttack);
             character.Ai.Modules.Add(smartFireAutoAttack);
         }
@@ -73,6 +73,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             
             return attackTargetDistance < soldier.maxShootDistance;
         }
+
+        private float nextAimbarUpdate;
+        private const float aimbarUpdateInterval = 0.05f;
 
         public override void Update()
         {
@@ -130,8 +133,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             aimingTime += Time.deltaTime;
                             if (soldier.aimBar.show)
                             {
+                                var prevValue = soldier.aimBar.value;
+                                
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
-                                soldier.statusbar.Recalculate(soldier.aimBar);
+
+                                if (soldier.aimBar.value - prevValue > 49)
+                                {
+                                    soldier.statusbar.Recalculate(soldier.aimBar);
+                                }
                             }
 
                             SetAimAnimation(soldier, true);
@@ -144,7 +153,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             if (soldier.aimBar.show)
                             {
                                 soldier.aimBar.value = (int)(aimingTime * 1000); // to ms
-                                soldier.statusbar.Recalculate(soldier.aimBar);
+
+                                if (Time.time > nextAimbarUpdate)
+                                {
+                                    nextAimbarUpdate = Time.time + aimbarUpdateInterval;
+                                    soldier.statusbar.Recalculate(soldier.aimBar);
+                                }
                             }
                             
                             SetAimAnimation(soldier, false);
@@ -470,7 +484,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 //Debug.DrawRay(position, heading * 10f, Color.green, 1f);
 
                 var heading = Quaternion.Euler(new Vector3(0, 0, missDegrees)) * (targetPosition - position).normalized;
-                rb.velocity = heading * projectile.speed;
+
+                if (projectile.usePhysics)
+                {
+                    projectile.ShootPhysics(heading * projectile.speed);
+                }
+                else
+                {
+                    projectile.ShootInterpolate(projectile.speed, heading, targetEntity);
+                }
 
                 if (soldier.shootEffect != null)
                 {
@@ -512,7 +534,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
 
             if (soldier.GetCurrentPath() != null) return false;
 
-            if (soldier.isStunned) return false;
+            if (soldier.IsStunned()) return false;
 
             return true;
         }

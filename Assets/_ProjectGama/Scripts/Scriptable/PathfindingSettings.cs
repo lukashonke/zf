@@ -22,10 +22,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     public class PathfindingSettings : SerializedScriptableObject
     {
         public static uint penaltyPerClaimedNodeStatic;
+        public static uint penaltyPerClaimedNodePathVisualiserStatic;
         public static uint penaltyPerDeadBodyStatic;
         public static uint defaultTilePenaltyStatic;
         public static int corpsesCountBeforeUnwalkableStatic;
         public static float maxDistanceToClaimNodeStatic;
+        public static int pathfindingDefaultPenaltyIgnoreTagStatic;
 
         public void Init()
         {
@@ -34,15 +36,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             defaultTilePenaltyStatic = defaultTilePenalty;
             corpsesCountBeforeUnwalkableStatic = corpsesCountBeforeUnwalkable;
             maxDistanceToClaimNodeStatic = maxDistanceToClaimNode2;
+            pathfindingDefaultPenaltyIgnoreTagStatic = pathfindingDefaultPenaltyIgnoreTag;
+            penaltyPerClaimedNodePathVisualiserStatic = penaltyPerClaimedNodePathVisualiser;
         }
+        
+        //TODO overit ze se volaji jen static promenny vsude
         
         [Title("The higher value")]
         public uint penaltyPerClaimedNode = 100;
         
-        [Title("The higher the value, the more will monsters avoid tiles with dead bodies")]
-        public uint penaltyPerDeadBody = 300;
+        public uint penaltyPerClaimedNodePathVisualiser;
         
-        public uint defaultTilePenalty = 2000;
+        [Title("The higher the value, the more will monsters avoid tiles with dead bodies")]
+        public uint penaltyPerDeadBody = 400;
+        
+        public uint defaultTilePenalty = 4000;
         
         [Title("How many corpses must be on one tile before it becomes unwallkable.")]
         public int corpsesCountBeforeUnwalkable = 10;
@@ -51,7 +59,15 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         
         public const int walkableWallLayer = 7;
         public const int stairsLayer = 8;
-        
+
+        public int pathfindingDefaultPenaltyIgnoreTag;
+
+        // 0-1
+        public float rvoControllerFlow;
+
+        public float minStuckedInGroupDurationToAttackNearbyStructure = 0.7f;
+
+
         //public uint PenaltyReducePerClaimed = 100 * 10;
         //public int unwalkableWallLayer = 2;
         //public int defaultWallPenalty = 20000;

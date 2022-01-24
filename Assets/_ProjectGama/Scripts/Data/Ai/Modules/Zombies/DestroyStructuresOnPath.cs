@@ -22,9 +22,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         
         private const float nextCheckNearbyIntervalAdd = 1f;
 
-        private const int aggroGenerated = 3;
-
-        private List<Structure> structures = new List<Structure>();
+        private const int aggroGenerated = 4;
 
         public DestroyStructuresOnPath(float updateInterval) : base(updateInterval)
         {
@@ -32,13 +30,30 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
         public override void OnStart(Character character)
         {
+            if (character is Zombie z)
+            {
+                z.nearbyStructures = new List<Structure>();
+            }
+        }
+
+        public override bool CanUpdate(Character character)
+        {
+            if (character.pushedByTrapTime > 0)
+            {
+                if (Time.time - character.pushedByTrapTime < 3f)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         Collider2D[] buffer = new Collider2D[2048];
 
         private void GetNearestStructures(Zombie zombie)
         {
-            structures.Clear();
+            zombie.nearbyStructures.Clear();
             var nearbyCount = Utils.GetObjectsAtPosition(zombie.GetPosition(), buffer, 2f);
 
             for (int i = 0; i < nearbyCount; i++)
@@ -49,7 +64,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 {
                     if (!structure.IsFriendly(zombie) && Utils.CanBeAttackedByZombie(structure, zombie))
                     {
-                        structures.Add(structure);
+                        zombie.nearbyStructures.Add(structure);
                     }
                 }
             }
@@ -58,10 +73,15 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         public override void OnUpdate(Character character)
         {
             var zombie = (Zombie) character;
-
+            
             if (zombie.GetCurrentPath() == null)
             {
                 return;
+            }
+
+            if (zombie.hasRvoController)
+            {
+                //zombie.rvoController.rvoAgent.FlowFollowingStrength
             }
 
             var zombiePos = zombie.GetPosition();
@@ -77,13 +97,13 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 GetNearestStructures(zombie);
             }
 
-            if (structures.Any())
+            if (zombie.nearbyStructures.Any())
             {
                 Entity attackTarget = null;
 
-                structures.RemoveAll(s => s == null || !s.isAlive);
+                zombie.nearbyStructures.RemoveAll(s => s == null || !s.isAlive);
 
-                foreach (Structure structure in structures.OrderBy(s => Utils.Dist2(s.GetPosition(), zombiePos)))
+                foreach (Structure structure in zombie.nearbyStructures.OrderBy(s => Utils.Dist2(s.GetPosition(), zombiePos)))
                 {
                     var nearest = (GridNode) AstarPath.active.GetNearest(structure.GetPosition()).node;
 
@@ -100,6 +120,8 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                 if (attackTarget != null)
                 {
                     //ShapesDrawer.Draw(() => Shapes.Draw.Line(zombie.GetPosition(), attackTarget.GetPosition(), Color.green, Color.yellow), 10f, zombie.gameObject, false);
+                    
+                    Debug.Log("triggered destroy on path");
                     
                     Debug.DrawLine(zombie.GetPosition(), attackTarget.GetPosition(), Color.blue, 1f);
                     zombie.AddAggression(attackTarget, aggroGenerated, aggroGenerated, aggroGenerated);

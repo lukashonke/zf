@@ -335,6 +335,11 @@ namespace Pathfinding.Voxels {
 		/// </summary>
 		public MeshFilter original;
 
+		/// <summary>
+		/// Tag to apply to the nodes.
+		/// Or -1 if no tag should be applied.
+		/// </summary>
+		public int tag = -1;
 		public int area;
 		public Vector3[] vertices;
 		public int[] triangles;
@@ -402,8 +407,8 @@ namespace Pathfinding.Voxels {
 		/// <summary>Pool the <see cref="vertices"/> and <see cref="triangles"/> arrays if the <see cref="pool"/> field is true</summary>
 		public void Pool () {
 			if (pool) {
-				Util.ArrayPool<int>.Release (ref triangles);
-				Util.ArrayPool<Vector3>.Release (ref vertices);
+				Util.ArrayPool<int>.Release(ref triangles);
+				Util.ArrayPool<Vector3>.Release(ref vertices);
 			}
 		}
 	}
@@ -435,8 +440,8 @@ namespace Pathfinding.Voxels {
 		/// </summary>
 		public int[] tris;
 
-		/// <summary>Area index for each triangle</summary>
-		public int[] areas;
+		/// <summary>Tag index for each triangle</summary>
+		public uint[] tags;
 	}
 
 	/// <summary>VoxelCell used for recast graphs.</summary>

@@ -5,7 +5,6 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Util;
-using ParadoxNotion.Design;
 using Shapes;
 using Sirenix.OdinInspector;
 using UnityEngine;

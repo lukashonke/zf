@@ -90,7 +90,7 @@ Material:
     - _FlickerFreq: 0.2
     - _FlickerPercent: 0.052
     - _GhostColorBoost: 1
-    - _GhostTransparency: 0
+    - _GhostTransparency: 0.204
     - _GlitchAmount: 5.44
     - _GlitchSize: 1
     - _Glow: 10
@@ -99,7 +99,7 @@ Material:
     - _GrassManualAnim: 1
     - _GrassManualToggle: 0
     - _GrassSpeed: 3.2
-    - _GrassWind: 2.6
+    - _GrassWind: 3.6
     - _GreyscaleLuminosity: 0
     - _GreyscaleOutline: 0
     - _HandDrawnAmount: 2.07

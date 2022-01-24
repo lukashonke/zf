@@ -7,13 +7,12 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
-using NodeCanvas.BehaviourTrees;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
 {
-    [CreateAssetMenu(fileName = "Upgrade", menuName = "Gama/Upgrades/Action Grid Upgrade")]
+    [CreateAssetMenu(fileName = "Upgrade", menuName = "Gama/Upgrades/Upgrade")]
     public class ScriptableUpgrade : Purchasable
     {
         [BoxGroup("REQUIREMENTS")]
@@ -96,38 +95,24 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
             filterTargetPrefabIds.Clear();
         }
 
-        [TabGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
-        public BehaviourTree behaviourTree;
-
-        [TabGroup("A) ADD COMPLETELY CUSTOM BEHAVIOUR TREE")]
-        public bool behaviourTreeRepeated = false;
-
         [TabGroup("B) CHANGE STATS")]
         [TableList(AlwaysExpanded = true)][LabelText("Stat Changes")]
         public List<StatChange> statChanges = new List<StatChange>();
 
         [TabGroup("C) PREBUILT EFFECTS")]
-        [TableList(AlwaysExpanded = true)]
+        [ListDrawerSettings(Expanded = true)]
         public List<UpgradeEffect> upgradeEffects = new List<UpgradeEffect>();
+        
+        [TabGroup("D) UNLOCK")]
+        public List<PrefabIds> unlocks = new List<PrefabIds>();
         
         public override void Apply(Entity entity)
         {
-            if (filterTargetPrefabIds != null && filterTargetPrefabIds.Any() && !filterTargetPrefabIds.Contains(entity.prefabId))
+            if (entity != null && filterTargetPrefabIds != null && filterTargetPrefabIds.Any() && !filterTargetPrefabIds.Contains(entity.prefabId))
             {
                 return;
             }
             
-            if (behaviourTree != null)
-            {
-                var agent = entity.gameObject.AddComponent<BehaviourTreeOwner>();
-                agent.StartBehaviour(behaviourTree);
-
-                if (!behaviourTreeRepeated)
-                {
-                    entity.gameObject.GetComponent<BehaviourTreeOwner>().repeat = false;
-                }
-            }
-
             if (statChanges != null)
             {
                 foreach (StatChange statChange in statChanges)
@@ -142,6 +127,19 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
                 {
                     effect.Apply(entity);
                 }
+            }
+
+            if (unlocks != null && unlocks.Any())
+            {
+                foreach (var unlock in unlocks)
+                {
+                    if (Gamestatus.Instance.IsLocked(unlock))
+                    {
+                        Gamestatus.Instance.Unlock(unlock);
+                    }
+                }
+                
+                Gamesystem.Instance.GameobjectSelector.RedrawSelection();
             }
         }
     }

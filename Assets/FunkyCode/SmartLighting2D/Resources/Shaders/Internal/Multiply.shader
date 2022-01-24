@@ -6,10 +6,17 @@
     }
     SubShader
     {
-        Tags { "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" "PreviewType"="Plane" }
-        Blend Zero SrcColor
+        Tags {
+            "Queue" = "Transparent"
+            "IgnoreProjector" = "True"
+            "RenderType" = "Transparent"
+            "PreviewType" = "Plane"
+        }
 
-        Cull Off Lighting Off ZWrite Off
+        Blend Zero SrcColor
+        Cull Off
+        Lighting Off
+        ZWrite Off
 
         Pass
         {
@@ -46,6 +53,7 @@
             {
                 return tex2D(_MainTex, i.uv);
             }
+
             ENDCG
         }
     }

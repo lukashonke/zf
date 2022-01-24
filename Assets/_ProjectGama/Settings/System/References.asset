@@ -16,8 +16,6 @@ MonoBehaviour:
     SerializedFormat: 2
     SerializedBytes: 
     ReferencedUnityObjects:
-    - {fileID: 1955173974842222, guid: 2df922eb260abba488408f759692fe85, type: 3}
-    - {fileID: 1955173974842222, guid: e0159d7c05382534e92cb4361d3e94d2, type: 3}
     - {fileID: 1955173974842222, guid: 51443795af7b46845b043b32f0258938, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
@@ -45,8 +43,8 @@ MonoBehaviour:
       Entry: 1
       Data: solarburner_lvl1_laser
     - Name: $v
-      Entry: 10
-      Data: 0
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -57,8 +55,8 @@ MonoBehaviour:
       Entry: 1
       Data: solarburner_lvl2_laser
     - Name: $v
-      Entry: 10
-      Data: 1
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -70,7 +68,7 @@ MonoBehaviour:
       Data: solarburner_lvl3_laser
     - Name: $v
       Entry: 10
-      Data: 2
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -196,12 +194,18 @@ MonoBehaviour:
     type: 3}
   skeletonRepulsor: {fileID: 1302649538763812383, guid: b95d41a4f7f41b64ab1190fc2173b1f9,
     type: 3}
+  woodDemonRepulsor: {fileID: 1302649538763812383, guid: 3902789b21f5e6048aff346340250648,
+    type: 3}
+  vampireRepulsor: {fileID: 1302649538763812383, guid: 2023c92bc037bdf44bf545e69337d045,
+    type: 3}
   obelisk: {fileID: 3494488319911573077, guid: 93c351a1907d528429f37b6b2ea02cb0, type: 3}
   miniObelisk: {fileID: 2306889248763664602, guid: 69b74e3ce12eec646942f8e831dfc871,
     type: 3}
   zombieHouse: {fileID: 8100728291685034358, guid: dce8a2ba29d832243ab80ea313d59ae9,
     type: 3}
   zombieHouseStrong: {fileID: 4301589151745487146, guid: f9ddde49e4d6730429741b0c5027bacf,
+    type: 3}
+  zombieHouseVeryStrong: {fileID: 4301589151745487146, guid: 6e80f060042165c4f83e4ba155ea23f6,
     type: 3}
   farm: {fileID: 7408188350029805069, guid: 3f1f9a86a39d4c442a460248876c8b1a, type: 3}
   stairs: {fileID: 3494488319911573077, guid: 3ddb39f6eb6ed3046bd4bd1ba362b21c, type: 3}
@@ -270,9 +274,25 @@ MonoBehaviour:
     type: 3}
   woodDemonBaitPrefab: {fileID: 4221405765708741739, guid: a597ef1229fd13b4a8cbf86c15add80c,
     type: 3}
-  pathBaitTileTrap: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1,
+  zombiePathBaitTileTrap: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1,
     type: 3}
-  pathBaitTrap: {fileID: 1302649538763812383, guid: 68c5c76c0bb09fb40a8f0caf49142b37,
+  zombiePathBaitTrap: {fileID: 1302649538763812383, guid: 68c5c76c0bb09fb40a8f0caf49142b37,
+    type: 3}
+  skeletonPathBaitTileTrap: {fileID: 4951417741800214609, guid: e6bdc024cc030da4b80949083d0fe9cc,
+    type: 3}
+  skeletonPathBaitTrap: {fileID: 1302649538763812383, guid: 3a954df81b8da4842a2d3a3391f510d9,
+    type: 3}
+  werewolfPathBaitTileTrap: {fileID: 4951417741800214609, guid: 1be539d7188adf84ba4b0c0282f249ee,
+    type: 3}
+  werewolfPathBaitTrap: {fileID: 1302649538763812383, guid: e7c27b33cee935e49af2c9f932f50f26,
+    type: 3}
+  vampirePathBaitTileTrap: {fileID: 4951417741800214609, guid: 8e9d180883b88c349ba70ffd41206c70,
+    type: 3}
+  vampirePathBaitTrap: {fileID: 1302649538763812383, guid: 2326faac776f0b14ea828380f9a43942,
+    type: 3}
+  woodDemonPathBaitTileTrap: {fileID: 4951417741800214609, guid: fe565e636d0a65a47a7ce5b6b0f658ac,
+    type: 3}
+  woodDemonPathBaitTrap: {fileID: 1302649538763812383, guid: 1364a16b962aaed48a21dd63b243964b,
     type: 3}
   soldierSpearmanPrefab: {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243,
     type: 3}
@@ -287,6 +307,8 @@ MonoBehaviour:
   soldierMachinegunPrefab: {fileID: 7742578782498104342, guid: bdb079d37a5d6fa42b44997acc3e8f8d,
     type: 3}
   workerPrefab: {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd,
+    type: 3}
+  heroVanDinci: {fileID: 7742578782498104342, guid: e3310b5ceaa8aea4c926ed00a5d7be57,
     type: 3}
   zombieCrippledPrefab: {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92,
     type: 3}
@@ -321,6 +343,8 @@ MonoBehaviour:
   demonicLeshyPrefab: {fileID: 7315946960774672195, guid: 9999db5264689874aa51a0b4d8b6d55f,
     type: 3}
   vodyanoyPrefab: {fileID: 7315946960774672195, guid: 30306725f8c03f04798312e96cc6ba12,
+    type: 3}
+  vodyanoyMiniBossPrefab: {fileID: 7315946960774672195, guid: 1fc8d40ea7a0f2a46946e203a148aae4,
     type: 3}
   armoredSkeleton: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d,
     type: 3}
@@ -478,4 +502,10 @@ MonoBehaviour:
   reloadIndicatorYellow: {fileID: 21300000, guid: 52f62df3e1d10a84da87eab52c9fb2e7,
     type: 3}
   reloadIndicatorGreen: {fileID: 21300000, guid: 7b784709715bda14aa7ff677b82479dd,
+    type: 3}
+  trapIndicatorDefault: {fileID: 21300000, guid: f40a418b3ecae6a4c97222bca10d78cf,
+    type: 3}
+  trapIndicatorUpgrade1: {fileID: 21300000, guid: b3d9aa62c75ff104eaac8e4dd6e26521,
+    type: 3}
+  trapIndicatorUpgrade2: {fileID: 21300000, guid: a173b4153b7bbad419282d1fe28cb564,
     type: 3}

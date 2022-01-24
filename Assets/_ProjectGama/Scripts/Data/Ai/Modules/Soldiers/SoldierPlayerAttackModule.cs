@@ -27,50 +27,50 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers
 
         public override void OnUpdate(Character character)
         {
-            var soldier = (Soldier) character;
+            var player = (Player) character;
 
-            bool canMoveToAttackTarget = soldier.HasFixedAttackTargetByPlayer() ||
-                                         soldier.soldierGuardingFocus == SoldierFocus.None;
+            bool canMoveToAttackTarget = player.HasFixedAttackTargetByPlayer() ||
+                                         (player is Soldier s && s.soldierGuardingFocus == SoldierFocus.None);
 
-            if (canMoveToAttackTarget && soldier.attackTarget != null)
+            if (canMoveToAttackTarget && player.attackTarget != null)
             {
-                var dist2 = Utils.Dist2(soldier.GetPosition(), soldier.attackTarget.GetBoundsPosition(soldier.GetPosition()));
+                var dist2 = Utils.Dist2(player.GetPosition(), player.attackTarget.GetBoundsPosition(player.GetPosition()));
 
-                if (!soldier.HasFixedAttackTargetByPlayer()) // attack target not fixed by player so it was automatic, check distance
+                if (!player.HasFixedAttackTargetByPlayer()) // attack target not fixed by player so it was automatic, check distance
                 {
-                    if (dist2 > soldier.maxDistanceToAutoAttackEnemy * soldier.maxDistanceToAutoAttackEnemy)
+                    if (dist2 > player.maxDistanceToAutoAttackEnemy * player.maxDistanceToAutoAttackEnemy)
                     {
                         return;
                     }
                 }
                 
-                if (soldier.combat.IsWithinAttackRange(dist2, true))
+                if (player.combat.IsWithinAttackRange(dist2, true))
                 {
-                    if (soldier.GetCurrentPathType() == MovementPathType.AutoMoveCloser)
+                    if (player.GetCurrentPathType() == MovementPathType.AutoMoveCloser)
                     {
-                        soldier.StopMovement();
+                        player.StopMovement();
                     }
                     
                     // no need to move closer, attack target is already within attack distance
                     return;
                 }
                 
-                var minDist = soldier.GetMinDistanceToMoveCloserToAttack() * soldier.GetMinDistanceToMoveCloserToAttack(); 
+                var minDist = player.GetMinDistanceToMoveCloserToAttack() * player.GetMinDistanceToMoveCloserToAttack(); 
 
                 if (dist2 < minDist)
                 {
-                    if (soldier.GetCurrentPathType() == MovementPathType.AutoMoveCloser)
+                    if (player.GetCurrentPathType() == MovementPathType.AutoMoveCloser)
                     {
-                        soldier.StopMovement();
+                        player.StopMovement();
                     }
                 }
                 else
                 {
-                    Debug.DrawLine(soldier.GetPosition(), soldier.attackTarget.GetPosition(), Color.yellow, 0.1f);
+                    Debug.DrawLine(player.GetPosition(), player.attackTarget.GetPosition(), Color.yellow, 0.1f);
                     
-                    soldier.SetMoveTarget(() => soldier.attackTarget != null
-                        ? soldier.attackTarget.GetPosition()
-                        : soldier.GetPosition(), pathType: MovementPathType.AutoMoveCloser);
+                    player.SetMoveTarget(() => player.attackTarget != null
+                        ? player.attackTarget.GetPosition()
+                        : player.GetPosition(), pathType: MovementPathType.AutoMoveCloser);
                 }
             }
         }

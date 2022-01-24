@@ -27,7 +27,22 @@ MonoBehaviour:
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 0
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 1|Assets._ProjectGama.Scripts.Scriptable.Upgrade.BoostFieldOfView, Assembly-CSharp
+    - Name: valueToAdd
+      Entry: 4
+      Data: 0.5
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 2|Assets._ProjectGama.Scripts.Scriptable.Upgrade.HealFullyEffect, Assembly-CSharp
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: 
       Entry: 13
       Data: 
@@ -41,10 +56,9 @@ MonoBehaviour:
   requiresUnlocked: 
   requiresPurchased: []
   disabledPurchases: []
+  requiresBuiltBuildings: 
   upgradeIndex: 0
   upgradeBranch: 0
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges:
   - field:
       _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Soldier|shootDamage

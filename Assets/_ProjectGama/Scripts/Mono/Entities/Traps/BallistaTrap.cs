@@ -39,24 +39,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
-            base.Fire(target);
+            base.Fire(target, targetEntity);
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Ballista Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Shoots single huge arrow.";
+            base.DoUpdate();
         }
 
         public override string GetUiStatsDescription()

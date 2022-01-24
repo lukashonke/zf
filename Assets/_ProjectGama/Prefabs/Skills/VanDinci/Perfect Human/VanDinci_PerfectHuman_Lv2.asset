@@ -33,7 +33,7 @@ MonoBehaviour:
       Data: 1|_ProjectGama.Scripts.Data.Effects.DebuffEffects.FearEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
-      Data: 15
+      Data: 10
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
       Data: false
@@ -63,15 +63,13 @@ MonoBehaviour:
       Data: 
   skillName: Perfect Human Lv2
   description: Van Dinci becomes so perfect that nearby enemies will begin to flee
-    and nearby soldiers will temporarily receive buffs.
+    for 10 seconds and nearby soldiers will temporarily receive buffs.
   reuseDelay: 45
   castDuration: 0.8
   defaultIcon: {fileID: 21300000, guid: be9dcb1dc9132ba42a88ab1adc5a9a23, type: 3}
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 11400000, guid: 63b02e629f579cd49957a65131c8ba9e,
     type: 2}
-  onCastBehaviourTree: {fileID: 0}
-  onCastBehaviourTreeRepeated: 0
   areaType: 1
   hitEffectPrefab: {fileID: 75147540361147898, guid: 2263f4f5a56d156409128072d5e2d008,
     type: 3}
@@ -84,3 +82,6 @@ MonoBehaviour:
   requiresAiming: 0
   rotateTowardsTarget: 0
   canAffectSelf: 0
+  affectOnlyDirectLineOfSight: 1
+  prefabToSpawnOnTargets: {fileID: 0}
+  prefabToSpawnOnTargetsLifetime: 0

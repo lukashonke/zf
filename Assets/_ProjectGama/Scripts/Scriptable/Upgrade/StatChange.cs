@@ -11,8 +11,7 @@ using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
-using ParadoxNotion;
-using ParadoxNotion.Serialization;
+using Plugins.Gama.Tools;
 using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
@@ -40,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Common
             var flags = BindingFlags.Public | BindingFlags.Instance;
 
             var types = typeof(Entity).Assembly.GetTypes()
-                .Where(x => !x.IsAbstract)
+                //.Where(x => !x.IsAbstract)
                 .Where(x => !x.IsGenericTypeDefinition)
                 .Where(x => typeof(Entity).IsAssignableFrom(x) || x == typeof(UpgradableConstants));
 
@@ -92,6 +91,21 @@ namespace Assets._ProjectGama.Scripts.Common
                         break;
                     case SetType.Multiply:
                         targetField.SetValue(target, floatValue * float.Parse(value, CultureInfo.InvariantCulture));    
+                        break;
+                }
+            }
+            else if (currentValue is bool boolValue)
+            {
+                switch (setType)
+                {
+                    case SetType.Set:
+                        targetField.SetValue(target, bool.Parse(value));    
+                        break;
+                    case SetType.Add:
+                        throw new Exception("Bool cannot be added");    
+                        break;
+                    case SetType.Multiply:
+                        throw new Exception("Bool cannot be multiplied");    
                         break;
                 }
             }

@@ -14667,7 +14667,7 @@ Transform:
   m_GameObject: {fileID: 1221893910213332}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.35, y: 0.35, z: 1}
   m_Children:
   - {fileID: 4397123375020216}
   - {fileID: 4251376848939714}
@@ -19546,7 +19546,7 @@ Transform:
   m_GameObject: {fileID: 1280416132143206}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 1}
+  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
   m_Children:
   - {fileID: 4833799636110226}
   - {fileID: 4258199669054270}
@@ -53539,7 +53539,7 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.3
+        value: 0.19447023
         inSlope: -0.80522203
         outSlope: -0.80522203
         tangentMode: 0

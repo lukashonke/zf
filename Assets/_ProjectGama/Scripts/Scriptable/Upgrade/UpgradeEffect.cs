@@ -13,7 +13,8 @@ using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
-using ParadoxNotion;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Plugins.Gama.Tools;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -49,6 +50,37 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
             if (e is Character ch)
             {
                 ch.hp = Math.Min(ch.maxHp, ch.hp + hpToAdd);
+            }
+        }
+    }
+    
+    [Serializable]
+    public class BoostFieldOfView : UpgradeEffect
+    {
+        public float valueToAdd;
+        
+        public override void Apply(Entity e)
+        {
+            if (e is Character ch)
+            {
+                if (ch.fowUnit != null)
+                {
+                    ch.fowUnit.circleRadius += valueToAdd;
+                }
+            }
+        }
+    }
+    
+    [Serializable]
+    public class SetAttackType : UpgradeEffect
+    {
+        public AttackType attackType;
+        
+        public override void Apply(Entity e)
+        {
+            if (e is Character ch)
+            {
+                ch.attackType = attackType;
             }
         }
     }
@@ -137,6 +169,24 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         public override void Apply(Entity e)
         {
             targetField.SetValue(e, value);
+        }
+    }
+    
+    [Serializable]
+    public class ChangeRayEffect : UpgradeEffect
+    {
+        public GameObject rayEffect;
+        
+        public override void Apply(Entity e)
+        {
+            if (e is SolarBurnerTrap sb)
+            {
+                sb.laserEffect = rayEffect;
+            }
+            else if (e is CorpsePullTrap cp)
+            {
+                cp.laserEffect = rayEffect;
+            }
         }
     }
 }

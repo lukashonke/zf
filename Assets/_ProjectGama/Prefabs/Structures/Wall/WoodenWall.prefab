@@ -68,9 +68,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 96351001
+  m_SortingLayer: -7
+  m_SortingOrder: 10
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -94,9 +94,9 @@ GameObject:
   - component: {fileID: -4507696226585499712}
   - component: {fileID: 6713588047526161907}
   - component: {fileID: -1375155412444295016}
-  - component: {fileID: 8332407236808499273}
   - component: {fileID: 6994607526631511258}
   - component: {fileID: 4867196614872278472}
+  - component: {fileID: 3649768613548629058}
   m_Layer: 8
   m_Name: WoodenWall
   m_TagString: Untagged
@@ -142,6 +142,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -247,13 +250,13 @@ MonoBehaviour:
   armor: 0
   maxHp: 2400
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -285,8 +288,10 @@ MonoBehaviour:
   builtByWorker: 1
   buildCapacityTokens: 0
   buildDuration: 10
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   spawnUnitPosition: {fileID: 0}
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   damageOverlay: {fileID: 4445291071954892589}
@@ -311,6 +316,8 @@ MonoBehaviour:
   isWalkable: 0
   buildingBoost: 0
   material: 0
+  experienceAwarded: 0
+  experienceAwardedRadius: 20
   isBuilding: 0
   canSurroundRooms: 1
   pathfindingTag: 2
@@ -394,24 +401,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &8332407236808499273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3494488319911573077}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.5
-  forceDraw: 0
 --- !u!114 &6994607526631511258
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -454,33 +443,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shadowType: 2
+  shadowType: 3
   shadowLayer: 0
-  shadowEffectLayer: 0
   shadowDistance: 0
+  shadowDistanceMin: 0.5
+  shadowDistanceMax: 1
   shadowTranslucency: 0
   maskType: 1
+  maskLit: 0
+  maskPivot: 0
   maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 5456922204216517019}
-  shapes:
-  - shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 5456922204216517019}
+  maskLitCustom: 1
   bumpMapMode:
     type: 0
     textureType: 0
     texture: {fileID: 0}
     sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
+    invertX: 0
+    invertY: 0
+    depth: 1
+    spriteRenderer: {fileID: 6713588047526161907}
+  mainShape:
+    shadowType: 3
+    maskType: 1
+    maskPivot: 0
+    transform: {fileID: 5456922204216517019}
+--- !u!114 &3649768613548629058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3494488319911573077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1 &3847229056570191074
 GameObject:
   m_ObjectHideFlags: 0

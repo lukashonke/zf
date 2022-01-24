@@ -22,7 +22,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = (uint) (destroying ? 0 : pathfindingTag));
+            
+            /*var update = new GraphUpdateObject(GetPathfindingBounds());
 
             if (!destroying)
             {
@@ -35,17 +37,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 update.setTag = 0;
             }
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
 
         public override bool AllowRoomOnTiles()
         {
             return true;
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return "Stairs";
         }
     }
 }

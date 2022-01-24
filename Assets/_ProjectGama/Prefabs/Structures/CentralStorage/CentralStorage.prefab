@@ -42,8 +42,9 @@ GameObject:
   - component: {fileID: 6718948209164704150}
   - component: {fileID: 4211566127390255730}
   - component: {fileID: 89692885495257803}
-  - component: {fileID: 3791189862301932966}
   - component: {fileID: 6463890306616487992}
+  - component: {fileID: 8556109167926658453}
+  - component: {fileID: 4215721721805365012}
   m_Layer: 25
   m_Name: Sprite
   m_TagString: Untagged
@@ -145,24 +146,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 3.9, y: 2.9}
   m_EdgeRadius: 0
---- !u!114 &3791189862301932966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1961525441505700098}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &6463890306616487992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,6 +167,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -275,17 +261,17 @@ MonoBehaviour:
     - Name: inProgressBuilds
       Entry: 6
       Data: 
-  hp: 1000
+  hp: 4000
   armor: 0
-  maxHp: 1000
+  maxHp: 4000
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -318,8 +304,11 @@ MonoBehaviour:
   builtByWorker: 1
   buildCapacityTokens: 0
   buildDuration: 30
+  HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   spawnUnitPosition: {fileID: 0}
   tile: {fileID: 0}
   damageOverlay: {fileID: 0}
@@ -343,7 +332,83 @@ MonoBehaviour:
   isWalkable: 1
   buildingBoost: 0
   material: 0
+  experienceAwarded: 0
+  experienceAwardedRadius: 20
   isBuilding: 1
+--- !u!114 &8556109167926658453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961525441505700098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a34663ca705a54eac3205e225a6d45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lightType: 1
+  lightPresetId: 0
+  eventPresetId: 0
+  lightLayer: 0
+  occlusionLayer: 0
+  translucentLayer: 0
+  translucentPresetId: 0
+  color: {r: 0.90588236, g: 0.49803922, b: 0.2509804, a: 0.28}
+  size: 8
+  spotAngleInner: 360
+  spotAngleOuter: 360
+  coreSize: 0.1
+  falloff: 0
+  lightStrength: 0
+  outerAngle: 5
+  lightRadius: 1
+  shadowDistanceClose: 0
+  shadowDistanceFar: 5
+  maskTranslucencyQuality: 1
+  maskTranslucencyStrength: 0.5
+  applyRotation: 0
+  textureSize: 5
+  meshMode:
+    enable: 0
+    alpha: 0.5
+    shader: 0
+    materials:
+    - {fileID: 0}
+    sortingLayer:
+      name: Default
+      Order: 0
+  bumpMap:
+    intensity: 0.527
+    depth: 1
+  whenInsideCollider: 1
+  lightSprite: 0
+  sprite: {fileID: 21300000, guid: 6592d6be03fd808449716a11558d506f, type: 3}
+  spriteFlipX: 0
+  spriteFlipY: 0
+  freeFormFalloff: 1
+  freeFormPoint: 1
+  freeFormFalloffStrength: 1
+  freeFormPoints:
+    points:
+    - {x: 1, y: 0}
+    - {x: -0.50000006, y: 0.8660254}
+    - {x: -0.4999999, y: -0.86602545}
+  drawingEnabled: 1
+  drawingTranslucencyEnabled: 0
+--- !u!114 &4215721721805365012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961525441505700098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1 &2222576652859453822
 GameObject:
   m_ObjectHideFlags: 0

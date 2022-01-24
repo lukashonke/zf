@@ -14,8 +14,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         private Animator animator;
         
+        public GameObject[] muzzles;
+        
+        public ParticleSystem[] shootingEffects;
+
+        
         public GunTrap()
         {
+        }
+        
+        private int lastMuzzle = 0;
+        
+        public override Vector3 GetMuzzleForProjectilePosition(int index)
+        {
+            if (muzzles == null || muzzles.Length == 0) return base.GetMuzzleForProjectilePosition(index);
+
+            if(index >= muzzles.Length) index = 0;
+            return muzzles[index].transform.position;
         }
 
         public override void Awake()
@@ -24,9 +39,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             this.animator = GetComponent<Animator>();
         }
        
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
             if (isReloading)
             {
                 if (animator != null)
@@ -36,21 +51,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void Fire(Vector3 target)
+        public override void PlayShootingEffect()
         {
-            base.Fire(target);
+            for (int i = 0; i < projectilesShot; i++)
+            {
+                shootingEffects[i].Play();
+            }
+        }
+
+        public override void Fire(Vector3 target, Entity targetEntity)
+        {
+            base.Fire(target, targetEntity);
 
             if(animator != null) this.animator.SetTrigger("shooting");
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Dual Gun Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Dual stone bullet shooting trap.";
         }
 
         public override string GetUiStatsDescription()

@@ -31,9 +31,11 @@ MonoBehaviour:
     - {fileID: 1890034855804090478, guid: a7a4937af9aa5be45bfb231ee05c1ce2, type: 3}
     - {fileID: 694857879721090814, guid: 01d7da1e05c10d64197b08eefabc5532, type: 3}
     - {fileID: 3033167253919154660, guid: f0dd08bfc6e4638409fe9b0bc8017019, type: 3}
+    - {fileID: 2827834886786193094, guid: a8068e416c788e64282cc01f1a588782, type: 3}
     - {fileID: 11400000, guid: 83f87eff5667a034694317aa6025e70f, type: 2}
     - {fileID: 8424574509163431537, guid: d8cd543d13342e844953705830d3655c, type: 3}
     - {fileID: 8424574509163431537, guid: 64cba44f179b8e04190d12ba8e11fd74, type: 3}
+    - {fileID: 8424574509163431537, guid: c7136f329ab180e488ae52a8a404775a, type: 3}
     - {fileID: 11400000, guid: 6ed733b5e9b9ecd49b9c7efb994e7a89, type: 2}
     - {fileID: 8424574509163431537, guid: e8df9407e0bb8884db6be7f4af8a8586, type: 3}
     - {fileID: 11400000, guid: f68a7af2674703d4fbe1375b71159b80, type: 2}
@@ -47,35 +49,20 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c1d6ffaafebef3d4d8fd4d06f522c118, type: 2}
     - {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd, type: 3}
     - {fileID: 11400000, guid: f1fdfaf4f2446064d9686847798461ac, type: 2}
-    - {fileID: 7315946960774672195, guid: 7fed7ed78bdaa14409dcdd362dbd22f1, type: 3}
     - {fileID: 11400000, guid: 0d107e28f8e7c554c8e91ebc1e6d24f7, type: 2}
-    - {fileID: 7315946960774672195, guid: 45cd662c307de79428da195b52937784, type: 3}
     - {fileID: 11400000, guid: f161e6e9d1ecd6248993dbbfcbc551d9, type: 2}
-    - {fileID: 7315946960774672195, guid: a7e22d4a621d2da44a780381b1f1fc4f, type: 3}
     - {fileID: 11400000, guid: 248e7a506d8365546abbc3e1995c4c44, type: 2}
-    - {fileID: 7315946960774672195, guid: d00c11566897f0e458e3100b998471c2, type: 3}
     - {fileID: 11400000, guid: 4db946aef13779d42be09121264f60f7, type: 2}
-    - {fileID: 7315946960774672195, guid: 24984073791c77c40a4b81773040a340, type: 3}
     - {fileID: 11400000, guid: 784c016ed91799c42b49901045037bdf, type: 2}
-    - {fileID: 7315946960774672195, guid: 49dae3c597493da4fa3bff507397488d, type: 3}
     - {fileID: 11400000, guid: 15b2bcfc86aee0f469955f2be45e9d30, type: 2}
-    - {fileID: 7315946960774672195, guid: a5bbea23d1914fe4a8f8c2779fe06716, type: 3}
     - {fileID: 11400000, guid: 90b1020f5eb7e4e428655a0ebcde2287, type: 2}
-    - {fileID: 7315946960774672195, guid: 764be4a1e0cecd34b934255d1677ebd4, type: 3}
     - {fileID: 11400000, guid: 92b27f06ac1f1e1409378116424e5ab9, type: 2}
-    - {fileID: 7315946960774672195, guid: e08adf6c059cb954f9a2cc2d7bbd5960, type: 3}
     - {fileID: 11400000, guid: 927f94cbcb0fc7944b3cde19e08e749e, type: 2}
-    - {fileID: 7315946960774672195, guid: 4dcd3b0875250894e9151cd715b0dc94, type: 3}
     - {fileID: 11400000, guid: b6076b9ead68fa243b2c4ea876c409f7, type: 2}
-    - {fileID: 7315946960774672195, guid: c95c611815f24aa499d656c8298a6e58, type: 3}
     - {fileID: 11400000, guid: af94f1b93f75ad64286bcfefc3442260, type: 2}
-    - {fileID: 7315946960774672195, guid: fd7d391a4dfbce04f9d9125a5b9d8e8c, type: 3}
     - {fileID: 11400000, guid: e06e9c967faca1d4782df9fff3532a01, type: 2}
-    - {fileID: 7315946960774672195, guid: 945aaad5031b1634fa405f231f6def1f, type: 3}
     - {fileID: 11400000, guid: b0ff51d63abbcd04ba9e5c1668248618, type: 2}
-    - {fileID: 7315946960774672195, guid: 3684d419aaefa724b9da39c562450711, type: 3}
     - {fileID: 11400000, guid: 7ca9375695b89eb41910d86d4eaf0ae9, type: 2}
-    - {fileID: 7315946960774672195, guid: 01ea516832ad9bc4d9d5affdc8820213, type: 3}
     - {fileID: 11400000, guid: 9353d04b482feda49be9ba17927ff49f, type: 2}
     - {fileID: 7133796177211762843, guid: 9f8e7fb38f8b1a143b616330c92a218e, type: 3}
     - {fileID: 11400000, guid: 8441c4dadee41d54d945ca81e1bfa8dd, type: 2}
@@ -108,6 +95,22 @@ MonoBehaviour:
     - {fileID: 7315946960774672195, guid: 128c738d10d3dd24aa67dfd969e00c6e, type: 3}
     - {fileID: 11400000, guid: ccabb7e1ba4d30c4daa338be117a369c, type: 2}
     - {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d, type: 3}
+    - {fileID: 11400000, guid: 66d2bce4f8624994299f02f0e3582bdf, type: 2}
+    - {fileID: 1182004999883027893, guid: 80b336ad5a4e64f4d88b1558afa01cdf, type: 3}
+    - {fileID: 732099757446493458, guid: 29b41c1acb1661e46b05d5caa056e45a, type: 3}
+    - {fileID: 7009694955172517950, guid: 5aae768c69152e143bf92bd0218b29b7, type: 3}
+    - {fileID: 8524102611933506367, guid: 19a4031f9a7624a43a45f8aaa158841a, type: 3}
+    - {fileID: 7208345250874143519, guid: a3c4470233abcdd46b5fb699c984fae7, type: 3}
+    - {fileID: 872708613045203873, guid: f58acbbc31d31404dab04a6c082d0605, type: 3}
+    - {fileID: 1790266360640819521, guid: 0910148e28e94cf4e9d8a009224545e4, type: 3}
+    - {fileID: 2469479717379950716, guid: d19d04a6821d1a24dbf26cb89a7ff2cf, type: 3}
+    - {fileID: 1862346799143333090, guid: 8fdb43e2cdd83bb4dbae4126c6ef9840, type: 3}
+    - {fileID: 2401316579176342145, guid: 96ce633acb7fa524c93fb3b97bca345a, type: 3}
+    - {fileID: 7436785031932587932, guid: eaa2928eb153df3448ab4cfc21f7d612, type: 3}
+    - {fileID: 1890034855804090478, guid: 0e54f0284de94964ebcbe85b0f40c51e, type: 3}
+    - {fileID: 694857879721090814, guid: d63f3e04ccf3ffc4a9532ab4fb122cc1, type: 3}
+    - {fileID: 3033167253919154660, guid: 172875a61eba64f4bb658e612a4c0966, type: 3}
+    - {fileID: 2827834886786193094, guid: 316be5c5c7d71cf46a5d2f39822b126f, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -119,7 +122,7 @@ MonoBehaviour:
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 39
+      Data: 40
     - Name: 
       Entry: 7
       Data: 1|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
@@ -132,7 +135,7 @@ MonoBehaviour:
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 14
+      Data: 15
     - Name: 
       Entry: 7
       Data: 3|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem, Assembly-CSharp
@@ -687,6 +690,46 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
+      Entry: 7
+      Data: 17|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 5
+    - Name: 
+      Entry: 3
+      Data: 4
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 15
+    - Name: chance
+      Entry: 3
+      Data: 1000
+    - Name: priority
+      Entry: 3
+      Data: 9
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
       Entry: 13
       Data: 
     - Name: 
@@ -697,57 +740,17 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 17|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 18|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
-      Data: 15
+      Data: 16
     - Name: items
       Entry: 7
-      Data: 18|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 19|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 7
-      Data: 19|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: prefab
-      Entry: 10
-      Data: 16
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 0.25
-    - Name: 
-      Entry: 4
-      Data: 0.25
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 3
     - Name: 
       Entry: 7
       Data: 20|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
@@ -769,7 +772,7 @@ MonoBehaviour:
       Data: 17
     - Name: chance
       Entry: 3
-      Data: 50
+      Data: 33
     - Name: priority
       Entry: 3
       Data: 0
@@ -789,30 +792,48 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
       Entry: 7
-      Data: 21|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
-      Entry: 10
-      Data: 18
-    - Name: items
+      Data: 21|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
       Entry: 7
-      Data: 22|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
     - Name: 
-      Entry: 12
+      Entry: 3
       Data: 1
     - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 18
+    - Name: chance
+      Entry: 3
+      Data: 33
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
       Entry: 7
-      Data: 23|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.25
+    - Name: 
+      Entry: 4
+      Data: 0.25
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 22|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -831,7 +852,7 @@ MonoBehaviour:
       Data: 19
     - Name: chance
       Entry: 3
-      Data: 100
+      Data: 33
     - Name: priority
       Entry: 3
       Data: 0
@@ -840,10 +861,10 @@ MonoBehaviour:
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.25
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.25
     - Name: 
       Entry: 8
       Data: 
@@ -861,20 +882,20 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 24|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 23|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 20
     - Name: items
       Entry: 7
-      Data: 25|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 24|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 26|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 25|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -923,20 +944,20 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 27|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 26|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 22
     - Name: items
       Entry: 7
-      Data: 28|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 27|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 29|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 28|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -985,20 +1006,20 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 30|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 29|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 24
     - Name: items
       Entry: 7
-      Data: 31|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 30|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 32|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 31|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1047,20 +1068,20 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 33|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 32|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 26
     - Name: items
       Entry: 7
-      Data: 34|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 33|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 35|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 34|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1088,10 +1109,10 @@ MonoBehaviour:
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0.3
+      Data: 0
     - Name: 
       Entry: 4
-      Data: 0.3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1109,20 +1130,20 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 36|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 35|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 28
     - Name: items
       Entry: 7
-      Data: 37|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 36|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 38|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 37|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1171,20 +1192,20 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 39|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 38|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 30
     - Name: items
       Entry: 7
-      Data: 40|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 39|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 41|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 40|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1233,20 +1254,20 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 42|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 41|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 32
     - Name: items
       Entry: 7
-      Data: 43|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 42|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 44|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 43|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1261,8 +1282,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: prefab
-      Entry: 10
-      Data: 33
+      Entry: 6
+      Data: 
     - Name: chance
       Entry: 3
       Data: 100
@@ -1295,20 +1316,82 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 45|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 44|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
+      Entry: 10
+      Data: 33
+    - Name: items
+      Entry: 7
+      Data: 45|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 46|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: chance
+      Entry: 3
+      Data: 100
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.3
+    - Name: 
+      Entry: 4
+      Data: 0.3
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 47|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 34
     - Name: items
       Entry: 7
-      Data: 46|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 48|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 47|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 49|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1323,8 +1406,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: prefab
-      Entry: 10
-      Data: 35
+      Entry: 6
+      Data: 
     - Name: chance
       Entry: 3
       Data: 100
@@ -1357,20 +1440,82 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 48|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 50|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
+      Entry: 10
+      Data: 35
+    - Name: items
+      Entry: 7
+      Data: 51|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 52|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: chance
+      Entry: 3
+      Data: 100
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.3
+    - Name: 
+      Entry: 4
+      Data: 0.3
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 53|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 36
     - Name: items
       Entry: 7
-      Data: 49|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 54|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 50|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 55|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1385,8 +1530,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: prefab
-      Entry: 10
-      Data: 37
+      Entry: 6
+      Data: 
     - Name: chance
       Entry: 3
       Data: 100
@@ -1398,10 +1543,10 @@ MonoBehaviour:
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0.3
+      Data: 0
     - Name: 
       Entry: 4
-      Data: 0.3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -1419,20 +1564,82 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 51|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 56|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
+      Entry: 10
+      Data: 37
+    - Name: items
+      Entry: 7
+      Data: 57|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 58|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: chance
+      Entry: 3
+      Data: 100
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 59|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 38
     - Name: items
       Entry: 7
-      Data: 52|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 60|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 53|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 61|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1447,8 +1654,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: prefab
-      Entry: 10
-      Data: 39
+      Entry: 6
+      Data: 
     - Name: chance
       Entry: 3
       Data: 100
@@ -1481,20 +1688,82 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 54|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 62|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
+      Entry: 10
+      Data: 39
+    - Name: items
+      Entry: 7
+      Data: 63|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 64|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: chance
+      Entry: 3
+      Data: 100
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 65|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 40
     - Name: items
       Entry: 7
-      Data: 55|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 66|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 56|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 67|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1509,8 +1778,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: prefab
-      Entry: 10
-      Data: 41
+      Entry: 6
+      Data: 
     - Name: chance
       Entry: 3
       Data: 100
@@ -1543,20 +1812,82 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 57|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 68|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
+      Entry: 10
+      Data: 41
+    - Name: items
+      Entry: 7
+      Data: 69|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 70|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: chance
+      Entry: 3
+      Data: 100
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 71|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 42
     - Name: items
       Entry: 7
-      Data: 58|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 72|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 59|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 73|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1571,8 +1902,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: prefab
-      Entry: 10
-      Data: 43
+      Entry: 6
+      Data: 
     - Name: chance
       Entry: 3
       Data: 100
@@ -1605,20 +1936,82 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 60|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 74|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
+      Entry: 10
+      Data: 43
+    - Name: items
+      Entry: 7
+      Data: 75|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 76|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: chance
+      Entry: 3
+      Data: 100
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 77|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 44
     - Name: items
       Entry: 7
-      Data: 61|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 78|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 62|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 79|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1633,8 +2026,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: prefab
-      Entry: 10
-      Data: 45
+      Entry: 6
+      Data: 
     - Name: chance
       Entry: 3
       Data: 100
@@ -1667,20 +2060,82 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 63|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 80|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
+      Entry: 10
+      Data: 45
+    - Name: items
+      Entry: 7
+      Data: 81|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 82|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: chance
+      Entry: 3
+      Data: 100
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 83|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
       Data: 46
     - Name: items
       Entry: 7
-      Data: 64|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 84|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 65|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 85|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -1695,984 +2150,984 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: prefab
+      Entry: 6
+      Data: 
+    - Name: chance
+      Entry: 3
+      Data: 100
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 86|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 47
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 87|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 66|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 88|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 48
-    - Name: items
-      Entry: 7
-      Data: 67|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 68|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 89|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 49
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 90|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 69|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 91|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 50
-    - Name: items
-      Entry: 7
-      Data: 70|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 71|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 92|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 51
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 93|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 72|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 94|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 52
-    - Name: items
-      Entry: 7
-      Data: 73|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 74|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 95|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 53
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 96|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 75|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 97|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 54
-    - Name: items
-      Entry: 7
-      Data: 76|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 77|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 98|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 55
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 99|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 78|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 100|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 56
-    - Name: items
-      Entry: 7
-      Data: 79|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 80|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 101|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 57
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 102|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 81|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 103|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 58
-    - Name: items
-      Entry: 7
-      Data: 82|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 83|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 104|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 59
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 105|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 84|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 106|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 60
-    - Name: items
-      Entry: 7
-      Data: 85|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 86|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 107|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 61
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 108|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 87|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 109|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 62
-    - Name: items
-      Entry: 7
-      Data: 88|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 89|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 110|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 63
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 111|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 90|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 112|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 64
-    - Name: items
-      Entry: 7
-      Data: 91|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 92|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 113|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 65
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 114|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 93|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 115|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 66
-    - Name: items
-      Entry: 7
-      Data: 94|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 95|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 116|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 67
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 117|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 96|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 118|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 68
-    - Name: items
-      Entry: 7
-      Data: 97|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 98|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 119|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 69
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 120|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 99|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 121|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 70
-    - Name: items
-      Entry: 7
-      Data: 100|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 101|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 122|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 71
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 123|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 102|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 124|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 72
-    - Name: items
-      Entry: 7
-      Data: 103|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 104|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 125|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 73
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 126|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 105|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 127|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 74
-    - Name: items
-      Entry: 7
-      Data: 106|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 107|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 128|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 75
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
+    - Name: items
       Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+      Data: 129|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp]], mscorlib
     - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Entry: 12
+      Data: 1
     - Name: 
       Entry: 7
-      Data: 108|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 130|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 76
-    - Name: items
-      Entry: 7
-      Data: 109|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 110|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp
-    - Name: rectSize
-      Entry: 7
-      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
-    - Name: 
+    - Name: chance
       Entry: 3
-      Data: 1
-    - Name: 
+      Data: 100
+    - Name: priority
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
-    - Name: prefab
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 131|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+    - Name: tile
       Entry: 10
       Data: 77
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: randomPosition
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 111|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
-      Entry: 10
-      Data: 78
     - Name: items
       Entry: 7
-      Data: 112|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 132|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 113|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 133|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -2688,7 +3143,7 @@ MonoBehaviour:
       Data: 
     - Name: prefab
       Entry: 10
-      Data: 79
+      Data: 78
     - Name: chance
       Entry: 3
       Data: 100
@@ -2721,20 +3176,20 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 114|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
+      Data: 134|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
     - Name: tile
       Entry: 10
-      Data: 80
+      Data: 79
     - Name: items
       Entry: 7
-      Data: 115|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 135|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 1
+      Data: 15
     - Name: 
       Entry: 7
-      Data: 116|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 136|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -2742,6 +3197,46 @@ MonoBehaviour:
     - Name: 
       Entry: 3
       Data: 1
+    - Name: 
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 80
+    - Name: chance
+      Entry: 3
+      Data: 10
+    - Name: priority
+      Entry: 3
+      Data: 2
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 137|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 2
     - Name: 
       Entry: 3
       Data: 1
@@ -2753,28 +3248,19 @@ MonoBehaviour:
       Data: 81
     - Name: chance
       Entry: 3
-      Data: 100
+      Data: 0
     - Name: priority
       Entry: 3
-      Data: 0
+      Data: 3
     - Name: randomPosition
       Entry: 7
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.1
     - Name: 
       Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
+      Data: 0.1
     - Name: 
       Entry: 8
       Data: 
@@ -2783,20 +3269,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 117|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
-      Entry: 10
-      Data: 82
-    - Name: items
-      Entry: 7
-      Data: 118|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 119|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 138|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -2806,7 +3279,47 @@ MonoBehaviour:
       Data: 1
     - Name: 
       Entry: 3
-      Data: 1
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 82
+    - Name: chance
+      Entry: 3
+      Data: 0
+    - Name: priority
+      Entry: 3
+      Data: 3
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 139|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 3
+      Data: 2
     - Name: 
       Entry: 8
       Data: 
@@ -2815,28 +3328,19 @@ MonoBehaviour:
       Data: 83
     - Name: chance
       Entry: 3
-      Data: 100
+      Data: 10
     - Name: priority
       Entry: 3
-      Data: 0
+      Data: 5
     - Name: randomPosition
       Entry: 7
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.1
     - Name: 
       Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
+      Data: 0.1
     - Name: 
       Entry: 8
       Data: 
@@ -2845,30 +3349,57 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 120|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
-      Entry: 10
-      Data: 84
-    - Name: items
-      Entry: 7
-      Data: 121|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 122|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 140|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
       Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
     - Name: 
       Entry: 3
-      Data: 1
+      Data: 2
     - Name: 
       Entry: 3
-      Data: 1
+      Data: 3
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 84
+    - Name: chance
+      Entry: 3
+      Data: 500
+    - Name: priority
+      Entry: 3
+      Data: 6
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 141|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 3
+    - Name: 
+      Entry: 3
+      Data: 2
     - Name: 
       Entry: 8
       Data: 
@@ -2877,28 +3408,19 @@ MonoBehaviour:
       Data: 85
     - Name: chance
       Entry: 3
-      Data: 100
+      Data: 500
     - Name: priority
       Entry: 3
-      Data: 0
+      Data: 6
     - Name: randomPosition
       Entry: 7
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.1
     - Name: 
       Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
+      Data: 0.1
     - Name: 
       Entry: 8
       Data: 
@@ -2907,30 +3429,57 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 123|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
-      Entry: 10
-      Data: 86
-    - Name: items
-      Entry: 7
-      Data: 124|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 125|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 142|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
       Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
     - Name: 
       Entry: 3
-      Data: 1
+      Data: 3
     - Name: 
       Entry: 3
-      Data: 1
+      Data: 3
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 86
+    - Name: chance
+      Entry: 3
+      Data: 500
+    - Name: priority
+      Entry: 3
+      Data: 7
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 143|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 3
+    - Name: 
+      Entry: 3
+      Data: 4
     - Name: 
       Entry: 8
       Data: 
@@ -2939,28 +3488,19 @@ MonoBehaviour:
       Data: 87
     - Name: chance
       Entry: 3
-      Data: 100
+      Data: 500
     - Name: priority
       Entry: 3
-      Data: 0
+      Data: 8
     - Name: randomPosition
       Entry: 7
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.1
     - Name: 
       Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
+      Data: 0.1
     - Name: 
       Entry: 8
       Data: 
@@ -2969,30 +3509,57 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 126|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
-      Entry: 10
-      Data: 88
-    - Name: items
-      Entry: 7
-      Data: 127|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 128|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: 144|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
       Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
     - Name: 
       Entry: 3
-      Data: 1
+      Data: 4
     - Name: 
       Entry: 3
-      Data: 1
+      Data: 3
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 88
+    - Name: chance
+      Entry: 3
+      Data: 500
+    - Name: priority
+      Entry: 3
+      Data: 8
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 145|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 4
+    - Name: 
+      Entry: 3
+      Data: 4
     - Name: 
       Entry: 8
       Data: 
@@ -3001,28 +3568,19 @@ MonoBehaviour:
       Data: 89
     - Name: chance
       Entry: 3
-      Data: 100
+      Data: 1000
     - Name: priority
       Entry: 3
-      Data: 0
+      Data: 9
     - Name: randomPosition
       Entry: 7
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.1
     - Name: 
       Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
+      Data: 0.1
     - Name: 
       Entry: 8
       Data: 
@@ -3031,20 +3589,127 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 129|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
-    - Name: tile
+      Data: 146|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 4
+    - Name: 
+      Entry: 3
+      Data: 5
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
       Entry: 10
       Data: 90
-    - Name: items
+    - Name: chance
+      Entry: 3
+      Data: 1000
+    - Name: priority
+      Entry: 3
+      Data: 9
+    - Name: randomPosition
       Entry: 7
-      Data: 130|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-        Assembly-CSharp]], mscorlib
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
-      Entry: 12
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 147|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 5
+    - Name: 
+      Entry: 3
+      Data: 5
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 91
+    - Name: chance
+      Entry: 3
+      Data: 2000
+    - Name: priority
+      Entry: 3
+      Data: 10
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 148|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 3
+    - Name: 
+      Entry: 3
       Data: 1
     - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 92
+    - Name: chance
+      Entry: 3
+      Data: 1
+    - Name: priority
+      Entry: 3
+      Data: 4
+    - Name: randomPosition
       Entry: 7
-      Data: 131|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 149|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
         Assembly-CSharp
     - Name: rectSize
       Entry: 7
@@ -3054,28 +3719,68 @@ MonoBehaviour:
       Data: 1
     - Name: 
       Entry: 3
-      Data: 1
+      Data: 3
     - Name: 
       Entry: 8
       Data: 
     - Name: prefab
       Entry: 10
-      Data: 91
+      Data: 93
     - Name: chance
       Entry: 3
-      Data: 100
+      Data: 1
     - Name: priority
       Entry: 3
-      Data: 0
+      Data: 4
     - Name: randomPosition
       Entry: 7
       Data: UnityEngine.Vector2, UnityEngine.CoreModule
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.1
     - Name: 
       Entry: 4
-      Data: 0
+      Data: 0.1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 150|Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
+        Assembly-CSharp
+    - Name: rectSize
+      Entry: 7
+      Data: UnityEngine.Vector2Int, UnityEngine.CoreModule
+    - Name: 
+      Entry: 3
+      Data: 5
+    - Name: 
+      Entry: 3
+      Data: 4
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: prefab
+      Entry: 10
+      Data: 94
+    - Name: chance
+      Entry: 3
+      Data: 1000
+    - Name: priority
+      Entry: 3
+      Data: 9
+    - Name: randomPosition
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.1
+    - Name: 
+      Entry: 4
+      Data: 0.1
     - Name: 
       Entry: 8
       Data: 

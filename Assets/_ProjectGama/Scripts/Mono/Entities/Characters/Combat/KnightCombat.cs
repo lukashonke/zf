@@ -104,6 +104,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
         }
 
         public bool hasFullSwing = true;
+        public const float swingContraDuration = 0.1f;
+        public const float swingStopDuration = 0.05f;
 
         public int firstTorque = -10;
         public float continousTorque = 2;
@@ -145,13 +147,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
             var origRotation = soldier.transform.rotation;
             var origWeaponRotation = weapon.transform.localRotation;
 
-            soldier.rb.AddTorque(firstTorque * rotationDirection);
+            soldier.ApplyTorque(firstTorque * rotationDirection);
 
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(swingContraDuration);
 
-            soldier.rb.angularVelocity = 0;
+            soldier.StopTorque();
 
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(swingStopDuration);
 
             isHitting = true;
             
@@ -163,7 +165,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                 weapon.transform.localPosition.z);
             while (meleeAttackTime < meleeAttackEnd)
             {
-                soldier.rb.AddTorque(animationCurve.Evaluate(meleeAttackTime) * rotationDirection);
+                soldier.ApplyTorque(animationCurve.Evaluate(meleeAttackTime) * rotationDirection);
 
                 meleeAttackTime += Time.fixedDeltaTime * soldier.meleeAttackSpeedMul;
 
@@ -195,7 +197,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             currentHitsPerSwing++;
                             meleeHitEntities.Add(entity);
 
-                            int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
+                            int damage = soldier.GetMeleeDamage();
                             var isCritical = soldier.CalculateCritical(null, ref damage, character.attackType, entity);
 
                             Utils.CalculateFinalDamage(ref damage, isCritical, character.attackType, entity, character);

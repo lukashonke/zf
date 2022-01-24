@@ -12,13 +12,9 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     {
         public List<QueueSettings> queueSettings = new List<QueueSettings>();
 
-        public const bool useQueuesForAi = false;
-
         public const bool throttleAi = true;
 
-        public const bool throttleMovement = false;
-
-        public const float throttleMovementInterval = 0.05f;
+        public int statusbarUpdatePerFrame = 30;
     }
 
     [Serializable]

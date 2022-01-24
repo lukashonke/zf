@@ -10,19 +10,17 @@ GameObject:
   m_Component:
   - component: {fileID: 7315946960774672197}
   - component: {fileID: 7315946960774672196}
-  - component: {fileID: 7315946960774672199}
   - component: {fileID: 7315946960774672192}
   - component: {fileID: 7315946960774672250}
   - component: {fileID: 8702750734133715455}
-  - component: {fileID: 7315946960774672254}
   - component: {fileID: -4260504730755098326}
   - component: {fileID: -4877229314817423213}
   - component: {fileID: 3470297156089684736}
   - component: {fileID: 4902601764634921938}
   - component: {fileID: 5047943362086125473}
   - component: {fileID: -3502905391938382793}
-  - component: {fileID: 7901612770353137541}
   - component: {fileID: -6315565156160249562}
+  - component: {fileID: 2507582503503394718}
   m_Layer: 10
   m_Name: InvicibleZombie
   m_TagString: Untagged
@@ -101,27 +99,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &7315946960774672199
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 2
-  m_LinearDrag: 5
-  m_AngularDrag: 5
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!114 &7315946960774672192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,6 +120,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -366,6 +346,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: currentPath
+      Entry: 6
+      Data: 
     - Name: zombieRageBar
       Entry: 6
       Data: 
@@ -403,13 +386,13 @@ MonoBehaviour:
   armor: 0
   maxHp: 101000
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -432,7 +415,7 @@ MonoBehaviour:
   physicalWeight: 1
   isAlive: 0
   armorStrength: 0
-  armorType: 0
+  armorType: 9
   attackType: 1
   attackers: []
   attackersCount: 0
@@ -442,14 +425,21 @@ MonoBehaviour:
   builtByWorker: 0
   buildCapacityTokens: 0
   buildDuration: 4
+  HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 9122114731627629023}
   onDieEffect: {fileID: 14412871960248657}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 3031172810863952928}
+  gamaPath: {fileID: 0}
+  hasGamaPath: 0
   seeker: {fileID: 0}
+  rvoController: {fileID: 0}
+  hasRvoController: 0
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -475,6 +465,7 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   aiStatus: 0
+  disableRvoOnIdle: 0
   hearSoundMinIntensity: 50
   minHearSoundChance: 5
   hearSoundChanceIncreasePerIntensityPoint: 1
@@ -483,7 +474,6 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
@@ -492,7 +482,7 @@ MonoBehaviour:
   moveSpeed: 1
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 800
+  rotationSpeed: 12
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -509,6 +499,8 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
+  meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -538,6 +530,7 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
+  defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
   onZombieRandomSound: '[None]'
   aiUpdateInterval: 0.5
   visibilityRange: 5
@@ -545,8 +538,16 @@ MonoBehaviour:
   maxWanderDistance: 5
   experienceAwarded: 10
   experienceAwardedRadius: 20
-  slowlyWanderCloserToPlayer: 1
-  wanderCloserToPlayerDistancePerSecond: 0.016
+  randomAggressivityEnable: 1
+  randomAggressivityScheduleWanderToBuildingsMinTime: 60
+  randomAggressivityScheduleWanderToBuildingsMaxTime: 3600
+  randomAggressivityDoSlowlyWanderCloserToPlayer: 0
+  randomAggressivityDoSlowlyWanderToAnyBuildings: 1
+  randomAggressivityChancePerSecondToAttackInsteadOfCrawl: 10
+  slowlyWanderCloserToPlayer: 0
+  slowlyWanderToAnyBuildings: 0
+  slowlyWanderToAnyStructureRadius: 40
+  wanderCloserToPlayerDistancePerSecond: 1
   attackWaveGroupBehaviourIndex: 0
   rampageAttackTargets: []
   rampageAttackTargetsSave: 
@@ -563,18 +564,22 @@ MonoBehaviour:
   criticalHitChance: 10
   criticalDamageMultiplier: 10
   isInZombieStorage: 0
-  goldAwarded: 1
+  MinGoldReward: 8
+  MaxGoldReward: 12
+  goldAwardedBoostPercent: 0
   essenceAwarded: 1
+  essenceAwardedBoostPercent: 0
   extractEssenceDuration: 3
   burnDuration: 4
+  burnGoldAwarded: 0
   predictTargetMovement: 0
   isZombieLeader: 0
   zombieLeadRange: 5
   zombieClass: 0
-  zombieSubClass: 6
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
   lastDamagedTime: 0
+  damagedByUnknownTargetEntity: {fileID: 0}
   wasSuckedInByTrap: 0
   isClimbingWall: 0
   isOnWall: 0
@@ -614,7 +619,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -65
-  tagPenalties: 0000000050460000204e0000204e0000000000000000000000000000204e000000000000a00f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 00000000f8240100f8240100f8240100000000000000000000000000f8240100f049020000000000f0490200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
 --- !u!95 &8702750734133715455
@@ -636,24 +641,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &7315946960774672254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 100
-  curHealth: 100
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.9
-  forceDraw: 0
 --- !u!114 &-4260504730755098326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -693,12 +680,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41a6c6c2d7b271e4cb88308f5f10bfbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startHasRun: 0
+  waitingForPathCalculation: 0
+  reachedEndOfPath: 0
+  prevPosition1: {x: 0, y: 0, z: 0}
+  prevPosition2: {x: 0, y: 0, z: 0}
+  lastDeltaTime: 0
+  prevFrame: 0
   maxSpeed: 1
   endReachedDistance: 0.04
   pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
+  currentWaypoint: 0
 --- !u!114 &3470297156089684736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -733,6 +728,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!114 &5047943362086125473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,45 +801,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.45614815, y: 0.35160685}
   m_EdgeRadius: 0
---- !u!114 &7901612770353137541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7315946960774672195}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 0
-  maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 0}
-  shapes:
-  - shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 0}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!114 &-6315565156160249562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -867,6 +824,27 @@ MonoBehaviour:
   raycastOffset: {x: 0, y: 0, z: 0}
   useGraphRaycasting: 0
   quality: 0
+--- !u!50 &2507582503503394718
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315946960774672195}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 2
+  m_LinearDrag: 5
+  m_AngularDrag: 5
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1001 &750662511821836388
 PrefabInstance:
   m_ObjectHideFlags: 0

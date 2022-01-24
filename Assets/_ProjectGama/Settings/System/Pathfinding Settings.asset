@@ -21,3 +21,12 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  penaltyPerClaimedNode: 100
+  penaltyPerClaimedNodePathVisualiser: 2000
+  penaltyPerDeadBody: 400
+  defaultTilePenalty: 4000
+  corpsesCountBeforeUnwalkable: 10
+  maxDistanceToClaimNode2: 36
+  pathfindingDefaultPenaltyIgnoreTag: 12
+  rvoControllerFlow: 0
+  minStuckedInGroupDurationToAttackNearbyStructure: 2

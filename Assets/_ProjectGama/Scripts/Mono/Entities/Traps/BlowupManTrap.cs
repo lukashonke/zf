@@ -73,9 +73,9 @@ public class BlowupManTrap : DecoyTrap
         nextHpToShotOutProjectiles = maxHp;
     }
 
-    public override void Update()
+    public override void DoUpdate()
     {
-        base.Update();
+        base.DoUpdate();
 
         if (this.IsTriggered)
         {
@@ -237,17 +237,14 @@ public class BlowupManTrap : DecoyTrap
         
         projectile.IgnoreCollider(this.GetComponent<Collider2D>());
 
-        rb.velocity = heading * projectile.speed;
-    }
-
-    public override string GetEntityUiTitle()
-    {
-        return $"Kaboom Trap";
-    }
-
-    public override string GetUiBriefDescription()
-    {
-        return "Monsters attack this trap if they see it. Then this trap explodes.";
+        if (projectile.usePhysics)
+        {
+            projectile.ShootPhysics(heading * projectile.speed);
+        }
+        else
+        {
+            projectile.ShootInterpolate(projectile.speed, heading);
+        }
     }
 
     public override string GetUiStatsDescription()

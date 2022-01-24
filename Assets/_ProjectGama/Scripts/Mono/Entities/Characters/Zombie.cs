@@ -60,10 +60,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("If 0, experience is only awarded if the soldier deals any damage to this zombie. If > 0, experience is given to all soldiers near the zombie in this distance.")]
         public float experienceAwardedRadius = 20f;
 
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public bool randomAggressivityEnable = true;
+
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public float randomAggressivityScheduleWanderToBuildingsMinTime = 60;
+        
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public float randomAggressivityScheduleWanderToBuildingsMaxTime = 1800;
+
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public bool randomAggressivityDoSlowlyWanderCloserToPlayer = false;
+        [FoldoutGroup("AI/Random Aggressivity")]
+        public bool randomAggressivityDoSlowlyWanderToAnyBuildings = true;
+
+        [FoldoutGroup("AI/Random Aggressivity")]
+        [Title("0 = 0%, 1000 = 100%")]
+        public int randomAggressivityChancePerSecondToAttackInsteadOfCrawl = 10;
+
+        [FoldoutGroup("AI/Random Aggressivity")]
+        [NonSerialized] 
+        public float randomAggressivityScheduleChangeTime;
+        
         [JsonProperty]
         [FoldoutGroup("AI")]
         [Tooltip("TODO")]
-        public bool slowlyWanderCloserToPlayer = true;
+        public bool slowlyWanderCloserToPlayer = false;
 
         [JsonProperty]
         [FoldoutGroup("AI")]
@@ -121,10 +143,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public int MinGoldReward = 8;
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much money is received if player kills this monster.")]
         public int MaxGoldReward = 12;
-        private int goldAwarded => Random.Range(this.MinGoldReward, this.MaxGoldReward);
+        
+        public float goldAwardedBoostPercent = 0;
 
+        
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How much monster essence is received if player extracts this dead body.")]
         public int essenceAwarded = 0;
+
+        [HideInInspector]
+        public int essenceAwardedValue => (int) (essenceAwarded * (1 + essenceAwardedBoostPercent/100f));
+        public float essenceAwardedBoostPercent = 0;
         
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public float extractEssenceDuration = 1;
@@ -146,10 +174,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("If this zombie is a 'leader', this is the max distance in which other zombies will be affected.")]
         public float zombieLeadRange = 5f;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Main class of the zombie. This is to categorize zombies in zombie storage.")]
-        public ZombieClass zombieClass;
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Subclass of zombie - eg. Zombie Runner, Armored zombie, etc. This is to further diversify zombies types.")]
-        public ZombieSubClass zombieSubClass;
+        [JsonProperty][FoldoutGroup("Main")][Tooltip("Main class of the zombie. This is to categorize zombies in zombie storage.")]
+        public MonsterClass zombieClass;
 
         [FoldoutGroup("Combat")][Tooltip("If true, this zombie was recently damaged but the zombie has no attack target.")][ReadOnly]
         public bool damagedByUnknownTarget = false;
@@ -162,6 +188,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup("Combat")][Tooltip("Position of the attacker who damaged this zombie while it had no attack target.")]
         public Vector3? damagedByUnknownTargetPos = null;
+
+        [HideInInspector]public Entity damagedByUnknownTargetEntity;
 
         [FoldoutGroup("Combat")] [Tooltip("TODO")][ReadOnly]
         public bool wasSuckedInByTrap = false;
@@ -207,6 +235,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Main")] [Tooltip("TODO")]
         public bool hasDrainedSoul = false;
 
+        [NonSerialized] public List<Structure> nearbyStructures;
+
         public Zombie()
         {
             this.team = Team.Zombies;
@@ -221,6 +251,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 combat = new GenericMeleeCombat(this);
             }
 
+            if (randomAggressivityEnable)
+            {
+                randomAggressivityScheduleChangeTime = Random.Range(randomAggressivityScheduleWanderToBuildingsMinTime, randomAggressivityScheduleWanderToBuildingsMaxTime);
+            }
+
             Initialize();
             
             SetRandomWanderDistanceDecreasePerSecond(wanderCloserToPlayerDistancePerSecond);
@@ -229,6 +264,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void Start()
         {
             base.Start();
+
+            if (hasRvoController && Gamesystem.Instance.pathfindingSettings.rvoControllerFlow > 0)
+            {
+                rvoController.flowFollowingStrength = Gamesystem.Instance.pathfindingSettings.rvoControllerFlow;
+            }
 
             if (statusbar != null)
             {
@@ -283,16 +323,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 Ai.Modules.Add(new MeleeAttackModule(0.2f));
             }
 
-            if (canRampage)
+            /*if (canRampage)
             {
                 Ai.Modules.Add(new ZombieRampageModule(rampageUpdateInterval));
-            }
+            }*/
 
             Ai.Modules.Add(new ScriptedAiModule(aiUpdateInterval));
 
             Ai.Modules.Add(new LeadZombieModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new RandomWanderModule(aiUpdateInterval, true));
+            Ai.Modules.Add(new RandomWanderModule(1f, true));
 
             Ai.Modules.Add(new FollowNoiseModule(aiUpdateInterval));
 
@@ -308,22 +348,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
         }
         
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-        }
-
-        // Update is called once per frame
-        public override void Update()
-        {
-            base.Update();
-
-            /*if (Ai.AttackTarget != null)
-            {
-                Ai.AttackTarget.GetBoundsPosition(this.GetPosition());
-            }*/
-        }
-
         public override void OnTargetReached()
         {
             base.OnTargetReached();
@@ -377,8 +401,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public override void OnDisable()
         {
             base.OnDisable();
-
             //Gamesystem.Instance.GameobjectSelector.zombies.Remove(this);
+        }
+
+        public int GetGoldAwarded(bool rnd=true)
+        {
+            if(rnd) return (int) (Random.Range(MinGoldReward, MaxGoldReward) * (1 + goldAwardedBoostPercent/100f));
+            return (int) ((MinGoldReward + MaxGoldReward) / 2f * (1 + goldAwardedBoostPercent/100f));
         }
 
         public override void OnDie(Entity killer)
@@ -392,7 +421,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (sellOnDieAutomatically)
             {
-                Gamestatus.Instance.AddResource(goldAwarded, GameResource.Money, true, true);
+                Gamestatus.Instance.AddResource(GetGoldAwarded(), GameResource.Money, true, true);
                 //Gamestatus.Instance.SellZombie(zombieClass, ZombieCorpseDamage.Undamaged, 1, false);
             }
 
@@ -497,9 +526,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (zombieRageBar != null)
             {
-                zombieRageBar.show = false;
+                if (zombieRageBar.shown)
+                {
+                    zombieRageBar.show = false;
 
-                statusbar.Recalculate(zombieRageBar);
+                    statusbar.Recalculate(zombieRageBar);
+                }
             }
         }
 
@@ -545,7 +577,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 triggerCollider.enabled = false; // set collision layer instead
 
-                if (rvoController != null)
+                if (hasRvoController)
                 {
                     rvoController.enabled = false;
                 }
@@ -565,7 +597,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 triggerCollider.enabled = true;
 
-                if (rvoController != null)
+                if (hasRvoController)
                 {
                     rvoController.enabled = true;
                 }
@@ -821,27 +853,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             currentWanderCloserToPlayerDistancePerSecond = f;
         }
 
-        public override string GetEntityUiTitle()
-        {
-            switch (prefabId)
-            {
-                case PrefabIds.Zombie:
-                case PrefabIds.ZombieFat:
-                case PrefabIds.ZombieSkinny:
-                    return "Zombie";
-                case PrefabIds.Werewolf:
-                    return "Werewolf";
-                case PrefabIds.ArmoredSkeleton:
-                    return "Skeleton";
-            }
-            return $"Unknown";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return $"TODO";
-        }
-
         public override IEnumerable<string> GetAdminInfoPanel()
         {
             return base.GetAdminInfoPanel().Union(new[]
@@ -857,9 +868,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             sb.AppendLine($"HP: {hp} / {maxHp}");
             if (armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
             
-            sb.AppendLine($"XP reward: {essenceAwarded}");
-            sb.AppendLine($"Gold reward: {goldAwarded}");
-            sb.AppendLine($"Extraction: {essenceAwarded} essence");
+            sb.AppendLine($"XP reward: {experienceAwarded}");
+            sb.AppendLine($"Gold reward: {GetGoldAwarded(false)}");
+            sb.AppendLine($"Extraction: {essenceAwardedValue} essence");
             
             sb.AppendLine($"Attack type: {attackType.ToString()}");
             sb.AppendLine($"Armor type: {armorType.ToString()}");
@@ -870,7 +881,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             if (isRooted) sb.AppendLine($"Rooted");
-            if (isStunned) sb.AppendLine($"Stunned");
+            if (IsStunned()) sb.AppendLine($"Stunned");
 
             return sb.ToString();
         }
@@ -939,7 +950,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (wasAttackedBy == null) wasAttackedBy = new HashSet<Entity>();
             if (dealer != null && !wasAttackedBy.Contains(dealer.GetRepresentingEntity()))
             {
-                wasAttackedBy.Add(dealer.GetRepresentingEntity());
+                wasAttackedBy.Add(dealer?.GetRepresentingEntity());
             }
 
             if (attackTarget == null)
@@ -947,6 +958,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 damagedByUnknownTarget = true;
                 lastDamagedbyUnknownTargetTime = Time.time;
                 damagedByUnknownTargetPos = dealer?.GetPosition();
+                damagedByUnknownTargetEntity = dealer?.GetRepresentingEntity();
             }
 
             lastDamagedTime = Time.time;
@@ -988,7 +1000,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             AiOptimizationStatus aiStatus;
             PhysicsOptimizationStatus physicsStatus;
-
+            
             // monster is actively attacking some player
             if (AggressionPoints.Any() || attackTarget != null)
             {
@@ -998,8 +1010,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             // monster is moving towards player, but is not seen by player
             else if((scriptedWaveGroup != null && scriptedWaveGroup.behaviour.behaviour != AttackWaveGroupBehaviour.Idle && scriptedWaveGroup.behaviour.behaviour != AttackWaveGroupBehaviour.Guard)
                     || (scriptedBehaviour != null && scriptedBehaviour.behaviour != AttackWaveGroupBehaviour.Idle && scriptedBehaviour.behaviour != AttackWaveGroupBehaviour.Guard) 
-                    || slowlyWanderCloserToPlayer
-                    || (slowlyWanderToAnyBuildings && randomWanderTarget.HasValue)
+                    //|| slowlyWanderCloserToPlayer || (slowlyWanderToAnyBuildings && randomWanderTarget.HasValue)
                     || HasMoveTarget())
             {
                 aiStatus = AiOptimizationStatus.MediumPriority;
@@ -1014,6 +1025,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             SetOptimizationStatus(aiStatus);
             SetOptimizationStatus(physicsStatus);
+
+            if (randomAggressivityEnable && randomAggressivityScheduleChangeTime < Time.time)
+            {
+                if (randomAggressivityDoSlowlyWanderCloserToPlayer)
+                {
+                    slowlyWanderCloserToPlayer = true;
+                }
+
+                if (randomAggressivityDoSlowlyWanderToAnyBuildings)
+                {
+                    slowlyWanderToAnyBuildings = true;
+                }
+            }
         }
 
         public override bool IsAiFullyEnabled()

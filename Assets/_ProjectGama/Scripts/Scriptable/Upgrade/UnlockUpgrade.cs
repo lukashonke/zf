@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
 {
-    [CreateAssetMenu(fileName = "Unlock", menuName = "Gama/Upgrades/Unlock Upgrade")]
+    [CreateAssetMenu(fileName = "Unlock", menuName = "Gama/Upgrades/Upgrade - unlock only")]
     public class UnlockUpgrade : Purchasable
     {
         public List<PrefabIds> unlocks = new List<PrefabIds>();

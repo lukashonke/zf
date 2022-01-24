@@ -4,9 +4,11 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
+using Sirenix.Utilities;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -44,65 +46,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
-
+            uint value = 0;
             if (!destroying)
             {
-                update.modifyTag = true;
-                update.setTag = childObjects != null && childObjects.Count > 0 && childObjects.Any(e => e.WhenBuiltOnWallOccupiesFullWall()) ? pathfindingTagWhenAnyChildObject : pathfindingTag;
+                value = (uint) (childObjects != null && childObjects.Count > 0 && childObjects.Any(e => e.WhenBuiltOnWallOccupiesFullWall()) ? pathfindingTagWhenAnyChildObject : pathfindingTag);
             }
             else
             {
-                update.modifyTag = true;
-                update.setTag = 0;
+                value = 0;
             }
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
-
-            /*if (isWalkable)
-            {
-                //RemoveGraphConnections();
-            }*/
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = value);
         }
-
-        /*protected void RemoveGraphConnections()
-        {
-            var tilePosition = startPosition;
-            var positions = new Vector3Int[]
-            {
-                new Vector3Int(tilePosition.x + 1, tilePosition.y, tilePosition.z), 
-                new Vector3Int(tilePosition.x - 1, tilePosition.y, tilePosition.z), 
-                new Vector3Int(tilePosition.x, tilePosition.y + 1, tilePosition.z), 
-                new Vector3Int(tilePosition.x, tilePosition.y - 1, tilePosition.z)
-            };
-
-            var gi = Gamesystem.Instance.GridInformation;
-
-            foreach (Vector3Int vector3Int in positions)
-            {
-                if (TilemapUtils.GetStructureAtTile(gi, vector3Int) == null)
-                {
-                    var wallWorldPos = Gamesystem.Instance.StructuresTilemap.CellToWorld(startPosition);
-                    var otherWorldPos = Gamesystem.Instance.StructuresTilemap.CellToWorld(vector3Int);
-                    
-                    AstarPath.active.AddWorkItem(new AstarWorkItem(ctx => {
-                        // Connect two nodes
-                        var node1 = AstarPath.active.GetNearest(wallWorldPos, NNConstraint.None).node;
-                        var node2 = AstarPath.active.GetNearest(otherWorldPos, NNConstraint.None).node;
-                        
-                        var cost = (uint)(node2.position - node1.position).costMagnitude;
-                        node1.AddConnection(node2, cost);
-                        node2.AddConnection(node1, cost);
-
-                        node1.ContainsConnection(node2); // True
-
-                        
-                        node1.RemoveConnection(node2);
-                        node2.RemoveConnection(node1);
-                    }));
-                }
-            }
-        }*/
 
         public override void Start()
         {
@@ -128,6 +83,47 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 wall.OnNeighbourWallChange();
             }
+        }
+
+        public override int GetCollisionDamage(Entity collidedWith, float collisionVelocity)
+        {
+            if (childObjects != null)
+            {
+                foreach (Entity childObject in childObjects)
+                {
+                    if (childObject is WallSpikesTrap wallSpikesTrap)
+                    {
+                        if (wallSpikesTrap.Affects(collidedWith))
+                        {
+                            return wallSpikesTrap.GetCollisionDamage(collidedWith, collisionVelocity);
+                        }
+                    }
+                }
+            }
+            
+            return base.GetCollisionDamage(collidedWith, collisionVelocity);
+        }
+
+        public override void ReplaceBy(Entity entity)
+        {
+            if (entity is Wall wall)
+            {
+                if (childObjects != null)
+                {
+                    wall.childObjects = new List<Entity>();
+                    wall.childObjects.AddRange(this.childObjects);
+
+                    foreach (Entity childObject in childObjects)
+                    {
+                        childObject.parentEntity = entity.gameObject;
+                        childObject.parentEntityEntity = entity;
+                    }
+
+                    childObjects.Clear();
+                }
+            }
+            
+            base.ReplaceBy(entity);
         }
 
         public void OnNeighbourWallChange()
@@ -175,6 +171,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             Wall,
             Barricade
+        }
+
+        public bool HasTrap()
+        {
+            if (childObjects != null && childObjects.Any())
+            {
+                return true;
+            }
+
+            return false;
         }
     }
 }

@@ -49,9 +49,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
        
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             if (this.CanFire(Vector3.zero))
             {
@@ -68,22 +68,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
-            base.Fire(target);
+            base.Fire(target, targetEntity);
             this.animator.SetTrigger("shooting");
             this.kaboomShotEffect.Play(true);
             SoundManager.PlaySoundAtTransform(this.kaboomShotSound, this.transform);
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Cannon Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Shoots huge ball which wrecks crowds of monsters.";
         }
 
         public override string GetUiStatsDescription()

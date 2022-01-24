@@ -32,9 +32,9 @@ public class FlamethrowerTrap : ShootingTrap
     }
 
     // Update is called once per frame
-    public override void Update()
+    public override void DoUpdate()
     {
-        base.Update();
+        base.DoUpdate();
         if (IsTriggered && CanFire(Vector3.zero))
         {
             fireEffect.Play(true);
@@ -85,7 +85,7 @@ public class FlamethrowerTrap : ShootingTrap
         ammo--;
         while (currentFireDuration < this.FireDuration)
         {
-            this.Fire(Vector3.zero);
+            this.Fire(Vector3.zero, null);
             currentFireDuration += .5f;
             yield return waiter;
         }
@@ -133,7 +133,7 @@ public class FlamethrowerTrap : ShootingTrap
     public float raycastAngle = 2.5f;
     private RaycastHit2D[] buffer = new RaycastHit2D[1024];
 
-    public override void Fire(Vector3 target)
+    public override void Fire(Vector3 target, Entity targetEntity)
     {
         //RaycastAndDamage(transform.position, GetForwardVector(0));
         //RaycastAndDamage(transform.position, GetForwardVector(-raycastAngle));
@@ -218,16 +218,6 @@ public class FlamethrowerTrap : ShootingTrap
                 }*/
             }
         }
-    }
-
-    public override string GetEntityUiTitle()
-    {
-        return $"Flamethrower Trap";
-    }
-
-    public override string GetUiBriefDescription()
-    {
-        return $"Trap that grilles monsters and wooden stuff."; 
     }
 
     public override string GetUiStatsDescription()

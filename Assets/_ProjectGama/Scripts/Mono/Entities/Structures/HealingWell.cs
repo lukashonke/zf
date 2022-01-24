@@ -67,14 +67,14 @@ public class HealingWell : Structure
                 continue;
             }
 
-            if (targetEntity.healthbar != null)
+            if (targetEntity.healthBar != null)
             {
                 #region TestingPurposes
                 // only for debug, harm first. set testWithHarming to true
                 if (targetEntity.hp == targetEntity.maxHp && testWithHarming)
                 {
                     targetEntity.hp = 30;
-                    targetEntity.healthbar.SetHp(30);
+                    targetEntity.UpdateHealthBar();
                 }
                 #endregion
 

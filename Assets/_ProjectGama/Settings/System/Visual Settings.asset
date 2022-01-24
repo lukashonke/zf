@@ -55,7 +55,6 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
     - {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
     - {fileID: 21300000, guid: 76722759954b2604e8c2c4b08d835c42, type: 3}
-    - {fileID: 21300000, guid: 860c1773fdcf19840ba58a9099b0c839, type: 3}
     - {fileID: 21300000, guid: 223e015d7e914eb489287067a43cadcf, type: 3}
     - {fileID: 21300000, guid: 0102fb0b4af7b8f47813b99b18aaf412, type: 3}
     - {fileID: 21300000, guid: 797285e3cd61aa248b4d48c64973992e, type: 3}
@@ -99,6 +98,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 06eab448811e2c84f91c018635840630, type: 3}
     - {fileID: 21300000, guid: 17791a6d1ec8a64419ed7b04ac808a3b, type: 3}
     - {fileID: 21300000, guid: 0cffb32bb104fb84eb5f549ba0a87a32, type: 3}
+    - {fileID: 21300000, guid: ce72a30d364ba1749b65a4c40a5437ec, type: 3}
     - {fileID: 21300000, guid: b529c7da8bcc5f341a6d7cb98238dfaa, type: 3}
     - {fileID: 21300000, guid: 2ed52587c422d964a8099234e144784d, type: 3}
     - {fileID: 21300000, guid: 9279f9418af79eb4398f44063a39b62c, type: 3}
@@ -646,7 +646,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 88
+      Data: 92
     - Name: 
       Entry: 7
       Data: 
@@ -1075,7 +1075,7 @@ MonoBehaviour:
       Data: 63
     - Name: $v
       Entry: 10
-      Data: 39
+      Data: 28
     - Name: 
       Entry: 8
       Data: 
@@ -1099,7 +1099,7 @@ MonoBehaviour:
       Data: 67
     - Name: $v
       Entry: 10
-      Data: 40
+      Data: 39
     - Name: 
       Entry: 8
       Data: 
@@ -1111,7 +1111,7 @@ MonoBehaviour:
       Data: 69
     - Name: $v
       Entry: 10
-      Data: 41
+      Data: 40
     - Name: 
       Entry: 8
       Data: 
@@ -1123,7 +1123,7 @@ MonoBehaviour:
       Data: 59
     - Name: $v
       Entry: 10
-      Data: 42
+      Data: 41
     - Name: 
       Entry: 8
       Data: 
@@ -1135,7 +1135,7 @@ MonoBehaviour:
       Data: 72
     - Name: $v
       Entry: 10
-      Data: 43
+      Data: 42
     - Name: 
       Entry: 8
       Data: 
@@ -1147,7 +1147,7 @@ MonoBehaviour:
       Data: 76
     - Name: $v
       Entry: 10
-      Data: 44
+      Data: 43
     - Name: 
       Entry: 8
       Data: 
@@ -1159,7 +1159,7 @@ MonoBehaviour:
       Data: 77
     - Name: $v
       Entry: 10
-      Data: 45
+      Data: 44
     - Name: 
       Entry: 8
       Data: 
@@ -1171,7 +1171,7 @@ MonoBehaviour:
       Data: 70
     - Name: $v
       Entry: 10
-      Data: 46
+      Data: 45
     - Name: 
       Entry: 8
       Data: 
@@ -1183,7 +1183,7 @@ MonoBehaviour:
       Data: 66
     - Name: $v
       Entry: 10
-      Data: 47
+      Data: 46
     - Name: 
       Entry: 8
       Data: 
@@ -1195,7 +1195,7 @@ MonoBehaviour:
       Data: 84
     - Name: $v
       Entry: 10
-      Data: 48
+      Data: 47
     - Name: 
       Entry: 8
       Data: 
@@ -1207,7 +1207,7 @@ MonoBehaviour:
       Data: 83
     - Name: $v
       Entry: 10
-      Data: 49
+      Data: 48
     - Name: 
       Entry: 8
       Data: 
@@ -1231,7 +1231,7 @@ MonoBehaviour:
       Data: 89
     - Name: $v
       Entry: 10
-      Data: 50
+      Data: 49
     - Name: 
       Entry: 8
       Data: 
@@ -1243,7 +1243,7 @@ MonoBehaviour:
       Data: 91
     - Name: $v
       Entry: 10
-      Data: 51
+      Data: 50
     - Name: 
       Entry: 8
       Data: 
@@ -1255,7 +1255,7 @@ MonoBehaviour:
       Data: 92
     - Name: $v
       Entry: 10
-      Data: 43
+      Data: 42
     - Name: 
       Entry: 8
       Data: 
@@ -1267,7 +1267,7 @@ MonoBehaviour:
       Data: 90
     - Name: $v
       Entry: 10
-      Data: 52
+      Data: 51
     - Name: 
       Entry: 8
       Data: 
@@ -1279,7 +1279,7 @@ MonoBehaviour:
       Data: 93
     - Name: $v
       Entry: 10
-      Data: 53
+      Data: 52
     - Name: 
       Entry: 8
       Data: 
@@ -1291,7 +1291,7 @@ MonoBehaviour:
       Data: 99
     - Name: $v
       Entry: 10
-      Data: 54
+      Data: 53
     - Name: 
       Entry: 8
       Data: 
@@ -1303,7 +1303,7 @@ MonoBehaviour:
       Data: 100
     - Name: $v
       Entry: 10
-      Data: 55
+      Data: 54
     - Name: 
       Entry: 8
       Data: 
@@ -1315,7 +1315,7 @@ MonoBehaviour:
       Data: 61
     - Name: $v
       Entry: 10
-      Data: 56
+      Data: 55
     - Name: 
       Entry: 8
       Data: 
@@ -1327,7 +1327,7 @@ MonoBehaviour:
       Data: 62
     - Name: $v
       Entry: 10
-      Data: 57
+      Data: 56
     - Name: 
       Entry: 8
       Data: 
@@ -1339,7 +1339,7 @@ MonoBehaviour:
       Data: 106
     - Name: $v
       Entry: 10
-      Data: 58
+      Data: 57
     - Name: 
       Entry: 8
       Data: 
@@ -1363,7 +1363,7 @@ MonoBehaviour:
       Data: 107
     - Name: $v
       Entry: 10
-      Data: 59
+      Data: 58
     - Name: 
       Entry: 8
       Data: 
@@ -1375,7 +1375,7 @@ MonoBehaviour:
       Data: 108
     - Name: $v
       Entry: 10
-      Data: 60
+      Data: 59
     - Name: 
       Entry: 8
       Data: 
@@ -1387,7 +1387,7 @@ MonoBehaviour:
       Data: 109
     - Name: $v
       Entry: 10
-      Data: 61
+      Data: 60
     - Name: 
       Entry: 8
       Data: 
@@ -1399,7 +1399,7 @@ MonoBehaviour:
       Data: 110
     - Name: $v
       Entry: 10
-      Data: 62
+      Data: 61
     - Name: 
       Entry: 8
       Data: 
@@ -1411,7 +1411,7 @@ MonoBehaviour:
       Data: 112
     - Name: $v
       Entry: 10
-      Data: 63
+      Data: 62
     - Name: 
       Entry: 8
       Data: 
@@ -1423,7 +1423,7 @@ MonoBehaviour:
       Data: 82
     - Name: $v
       Entry: 10
-      Data: 64
+      Data: 63
     - Name: 
       Entry: 8
       Data: 
@@ -1435,7 +1435,7 @@ MonoBehaviour:
       Data: 118
     - Name: $v
       Entry: 10
-      Data: 64
+      Data: 63
     - Name: 
       Entry: 8
       Data: 
@@ -1447,7 +1447,7 @@ MonoBehaviour:
       Data: 114
     - Name: $v
       Entry: 10
-      Data: 65
+      Data: 64
     - Name: 
       Entry: 8
       Data: 
@@ -1459,7 +1459,7 @@ MonoBehaviour:
       Data: 115
     - Name: $v
       Entry: 10
-      Data: 66
+      Data: 65
     - Name: 
       Entry: 8
       Data: 
@@ -1471,7 +1471,7 @@ MonoBehaviour:
       Data: 116
     - Name: $v
       Entry: 10
-      Data: 67
+      Data: 66
     - Name: 
       Entry: 8
       Data: 
@@ -1495,7 +1495,7 @@ MonoBehaviour:
       Data: 123
     - Name: $v
       Entry: 10
-      Data: 68
+      Data: 67
     - Name: 
       Entry: 8
       Data: 
@@ -1507,7 +1507,7 @@ MonoBehaviour:
       Data: 128
     - Name: $v
       Entry: 10
-      Data: 69
+      Data: 68
     - Name: 
       Entry: 8
       Data: 
@@ -1519,7 +1519,7 @@ MonoBehaviour:
       Data: 129
     - Name: $v
       Entry: 10
-      Data: 70
+      Data: 69
     - Name: 
       Entry: 8
       Data: 
@@ -1531,7 +1531,7 @@ MonoBehaviour:
       Data: 130
     - Name: $v
       Entry: 10
-      Data: 71
+      Data: 70
     - Name: 
       Entry: 8
       Data: 
@@ -1543,7 +1543,7 @@ MonoBehaviour:
       Data: 131
     - Name: $v
       Entry: 10
-      Data: 72
+      Data: 71
     - Name: 
       Entry: 8
       Data: 
@@ -1555,7 +1555,7 @@ MonoBehaviour:
       Data: 132
     - Name: $v
       Entry: 10
-      Data: 73
+      Data: 72
     - Name: 
       Entry: 8
       Data: 
@@ -1567,7 +1567,7 @@ MonoBehaviour:
       Data: 127
     - Name: $v
       Entry: 10
-      Data: 74
+      Data: 73
     - Name: 
       Entry: 8
       Data: 
@@ -1579,7 +1579,7 @@ MonoBehaviour:
       Data: 126
     - Name: $v
       Entry: 10
-      Data: 75
+      Data: 74
     - Name: 
       Entry: 8
       Data: 
@@ -1591,7 +1591,7 @@ MonoBehaviour:
       Data: 125
     - Name: $v
       Entry: 10
-      Data: 76
+      Data: 75
     - Name: 
       Entry: 8
       Data: 
@@ -1603,7 +1603,7 @@ MonoBehaviour:
       Data: 124
     - Name: $v
       Entry: 10
-      Data: 77
+      Data: 76
     - Name: 
       Entry: 8
       Data: 
@@ -1615,7 +1615,7 @@ MonoBehaviour:
       Data: 85
     - Name: $v
       Entry: 10
-      Data: 78
+      Data: 77
     - Name: 
       Entry: 8
       Data: 
@@ -1627,7 +1627,7 @@ MonoBehaviour:
       Data: 94
     - Name: $v
       Entry: 10
-      Data: 79
+      Data: 78
     - Name: 
       Entry: 8
       Data: 
@@ -1639,7 +1639,7 @@ MonoBehaviour:
       Data: 135
     - Name: $v
       Entry: 10
-      Data: 80
+      Data: 79
     - Name: 
       Entry: 8
       Data: 
@@ -1651,7 +1651,7 @@ MonoBehaviour:
       Data: 134
     - Name: $v
       Entry: 10
-      Data: 81
+      Data: 80
     - Name: 
       Entry: 8
       Data: 
@@ -1663,7 +1663,7 @@ MonoBehaviour:
       Data: 0
     - Name: $v
       Entry: 10
-      Data: 82
+      Data: 81
     - Name: 
       Entry: 8
       Data: 
@@ -1687,7 +1687,7 @@ MonoBehaviour:
       Data: 137
     - Name: $v
       Entry: 10
-      Data: 14
+      Data: 82
     - Name: 
       Entry: 8
       Data: 
@@ -1699,7 +1699,55 @@ MonoBehaviour:
       Data: 140
     - Name: $v
       Entry: 10
-      Data: 56
+      Data: 55
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 146
+    - Name: $v
+      Entry: 10
+      Data: 82
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 142
+    - Name: $v
+      Entry: 10
+      Data: 82
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 144
+    - Name: $v
+      Entry: 10
+      Data: 82
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 148
+    - Name: $v
+      Entry: 10
+      Data: 82
     - Name: 
       Entry: 8
       Data: 
@@ -1929,7 +1977,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 2
+      Data: 3
     - Name: 
       Entry: 7
       Data: 
@@ -1999,8 +2047,46 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 2
+    - Name: $v
+      Entry: 7
+      Data: 23|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
+        Assembly-CSharp
+    - Name: lightColor
+      Entry: 7
+      Data: UnityEngine.Color, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0.435294122
+    - Name: 
+      Entry: 4
+      Data: 0.435294122
+    - Name: 
+      Entry: 4
+      Data: 0.435294122
+    - Name: 
+      Entry: 4
+      Data: 0.8509804
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
       Entry: 13
       Data: 
     - Name: 
       Entry: 8
       Data: 
+  researchPurchasedColor: {r: 0.7921569, g: 0.7921569, b: 0.7921569, a: 1}
+  researchLockedColor: {r: 0.32156864, g: 0.32156864, b: 0.32156864, a: 1}
+  researchInProgressColor: {r: 0.7921569, g: 0.7529412, b: 0.6156863, a: 1}
+  researchLockIcon: {fileID: 0}

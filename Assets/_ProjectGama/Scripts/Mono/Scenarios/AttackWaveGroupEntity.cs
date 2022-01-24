@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
@@ -25,6 +26,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         [BoxGroup("Entity to spawn")]
         [Tooltip("How many more spawned when wawe is repeated.")]
+        [HideInInspector]
         public int increaseWithRepetition;
 
         [BoxGroup("Entity to spawn")]
@@ -33,19 +35,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         [BoxGroup("Entity to spawn")]
         [Tooltip("Whether this spawned entity will have some special settings")]
+        [HideInInspector]
         public SpecialType specialType = SpecialType.Normal;
 
-        public void SpawnEntity(Vector3 targetPosition, AttackWaveGroup group, int waweRepeatCount, Action<Zombie> onSpawnAction=null)
+        public List<Zombie> SpawnEntity(Vector3 targetPosition, AttackWaveGroup group, int waweRepeatCount, Action<Zombie> onSpawnAction=null)
         {
             var count = Random.Range(minCount, maxCount) + waweRepeatCount * increaseWithRepetition;
+
+            var retValue = new List<Zombie>();
 
             //Debug.Log($"Spawning {count} of {prefab.name} - repeated {waweRepeatCount}");
             for (int i = 0; i < count; i++)
             {
-                var pos = Utils.GenerateRandomPositionAround(targetPosition, 1f, 0.1f);
+                var pos = Utils.GenerateRandomPositionAround(targetPosition, radius, 0.1f);
                 var go = Gamesystem.CreateObject(prefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
 
                 Zombie zombie = go.GetZombie();
+                
+                retValue.Add(zombie);
 
                 if (specialType == SpecialType.Leader)
                 {
@@ -62,6 +69,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     onSpawnAction(zombie);
                 }
             }
+
+            return retValue;
         }
     }
 }

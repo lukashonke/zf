@@ -32,6 +32,10 @@
         /// Special type of damage which deals damage equal to percent of targets HP, eg. value 100 of this attack type deals 10% worth of enemy HP
         /// </summary>
         PercentualDamage = 17,
+        
+        Poison = 18,
+        
+        SilverBullet = 19,
     }
 
     public static class AttackTypeExtensions

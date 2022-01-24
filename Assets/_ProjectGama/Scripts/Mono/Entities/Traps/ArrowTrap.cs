@@ -37,13 +37,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private int lastMuzzle = 0;
         
-        public override Vector3 GetMuzzleForProjectilePosition()
+        public override Vector3 GetMuzzleForProjectilePosition(int index)
         {
-            if (muzzles == null || muzzles.Length == 0) return base.GetMuzzleForProjectilePosition();
+            if (muzzles == null || muzzles.Length == 0) return base.GetMuzzleForProjectilePosition(index);
 
-            lastMuzzle++;
-            if(lastMuzzle >= muzzles.Length) lastMuzzle = 0;
-            return muzzles[lastMuzzle].transform.position;
+            if(index >= muzzles.Length) index = 0;
+            return muzzles[index].transform.position;
         }
 
         public override void Awake()
@@ -59,9 +58,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             };*/
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
-            base.Fire(target);
+            base.Fire(target, targetEntity);
 
             if (animator != null)
             {
@@ -69,9 +68,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
             if (isReloading)
             {
                 if (animator != null)
@@ -81,16 +80,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
         
-        public override string GetEntityUiTitle()
-        {
-            return $"Dual Crossbow Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Deals damage to nearby enemies. Automatically reloads after some time.";
-        }
-
         public override string GetUiStatsDescription()
         {
             StringBuilder sb = new StringBuilder();

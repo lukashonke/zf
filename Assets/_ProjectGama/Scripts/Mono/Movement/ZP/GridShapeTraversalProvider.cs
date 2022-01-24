@@ -7,7 +7,8 @@ using Pathfinding;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
 {
-    class GridShapeTraversalProvider : ITraversalProvider {
+/*
+    public class GridShapeTraversalProvider : ITraversalProvider {
     Int2[] shape;
 
     public static GridShapeTraversalProvider SquareShape (int width) {
@@ -24,6 +25,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
             }
         }
         return shape;
+    }
+
+    public bool CanTraverse(Path path, GraphNode node)
+    {
+        throw new NotImplementedException();
     }
 
     public bool CanTraverse (Path path, GraphNode node, GraphNode fromNode=null) {
@@ -44,10 +50,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         return true;
     }
 
+    public uint GetTraversalCost(Path path, GraphNode node)
+    {
+        throw new NotImplementedException();
+    }
+
     public uint GetTraversalCost (Path path, GraphNode node, GraphNode fromNode=null) {
         // Use the default traversal cost.
         // Optionally this could be modified to e.g taking the average of the costs inside the shape.
         return DefaultITraversalProvider.GetTraversalCost(path, node);
     }
 }
+*/
 }

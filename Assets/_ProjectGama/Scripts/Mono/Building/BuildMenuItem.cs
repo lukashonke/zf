@@ -61,6 +61,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
         public bool ignoreNearbyMonstersChecks;
 
+        public BuildMenuItem placeWallBelowItem;
+
         /// <summary>
         /// UI icon
         /// </summary>
@@ -125,6 +127,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// can only be built on empty ground (not on structure)
         /// </summary>
         public bool buildOnGround;
+
+        public List<PrefabIds> upgrades;
 
         public int maxPerRoom;
 

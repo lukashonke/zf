@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Data.Effects.BuffEffects;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -35,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO -- ?? How long does it take for this trap to fully retract - fire.")]
         public float shootDuration = .5f;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")][Upgradable]
         public float shootSpeed = .5f;
 
         private float minReloadTime;
@@ -48,8 +50,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private float status = 0f;
 
-        public float stunDuration = 0f;
+        [Upgradable]
+        public bool enableStunEffect;
+        
+        public StunEffect stunEffect;
 
+        [Upgradable]
         public int dealDamageOnContact = 0;
         public bool dealDamageOnTriggerCollider = false;
 
@@ -90,22 +96,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             fired = false;
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             if (IsTriggered && isAlive)
             {
                 if (CanFire(Vector3.zero))
                 {
-                    Fire(Vector3.zero);
+                    Fire(Vector3.zero, null);
                 }
             }
         }
 
-        public override void FixedUpdate()
+        public override void DoFixedUpdate()
         {
-            base.FixedUpdate();
+            base.DoFixedUpdate();
 
             if (isShootingForward || isRetracting)
             {
@@ -131,15 +137,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                         retractedRotation = handle.rb.rotation;
                     }
                 }
-
-                if (isRetracting && isReloading)
+                else if (isRetracting && isReloading)
                 {
                     handle.rb.SetRotation(Mathf.Lerp(handle.handleDefaultRot, retractedRotation, status));
                     handle.rb.position = (Vector3.Lerp(handle.handleDefaultPos, retractedPosition, status));
 
                     if (status > 0)
                     {
-                        status -= Time.fixedDeltaTime / GetTrapReloadSpeed();
+                        status -= Time.fixedDeltaTime / (GetTrapReloadSpeed() * 0.8f);
                     }
                     else
                     {
@@ -184,9 +189,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return fired && minReloadTime < Time.time;
         }
 
-        public void Fire(Vector3 target)
+        public void Fire(Vector3 target, Entity targetEntity)
         {
             PlaySound(shotSound);
+
+            dealtDamagesPerFire = 0;
 
             isShootingForward = true;
 
@@ -237,16 +244,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                         Icon = Gamesystem.References.rotateRightIcon
                     }
                 });
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Push Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Pushes nearby monsters forcefully in one direction.";
         }
 
         public override string GetUiStatsDescription()
@@ -304,13 +301,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 character.SetMovementBlockedUntil(Time.time + .5f);
 
-                character.TemporarilyChangeRigidBodyType(true);
+                character.ActivateRigidBody(true);
 
                 character.SetPushedByTrap();
 
-                if (stunDuration > 0)
+                if (stunEffect != null && enableStunEffect && stunEffect.duration > 0)
                 {
-                    character.ReceiveStun(stunDuration, this);
+                    character.GetEffects().AddEffect(character, stunEffect);
                 }
 
                 DealDamage(character, collision.GetContact(0).point);
@@ -319,6 +316,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public override int GetCollisionDamage(Entity collidedWith, float collisionVelocity)
         {
+            return 0;
             /*if (collidedWith.rb != null)
             {
                 // push trap can deal collision damage only if target is already being pushed
@@ -329,16 +327,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 }
             }*/
             
-            return base.GetCollisionDamage(collidedWith, collisionVelocity);
+            //return base.GetCollisionDamage(collidedWith, collisionVelocity);
         }
+
+        private int dealtDamagesPerFire = 0;
+
+        public float damageMulPerEveryHit = -0.2f;
 
         private void DealDamage(Character character, Vector3 position)
         {
             if (dealDamageOnContact > 0)
             {
-                var damage = dealDamageOnContact;
-                Utils.CalculateFinalDamage(ref damage, false, attackType, character, this);
-                character.ReceiveDamage(damage, this, false, position, attackType);
+                int damage = (int) (dealDamageOnContact * (1 + dealtDamagesPerFire * damageMulPerEveryHit));
+                if (damage > 0)
+                {
+                    
+                    Utils.CalculateFinalDamage(ref damage, false, attackType, character, this);
+                    character.ReceiveDamage(damage, this, false, position, attackType);
+
+                    dealtDamagesPerFire++;
+                }
             }
         }
     }

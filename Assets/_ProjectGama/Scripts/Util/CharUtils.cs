@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Util
@@ -50,15 +52,33 @@ namespace Assets._ProjectGama.Scripts.Util
                 {
                     foreach (var cond in conditionList)
                     {
-                        if (!character.upgrades.Contains(cond))
+                        if (cond is ScriptableUpgrade sc)
                         {
-                            canAdd = false;
-                            break;
+                            if (sc.canBuyOnlyOneGlobally)
+                            {
+                                if (!Gamestatus.Instance.HasAppliedUpgradeId(sc))
+                                {
+                                    canAdd = false;
+                                    break;
+                                }
+                            }
+                            else
+                            {
+                                //TODO support?
+                            }
                         }
-                        /*if (!cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
+                        else
                         {
-                            anyCanAdd = true;
-                        }*/
+                            if (!character.upgrades.Contains(cond))
+                            {
+                                canAdd = false;
+                                break;
+                            }
+                            /*if (!cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
+                            {
+                                anyCanAdd = true;
+                            }*/
+                        }
                     }
                 }
 

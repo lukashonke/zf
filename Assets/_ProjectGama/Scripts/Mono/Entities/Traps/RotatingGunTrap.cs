@@ -21,19 +21,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
         }
        
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Rotating Gun Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Single stone bullet shooting trap which can rotate towards enemies.";
+            base.DoUpdate();
         }
 
         public override string GetUiStatsDescription()

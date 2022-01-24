@@ -171,7 +171,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat
                             {
                                 meleeHitEntities.Add(entity);
 
-                                int damage = soldier.meleeDamage + Random.Range(-soldier.meleeDamageRandomAdd, soldier.meleeDamageRandomAdd);
+                                int damage = soldier.GetMeleeDamage();
                                 var isCritical = soldier.CalculateCritical(null, ref damage, character.attackType, entity);
 
                                 Utils.CalculateFinalDamage(ref damage, isCritical, character.attackType, entity, character);

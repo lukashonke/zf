@@ -20,6 +20,7 @@ using Assets._ProjectGama.Scripts.Util.Animation;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using FoW;
+using FunkyCode;
 using Guirao.UltimateTextDamage;
 using Shapes;
 using Sirenix.OdinInspector;
@@ -46,6 +47,8 @@ namespace Assets._ProjectGama.Scripts.Mono
         public static Gamesystem Instance;
 
         public static References References;
+
+        public static Tilemap Tilemap => Instance.StructuresTilemap;
         
         [Required]
         public Scenarios.AttackSettings AttackSettings;
@@ -82,6 +85,10 @@ namespace Assets._ProjectGama.Scripts.Mono
         public PathfindingSettings pathfindingSettings;
         [Required]
         public PerformanceSettings performanceSettings;
+        [Required]
+        public NameSettings nameSettings;
+        [Required]
+        public PagesSettings pageSettings;
 
         public UpgradableConstants upgradableConstants;
         
@@ -141,6 +148,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public PlayerTraversalProvider playerTraversalProvider;
+        [HideInInspector] public PathVisualiserTraversalProvider pathVisualiserTraversalProvider;
 
         private Dictionary<Vector3Int, BlockedPath> blockedPathsByPosition = new Dictionary<Vector3Int, BlockedPath>();
 
@@ -154,6 +162,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             
             ZombieTraversalProvider = new ZombieTraversalProvider();
             playerTraversalProvider = new PlayerTraversalProvider();
+            pathVisualiserTraversalProvider = new PathVisualiserTraversalProvider();
 
             GamespaceCanvas = GameObject.Find("GamespaceCanvas").GetComponent<GamespaceCanvas>();
             ContextMenuManager = GameObject.Find("ContextMenuManager").GetComponent<ContextMenuManager>();
@@ -214,6 +223,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.soldierBlunderbussPrefab,
                 references.soldierKnightPrefab,
                 references.soldierSpearmanPrefab,
+                references.heroVanDinci,
                 references.stoneWallPrefab,
                 references.corpseStorageBox,
                 references.werewolfBaitPrefab,
@@ -230,16 +240,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.decoyTrap,
                 //references.woodenBarricade,
                 references.soldierMagePrefab,
-                references.leshyPrefab, references.vodyanoyPrefab,
+                references.leshyPrefab, references.vodyanoyPrefab, references.vodyanoyMiniBossPrefab,
                 references.werewolfPrefab, references.armoredSkeleton, references.foodResource, references.demonEssenceResource,
                 references.stoneResource, references.defaultStoneBulletResource, references.explosiumResource, references.wheatResource,
                 references.monsterExtractor,
                 references.corpseResource,
-                references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor,
+                references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor, references.vampireRepulsor, references.woodDemonRepulsor,
                 references.corpsePullTrap,
                 references.obelisk,
                 references.zombieHouse,
-                references.zombieHouseStrong,  
+                references.zombieHouseStrong,
+                references.zombieHouseVeryStrong,  
                 references.stairs,
                 references.woodenBunker,
                 references.thinStoneWall,
@@ -253,8 +264,17 @@ namespace Assets._ProjectGama.Scripts.Mono
                 references.centralStorage, references.forge, references.heroPub, references.resourceCollectorBasic, references.resourceCollectorAdvanced,
                 references.machinegunTrap,
                 references.shotgunTrap,
-                references.pathBaitTileTrap,
-                references.pathBaitTrap,
+                
+                references.zombiePathBaitTileTrap,
+                references.zombiePathBaitTrap,
+                references.werewolfPathBaitTileTrap,
+                references.werewolfPathBaitTrap,
+                references.skeletonPathBaitTileTrap,
+                references.skeletonPathBaitTrap,
+                references.vampirePathBaitTileTrap,
+                references.vampirePathBaitTrap,
+                references.woodDemonPathBaitTileTrap,
+                references.woodDemonPathBaitTrap,
             };
             
             prefabsById = new Dictionary<int, GameObject>();
@@ -390,15 +410,9 @@ namespace Assets._ProjectGama.Scripts.Mono
                 SkillSystem.Initialize();
                 progressSettings.Initialize();
 
-                if (PerformanceSettings.useQueuesForAi)
-                {
-                    foreach (Queues queue in Enum.GetValues(typeof(Queues)))
-                    {
-                        QueueHub.CreateQueue((int) queue, performanceSettings.queueSettings.First(q => q.queue == queue).jobsPerFrame, false);
-                    }
-                }
-
                 aiOrchestrator.Start();
+                
+                pageSettings.Initialize();
             }
         }
 

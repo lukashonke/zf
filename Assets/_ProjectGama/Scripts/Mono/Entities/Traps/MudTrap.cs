@@ -27,16 +27,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             UpdatePathfindingGraph(GetPathfindingBounds(), false);
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Mud Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Slows down passing enemies.";
-        }
-
         public override List<Entity> GetAffectedList()
         {
             return affectedList;

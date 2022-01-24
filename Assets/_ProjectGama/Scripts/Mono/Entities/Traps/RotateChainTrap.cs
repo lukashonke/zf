@@ -70,7 +70,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             
             if (reloadIndicator != null)
             {
-                reloadIndicator.UpdateState(ReloadIndicator.ReloadState.Reloaded);
+                reloadIndicator.UpdateState(forcedIndicatorState);
             }
         }
 
@@ -123,9 +123,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             };
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             if(IsTriggered)
             {
@@ -183,9 +183,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void FixedUpdate()
+        public override void DoFixedUpdate()
         {
-            base.FixedUpdate();
+            base.DoFixedUpdate();
         }
 
         public override bool CanReload()
@@ -215,17 +215,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             // TODO VZ Neumím té pasti nastavit aby byla Alive, zatím to tedy netestuji. 
             return !isRunning && /*isAlive &&*/ !fired;
-        }
-
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Rotating Chain Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return $"";
         }
 
         public override string GetUiStatsDescription()
@@ -266,6 +255,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             if (entity == this || entity.IsFriendly(this)) return;
 
+            if (!isRunning) return;
+
             if (nextDealDamage < Time.time)
             {
                 nextDealDamage = Time.time + damageDealInterval;
@@ -287,9 +278,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public void Fire(Vector3 target)
+        public void Fire(Vector3 target, Entity targetEntity)
         {
             throw new NotImplementedException();
+        }
+
+        public override bool CanRandomRageMoveToThisEntity()
+        {
+            return false;
         }
     }
 }

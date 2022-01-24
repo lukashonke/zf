@@ -44,11 +44,39 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 
         private IEnumerator TransformCoroutine(Character target)
         {
-            yield return new WaitForSeconds(transformDelay);
+            var waiter = new WaitForSeconds(0.5f);
 
-            if (target.isAlive)
+            float toWait = transformDelay;
+
+            bool transformed = false;
+
+            while (toWait > 0)
+            {
+                yield return waiter;
+                toWait -= 0.5f;
+
+                if (target == null)
+                {
+                    break;
+                }
+                
+                if (!target.isAlive)
+                {
+                    Gamesystem.CreateObject(Gamesystem.Instance.GetPrefabById((int) transformToType), target.GetPosition(), target.transform.rotation, true);
+                    target.DeleteMe();
+                    transformed = true;
+                }
+            }
+
+            if (!transformed && target != null)
             {
                 Gamesystem.CreateObject(Gamesystem.Instance.GetPrefabById((int) transformToType), target.GetPosition(), target.transform.rotation, true);
+
+                if (target.isAlive)
+                {
+                    target.ReceiveDamage(target.hp * 10, null, true, target.GetPosition(), AttackType.Default);
+                }
+                
                 target.DeleteMe();
             }
         }

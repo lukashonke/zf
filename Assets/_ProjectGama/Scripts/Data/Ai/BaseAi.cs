@@ -98,7 +98,24 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                         }
                     }
                     
-                    module.nextRunTime = Time.time + module.updateInterval;
+                    module.nextRunTime = Time.time + owner.GetAiModuleUpdateInterval(module);
+                }
+            }
+        }
+
+        public void RecalculateModuleNextTimes(bool runNow = false)
+        {
+            for (var index = 0; index < Modules.Count; index++)
+            {
+                AiModule module = Modules[index];
+
+                if (runNow)
+                {
+                    module.nextRunTime = Time.time;
+                }
+                else
+                {
+                    module.nextRunTime = Time.time + owner.GetAiModuleUpdateInterval(module);
                 }
             }
         }
@@ -111,7 +128,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
             {
                 moduleCoroutinesStarted = true;
 
-                foreach (var kp in Modules.GroupBy(m => m.updateInterval))
+                foreach (var kp in Modules.GroupBy(m => owner.GetAiModuleUpdateInterval(m)))
                 {
                     var interval = kp.Key;
 
@@ -150,14 +167,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                 {
                     try
                     {
-                        if (PerformanceSettings.useQueuesForAi)
-                        {
-                            QueueHub.AddJobToQueue((int) owner.GetAiQueue(), owner.gameObject, () => module.OnUpdate(owner));
-                        }
-                        else
-                        {
-                            module.OnUpdate(owner);
-                        }
+                        module.OnUpdate(owner);
                     }
                     catch (Exception e)
                     {
@@ -184,14 +194,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
                     {
                         try
                         {
-                            if (PerformanceSettings.useQueuesForAi)
-                            {
-                                QueueHub.AddJobToQueue((int) owner.GetAiQueue(), owner.gameObject, () => module.OnUpdate(owner));
-                            }
-                            else
-                            {
-                                module.OnUpdate(owner);
-                            }
+                            module.OnUpdate(owner);
                         }
                         catch (Exception e)
                         {
@@ -240,10 +243,6 @@ namespace Assets._ProjectGama.Scripts.Data.Ai
 
         public virtual void OnDie(Entity killer)
         {
-            if (PerformanceSettings.useQueuesForAi)
-            {
-                QueueHub.RemoveJobFromQueue((int) owner.GetAiQueue(), owner.gameObject);
-            }
         }
 
         public virtual void OnAttackTargetDied(Entity attackTarget)

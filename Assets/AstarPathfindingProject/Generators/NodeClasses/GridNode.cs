@@ -1,14 +1,17 @@
+#define PREALLOCATE_NODES
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading;
 using Pathfinding.Serialization;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 namespace Pathfinding {
 	/// <summary>Node used for the GridGraph</summary>
 	public class GridNode : GridNodeBase {
-		public GridNode (AstarPath astar) : base(astar) {
+		public GridNode() {
+		}
+		public GridNode (AstarPath astar) {
+			astar.InitializeNode(this);
 		}
 
 #if !ASTAR_NO_GRID_GRAPH
@@ -23,6 +26,12 @@ namespace Pathfinding {
 			}
 
 			_gridGraphs[graphIndex] = graph;
+		}
+
+		public static void ClearGridGraph (int graphIndex, GridGraph graph) {
+			if (graphIndex < _gridGraphs.Length && _gridGraphs[graphIndex] == graph) {
+				_gridGraphs[graphIndex] = null;
+			}
 		}
 
 		/// <summary>Internal use only</summary>
@@ -62,15 +71,15 @@ namespace Pathfinding {
 		///         |
 		/// </code>
 		///
-		/// See: SetConnectionInternal
+		/// See: <see cref="SetConnectionInternal"/>
 		/// </summary>
-		public bool HasConnectionInDirection (int dir) {
+		public override bool HasConnectionInDirection (int dir) {
 			return (gridFlags >> dir & GridFlagsConnectionBit0) != 0;
 		}
 
 		/// <summary>
 		/// True if the node has a connection in the specified direction.
-		/// Deprecated: Use HasConnectionInDirection
+		/// Deprecated: Use <see cref="HasConnectionInDirection"/>
 		/// </summary>
 		[System.Obsolete("Use HasConnectionInDirection")]
 		public bool GetConnectionInternal (int dir) {
@@ -79,7 +88,7 @@ namespace Pathfinding {
 
 		/// <summary>
 		/// Enables or disables a connection in a specified direction on the graph.
-		/// See: HasConnectionInDirection
+		/// See: <see cref="HasConnectionInDirection"/>
 		/// </summary>
 		public void SetConnectionInternal (int dir, bool value) {
 			// Set bit number #dir to 1 or 0 depending on #value
@@ -98,79 +107,72 @@ namespace Pathfinding {
 			AstarPath.active.hierarchicalGraph.AddDirtyNode(this);
 		}
 
+		/// <summary>Bitpacked int containing all 8 grid connections</summary>
+		public int GetAllConnectionInternal () {
+			return (gridFlags & GridFlagsConnectionMask) >> GridFlagsConnectionOffset;
+		}
+
+		public override bool HasAnyGridConnections => GetAllConnectionInternal() != 0;
+
 		/// <summary>
 		/// Disables all grid connections from this node.
 		/// Note: Other nodes might still be able to get to this node.
 		/// Therefore it is recommended to also disable the relevant connections on adjacent nodes.
 		/// </summary>
-		public void ResetConnectionsInternal () {
+		public override void ResetConnectionsInternal () {
 			unchecked {
 				gridFlags = (ushort)(gridFlags & ~GridFlagsConnectionMask);
 			}
 			AstarPath.active.hierarchicalGraph.AddDirtyNode(this);
 		}
+		
+		public ConcurrentDictionary<long, bool> claimed = new ConcurrentDictionary<long, bool>();
+		public ConcurrentDictionary<long, bool> claimedPathVisualiser = new ConcurrentDictionary<long, bool>();
 
-        public ConcurrentDictionary<long, bool> claimed = new ConcurrentDictionary<long, bool>();
-        //public ConcurrentDictionary<long, bool> deadBodies = new ConcurrentDictionary<long, bool>();
+		public int claimedCount;
+		public int claimedCountPathVisualiser;
 
-        public int claimedCount;
-        //public int deadBodyCount;
+		public void AddClaimed(long obj, uint penalty)
+		{
+			if (claimed.TryAdd(obj, false))
+			{
+				Interlocked.Increment(ref claimedCount);
+			}
+		}
 
-        /*public void AddDeadBody(long obj)
-        {
-            if (deadBodies.TryAdd(obj, false))
-            {
-                Interlocked.Increment(ref deadBodyCount);
-            }
-        }
+		public void RemoveClaimed(long obj, uint penalty)
+		{
+			if (claimed.TryRemove(obj, out _))
+			{
+				Interlocked.Decrement(ref claimedCount);
+			}
+		}
 
-        public void RemoveDeadBody(long obj)
-        {
-            if (deadBodies.TryRemove(obj, out _))
-            {
-                Interlocked.Decrement(ref deadBodyCount);
-            }
-        }*/
+		public bool HasClaimed(long obj)
+		{
+			return claimed.ContainsKey(obj);
+		}
+		
+		public void AddClaimedPathVisualiser(long obj, uint penalty)
+		{
+			if (claimedPathVisualiser.TryAdd(obj, false))
+			{
+				Interlocked.Increment(ref claimedCountPathVisualiser);
+			}
+		}
 
-        public void AddClaimed(long obj, uint penalty)
-        {
-            if (claimed.TryAdd(obj, false))
-            {
-                Interlocked.Increment(ref claimedCount);
-            }
-        }
+		public void RemoveClaimedPathVisualiser(long obj, uint penalty)
+		{
+			if (claimedPathVisualiser.TryRemove(obj, out _))
+			{
+				Interlocked.Decrement(ref claimedCountPathVisualiser);
+			}
+		}
 
-        public void RemoveClaimed(long obj, uint penalty)
-        {
-            if (claimed.TryRemove(obj, out _))
-            {
-                Interlocked.Decrement(ref claimedCount);
-            }
-        }
-
-        public bool HasClaimed(long obj)
-        {
-            return claimed.ContainsKey(obj);
-        }
-
-        public uint ClaimedPenalty()
-        {
-            return (uint) claimed.Count;
-        }
-
-        public bool isDangerous;
-
-        public void SetIsDangerous(bool val)
-        {
-            isDangerous = val;
-        }
-
-        /*public bool hasDoor;
-
-        public void SetHasDoor(bool val)
-        {
-            this.hasDoor = val;
-        }*/
+		public bool HasClaimedPathVisualiser(long obj)
+		{
+			return claimedPathVisualiser.ContainsKey(obj);
+		}
 
 		/// <summary>
 		/// Work in progress for a feature that required info about which nodes were at the border of the graph.
@@ -217,11 +219,11 @@ namespace Pathfinding {
 			GridGraph gg = GetGridGraph(GraphIndex);
 
 			int[] neighbourOffsets = gg.neighbourOffsets;
-			GridNode[] nodes = gg.nodes;
+			var nodes = gg.nodes;
 
 			for (int i = 0; i < 8; i++) {
 				if (HasConnectionInDirection(i)) {
-					GridNode other = nodes[NodeInGridIndex + neighbourOffsets[i]];
+					var other = nodes[NodeInGridIndex + neighbourOffsets[i]];
 					if (other != null) action(other);
 				}
 			}
@@ -231,7 +233,7 @@ namespace Pathfinding {
 #endif
 		}
 
-		public Vector3 ClosestPointOnNode (Vector3 p) {
+		public override Vector3 ClosestPointOnNode (Vector3 p) {
 			var gg = GetGridGraph(GraphIndex);
 
 			// Convert to graph space
@@ -255,7 +257,7 @@ namespace Pathfinding {
 
 			GridGraph gg = GetGridGraph(GraphIndex);
 			int[] neighbourOffsets = gg.neighbourOffsets;
-			GridNode[] nodes = gg.nodes;
+			var nodes = gg.nodes;
 
 			for (int i = 0; i < 4; i++) {
 				if (HasConnectionInDirection(i) && other == nodes[NodeInGridIndex + neighbourOffsets[i]]) {
@@ -274,14 +276,14 @@ namespace Pathfinding {
 					bool rClear = false;
 					bool lClear = false;
 					if (HasConnectionInDirection(i-4)) {
-						GridNode n2 = nodes[NodeInGridIndex + neighbourOffsets[i-4]];
+						var n2 = nodes[NodeInGridIndex + neighbourOffsets[i-4]];
 						if (n2.Walkable && n2.HasConnectionInDirection((i-4+1)%4)) {
 							rClear = true;
 						}
 					}
 
 					if (HasConnectionInDirection((i-4+1)%4)) {
-						GridNode n2 = nodes[NodeInGridIndex + neighbourOffsets[(i-4+1)%4]];
+						var n2 = nodes[NodeInGridIndex + neighbourOffsets[(i-4+1)%4]];
 						if (n2.Walkable && n2.HasConnectionInDirection(i-4)) {
 							lClear = true;
 						}
@@ -300,27 +302,27 @@ namespace Pathfinding {
 			return false;
 		}
 
-		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
+		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
 			GridGraph gg = GetGridGraph(GraphIndex);
 
 			int[] neighbourOffsets = gg.neighbourOffsets;
-			GridNode[] nodes = gg.nodes;
+			var nodes = gg.nodes;
 
-			pathNode.UpdateG(path, fromNode);
+			pathNode.UpdateG(path);
 			handler.heap.Add(pathNode);
 
 			ushort pid = handler.PathID;
 			var index = NodeInGridIndex;
 			for (int i = 0; i < 8; i++) {
 				if (HasConnectionInDirection(i)) {
-					GridNode other = nodes[index + neighbourOffsets[i]];
+					var other = nodes[index + neighbourOffsets[i]];
 					PathNode otherPN = handler.GetPathNode(other);
-					if (otherPN.parent == pathNode && otherPN.pathID == pid) other.UpdateRecursiveG(path, otherPN, handler, this);
+					if (otherPN.parent == pathNode && otherPN.pathID == pid) other.UpdateRecursiveG(path, otherPN, handler);
 				}
 			}
 
 #if !ASTAR_GRID_NO_CUSTOM_CONNECTIONS
-			base.UpdateRecursiveG(path, pathNode, handler, fromNode);
+			base.UpdateRecursiveG(path, pathNode, handler);
 #endif
 		}
 
@@ -399,7 +401,7 @@ namespace Pathfinding {
 		const int JPSNaturalDiagonalNeighbours = (1 << 5) | (1 << 4) | (1 << 3);
 
 		/// <summary>Memoization of what results to return from the Jump method.</summary>
-		GridNode[] JPSCache;
+		GridNodeBase[] JPSCache;
 
 		/// <summary>
 		/// Each byte is a bitfield where each bit indicates if direction number i should return null from the Jump method.
@@ -413,13 +415,13 @@ namespace Pathfinding {
 		/// Executes a straight jump search.
 		/// See: http://en.wikipedia.org/wiki/Jump_point_search
 		/// </summary>
-		static GridNode JPSJumpStraight (GridNode node, Path path, PathHandler handler, int parentDir, int depth = 0) {
+		static GridNodeBase JPSJumpStraight (GridNode node, Path path, PathHandler handler, int parentDir, int depth = 0) {
 			GridGraph gg = GetGridGraph(node.GraphIndex);
 
 			int[] neighbourOffsets = gg.neighbourOffsets;
-			GridNode[] nodes = gg.nodes;
+			var nodes = gg.nodes;
 
-			GridNode origin = node;
+			var origin = node;
 			// Indexing into the cache arrays from multiple threads like this should cause
 			// a lot of false sharing and cache trashing, but after profiling it seems
 			// that this is not a major concern
@@ -428,7 +430,7 @@ namespace Pathfinding {
 
 			int cyclicParentDir = JPSCyclic[parentDir];
 
-			GridNode result = null;
+			GridNodeBase result = null;
 
 			// Rotate 180 degrees
 			const int forwardDir = 4;
@@ -466,7 +468,7 @@ namespace Pathfinding {
 				// Cache earlier results, major optimization
 				// It is important to read from it once and then return the same result,
 				// if we read from it twice, we might get different results due to other threads clearing the array sometimes
-				GridNode cachedResult = node.JPSCache[parentDir + threadOffset];
+				var cachedResult = node.JPSCache[parentDir + threadOffset];
 				if (cachedResult != null) {
 					result = cachedResult;
 					break;
@@ -517,7 +519,7 @@ namespace Pathfinding {
 
 				// Make sure we can reach the next node
 				if ((cyclic & (1 << forwardDir)) != 0) {
-					node = nodes[node.nodeInGridIndex + forwardOffset];
+					node = nodes[node.nodeInGridIndex + forwardOffset] as GridNode;
 
 					//Debug.DrawLine ( (Vector3)position + Vector3.up*0.2f*(depth), (Vector3)other.position + Vector3.up*0.2f*(depth+1), Color.magenta);
 				} else {
@@ -529,12 +531,12 @@ namespace Pathfinding {
 			if (result == null) {
 				while (origin != node) {
 					origin.JPSDead[threadID] |= (byte)(1 << parentDir);
-					origin = nodes[origin.nodeInGridIndex + forwardOffset];
+					origin = nodes[origin.nodeInGridIndex + forwardOffset] as GridNode;
 				}
 			} else {
 				while (origin != node) {
 					origin.JPSCache[parentDir + threadOffset] = result;
-					origin = nodes[origin.nodeInGridIndex + forwardOffset];
+					origin = nodes[origin.nodeInGridIndex + forwardOffset] as GridNode;
 				}
 			}
 
@@ -545,7 +547,7 @@ namespace Pathfinding {
 		/// Executes a diagonal jump search.
 		/// See: http://en.wikipedia.org/wiki/Jump_point_search
 		/// </summary>
-		GridNode JPSJumpDiagonal (Path path, PathHandler handler, int parentDir, int depth = 0) {
+		GridNodeBase JPSJumpDiagonal (Path path, PathHandler handler, int parentDir, int depth = 0) {
 			// Indexing into the cache arrays from multiple threads like this should cause
 			// a lot of false sharing and cache trashing, but after profiling it seems
 			// that this is not a major concern
@@ -574,7 +576,7 @@ namespace Pathfinding {
 			// Cache earlier results, major optimization
 			// It is important to read from it once and then return the same result,
 			// if we read from it twice, we might get different results due to other threads clearing the array sometimes
-			GridNode cachedResult = JPSCache[parentDir + threadOffset];
+			var cachedResult = JPSCache[parentDir + threadOffset];
 			if (cachedResult != null) {
 				//return cachedResult;
 			}
@@ -632,21 +634,21 @@ namespace Pathfinding {
 
 			GridGraph gg = GetGridGraph(GraphIndex);
 			int[] neighbourOffsets = gg.neighbourOffsets;
-			GridNode[] nodes = gg.nodes;
+			var nodes = gg.nodes;
 
 			{
 				// Rotate 180 degrees - 1 node
 				forwardDir = 3;
 				if (((cyclic >> forwardDir)&1) != 0) {
 					int oi = JPSInverseCyclic[(forwardDir + cyclicParentDir) % 8];
-					GridNode other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
+					var other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
 
 					//Debug.DrawLine ( (Vector3)position + Vector3.up*0.2f*(depth), (Vector3)other.position + Vector3.up*0.2f*(depth+1), Color.black);
-					GridNode v;
+					GridNodeBase v;
 					if (oi < 4) {
-						v = JPSJumpStraight(other, path, handler, JPSInverseCyclic[(cyclicParentDir-1+8)%8], depth+1);
+						v = JPSJumpStraight(other as GridNode, path, handler, JPSInverseCyclic[(cyclicParentDir-1+8)%8], depth+1);
 					} else {
-						v = other.JPSJumpDiagonal(path, handler, JPSInverseCyclic[(cyclicParentDir-1+8)%8], depth+1);
+						v = (other as GridNode).JPSJumpDiagonal(path, handler, JPSInverseCyclic[(cyclicParentDir-1+8)%8], depth+1);
 					}
 					if (v != null) {
 						JPSCache[parentDir+threadOffset] = this;
@@ -658,14 +660,14 @@ namespace Pathfinding {
 				forwardDir = 5;
 				if (((cyclic >> forwardDir)&1) != 0) {
 					int oi = JPSInverseCyclic[(forwardDir + cyclicParentDir) % 8];
-					GridNode other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
+					var other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
 
 					//Debug.DrawLine ( (Vector3)position + Vector3.up*0.2f*(depth), (Vector3)other.position + Vector3.up*0.2f*(depth+1), Color.grey);
-					GridNode v;
+					GridNodeBase v;
 					if (oi < 4) {
-						v = JPSJumpStraight(other, path, handler, JPSInverseCyclic[(cyclicParentDir+1+8)%8], depth+1);
+						v = JPSJumpStraight(other as GridNode, path, handler, JPSInverseCyclic[(cyclicParentDir+1+8)%8], depth+1);
 					} else {
-						v = other.JPSJumpDiagonal(path, handler, JPSInverseCyclic[(cyclicParentDir+1+8)%8], depth+1);
+						v = (other as GridNode).JPSJumpDiagonal(path, handler, JPSInverseCyclic[(cyclicParentDir+1+8)%8], depth+1);
 					}
 
 					if (v != null) {
@@ -679,7 +681,7 @@ namespace Pathfinding {
 			forwardDir = 4;
 			if (((cyclic >> forwardDir)&1) != 0) {
 				int oi = JPSInverseCyclic[(forwardDir + cyclicParentDir) % 8];
-				GridNode other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
+				var other = nodes[nodeInGridIndex + neighbourOffsets[oi]] as GridNode;
 
 				//Debug.DrawLine ( (Vector3)position + Vector3.up*0.2f*(depth), (Vector3)other.position + Vector3.up*0.2f*(depth+1), Color.magenta);
 
@@ -701,7 +703,7 @@ namespace Pathfinding {
 			GridGraph gg = GetGridGraph(GraphIndex);
 
 			int[] neighbourOffsets = gg.neighbourOffsets;
-			GridNode[] nodes = gg.nodes;
+			var nodes = gg.nodes;
 			ushort pid = handler.PathID;
 
 			int noncyclic = gridFlags & 0xFF;
@@ -775,7 +777,7 @@ namespace Pathfinding {
 			for (int i = 0; i < 8; i++) {
 				if (((nb >> i)&1) != 0) {
 					int oi = JPSInverseCyclic[(i + cyclicParentDir) % 8];
-					GridNode other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
+					var other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
 
 #if ASTARDEBUG
 					if (((forced >> i)&1) != 0) {
@@ -787,9 +789,9 @@ namespace Pathfinding {
 #endif
 
 					if (oi < 4) {
-						other = JPSJumpStraight(other, path, handler, JPSInverseCyclic[(i + 4 + cyclicParentDir) % 8]);
+						other = JPSJumpStraight(other as GridNode, path, handler, JPSInverseCyclic[(i + 4 + cyclicParentDir) % 8]);
 					} else {
-						other = other.JPSJumpDiagonal(path, handler, JPSInverseCyclic[(i + 4 + cyclicParentDir) % 8]);
+						other = (other as GridNode).JPSJumpDiagonal(path, handler, JPSInverseCyclic[(i + 4 + cyclicParentDir) % 8]);
 					}
 
 					if (other != null) {
@@ -836,7 +838,7 @@ namespace Pathfinding {
 						//Debug.LogError ("ERR: " + (nodeInGridIndex + neighbourOffsets[oi]) + " " + cyclicParentDir + " " + parentDir + " Reverted " + oi);
 						//Debug.DrawRay ((Vector3)position, Vector3.up, Color.red);
 					} else {
-						GridNode other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
+						var other = nodes[nodeInGridIndex + neighbourOffsets[oi]];
 						Debug.DrawLine((Vector3)position - Vector3.up*0.2f, Vector3.Lerp((Vector3)other.position, (Vector3)position, 0.6f) - Vector3.up*0.2f, Color.blue);
 					}
 				}
@@ -844,6 +846,71 @@ namespace Pathfinding {
 			}
 		}
 #endif
+
+		/// <summary>
+		/// Filters diagonal connections based on the non-diagonal ones to prevent corner cutting and similar things.
+		///
+		/// This involves some complicated bitshifting to calculate which diagonal connections
+		/// should be active based on the non-diagonal ones.
+		/// For example a path should not be able to pass from A to B if the <see cref="s"/> represent nodes
+		/// that we cannot traverse.
+		///
+		/// <code>
+		///    # B
+		///    A #
+		/// </code>
+		///
+		/// Additionally if corner cutting is disabled we will also prevent a connection from A to B in this case:
+		///
+		/// <code>
+		///      B
+		///    A #
+		/// </code>
+		///
+		/// If neighbours = 4 then only the 4 axis aligned connections will be enabled.
+		///
+		/// If neighbours = 6 then only the connections which are valid for hexagonal graphs will be enabled.
+		/// </summary>
+		public static int FilterDiagonalConnections (int conns, NumNeighbours neighbours, bool cutCorners) {
+			switch (neighbours) {
+			case NumNeighbours.Four:
+				// The first 4 bits are the axis aligned connections
+				return conns & 0xF;
+			// Default case exists only to make the compiler happy, it is never intended to be used.
+			default:
+			case NumNeighbours.Eight:
+				if (cutCorners) {
+					int axisConns = conns & 0xF;
+					// If at least one axis aligned connection
+					// is adjacent to this diagonal, then we can add a connection.
+					// Bitshifting is a lot faster than calling node.HasConnectionInDirection.
+					// We need to check if connection i and i+1 are enabled
+					// but i+1 may overflow 4 and in that case need to be wrapped around
+					// (so 3+1 = 4 goes to 0). We do that by checking both connection i+1
+					// and i+1-4 at the same time. Either i+1 or i+1-4 will be in the range
+					// from 0 to 4 (exclusive)
+					int diagConns = (axisConns | (axisConns >> 1 | axisConns << 3)) << 4;
+
+					// Filter out diagonal connections that are invalid
+					// This will also filter out some junk bits which may be set to true above bit 8
+					diagConns &= conns;
+					return axisConns | diagConns;
+				} else {
+					int axisConns = conns & 0xF;
+					// If exactly 2 axis aligned connections is adjacent to this connection
+					// then we can add the connection.
+					int diagConns = (axisConns & (axisConns >> 1 | axisConns << 3)) << 4;
+
+					// Filter out diagonal connections that are invalid
+					// This will also filter out some junk bits which may be set to true above bit 8
+					diagConns &= conns;
+					return axisConns | diagConns;
+				}
+			case NumNeighbours.Six:
+				// Hexagon layout
+				return conns & GridGraph.HexagonConnectionMask;
+			}
+		}
 
 		public override void Open (Path path, PathNode pathNode, PathHandler handler) {
 			GridGraph gg = GetGridGraph(GraphIndex);
@@ -858,17 +925,42 @@ namespace Pathfinding {
 			{
 				int[] neighbourOffsets = gg.neighbourOffsets;
 				uint[] neighbourCosts = gg.neighbourCosts;
-				GridNode[] nodes = gg.nodes;
+				var nodes = gg.nodes;
 				var index = NodeInGridIndex;
 
-				for (int i = 0; i < 8; i++) {
-					if (HasConnectionInDirection(i)) {
-						GridNode other = nodes[index + neighbourOffsets[i]];
-						if (!path.CanTraverse(other, pathNode.node)) continue;
+				// Bitmask of the 8 connections out of this node
+				// Each bit represents one connection.
+				var conns = gridFlags & GridFlagsConnectionMask;
+
+				for (int dir = 0; dir < 8; dir++) {
+					// dir=4 is the first diagonal connection.
+					// At this point we know exactly which non-diagonals are actually traversable.
+					// So we do some filtering to determine which diagonals should be traversable.
+					//
+					// We do this dynamically because the path may use different tags or different
+					// ITraversalProviders that affect the result.
+					//
+					// When the grid graph is scanned this exact method is also run to pre-filter connections
+					// based on their walkability values.
+					// Doing pre-filtering is good because it allows users to use up `HasConnectionInDirection`
+					// and it will return accurate values even for diagonals (even though it will of course not
+					// take into account any additional constraints such as tags or ITraversalProviders).
+					if (dir == 4) {
+						conns = FilterDiagonalConnections(conns, gg.neighbours, gg.cutCorners);
+					}
+
+					// Check if we have a connection in this direction
+					if (((conns >> dir) & GridFlagsConnectionBit0) != 0) {
+						var other = nodes[index + neighbourOffsets[dir]];
+						if (!path.CanTraverse(this, other)) {
+							// Mark that connection as not valid
+							conns &= ~(GridFlagsConnectionBit0 << dir);
+							continue;
+						}
 
 						PathNode otherPN = handler.GetPathNode(other);
 
-						uint tmpCost = neighbourCosts[i];
+						uint tmpCost = neighbourCosts[dir];
 
 						// Check if the other node has not yet been visited by this path
 						if (otherPN.pathID != pid) {
@@ -878,7 +970,7 @@ namespace Pathfinding {
 							otherPN.cost = tmpCost;
 
 							otherPN.H = path.CalculateHScore(other);
-							otherPN.UpdateG(path, pathNode.node);
+							otherPN.UpdateG(path);
 
 							handler.heap.Add(otherPN);
 						} else {
@@ -889,7 +981,7 @@ namespace Pathfinding {
 #if ASTAR_NO_TRAVERSAL_COST
 							if (pathNode.G+tmpCost < otherPN.G)
 #else
-							if (pathNode.G+tmpCost+path.GetTraversalCost(other, pathNode.node) < otherPN.G)
+							if (pathNode.G+tmpCost+path.GetTraversalCost(other) < otherPN.G)
 #endif
 							{
 								//Debug.Log ("Path better from " + NodeIndex + " to " + otherPN.node.NodeIndex + " " + (pathNode.G+tmpCost+path.GetTraversalCost(other)) + " < " + otherPN.G);
@@ -897,7 +989,7 @@ namespace Pathfinding {
 
 								otherPN.parent = pathNode;
 
-								other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
+								other.UpdateRecursiveG(path, otherPN, handler);
 							}
 						}
 					}

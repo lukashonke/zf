@@ -13,16 +13,23 @@ MonoBehaviour:
   m_Name: Project Settings
   m_EditorClassIdentifier: 
   renderingMode: 2
-  sceneView:
-    drawGizmos: 2
+  editorView:
+    sceneViewLayer: 0
+    gameViewLayer: 0
+  gizmos:
+    drawGizmos: 1
     drawGizmosBounds: 0
-    layer: 0
+    drawGizmosChunks: 0
+    drawGizmosShadowCasters: 0
+    drawIcons: 0
+    sceneViewLayer: 0
+    gameViewLayer: 0
   chunks:
-    enabled: 0
+    enabled: 1
     chunkSize: 10
   colorSpace: 0
-  coreAxis: 0
   managerInstance: 0
   managerInternal: 0
+  MaxLightSize: 100
   disable: 0
   profile: {fileID: 11400000, guid: 744af7d72c977154f8a4489ba6ae519d, type: 2}

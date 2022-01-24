@@ -208,7 +208,6 @@ GameObject:
   - component: {fileID: 4609867099861056740}
   - component: {fileID: 8836939977304326257}
   - component: {fileID: -7732506351676405362}
-  - component: {fileID: 3515558637406901530}
   m_Layer: 8
   m_Name: RotatingStunTrap
   m_TagString: Untagged
@@ -327,6 +326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!114 &8836939977304326257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343,9 +343,9 @@ MonoBehaviour:
   brightness: 1
   shapeType: 0
   absoluteOffset: 0
-  offset: {x: 0, y: 3.5}
+  offset: {x: 0, y: 0}
   boxSize: {x: 5, y: 5}
-  circleRadius: 3.5
+  circleRadius: 7
   innerRadius: 1
   angle: 180
   texture: {fileID: 0}
@@ -380,6 +380,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -600,14 +603,29 @@ MonoBehaviour:
     - Name: projectilePrefab
       Entry: 10
       Data: 0
-    - Name: stunChance
-      Entry: 3
-      Data: 100
-    - Name: stunDuration
+    - Name: effect
+      Entry: 7
+      Data: 10|_ProjectGama.Scripts.Data.Effects.BuffEffects.StunEffect, Assembly-CSharp
+    - Name: duration
       Entry: 4
       Data: 4
+    - Name: onlyOneEffectOfThisTypeOnEntity
+      Entry: 5
+      Data: true
+    - Name: refreshWhenEffectAdded
+      Entry: 5
+      Data: true
+    - Name: chance
+      Entry: 3
+      Data: 1000
     - Name: 
       Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: currentPath
+      Entry: 6
       Data: 
     - Name: reloadBar
       Entry: 6
@@ -637,13 +655,13 @@ MonoBehaviour:
   armor: 0
   maxHp: 10
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -676,14 +694,21 @@ MonoBehaviour:
   builtByWorker: 1
   buildCapacityTokens: 1
   buildDuration: 12
+  HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  gamaPath: {fileID: 0}
+  hasGamaPath: 0
   seeker: {fileID: 0}
+  rvoController: {fileID: 0}
+  hasRvoController: 0
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -709,6 +734,7 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   aiStatus: 0
+  disableRvoOnIdle: 0
   hearSoundMinIntensity: 50
   minHearSoundChance: 5
   hearSoundChanceIncreasePerIntensityPoint: 1
@@ -717,7 +743,6 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
@@ -726,7 +751,7 @@ MonoBehaviour:
   moveSpeed: 0
   minSeekPathPeriod: 0.3
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 1000
+  rotationSpeed: 10
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -743,6 +768,8 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
+  meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -772,24 +799,25 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
+  defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
   trapTrigger: {fileID: 0}
   workerAccessPoint: {fileID: 0}
   tiles: []
   reloadIndicator: {fileID: 0}
+  forcedIndicatorState: 4
   triggerTiles: []
   reloadTrapSpeed: 2
   reloadTrapSpeedMul: 1
   reloadTrapSpeedAdd: 0
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 7
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  automaticReloadDuration: 0
   muzzle: {fileID: 0}
   shootingEffect: {fileID: 0}
   shotSound: 
@@ -810,29 +838,11 @@ MonoBehaviour:
   projectilePierceChance: 0
   projectilePierceMaxCount: 1
   projectilePierceChanceDecreaseWhenPenetrated: 0
-  maxAngleToAutoFire: 45
+  maxAngleToAutoFire: 360
   maxAngleToHelpAim: 4.5
   nextFireTime: 0
   nextCanResetRotationTime: 0
   IsReloaded: 0
---- !u!114 &3515558637406901530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8795879104090344160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

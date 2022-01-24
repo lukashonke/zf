@@ -14,6 +14,7 @@ using Newtonsoft.Json;
 using Pathfinding;
 using Shapes;
 using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -26,14 +27,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ZombieBait : Character
     {
-        public List<PrefabIds> attractedMonsters = new List<PrefabIds>();
-
-        public ZombieClass zombieClass = ZombieClass.Zombie;
+        public List<MonsterClass> monsterClasses = new List<MonsterClass>();
+        [NonSerialized] private HashSet<MonsterClass> monsterClassHashset;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
-
-        public float baitSendIntervalLongRange = 10f;
 
         public float wanderToTrapDistancePerSecond = 0.064f;
 
@@ -44,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will have aggression towards this bait.")]
         public float innerRange = 15;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will slowly move towards this bait.")]
+        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will slowly move towards this bait. 0 to disable.")]
         public float outerRange = 50;
 
         [JsonProperty][FoldoutGroup("Trap")][Tooltip("If false, this trap is disabled and not generating hate.")]
@@ -55,6 +53,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
 
             combat = new NoCombat(this);
+
+            if (monsterClasses != null)
+            {
+                monsterClassHashset = monsterClasses.ToHashSet();
+            }
         }
 
         public override void Start()
@@ -63,7 +66,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             StartCoroutine(SignalAggressionInnerRange());
             StartCoroutine(SignalAggressionOuterRange());
-
         }
 
         private Collider2D[] buffer = new Collider2D[1024];
@@ -87,7 +89,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     var collider = buffer[i];
 
                     var zombie = collider.gameObject.GetZombie();
-                    if (zombie != null && zombie.isAlive && (attractedMonsters == null || attractedMonsters.Contains(zombie.prefabId)))
+                    if (zombie != null && zombie.isAlive && AttractsMonster(zombie.zombieClass))
                     {
                         if (Utils.PathExists(zombie.GetPosition(), node))
                         {
@@ -116,7 +118,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     var collider = buffer[i];
 
                     var zombie = collider.gameObject.GetZombie();
-                    if (zombie != null && zombie.isAlive)
+                    if (zombie != null && zombie.isAlive && AttractsMonster(zombie.zombieClass))
                     {
                         zombie.randomWanderTarget = this.GetPosition();
                         zombie.SetRandomWanderDistanceDecreasePerSecond(wanderToTrapDistancePerSecond);
@@ -127,9 +129,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
         }
 
         public override void RegisterObject(GameObject prefab)
@@ -140,26 +142,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public override void UnregisterObject()
         {
             GameobjectHolder.Instance.RemoveGenericObject(this);
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            switch (prefabId)
-            {
-                case PrefabIds.SkeletonBait:
-                    return $"Skeleton Bait";
-                case PrefabIds.WerewolfBait:
-                    return $"Werewolf Bait";
-                case PrefabIds.Zombiebait:
-                    return $"Zombie Bait";
-
-            }
-            return $"Zombie Bait";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Special object which attracts monsters to attack it.";
         }
 
         private float nextUpdateTime = 0;
@@ -197,7 +179,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                     ShapesDrawer.Draw(() => Shapes.Draw.Polyline(polylinePath, Color.gray), 1f, this.gameObject, false, NotificationConstants.VisualiseZombieBaitPath.ToString());
                     ShapesDrawer.Draw(() => Shapes.Draw.Text(this.gameObject.transform.position + Vector3.up, "L: " + path.GetTotalLength() + " C: " + path.GetTotalCost(), 2f, Draw.Font, Color.white), 1f, this.gameObject, false, NotificationConstants.VisualiseZombiebaitPathLength.ToString());
-                }));
+                }, this.GetEntityId()));
 
                 //Destroy(newPlaceholder);
             }
@@ -241,6 +223,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             ShapesDrawer.Remove(NotificationConstants.VisualiseZombieBait.ToString(), false);
             ShapesDrawer.Remove(NotificationConstants.VisualiseZombieBaitPath.ToString(), false);
+        }
+
+        public bool AttractsMonster(MonsterClass monsterClass)
+        {
+            return this.monsterClassHashset.Contains(monsterClass);
         }
     }
 }

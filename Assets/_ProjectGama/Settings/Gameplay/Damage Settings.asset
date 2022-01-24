@@ -22,7 +22,7 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   defStrengthConstant: 0.06
-  collisionDamageMultiplier: 1
+  collisionDamageMultiplier: 2
   damageMultipliers:
   - armorType: 4
     attackTypeMuls:
@@ -37,11 +37,11 @@ MonoBehaviour:
     - attackType: 4
       multiplier: 0.5
     - attackType: 5
-      multiplier: 0.5
+      multiplier: 0.3
     - attackType: 6
-      multiplier: 0.5
+      multiplier: 0.3
     - attackType: 7
-      multiplier: 0.5
+      multiplier: 0.3
     - attackType: 8
       multiplier: 0.5
     - attackType: 9
@@ -55,37 +55,43 @@ MonoBehaviour:
     - attackType: 13
       multiplier: 1
     - attackType: 14
-      multiplier: 3
+      multiplier: 2
     - attackType: 15
       multiplier: 0.5
     - attackType: 16
       multiplier: 0
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
+    - attackType: 19
+      multiplier: 0.3
   - armorType: 1
     attackTypeMuls:
     - attackType: 0
       multiplier: 1
     - attackType: 1
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 2
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 3
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 4
       multiplier: 1
     - attackType: 5
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 6
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 7
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 8
       multiplier: 1
     - attackType: 9
       multiplier: 1
     - attackType: 10
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 11
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 12
       multiplier: 1
     - attackType: 13
@@ -96,6 +102,12 @@ MonoBehaviour:
       multiplier: 1
     - attackType: 16
       multiplier: 1
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
+    - attackType: 19
+      multiplier: 0.8
   - armorType: 2
     attackTypeMuls:
     - attackType: 0
@@ -107,7 +119,7 @@ MonoBehaviour:
     - attackType: 3
       multiplier: 0.5
     - attackType: 4
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 5
       multiplier: 0.5
     - attackType: 6
@@ -115,13 +127,13 @@ MonoBehaviour:
     - attackType: 7
       multiplier: 0.5
     - attackType: 8
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 9
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 10
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 11
-      multiplier: 0.9
+      multiplier: 0.8
     - attackType: 12
       multiplier: 1
     - attackType: 13
@@ -132,6 +144,12 @@ MonoBehaviour:
       multiplier: 1
     - attackType: 16
       multiplier: 1
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
+    - attackType: 19
+      multiplier: 0.5
   - armorType: 3
     attackTypeMuls:
     - attackType: 0
@@ -143,7 +161,7 @@ MonoBehaviour:
     - attackType: 3
       multiplier: 0.2
     - attackType: 4
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 5
       multiplier: 0.2
     - attackType: 6
@@ -151,13 +169,13 @@ MonoBehaviour:
     - attackType: 7
       multiplier: 0.2
     - attackType: 8
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 9
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 10
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 11
-      multiplier: 0.5
+      multiplier: 0.4
     - attackType: 12
       multiplier: 1
     - attackType: 13
@@ -168,6 +186,12 @@ MonoBehaviour:
       multiplier: 1
     - attackType: 16
       multiplier: 0.25
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
+    - attackType: 19
+      multiplier: 0.2
   - armorType: 5
     attackTypeMuls:
     - attackType: 0
@@ -204,42 +228,54 @@ MonoBehaviour:
       multiplier: 0.05
     - attackType: 16
       multiplier: 0.25
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 0.1
+    - attackType: 19
+      multiplier: 1
   - armorType: 8
     attackTypeMuls:
     - attackType: 0
       multiplier: 1
     - attackType: 1
-      multiplier: 1.5
+      multiplier: 2
     - attackType: 2
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 3
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 4
       multiplier: 1
     - attackType: 5
-      multiplier: 0.1
+      multiplier: 0.4
     - attackType: 6
-      multiplier: 0.1
+      multiplier: 0.4
     - attackType: 7
-      multiplier: 0.1
+      multiplier: 0.4
     - attackType: 8
-      multiplier: 1.5
+      multiplier: 2
     - attackType: 9
       multiplier: 1
     - attackType: 10
-      multiplier: 2
+      multiplier: 3
     - attackType: 11
-      multiplier: 2.5
+      multiplier: 3
     - attackType: 12
       multiplier: 0
     - attackType: 13
       multiplier: 1
     - attackType: 14
-      multiplier: 0.1
+      multiplier: 0.25
     - attackType: 15
       multiplier: 1
     - attackType: 16
       multiplier: 0.25
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 0
+    - attackType: 19
+      multiplier: 0.4
   - armorType: 9
     attackTypeMuls:
     - attackType: 0
@@ -276,3 +312,93 @@ MonoBehaviour:
       multiplier: 1
     - attackType: 16
       multiplier: 0.25
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 0
+    - attackType: 19
+      multiplier: 1
+  - armorType: 10
+    attackTypeMuls:
+    - attackType: 0
+      multiplier: 1
+    - attackType: 1
+      multiplier: 1
+    - attackType: 2
+      multiplier: 1
+    - attackType: 3
+      multiplier: 1
+    - attackType: 4
+      multiplier: 1
+    - attackType: 5
+      multiplier: 1
+    - attackType: 6
+      multiplier: 1
+    - attackType: 7
+      multiplier: 1
+    - attackType: 8
+      multiplier: 1
+    - attackType: 9
+      multiplier: 1
+    - attackType: 10
+      multiplier: 1
+    - attackType: 11
+      multiplier: 1
+    - attackType: 12
+      multiplier: 1
+    - attackType: 13
+      multiplier: 1
+    - attackType: 14
+      multiplier: 1
+    - attackType: 15
+      multiplier: 1
+    - attackType: 16
+      multiplier: 1
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 1
+    - attackType: 19
+      multiplier: 3
+  - armorType: 11
+    attackTypeMuls:
+    - attackType: 0
+      multiplier: 1
+    - attackType: 1
+      multiplier: 1
+    - attackType: 2
+      multiplier: 1
+    - attackType: 3
+      multiplier: 1
+    - attackType: 4
+      multiplier: 1
+    - attackType: 5
+      multiplier: 1
+    - attackType: 6
+      multiplier: 1
+    - attackType: 7
+      multiplier: 1
+    - attackType: 8
+      multiplier: 1
+    - attackType: 9
+      multiplier: 1
+    - attackType: 10
+      multiplier: 1
+    - attackType: 11
+      multiplier: 1
+    - attackType: 12
+      multiplier: 1
+    - attackType: 13
+      multiplier: 1
+    - attackType: 14
+      multiplier: 2
+    - attackType: 15
+      multiplier: 1
+    - attackType: 16
+      multiplier: 1
+    - attackType: 17
+      multiplier: 1
+    - attackType: 18
+      multiplier: 3
+    - attackType: 19
+      multiplier: 3

@@ -14,15 +14,15 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
     {
         public static MapEditor MapEditor => Gamesystem.Instance.MapEditor;
 
-        public static void Handle(BuildMenuItem activeBuildingItem, TiledBuildEntity buildingTile, Vector3 mousePositionWorld)
+        public static void Handle(BuildMenuItem activeBuildingItem, TiledBuildEntity buildingTile, Vector3 mousePositionWorld, bool force=false)
         {
             var tilemap = Gamesystem.Instance.StructuresTilemap;
             var tilePos = tilemap.WorldToCell(mousePositionWorld);
 
             // BUILD TILE
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) || force)
             {
-                if (activeBuildingItem.tool == BuildTool.Single)
+                if (activeBuildingItem.tool == BuildTool.Single || force)
                 {
                     if (MapEditor.CanBuildAtPosition(activeBuildingItem, mousePositionWorld, false, true))
                     {
@@ -30,7 +30,9 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                         {
                             MapEditor.Buy(activeBuildingItem);
 
-                            MapEditor.SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem);
+                            MapEditor.IsUpgradingExistingEntity(activeBuildingItem, out var entityToUpgrade, tilePos);
+
+                            MapEditor.SpawnObject(TilemapUtils.TileCenter(tilePos, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem, entityToUpgrade);
 
                             var xpos = tilemap.CellToWorld(tilePos);
                             var bounds = new Bounds(xpos, new Vector3(1, 1));
@@ -197,7 +199,9 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                             GameObject lastGo = null;
                             foreach (Vector3Int vector3Int in toBuildOn)
                             {
-                                lastGo = MapEditor.SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem);
+                                MapEditor.IsUpgradingExistingEntity(activeBuildingItem, out var entityToUpgrade, vector3Int);
+                                
+                                lastGo = MapEditor.SpawnObject(TilemapUtils.TileCenter(vector3Int, tilemap), buildingTile.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, null, activeBuildingItem, entityToUpgrade);
                             }
 
                             if (!lastGo?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)

@@ -7,6 +7,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using Sirenix.OdinInspector;
@@ -67,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             openDirection = GetForwardVector(-90);
 
-            UpdatePathfinding();
+            UpdatePathfindingGraph(GetPathfindingBounds(), false);
         }
 
         public override Vector3 GetPosition()
@@ -150,11 +151,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             lastOpenWasPlayersOrder = true;
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
-            if (isMoving && Time.time > nextTimeDoorCanChange)
+            if (isMoving && Time.time > nextTimeDoorCanChange && isAlive)
             {
                 if (targetOpened && openStatus < openTarget)
                 {
@@ -234,14 +235,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             }
         }
 
-        GraphUpdateObject update;
+        //GraphUpdateObject update;
         public override void DrawShapes(Camera camera)
         {
             base.DrawShapes(camera);
 
             if (drawingDebugInfo)
             {
-                if (update != null)
+                /*if (update != null)
                 {
                     if (update.changedNodes != null)
                     {
@@ -271,13 +272,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
                 AstarPath.active.UpdateGraphs(update, Single.MinValue);
 
-                AstarPath.active.FlushGraphUpdates();
+                AstarPath.active.FlushGraphUpdates();*/
+            }
+        }
+
+        public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
+        {
+            if (destroying)
+            {
+                Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = 0);       
+            }
+            else
+            {
+                Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = (uint) (opened ? 0 : 1));    
             }
         }
 
         private void UpdatePathfinding()
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = (uint) (opened ? 0 : 1));
+            
+            
+            /*var update = new GraphUpdateObject(GetPathfindingBounds());
             if (opened)
             {
                 update.modifyTag = true;
@@ -287,9 +303,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 update.modifyTag = true;
                 update.setTag = 1;
-            }
+            }*/
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            //AstarPath.active.UpdateGraphs(update, Single.MinValue);
             
             /*var nearest = AstarPath.active.GetNearest(GetPosition()).node as GridNode;
             var grid = nearest.Graph as GridGraph;
@@ -339,16 +355,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             this.transform.localRotation = Quaternion.Euler(0, 0, Mathf.Lerp(90, 0, openStatus));
             //this.transform.position = basePosition + (openDirection * (openStatus));
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Door";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "TODO";
         }
 
         public override string GetUiStatsDescription()

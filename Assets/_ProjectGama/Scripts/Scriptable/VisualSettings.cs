@@ -36,6 +36,11 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public Dictionary<PrefabIds, PrefabVisualSettings> prefabVisualSettings = new Dictionary<PrefabIds, PrefabVisualSettings>();
         
         public Dictionary<EnvironmentState, EnvironmentStateVisualSettings> environmentStateSettings = new Dictionary<EnvironmentState, EnvironmentStateVisualSettings>();
+
+        [FoldoutGroup("ResearchPanel")] public Color researchPurchasedColor;
+        [FoldoutGroup("ResearchPanel")] public Color researchLockedColor;
+        [FoldoutGroup("ResearchPanel")] public Color researchInProgressColor;
+        [FoldoutGroup("ResearchPanel")] public Sprite researchLockIcon;
         
         [Button("Recalculate shadows")]
         public void UpdateShadows()

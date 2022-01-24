@@ -26,8 +26,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4262922606430664027}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.057, y: -0.105, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.074, y: -0.572, z: 0}
+  m_LocalScale: {x: 0.7380891, y: 0.81167585, z: 1}
   m_Children: []
   m_Father: {fileID: 1417383812118846741}
   m_RootOrder: 0
@@ -72,7 +72,7 @@ SpriteRenderer:
   m_SortingLayerID: 540008877
   m_SortingLayer: -8
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 109e14a5ec39c044386b4916ab11bfdc, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3531417b3990acc4fbf1db7917a25094, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.43137255}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,7 +107,6 @@ GameObject:
   - component: {fileID: 1417383812118846741}
   - component: {fileID: 7150204458762649546}
   - component: {fileID: 3200625171251758095}
-  - component: {fileID: 2946032660910208582}
   - component: {fileID: 8947402162399408704}
   m_Layer: 14
   m_Name: Tree02
@@ -124,7 +123,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8424574509163431537}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -33.04, y: -5.26, z: -0.1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 178389102861405930}
@@ -171,7 +170,7 @@ SpriteRenderer:
   m_SortingLayerID: 1733145279
   m_SortingLayer: -2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 7d6c8ad4e4da3e84e94fdb58821d6510, type: 3}
+  m_Sprite: {fileID: 21300000, guid: be53d9676afb8cb45bb2d8fe1ed15d28, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -203,6 +202,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -240,6 +242,42 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: aimingState
+      Entry: 7
+      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
+    - Name: abort
+      Entry: 5
+      Data: false
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: confirmed
+      Entry: 5
+      Data: false
+    - Name: position
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: callback
+      Entry: 6
+      Data: 
+    - Name: polygonPositions
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: assignedWorkerId
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -249,15 +287,21 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  parentEntity: {fileID: 0}
+  hp: 12000
+  armor: 0
+  maxHp: 12000
+  maxArmor: 0
   rb: {fileID: 0}
+  hasRb: 0
+  parentEntity: {fileID: 0}
+  parentEntityEntity: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
+  minimapBlipPrefab: {fileID: 0}
   onBuiltSound: 
   onDieSound: 
   onArrowHitSound: 
@@ -273,10 +317,6 @@ MonoBehaviour:
   activityPoints: 0
   physicalSize: 1
   physicalWeight: 1
-  hp: 6000
-  armor: 0
-  maxHp: 6000
-  maxArmor: 0
   isAlive: 0
   armorStrength: 0
   armorType: 0
@@ -287,7 +327,9 @@ MonoBehaviour:
   carriedById: 0
   currentlyVisibleDueToFow: 0
   builtByWorker: 0
+  buildCapacityTokens: 0
   buildDuration: 4
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
   accessPoints:
@@ -308,47 +350,8 @@ MonoBehaviour:
   harvestSoundEmited: 0
   sprites: []
   spriteIndex: 0
-  sizeVariationMax: 0.1
+  sizeVariationMax: 0
   isHarvestable: 1
---- !u!114 &2946032660910208582
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8424574509163431537}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 1
-  maskLayer: 0
-  maskEffect: 0
-  mainShape:
-    shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 1417383812118846741}
-  shapes:
-  - shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 1417383812118846741}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!61 &8947402162399408704
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -366,7 +369,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.6551725, y: 1.4482758}
+    oldSize: {x: 1.6827586, y: 1.5586207}
     newSize: {x: 0.68, y: 0.68}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

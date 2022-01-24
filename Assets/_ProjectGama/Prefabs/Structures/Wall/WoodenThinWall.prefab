@@ -183,9 +183,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 96351001
+  m_SortingLayer: -7
+  m_SortingOrder: 10
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -259,8 +259,9 @@ GameObject:
   - component: {fileID: 2125160820391264846}
   - component: {fileID: 8107803750788884334}
   - component: {fileID: 5951466577213967966}
-  - component: {fileID: 2789446455793026543}
   - component: {fileID: 5200114212472592773}
+  - component: {fileID: 8627587674884247746}
+  - component: {fileID: 6049489070035571661}
   m_Layer: 8
   m_Name: Sprite
   m_TagString: Untagged
@@ -351,17 +352,27 @@ MonoBehaviour:
     SerializedFormat: 2
     SerializedBytes: 
     ReferencedUnityObjects:
-    - {fileID: 21300000, guid: c74b2c0316a506d4b8d9997618a7a066, type: 3}
-    - {fileID: 21300000, guid: 16089a6875e49694bac1c6f84b3ab0dc, type: 3}
-    - {fileID: 21300000, guid: b508b7bce43012042b03d0ccb6e9fee4, type: 3}
-    - {fileID: 21300000, guid: 6fa2e8bd09f1d82449721e5ed3deb2e5, type: 3}
-    - {fileID: 21300000, guid: a79bbb6ffd8859348b54a5368a75edbe, type: 3}
+    - {fileID: 21300000, guid: d61f51ffde43775478953a5bbacc2db1, type: 3}
+    - {fileID: 21300000, guid: 5442f85da7a4e884e8553e03a1bc3654, type: 3}
+    - {fileID: 21300000, guid: 482b96aff38cf614093cf3d512a9cd5a, type: 3}
+    - {fileID: 21300000, guid: 7d4ac63b8b244034a8981bf8424bca18, type: 3}
+    - {fileID: 21300000, guid: 4128989d0306fa64abb49ce773e362d3, type: 3}
+    - {fileID: 21300000, guid: e8696a01fb1837545acb56f04ddc0316, type: 3}
+    - {fileID: 21300000, guid: d690a9d00b277f042b0a2c51b64d13ce, type: 3}
+    - {fileID: 21300000, guid: ef2a6aad1a437cf4c884e89535ecebd9, type: 3}
+    - {fileID: 21300000, guid: 2cd13554a0a283b47989f53a4c738f6d, type: 3}
+    - {fileID: 21300000, guid: 882d42d5887b2ec47a472284e2e89441, type: 3}
+    - {fileID: 21300000, guid: e955e61e691fab34982500ab8ef245af, type: 3}
+    - {fileID: 21300000, guid: 7a3b9c9a4ac701b4e8d72216954ceb1b, type: 3}
     - {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -472,16 +483,88 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
+      Data: 12
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 2
+    - Name: $v
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 3
+    - Name: $v
+      Entry: 10
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 10
+      Data: 3
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 4
+    - Name: $v
+      Entry: 10
+      Data: 4
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 5
+    - Name: $v
+      Entry: 10
       Data: 5
     - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
       Entry: 7
       Data: 
     - Name: $k
       Entry: 3
-      Data: 1
+      Data: 6
     - Name: $v
       Entry: 10
-      Data: 0
+      Data: 6
     - Name: 
       Entry: 8
       Data: 
@@ -490,10 +573,10 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 3
-      Data: 2
+      Data: 7
     - Name: $v
       Entry: 10
-      Data: 1
+      Data: 7
     - Name: 
       Entry: 8
       Data: 
@@ -502,10 +585,10 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 3
-      Data: 3
+      Data: 8
     - Name: $v
       Entry: 10
-      Data: 2
+      Data: 8
     - Name: 
       Entry: 8
       Data: 
@@ -514,10 +597,10 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 3
-      Data: 0
+      Data: 9
     - Name: $v
       Entry: 10
-      Data: 3
+      Data: 9
     - Name: 
       Entry: 8
       Data: 
@@ -526,10 +609,22 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 3
-      Data: 4
+      Data: 10
     - Name: $v
       Entry: 10
-      Data: 4
+      Data: 10
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 11
+    - Name: $v
+      Entry: 10
+      Data: 11
     - Name: 
       Entry: 8
       Data: 
@@ -558,7 +653,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 5
+      Data: 12
     - Name: 
       Entry: 7
       Data: 
@@ -567,7 +662,7 @@ MonoBehaviour:
       Data: 0
     - Name: $v
       Entry: 10
-      Data: 5
+      Data: 12
     - Name: 
       Entry: 8
       Data: 
@@ -579,7 +674,7 @@ MonoBehaviour:
       Data: 1
     - Name: $v
       Entry: 10
-      Data: 5
+      Data: 12
     - Name: 
       Entry: 8
       Data: 
@@ -591,7 +686,7 @@ MonoBehaviour:
       Data: 2
     - Name: $v
       Entry: 10
-      Data: 5
+      Data: 12
     - Name: 
       Entry: 8
       Data: 
@@ -603,7 +698,7 @@ MonoBehaviour:
       Data: 3
     - Name: $v
       Entry: 10
-      Data: 5
+      Data: 12
     - Name: 
       Entry: 8
       Data: 
@@ -615,7 +710,91 @@ MonoBehaviour:
       Data: 4
     - Name: $v
       Entry: 10
+      Data: 12
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
       Data: 5
+    - Name: $v
+      Entry: 10
+      Data: 12
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 6
+    - Name: $v
+      Entry: 10
+      Data: 12
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 7
+    - Name: $v
+      Entry: 10
+      Data: 12
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 8
+    - Name: $v
+      Entry: 10
+      Data: 12
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 9
+    - Name: $v
+      Entry: 10
+      Data: 12
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 10
+    - Name: $v
+      Entry: 10
+      Data: 12
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 11
+    - Name: $v
+      Entry: 10
+      Data: 12
     - Name: 
       Entry: 8
       Data: 
@@ -629,13 +808,13 @@ MonoBehaviour:
   armor: 0
   maxHp: 2400
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -667,8 +846,10 @@ MonoBehaviour:
   builtByWorker: 1
   buildCapacityTokens: 0
   buildDuration: 10
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   spawnUnitPosition: {fileID: 0}
   tile: {fileID: 11400000, guid: e20c6ffb3a2505b4495b8d6d3e34ca02, type: 2}
   damageOverlay: {fileID: 7823347120146375999}
@@ -693,6 +874,8 @@ MonoBehaviour:
   isWalkable: 0
   buildingBoost: 0
   material: 0
+  experienceAwarded: 0
+  experienceAwardedRadius: 20
   isBuilding: 0
   canSurroundRooms: 0
   pathfindingTag: 2
@@ -724,26 +907,8 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.9, y: 0.9}
   m_EdgeRadius: 0
---- !u!114 &2789446455793026543
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6382595962929755651}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.5
-  forceDraw: 0
 --- !u!114 &5200114212472592773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -756,33 +921,65 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shadowType: 2
+  shadowType: 3
   shadowLayer: 0
-  shadowEffectLayer: 0
   shadowDistance: 0
+  shadowDistanceMin: 0.5
+  shadowDistanceMax: 1
   shadowTranslucency: 0
   maskType: 1
+  maskLit: 0
+  maskPivot: 0
   maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 5226784082527332321}
-  shapes:
-  - shadowType: 2
-    maskType: 1
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 5226784082527332321}
+  maskLitCustom: 1
   bumpMapMode:
     type: 0
     textureType: 0
     texture: {fileID: 0}
     sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
+    invertX: 0
+    invertY: 0
+    depth: 1
+    spriteRenderer: {fileID: 2125160820391264846}
+  mainShape:
+    shadowType: 3
+    maskType: 1
+    maskPivot: 0
+    transform: {fileID: 5226784082527332321}
+--- !u!50 &8627587674884247746
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6382595962929755651}
+  m_BodyType: 2
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &6049489070035571661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6382595962929755651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!1001 &6103917477301493910
 PrefabInstance:
   m_ObjectHideFlags: 0

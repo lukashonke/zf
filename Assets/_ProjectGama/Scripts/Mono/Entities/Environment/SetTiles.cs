@@ -3,6 +3,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using Assets._ProjectGama.Scripts.Util;
 using Pathfinding;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -19,6 +20,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         public void Start()
         {
             var collider = gameObject.GetComponent<Collider2D>();
+            
+            if (collider is BoxCollider2D boxCollider)
+            {
+                var b = boxCollider.bounds;
+
+                var from = b.min + new Vector3(0.01f, 0.01f);
+                var to = b.max - new Vector3(0.01f, 0.01f);
+                
+                var fromInt = TilemapUtils.TileCenter(Gamesystem.Tilemap.WorldToCell(@from), Gamesystem.Tilemap) - new Vector3(0.5f, 0.5f);
+                var toInt = TilemapUtils.TileCenter(Gamesystem.Tilemap.WorldToCell(to), Gamesystem.Tilemap) + new Vector3(0.5f, 0.5f);
+
+                var center = new Vector3((fromInt.x + toInt.x) / 2f, (fromInt.y + toInt.y) / 2f);
+
+                var targetBounds = new Bounds(center,
+                    new Vector3(Math.Abs(toInt.x - fromInt.x), Math.Abs(toInt.y - fromInt.y)));
+
+                boxCollider.offset = center - transform.position;
+                boxCollider.size = new Vector2(Math.Abs(toInt.x - fromInt.x), Math.Abs(toInt.y - fromInt.y));
+            }
 
             var newTiles = TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap);
 
@@ -28,7 +48,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             {
                 Gamesystem.Instance.InvisibleObstaclesTilemap.SetTile(t, tile);
             }
-            
+
             if(destroyOnSpawn)
             {
                 Destroy(this.gameObject);
@@ -41,21 +61,27 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             
             var collider = gameObject.GetComponent<Collider2D>();
             
-            var newTiles = TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap);
+            // game ending, propably
+            if (Gamesystem.Instance.StructuresTilemap != null)
+            {
+                var newTiles = TilemapUtils.GetTilePositionsFromBounds(collider.bounds, Gamesystem.Instance.StructuresTilemap);
 
-            UpdatePathfindingGraph(newTiles, true);
+                UpdatePathfindingGraph(newTiles, true);
+            }
         }
 
         public void UpdatePathfindingGraph(Vector3Int[] tiles, bool destroying)
         {
             if (!setUnwalkable) return;
+
+            if (AstarPath.active == null) return;
             
             AstarPath.active.AddWorkItem(() =>
             {
                 foreach (var vector3 in tiles)
                 {
                     var graph = AstarPath.active.data.gridGraph;
-                    var node = graph.GetNearest(vector3).node as GridNode;
+                    var node = graph.GetNearest(TilemapUtils.TileCenter(vector3, Gamesystem.Tilemap)).node as GridNode;
 
                     if (node != null)
                     {

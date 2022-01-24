@@ -24,9 +24,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     public enum CorpseDestroyPolicy
     {
-        All,
+        PreferCorpses,
         OnlyExtracted,
-        OnlyLiving
+        PreferLivingMonsters
     }
     
     [JsonObject(MemberSerialization.OptIn)]
@@ -47,10 +47,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float hitEffectInterval = .5f;
         public float hitEffectLifetime = 1f;
 
+        [Upgradable]public float burnAwardMul = 1.0f;
+
         [UpgradableReference]
         public GameObject hitEffectTemplate;
 
-        public CorpseDestroyPolicy corpseDestroyPolicy = CorpseDestroyPolicy.All;
+        public CorpseDestroyPolicy corpseDestroyPolicy = CorpseDestroyPolicy.PreferCorpses;
 
         public SolarBurnerTrap()
         {
@@ -77,13 +79,66 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 ).FirstOrDefault(p => GetPriority(p) >= 0);
         }
 
-        private int GetPriority(Zombie z)
+        private long GetPriority(Zombie z)
         {
-            int priority = 0;
+            long priority = 0;
             
-            if (!z.isAlive)
+            if (corpseDestroyPolicy == CorpseDestroyPolicy.PreferLivingMonsters)
             {
-                if (corpseDestroyPolicy == CorpseDestroyPolicy.OnlyLiving)
+                if (z.isAlive)
+                {
+                    priority = 1000;
+                }
+                else
+                {
+                    priority = 1;
+                    
+                    if (z.linkedPathBlockId > 0)
+                    {
+                        priority += ((BlockedPath) Gamesystem.Instance.GetEntityById(z.linkedPathBlockId))?.corpsesCount ?? 0;
+                    }
+                
+                    if (z.hasDrainedSoul)
+                    {
+                        priority *= 2;
+                    }
+                }
+                
+                if (attackTarget == z) // already selected target - finish him
+                {
+                    priority *= 2;
+                }
+            }
+            else if (corpseDestroyPolicy == CorpseDestroyPolicy.PreferCorpses)
+            {
+                if (z.isAlive)
+                {
+                    priority = 1;
+                }
+                else
+                {
+                    priority = 10;
+                    
+                    if (z.linkedPathBlockId > 0)
+                    {
+                        priority += ((BlockedPath) Gamesystem.Instance.GetEntityById(z.linkedPathBlockId))?.corpsesCount ?? 0;
+                    }
+                
+                    if (z.hasDrainedSoul)
+                    {
+                        priority *= 2;
+                    }
+                }
+                
+                if (attackTarget == z) // already selected target - less likely to change target
+                {
+                    priority *= 10;
+                }
+            }
+
+            /*if (!z.isAlive)
+            {
+                if (corpseDestroyPolicy == CorpseDestroyPolicy.PreferLivingMonsters)
                 {
                     return -1;
                 }
@@ -115,12 +170,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             else
             {
                 priority = 0;
-
-                if (attackTarget == z)
+                
+                if (corpseDestroyPolicy == CorpseDestroyPolicy.PreferLivingMonsters)
                 {
-                    priority = 5;
+                    
                 }
-            }
+                else
+                {
+                    if (attackTarget == z)
+                    {
+                        priority = 5;
+                    }
+                }
+            }*/
 
             return priority;
         }
@@ -145,7 +207,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         protected override bool CanAutoAttack(Entity target)
         {
-            return target is Zombie zombie && (zombie.markedCarriedById == null || zombie.markedCarriedById == GetEntityId());
+            if (target is Zombie zombie)
+            {
+                if (!zombie.isAlive)
+                {
+                    return zombie.markedCarriedById == null || zombie.markedCarriedById == GetEntityId();
+                }
+                else
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public override bool HasResourcesToReload(bool createNotification)
@@ -167,7 +241,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return baseValue && !isFiring;
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
             if (attackTarget != null)
             {
@@ -185,8 +259,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             var zombieAttackTarget = attackTarget as Zombie;
             if (zombieAttackTarget == null) yield break;
+
+            bool targetDead = !zombieAttackTarget.isAlive;
             
-            if (attackTarget != null)
+            //TODO marked carried by jen kdyz je mrtvej
+            
+            if (targetDead && attackTarget != null)
             {
                 attackTarget.markedCarriedById = GetEntityId();
             }
@@ -198,13 +276,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             float nextBurnDamage = damageInterval;
             
-            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzleForProjectilePosition(), this.transform.rotation);
+            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzleForProjectilePosition(0), this.transform.rotation);
             var laser = laserGo.GetComponent<ILaser>();
             laser.Target = attackTarget.gameObject;
             laser.TargetPos = attackTarget.GetPosition();
             laserEffectGo = laserGo;
             
-            while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && attackTarget.markedCarriedById == GetEntityId())
+            while (attackTarget != null && zombieAttackTarget.GetEntityId() == attackTarget.GetEntityId() && (!targetDead || attackTarget.markedCarriedById == GetEntityId()))
             {
                 //attackTarget.SetDrawnBy(GetEntityId());
                 burnProgress += Time.fixedDeltaTime * burnSpeed;
@@ -225,8 +303,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     if (burnProgress >= nextBurnDamage)
                     {
                         int finalDamage = damagePerInterval;
-                        Utils.CalculateFinalDamage(ref finalDamage, false, AttackType.Heat, zombieAttackTarget, this);
-                        zombieAttackTarget.ReceiveDamage(finalDamage, this, false, zombieAttackTarget.GetPosition(), AttackType.Heat);
+                        Utils.CalculateFinalDamage(ref finalDamage, false, attackType, zombieAttackTarget, this);
+                        zombieAttackTarget.ReceiveDamage(finalDamage, this, false, zombieAttackTarget.GetPosition(), attackType);
 
                         burnProgress = 0;
                     }
@@ -239,7 +317,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
                         if (zombieAttackTarget.burnGoldAwarded > 0)
                         {
-                            Gamestatus.Instance.AddResource(zombieAttackTarget.burnGoldAwarded, GameResource.Money, true, true);
+                            Gamestatus.Instance.AddResource((int) (zombieAttackTarget.burnGoldAwarded * burnAwardMul), GameResource.Money, true, true);
                         }
                         
                         zombieAttackTarget.Burn();
@@ -287,23 +365,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return sb.ToString();
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Solar Burner Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Burns corpses and deals burning damage to monsters.";
-        }
-        
         public override string GetContextMenuDropdownLabel(int dropdownIndex)
         {
             switch (dropdownIndex)
             {
                 case 1:
                 {
-                    return "Destroy:";
+                    return "Targetting:";
                 }
             }
 
@@ -320,22 +388,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                     {
                         new DropdownItem
                         {
-                            name = "Burn All corpses",
-                            value = CorpseDestroyPolicy.All,
-                            selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.All
+                            name = "Prefer Burning Corpses",
+                            value = CorpseDestroyPolicy.PreferCorpses,
+                            selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.PreferCorpses
                         }, 
                         new DropdownItem
+                        {
+                            name = "Prefer Alive Monsters",
+                            value = CorpseDestroyPolicy.PreferLivingMonsters,
+                            selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.PreferLivingMonsters
+                        }, 
+                        /*new DropdownItem
                         {
                             name = "Burn Extracted corpses",
                             value = CorpseDestroyPolicy.OnlyExtracted,
                             selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.OnlyExtracted
-                        },
-                        new DropdownItem
-                        {
-                            name = "Burn Alive",
-                            value = CorpseDestroyPolicy.OnlyLiving,
-                            selected = this.corpseDestroyPolicy == CorpseDestroyPolicy.OnlyLiving
-                        }, 
+                        },*/
                     };
                 }
             }

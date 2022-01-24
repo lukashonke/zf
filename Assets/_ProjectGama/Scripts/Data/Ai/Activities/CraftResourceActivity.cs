@@ -110,7 +110,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
                         extractor.RemoveZombieCorpseFromStorage(corpseBeingExtracted.zombieClass,
                             corpseBeingExtracted.damage, 1);
 
-                        craftAmount = Gamesystem.Instance.GetZombiePrefab(corpseBeingExtracted.zombieClass).essenceAwarded;
+                        craftAmount = Gamesystem.Instance.GetZombiePrefab(corpseBeingExtracted.zombieClass).essenceAwardedValue;
                     }
 
                     foreach (CraftCost cost in craftedResourceSettings.costToCraft)

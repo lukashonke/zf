@@ -1,4 +1,7 @@
-﻿using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+﻿using System.Linq;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 
@@ -26,30 +29,37 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             if (character.attackingDisabled) return;
 
-            /*if (character.isCurrentlyMeleeAttacking)
+            if (character.attackTarget != null && character.attackTarget.isAlive)
             {
-                if (character.nextMeleeAttackTime < Time.time)
+                if (character.CanBeginMeleeAttack(character.attackTarget.gameObject))
                 {
-                    //TODO this might not be needed anymore, handled by Invoke(ResetCombat)
-                    character.ResetMeleeAttack();
-                    Debug.LogError($"Melee attack got stuck, had to clean it up.");
-                }
+                    var dist = Utils.Dist2(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
 
-                return;
-            }*/
-
-            if (character.attackTarget != null && character.attackTarget.isAlive && character.CanBeginMeleeAttack(character.attackTarget.gameObject))
-            {
-                var dist = Utils.Dist2(character.attackTarget.GetBoundsPosition(character.GetPosition()), character.GetPosition());
-
-                if (character.combat.IsWithinAttackRange(dist, true))
-                {
-                    if (character.nextMeleeAttackTime < Time.time)
+                    if (character.combat.IsWithinAttackRange(dist, true))
                     {
-                        //character.SetMovementAutorotation(false);
-                        //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
+                        if (character.nextMeleeAttackTime < Time.time)
+                        {
+                            //character.SetMovementAutorotation(false);
+                            //character.SetRotationTarget(characterAi.AttackTarget.GetPosition());
 
-                        character.BeginMeleeAttack(character.attackTarget.gameObject);
+                            character.BeginMeleeAttack(character.attackTarget.gameObject);
+                        }
+                    }
+                }
+            }
+            else if (character is Zombie z && character.isBlockedInCrowd && (Time.time - character.blockedTime > Gamesystem.Instance.pathfindingSettings.minStuckedInGroupDurationToAttackNearbyStructure))
+            {
+                if (z.nearbyStructures.Any() && character.nextMeleeAttackTime < Time.time)
+                {
+                    for (var index = 0; index < z.nearbyStructures.Count; index++)
+                    {
+                        Structure structure = z.nearbyStructures[index];
+                        var dist = Utils.Dist2(structure.GetBoundsPosition(character.GetPosition()), character.GetPosition());
+
+                        if (character.combat.IsWithinAttackRange(dist, true))
+                        {
+                            character.BeginMeleeAttack(structure.gameObject);
+                        }
                     }
                 }
             }

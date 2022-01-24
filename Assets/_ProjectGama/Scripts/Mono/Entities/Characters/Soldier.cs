@@ -27,9 +27,6 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using NodeCanvas.BehaviourTrees;
-using NodeCanvas.Framework;
-using PathologicalGames;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -61,9 +58,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector][FoldoutGroup("References")][Tooltip("Shows progress of reloading.")]
         public StatusbarData reloadBar;
         
-        [FoldoutGroup("References")][Sirenix.OdinInspector.ReadOnly]
-        public GameObject attackTargetVisualiser;
-        
         [FoldoutGroup(Constants.balancePrefabTabName)][Tooltip("List of skills this unit has")]
         public List<SkillSlot> skills;
 
@@ -77,12 +71,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Combat")][Tooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
-        public int maxAttackers = 10;
-
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("When enemies are closer than this distance, the soldier will auto attack them (go to them and fight them).")]
-        public float maxDistanceToAutoAttackEnemy = 5f;
-
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)] [Upgradable] [Tooltip("Revive time for hero.")]
+        public float heroReviveTime = 60f;
         
 
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")][ShowIf("hasMeleeAttack")]
@@ -202,11 +192,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If true, soldier is currently aiming.")][ShowIf("hasRangedAttack")][Sirenix.OdinInspector.ReadOnly]
         public bool isAiming;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Upon hitting in melee attack, players movement will be blocked for this duration.")][ShowIf("hasMeleeAttack")]
-        public float blockMovementOnMeleeAttackHitDuration;
-
-        private bool fixedAttackTargetByPlayer = false;
-        
         public Soldier()
         {
             this.team = Team.Player;
@@ -284,7 +269,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             Ai.Modules.Add(new GuardPositionModule(aiUpdateInterval));
 
-            Ai.Modules.Add(new PlayerRequirementModule(5f));
+            //Ai.Modules.Add(new PlayerRequirementModule(5f));
             Ai.Modules.Add(new HealthRegenerationModule(regenerateHpIntervalSec));
             
             Ai.Modules.Add(new SoldierPlayerAttackModule(0.1f));
@@ -331,17 +316,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override void FixedUpdate()
-        {
-            base.FixedUpdate();
-            
-            Debug.DrawRay(GetPosition(), Velocity(), Color.gray);
-        }
-
         // Update is called once per frame
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             //TODO optimize call less often?
             RecalculateMovementSpeed();
@@ -491,7 +469,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         preferedSlotIndex = 4,
                         defaultLabel = "Hold Position [H]",
-                        onClick = OnGuard,
+                        onClick = OnHoldPosition,
                         getLabelFunc = (ch) =>
                         {
                             if (((Soldier) ch).soldierGuardingFocus == SoldierFocus.GuardCurrentPosition)
@@ -608,7 +586,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public static void OnGuard(IEnumerable<Entity> obj, int val)
+        public static void OnHoldPosition(IEnumerable<Entity> obj, int val)
         {
             foreach (Soldier soldier in obj.Where(o => o is Soldier))
             {
@@ -619,7 +597,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     //soldier.hasGuardTarget = false;
                     //soldier.guardTarget = soldier.GetPosition();
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will not guard position", 1f);
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will pursue enemies.", 1f);
                 }
                 else if(soldier.soldierGuardingFocus != SoldierFocus.GuardCurrentPosition && val == 0)
                 {
@@ -627,7 +605,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                     //soldier.hasGuardTarget = true;
                     //soldier.guardTarget = soldier.GetPosition();
-                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will guard this position", 1f);
+                    Gamesystem.Instance.GamespaceCanvas.AddMessage(soldier.GetPosition(), "I will hold position.", 1f);
                 }
             }
         }
@@ -661,34 +639,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             this.soldierType = type;
 
             magazineAmmo = magazineCapacity;
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            switch (soldierType)
-            {
-                case SoldierType.Crossbowman:
-                    return "Crossbowman";
-                case SoldierType.Blunderbussman:
-                    return "Blunderbussman";
-                case SoldierType.Bowman:
-                    return "Archer";
-                case SoldierType.Spearman:
-                    return "Spearman";
-                case SoldierType.Knight:
-                    return "Knight";
-                case SoldierType.Scientist:
-                    return "Scientist";
-                case SoldierType.VanDinci:
-                    return "Van Dinci";
-                default:
-                    return "Soldier";
-            }
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Soldier takes care of stuff when all lines of defences fail.";
         }
 
         public override string GetUiStatsDescription()
@@ -768,79 +718,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return false;
         }
 
-        private void OverriddeAttackTarget(Entity target)
+        public override void OnDie(Entity killer)
         {
-            SetAttackTarget(target, true);
-
-            fixedAttackTargetByPlayer = true;
-
-            AbortPlayerMoveOrderIfAny();
-
-            UpdateOrderVisualization();
-
-            // hate new target so much to attack it
-            /*var mostHated = Ai.GetMostHatedEntity();
-            int aggroToAdd = 0;
-
-            if (mostHated.Key != null)
+            base.OnDie(killer);
+            
+            if (soldierType == SoldierType.VanDinci)
             {
-                aggroToAdd = mostHated.Value * 2;
-            }
-
-            aggroToAdd = Math.Max(1500, aggroToAdd);
-
-            Ai.AddAggression(target, aggroToAdd, aggroToAdd);*/
-        }
-
-        public override void OnPlayerMovementTargetChange()
-        {
-            base.OnPlayerMovementTargetChange();
-
-            // move order resets previous attack order
-            fixedAttackTargetByPlayer = false;
-
-            UpdateOrderVisualization();
-        }
-        
-        public override void OnKill(Entity target)
-        {
-            base.OnKill(target);
-
-            if (fixedAttackTargetByPlayer && attackTarget != null && target == attackTarget)
-            {
-                fixedAttackTargetByPlayer = false;
-                UpdateOrderVisualization();    
-            }
-        }
-
-        protected override void VisualiseOrderTick()
-        {
-            base.VisualiseOrderTick();
-
-            if (fixedAttackTargetByPlayer && attackTarget != null && attackTarget.isAlive && IsSelectedByPlayer)
-            {
-                if (attackTargetVisualiser == null)
-                {
-                    attackTargetVisualiser = Instantiate(Gamesystem.References.markKillIndicator, attackTarget.GetPosition(), Quaternion.identity);
-                }
-                else
-                {
-                    attackTargetVisualiser.transform.position = attackTarget.GetPosition();
-                }
-            }
-            else if (attackTargetVisualiser != null)
-            {
-                Destroy(attackTargetVisualiser);
-            }
-        }
-
-        public override void DeleteOrderVisualisers()
-        {
-            base.DeleteOrderVisualisers();
-
-            if (attackTargetVisualiser != null)
-            {
-                Destroy(attackTargetVisualiser);
+                // It's possible, because there will be only one BaseCenter in scene at the time.
+                Gamesystem.Instance.StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero(PrefabIds.VanDinci, this.level, this.heroReviveTime));
             }
         }
 
@@ -862,17 +747,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
-        public override bool HasOrdersToVisualize()
-        {
-            return fixedAttackTargetByPlayer || HasPathOfType(MovementPathType.PlayerOrder);
-        }
-
-        public bool HasFixedAttackTargetByPlayer()
-        {
-            return fixedAttackTargetByPlayer;
-        }
-
-        public float GetMinDistanceToMoveCloserToAttack()
+        public override float GetMinDistanceToMoveCloserToAttack()
         {
             if (combat.HasAutoShootAttack())
             {
@@ -906,11 +781,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
 
             return null;
-        }
-
-        public override int GetMaxAttackers()
-        {
-            return maxAttackers;
         }
 
         public override void RegisterObject(GameObject prefab)
@@ -951,18 +821,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     }
                     
                     break;
-            }
-        }
-
-        public override void OnAttack(Entity target, int damage)
-        {
-            base.OnAttack(target, damage);
-            
-            //Debug.Log("on attack at " + Time.time);
-
-            if (blockMovementOnMeleeAttackHitDuration > 0)
-            {
-                SetMovementStoppedDueToMeleeAttack(Time.time + blockMovementOnMeleeAttackHitDuration);
             }
         }
 

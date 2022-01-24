@@ -19,6 +19,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable;
 using FoW;
+using FunkyCode;
 using Pathfinding;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -611,10 +612,6 @@ namespace Assets._ProjectGama.Scripts.Util
                 if (owner is Player)
                 {
                     path.traversalProvider = Gamesystem.Instance.playerTraversalProvider;
-                    if (owner is Worker worker)
-                    {
-                        path.avoidDangerousAreas = worker.CanCurrentlyAvoidPathToDangerousAreas();
-                    }
                 }
             }
 
@@ -626,22 +623,28 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
-        public static IEnumerator FindEnemyInfoPath(Entity owner, Seeker seeker, Vector3 from, Vector3 to, Action<ABPath> result)
+        public static IEnumerator FindEnemyInfoPath(Entity owner, Seeker seeker, Vector3 from, Vector3 to, Action<ABPath> result, long entityId)
         {
             var path = ABPath.Construct(from, to, null);
 
-            path.claimedObject = owner.GetEntityId();
+            path.claimedObject = entityId;
 
             if (owner is Zombie zombie)
             {
                 path.entityClass = (int) zombie.zombieClass;
+                path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
             }
             else if (owner is ZombieBait bait)
             {
-                path.entityClass = (int)bait.zombieClass;
+                path.entityClass = (int)bait.monsterClasses.First();
+                path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+            }
+            else if (owner is PathVisualiser visualiser)
+            {
+                path.entityClass = (int) visualiser.simulatedMonsterClass;
+                path.traversalProvider = Gamesystem.Instance.pathVisualiserTraversalProvider;
             }
 
-            path.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
             path.nnConstraint.graphMask = seeker.graphMask;
             path.tagPenalties = seeker.tagPenalties;
             path.enabledTags = seeker.traversableTags;
@@ -650,16 +653,16 @@ namespace Assets._ProjectGama.Scripts.Util
 
             yield return owner.StartCoroutine(path.WaitForPath());
 
-            if(owner is ZombieBait)
-                Debug.Log("cost-pre: " + path.GetTotalCost());
+            /*if(owner is ZombieBait)
+                Debug.Log("cost-pre: " + path.GetTotalCost());*/
 
             if (owner is Character ownerCharacter)
             {
                 ownerCharacter.PathFindFinishedCallback(path);
             }
 
-            if (owner is ZombieBait)
-                Debug.Log("cost-post: " + path.GetTotalCost());
+            /*if (owner is ZombieBait)
+                Debug.Log("cost-post: " + path.GetTotalCost());*/
 
             result(path);
         }
@@ -929,7 +932,7 @@ namespace Assets._ProjectGama.Scripts.Util
             return newPlaceholder;
         }
 
-        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos, ItemCost[] priceItems)
+        public static GameObject CreateConstructionItem(GameObject prefab, Quaternion placeholderRotation, Vector3 pos, ItemCost[] priceItems, Entity entityToReplaceWhenBuilt=null)
         {
             var entity = prefab.GetComponentInChildren<Entity>();
 
@@ -963,10 +966,11 @@ namespace Assets._ProjectGama.Scripts.Util
 
             construction.prefab = prefab;
             construction.priceItems = priceItems;
+            construction.entityToReplaceWhenBuilt = entityToReplaceWhenBuilt;
 
             if (entity != null)
             {
-                construction.buildDuration = Gamestatus.Instance.GetItemBuildDuration(entity.prefabId);
+                construction.buildDuration = Gamestatus.Instance.GetBaseItemBuildDuration(entity.prefabId);
                 construction.canWalkOnThisEntity = entity.CanWalkOnThisEntity();
             }
             
@@ -1149,7 +1153,7 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
-        public static Sprite GetZombieClassIcon(this ZombieClass zombieClass)
+        public static Sprite GetZombieClassIcon(this MonsterClass monsterClass)
         {
             return Gamesystem.References.zombieDeadBodyIcon;
             /*switch (zombieClass)
@@ -1298,15 +1302,25 @@ namespace Assets._ProjectGama.Scripts.Util
             return true;
         }
 
-        public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition)
+        public static Vector3 GetAttackPlayerDestination(Vector3 fromPosition, MonsterClass? sourceClass)
         {
-            var obj = GetAttackPlayerEntity(fromPosition);
+            var obj = GetAttackPlayerEntity(fromPosition, sourceClass);
             if (obj != null)
             {
                 return obj.GetPosition();
             }
 
             return fromPosition;
+        }
+
+        public static Structure GetRandomPlayerBuilding(params PrefabIds[] prefabsToFilter)
+        {
+            var potentialBuildings = GameobjectHolder.Instance.buildings.Where(b =>
+                b != null && b.isAlive && b.IsPlayersStructure() && b.team == Team.Player && prefabsToFilter.Contains(b.prefabId)).ToArray();
+
+            if (potentialBuildings.Length == 0) return null;
+
+            return potentialBuildings[Random.Range(0, potentialBuildings.Length)];
         }
 
         public static Vector3? GetPlayerSafeZone(Player player)
@@ -1323,8 +1337,36 @@ namespace Assets._ProjectGama.Scripts.Util
             return null;
         }
 
-        public static Entity GetAttackPlayerEntity(Vector3 fromPosition)
+        public static Entity GetAttackPlayerEntity(Vector3 fromPosition, MonsterClass? sourceClass)
         {
+            if (sourceClass.HasValue)
+            {
+                if (GameobjectHolder.Instance.genericObjects.TryGetValue(typeof(ZombieBait), out var baits))
+                {
+                    ZombieBait chosenBait = null;
+                    float chosenBaitDistance = float.MaxValue;
+                    
+                    foreach (var entity in baits)
+                    {
+                        var bait = entity as ZombieBait;
+                        if (bait != null && bait.isAlive && bait.AttractsMonster(sourceClass.Value))
+                        {
+                            var dist = Dist2(fromPosition, bait.GetPosition());
+                            if (dist < chosenBaitDistance)
+                            {
+                                chosenBaitDistance = dist;
+                                chosenBait = bait;
+                            }
+                        }
+                    }
+
+                    if (chosenBait != null)
+                    {
+                        return chosenBait;
+                    }
+                }
+            }
+            
             if (GameobjectHolder.Instance.structures.ContainsKey(typeof(BaseCenter)))
             {
                 var center = GameobjectHolder.Instance.structures[typeof(BaseCenter)].FirstOrDefault();
@@ -1433,10 +1475,10 @@ namespace Assets._ProjectGama.Scripts.Util
 
             switch (zombie.zombieClass)
             {
-                case ZombieClass.ZombieCrippled:
-                case ZombieClass.ZombieWeak:
-                case ZombieClass.Zombie:
-                case ZombieClass.ZombieEnhanced:
+                case MonsterClass.ZombieCrippled:
+                case MonsterClass.ZombieWeak:
+                case MonsterClass.Zombie:
+                case MonsterClass.ZombieEnhanced:
                     if (worker.corpseCarryPolicy == CarryCorpsePolicy.SkipZombies)
                     {
                         return false;
@@ -1509,29 +1551,29 @@ namespace Assets._ProjectGama.Scripts.Util
             return Vector3.Angle(collision.relativeVelocity, -normal);
         }
 
-        public static bool CheckPositionSafe(Vector3 pos)
+        /*public static bool CheckPositionSafe(Vector3 pos)
         {
             return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(pos));
-        }
+        }*/
 
-        public static int GetZombieClassPriority(ZombieClass zombieClass)
+        public static int GetZombieClassPriority(MonsterClass monsterClass)
         {
-            switch (zombieClass)
+            switch (monsterClass)
             {
-                case ZombieClass.ZombieCrippled:
+                case MonsterClass.ZombieCrippled:
                     return 1;
-                case ZombieClass.ZombieWeak:
+                case MonsterClass.ZombieWeak:
                     return 2;
-                case ZombieClass.Zombie:
+                case MonsterClass.Zombie:
                     return 3;
-                case ZombieClass.ZombieEnhanced:
+                case MonsterClass.ZombieEnhanced:
                     return 4;
-                case ZombieClass.Werewolf:
+                case MonsterClass.Werewolf:
                     return 100;
-                case ZombieClass.Skeleton:
+                case MonsterClass.Skeleton:
                     return 50;
                 default:
-                    return (int) zombieClass;
+                    return (int) monsterClass;
             }
         }
 
@@ -1642,7 +1684,34 @@ namespace Assets._ProjectGama.Scripts.Util
             {
                 return mouseTile == Gamesystem.Instance.StructuresTilemap.WorldToCell(entity.GetPosition());
             }
+        }
 
+        public static void UpdatePathfindingGraph(Bounds bounds, Action<GridNode> func, bool recalculateConnections=false)
+        {
+            AstarPath.active.AddWorkItem(new AstarWorkItem(ctx =>
+            {
+                var gridGraph = AstarPath.active.data.gridGraph;
+                foreach (var node in gridGraph.GetNodesInRegion(bounds))
+                {
+                    var gNode = (GridNode) node;
+                    func(gNode);
+                    
+                    if (recalculateConnections)
+                    {
+                        //TODO does it work?
+                        gridGraph.CalculateConnectionsForCellAndNeighbours(gNode.XCoordinateInGrid, gNode.ZCoordinateInGrid);
+                    }
+                }
+                
+            }));
+        }
+
+        public static Transform GetFirstChildOrNull(this GameObject parent, string name)
+        {
+            var children = parent.GetChildrenWithName(name);
+            if (children.Length == 0) return null;
+
+            return children[0];
         }
     }
 }

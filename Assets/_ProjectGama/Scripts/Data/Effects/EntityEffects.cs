@@ -76,7 +76,7 @@ namespace Assets._ProjectGama.Scripts.Data
             effectCoroutineRunning = false;
         }
 
-        public void AddEffect(Entity entity, Effect effect, string effectStackId=null, Entity source=null)
+        public void AddEffect(Entity entity, Effect effect, string effectStackId=null, Entity source=null, float? forceDuration=null)
         {
             if (effects == null)
             {
@@ -108,6 +108,14 @@ namespace Assets._ProjectGama.Scripts.Data
             }
 
             var data = effect.CreateEffectData(entity, source);
+            if (forceDuration.HasValue)
+            {
+                data.SetDuration(Time.time + forceDuration.Value);
+            }
+            else
+            {
+                effect.CalculateDuration(entity, source);
+            }
 
             if (effectStackId != null)
             {

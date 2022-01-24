@@ -20,6 +20,7 @@ using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
+using FunkyCode;
 using Michsky.UI.ModernUIPack;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -121,6 +122,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             InitializeReferences();
 
             StartCoroutine(UpdateStatusTexts());
+            StartCoroutine(UpdateEnvironmentTexts());
 
             UpdatePopulationLimit();
         }
@@ -252,7 +254,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void AddResource(int ammount, GameResource resourceToAdd=GameResource.Money, bool updateResources=true, bool addToStorageBoxes=false)
         {
-            var limit = resourceLimits[resourceToAdd];
+            var limit = GetResourceCapacityLimit(resourceToAdd);
 
             var toAdd = ammount;
             if (limit > 0)
@@ -440,7 +442,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
 
                 var metadata = resourceMetadata[kp.Key];
-                var limit = resourceLimits[kp.Key];
+                var limit = GetResourceCapacityLimit(kp.Key);
 
                 if (metadata.uiPanelAmountInfo != null)
                 {
@@ -516,11 +518,30 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
+        public int GetResourceCapacityLimit(GameResource resource)
+        {
+            switch (resource)
+            {
+                case GameResource.Wood:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.woodCapacityAdd;
+                case GameResource.Stone:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.stoneCapacityAdd;
+                case GameResource.Explosium:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.explosiumCapacityAdd;
+                case GameResource.DemonEssence:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.monsterEssenceCapacityAdd;
+                case GameResource.Iron:
+                    return resourceLimits[resource] + Gamesystem.Instance.upgradableConstants.ironCapacityAdd;
+                default:
+                    return resourceLimits[resource];
+            }
+        }
+
         public int GetFreeCapacityForResource(GameResource resource)
         {
-            if (resourceLimits[resource] <= 0) return int.MaxValue;
+            if (GetResourceCapacityLimit(resource) <= 0) return int.MaxValue;
             
-            return resourceLimits[resource] - resources[resource];
+            return GetResourceCapacityLimit(resource) - resources[resource];
         }
 
         private readonly WaitForSecondsRealtime updateStatusTextWait = new WaitForSecondsRealtime(1f);
@@ -532,9 +553,20 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 UpdateCurrentResources(false);
 
-                UpdateEnvironmentStateTexts();
+                RecalculatePlayerPopulation();
 
                 yield return updateStatusTextWait;
+            }
+        }
+        
+        public IEnumerator UpdateEnvironmentTexts()
+        {
+            var waiter = new WaitForSeconds(1f);
+            while (true)
+            {
+                UpdateEnvironmentStateTexts();
+
+                yield return waiter;
             }
         }
 
@@ -672,9 +704,16 @@ namespace Assets._ProjectGama.Scripts.Mono
             // TODO skryvat i horizontal picker kdyz neni autobuy oznacen
         }
 
-        public void OnPlayersChange()
+        public void RecalculatePlayerPopulation()
         {
-            playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive);
+            if (Gamesystem.Instance.resourceSettings.automaticWorkerManagement)
+            {
+                playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive && !(p is Worker));
+            }
+            else
+            {
+                playerPopulation = GameobjectHolder.Instance.players.Count(p => p != null && p.isAlive);    
+            }
 
             UpdatePopulationInfo();
         }
@@ -754,9 +793,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             return Gamesystem.Instance.resourceSettings.initialPopulationLimitBoost;
         }
 
-        public int GetFreePopulationLimit()
+        public int GetFreePopulationLimit(int populationInBuildQueue)
         {
-            return populationLimit - playerPopulation;
+            return populationLimit - playerPopulation - populationInBuildQueue;
         }
 
         public void AddGlobalUpgrade(ScriptableUpgrade upgrade, bool apply=true, Entity noApply=null)
@@ -764,7 +803,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             globalUpgrades.Add(upgrade);
 
             if (apply 
-                && (upgrade.target == ScriptableUpgradeTarget.AllCurrentEntities || upgrade.target == ScriptableUpgradeTarget.AllCurrentAndFutureEntities))
+                && (upgrade.target == ScriptableUpgradeTarget.AllCurrentEntities || upgrade.target == ScriptableUpgradeTarget.AllCurrentAndFutureEntities) && upgrade.filterTargetPrefabIds.Any())
             {
                 foreach (Entity entity in GameobjectHolder.Instance.references.Values)
                 {
@@ -781,6 +820,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         public bool CanAddGlobalUpgrade(ScriptableUpgrade upgrade)
         {
             return !globalUpgrades.Contains(upgrade);
+        }
+
+        public bool IsGlobalUpgradeResearched(ScriptableUpgrade upgrade)
+        {
+            return globalUpgrades.Contains(upgrade);
         }
 
         public void OnSpawn(Entity e)
@@ -866,23 +910,70 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public float GetItemBuildDuration(PrefabIds id)
+        public float GetBaseItemBuildDuration(PrefabIds id)
         {
             if (Constants.InstantBuild) return 0.5f;
             
             if (currentCosts.ContainsKey(id))
             {
-                return currentCosts[id].buildDuration;
+                var baseDuration = currentCosts[id].buildDuration;
+                
+                switch (id.GetPrefabIdType())
+                {
+                    case PrefabIdType.Worker:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.workerBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Soldier:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.soldierBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Trap:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.trapBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Wall:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.wallBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Building:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.buildingBuildSpeedMul;
+                        break;
+                    case PrefabIdType.Bait:
+                        baseDuration *= Gamesystem.Instance.upgradableConstants.baitBuildSpeedMul;
+                        break;
+                }
+
+                return baseDuration * Gamesystem.Instance.upgradableConstants.allBuildSpeedMul;
             }
 
             return 1f;
         }
 
-        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color, Sprite icon)
+        private List<AttackPathVisualisers> currentPathVisualisers;
+
+        public void SetEnvironmentState(EnvironmentState state, string displayName, int displayCountdown, Color color, Sprite icon, Color? blinkColor, float blinkDuration, List<EnvironmentStateDescriptors> environmentStateIcons, List<AttackPathVisualisers> attackPathVisualisersList)
         {
+            if (currentPathVisualisers != null)
+            {
+                foreach (var visualiser in currentPathVisualisers)
+                {
+                    if (visualiser.spawnedInstance != null)
+                    {
+                        Destroy(visualiser.spawnedInstance);
+                    } 
+                }
+            }
+            
             var prev = this.environmentState;
 
-            StartCoroutine(SetDarknessColor(Gamesystem.Instance.visualSettings.environmentStateSettings[prev].lightColor, Gamesystem.Instance.visualSettings.environmentStateSettings[state].lightColor, 1f));
+            if (blinkColor.HasValue)
+            {
+                StartCoroutine(BlinkColor(
+                    Gamesystem.Instance.visualSettings.environmentStateSettings[prev].lightColor, 
+                    blinkColor.Value, blinkDuration, 
+                    Gamesystem.Instance.visualSettings.environmentStateSettings[state].lightColor, 1f));
+            }
+            else
+            {
+                StartCoroutine(SetDarknessColor(Gamesystem.Instance.visualSettings.environmentStateSettings[prev].lightColor, Gamesystem.Instance.visualSettings.environmentStateSettings[state].lightColor, 1f));
+            }
                 
             this.environmentState = state;
             this.displayEnvironmentStateName = displayName;
@@ -890,7 +981,72 @@ namespace Assets._ProjectGama.Scripts.Mono
             this.displayEnvironmentStateColor = color;
             this.displayEnvironmentStateIcon = icon;
 
+            var iconsParent = Gamesystem.Instance.MapEditor.environmentStateIconPrefab.transform.parent;
+            
+            foreach (Transform i in iconsParent)
+            {
+                if (i.gameObject.IsActive())
+                {
+                    Destroy(i.gameObject);
+                }
+            }
+
+            if (environmentStateIcons != null)
+            {
+                foreach (var stateIcon in environmentStateIcons)
+                {
+                    var prefab = Instantiate(Gamesystem.Instance.MapEditor.environmentStateIconPrefab, iconsParent);
+                    prefab.GetComponent<Image>().sprite = stateIcon.icon;
+                    prefab.GetComponent<Image>().enabled = true;
+
+                    var btn = prefab.GetComponent<Button>();
+                    
+                    btn.onClick.RemoveAllListeners();
+                    btn.onClick.AddListener(() =>
+                    {
+                        Gamesystem.Instance.MapEditor.TogglePathVisualiser(stateIcon.simulatedMonsterClass);
+                    });
+                    
+                    prefab.SetActive(true);
+                }
+            }
+
+            if (attackPathVisualisersList != null)
+            {
+                currentPathVisualisers = new List<AttackPathVisualisers>();
+                foreach (AttackPathVisualisers visualisers in attackPathVisualisersList)
+                {
+                    visualisers.spawnedInstance = Instantiate(visualisers.prefab, visualisers.spawnPosition, Quaternion.identity, Gamesystem.Instance.World.transform);
+                    currentPathVisualisers.Add(visualisers);
+                }
+            }
+
             OnEnvironmentStateChange(state, prev);
+
+            UpdateEnvironmentIcons();
+        }
+
+        private void UpdateEnvironmentIcons()
+        {
+            
+        }
+        
+        private IEnumerator BlinkColor(Color fromColor, Color blinkColor, float blinkDuration, Color finalColor, float finalColorDuration)
+        {
+            float dur = 0;
+            
+            while (dur < blinkDuration)
+            {
+                dur += Time.deltaTime;
+
+                Lighting2D.LightmapPresets[0].darknessColor = Color.Lerp(fromColor, blinkColor, Mathf.Clamp(dur / 1f, 0f, 1f));
+
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(blinkDuration);
+
+            yield return StartCoroutine(SetDarknessColor(blinkColor, finalColor, finalColorDuration));
         }
 
         private IEnumerator SetDarknessColor(Color fromColor, Color newColor, float duration)
@@ -901,7 +1057,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 dur += Time.deltaTime;
 
-                Lighting2D.DarknessColor = Color.Lerp(fromColor, newColor, Mathf.Clamp(dur / duration, 0f, 1f));
+                Lighting2D.LightmapPresets[0].darknessColor = Color.Lerp(fromColor, newColor, Mathf.Clamp(dur / duration, 0f, 1f));
 
                 yield return null;
             }
@@ -928,7 +1084,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void UpdateEnvironmentStateTexts()
         {
             Gamesystem.Instance.MapEditor.environmentStatusName.text = string.IsNullOrEmpty(displayEnvironmentStateName) ? "" : displayEnvironmentStateName;
-            Gamesystem.Instance.MapEditor.environmentStatusCountdown.text = displayEnvironmentStateCountdown > 0 ? displayEnvironmentStateCountdown.ToString() : "";
+            Gamesystem.Instance.MapEditor.environmentStatusCountdown.text = (displayEnvironmentStateCountdown > 0 && environmentState != EnvironmentState.Attack) ? displayEnvironmentStateCountdown.ToString() : "";
             Gamesystem.Instance.MapEditor.environmentStatusName.color = displayEnvironmentStateColor;
             Gamesystem.Instance.MapEditor.environmentStatusIcon.sprite = displayEnvironmentStateIcon;
 
@@ -939,7 +1095,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool CanSpawnNewMonsters()
         {
-            return environmentState == EnvironmentState.Night;
+            return environmentState != EnvironmentState.Day;
         }
     }
 }

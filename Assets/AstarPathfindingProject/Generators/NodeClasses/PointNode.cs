@@ -42,7 +42,18 @@ namespace Pathfinding {
 			position = value;
 		}
 
-		public PointNode (AstarPath astar) : base(astar) {
+		public PointNode() { }
+		public PointNode (AstarPath astar) {
+			astar.InitializeNode(this);
+		}
+
+		/// <summary>
+		/// Closest point on the surface of this node to the point p.
+		///
+		/// For a point node this is always the node's <see cref="position"/> sicne it has no surface.
+		/// </summary>
+		public override Vector3 ClosestPointOnNode (Vector3 p) {
+			return (Vector3)this.position;
 		}
 
 		public override void GetConnections (System.Action<GraphNode> action) {
@@ -61,16 +72,18 @@ namespace Pathfinding {
 			AstarPath.active.hierarchicalGraph.AddDirtyNode(this);
 		}
 
-		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler, GraphNode fromNode) {
-			pathNode.UpdateG(path, fromNode);
+		public override void UpdateRecursiveG (Path path, PathNode pathNode, PathHandler handler) {
+			pathNode.UpdateG(path);
 
 			handler.heap.Add(pathNode);
 
-			for (int i = 0; i < connections.Length; i++) {
-				GraphNode other = connections[i].node;
-				PathNode otherPN = handler.GetPathNode(other);
-				if (otherPN.parent == pathNode && otherPN.pathID == handler.PathID) {
-					other.UpdateRecursiveG(path, otherPN, handler, pathNode.node);
+			if (connections != null) {
+				for (int i = 0; i < connections.Length; i++) {
+					GraphNode other = connections[i].node;
+					PathNode otherPN = handler.GetPathNode(other);
+					if (otherPN.parent == pathNode && otherPN.pathID == handler.PathID) {
+						other.UpdateRecursiveG(path, otherPN, handler);
+					}
 				}
 			}
 		}
@@ -185,7 +198,7 @@ namespace Pathfinding {
 			for (int i = 0; i < connections.Length; i++) {
 				GraphNode other = connections[i].node;
 
-				if (path.CanTraverse(other, pathNode.node)) {
+				if (path.CanTraverse(this, other)) {
 					PathNode pathOther = handler.GetPathNode(other);
 
 					if (pathOther.pathID != handler.PathID) {
@@ -195,18 +208,18 @@ namespace Pathfinding {
 						pathOther.cost = connections[i].cost;
 
 						pathOther.H = path.CalculateHScore(other);
-						pathOther.UpdateG(path, pathNode.node);
+						pathOther.UpdateG(path);
 
 						handler.heap.Add(pathOther);
 					} else {
 						//If not we can test if the path from this node to the other one is a better one then the one already used
 						uint tmpCost = connections[i].cost;
 
-						if (pathNode.G + tmpCost + path.GetTraversalCost(other, pathNode.node) < pathOther.G) {
+						if (pathNode.G + tmpCost + path.GetTraversalCost(other) < pathOther.G) {
 							pathOther.cost = tmpCost;
 							pathOther.parent = pathNode;
 
-							other.UpdateRecursiveG(path, pathOther, handler, pathNode.node);
+							other.UpdateRecursiveG(path, pathOther, handler);
 						}
 					}
 				}

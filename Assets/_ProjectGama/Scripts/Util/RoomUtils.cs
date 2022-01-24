@@ -17,7 +17,7 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> heroLoungeAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> warriorPortalAllowedStructures = new List<PrefabIds>() {PrefabIds.WarriorPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> warriorPortalAllowedStructures = new List<PrefabIds>() {PrefabIds.Barracks, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> workerPortalAllowedStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> woodcuttersHutAllowedStructures = new List<PrefabIds>() { PrefabIds.StorageBox, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> minersHutAllowedStructures = new List<PrefabIds>() { PrefabIds.StorageBox, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
@@ -27,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> workshopRequiredStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench};
         private static List<PrefabIds> farmRequiredStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField};
         private static List<PrefabIds> heroLoungeRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed};
-        private static List<PrefabIds> warriorPortalRequiredStructures = new List<PrefabIds>() {PrefabIds.WarriorPortal};
+        private static List<PrefabIds> warriorPortalRequiredStructures = new List<PrefabIds>() {PrefabIds.Barracks};
         private static List<PrefabIds> workerPortalRequiredStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal };
         private static List<PrefabIds> woodcuttersHutRequiredStructures = new List<PrefabIds>() { PrefabIds.StorageBox };
         private static List<PrefabIds> minersHutRequiredStructures = new List<PrefabIds>() { PrefabIds.StorageBox };

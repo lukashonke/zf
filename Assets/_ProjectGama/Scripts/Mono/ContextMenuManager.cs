@@ -95,6 +95,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void OpenContextMenu(Entity entity, bool setAsSelected)
         {
+            CloseOpenObjectContextMenu();
+                
             menuShown = true;
 
             var infoTabGo = Gamesystem.Instance.MapEditor.entityClickInfoCache;

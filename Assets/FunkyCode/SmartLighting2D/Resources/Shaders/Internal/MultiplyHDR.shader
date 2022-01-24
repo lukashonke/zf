@@ -1,17 +1,29 @@
-Shader "Light2D/Internal/Multiply HDR" {
-    Properties {
+Shader "Light2D/Internal/Multiply HDR"
+{
+    Properties
+    {
         _MainTex ("Main Texture", 2D) = "white" {}
     }
 
-    Category {
-        Tags { "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" "PreviewType"="Plane" }
+    Category
+    {
+        Tags
+        {
+            "Queue" = "Transparent"
+            "IgnoreProjector" = "True"
+            "RenderType" = "Transparent"
+            "PreviewType" = "Plane"
+        }
+
         Blend Zero SrcColor
-    
-        Cull Off Lighting Off ZWrite Off
+        Cull Off
+        Lighting Off
+        ZWrite Off
 
-        SubShader {
-            Pass {
-
+        SubShader
+        {
+            Pass
+            {
                 CGPROGRAM
                 #pragma vertex vert
                 #pragma fragment frag
@@ -22,13 +34,15 @@ Shader "Light2D/Internal/Multiply HDR" {
                 sampler2D _MainTex;
                 float4 _MainTex_ST;
 
-                struct appdata_t {
+                struct appdata_t
+                {
                     float4 vertex : POSITION;
                     float2 texcoord : TEXCOORD0;
                     UNITY_VERTEX_INPUT_INSTANCE_ID
                 };
 
-                struct v2f {
+                struct v2f
+                {
                     float4 vertex : SV_POSITION;
                     float2 texcoord : TEXCOORD0;
                     UNITY_VERTEX_OUTPUT_STEREO
@@ -48,6 +62,7 @@ Shader "Light2D/Internal/Multiply HDR" {
                 {
                     return tex2D(_MainTex, i.texcoord);
                 }
+                
                 ENDCG
             }
         }

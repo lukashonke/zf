@@ -141,7 +141,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return baseValue && !isFiring;
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
             if (attackTarget != null)
             {
@@ -178,7 +178,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             float hitEffectProgress = 0;
             float drainDuration = zombieAttackTarget.extractEssenceDuration;
 
-            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzleForProjectilePosition(), this.transform.rotation);
+            var laserGo = Instantiate(laserEffect.gameObject, GetMuzzleForProjectilePosition(0), this.transform.rotation);
             var laser = laserGo.GetComponent<ILaser>();
             laser.Target = attackTarget.gameObject;
             laser.TargetPos = attackTarget.GetPosition();
@@ -390,16 +390,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return sb.ToString();
         }
 
-        public override string GetEntityUiTitle()
-        {
-            return $"Corpse Pull Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Extracts souls from dead monsters which can later be turned to Monster Essence.";
-        }
-        
         public override void DeleteMe()
         {
             base.DeleteMe();

@@ -395,7 +395,6 @@ GameObject:
   - component: {fileID: 2775801344614722605}
   - component: {fileID: 4609867099861056740}
   - component: {fileID: 8836939977304326257}
-  - component: {fileID: 4501567493913717168}
   - component: {fileID: -427046386232852297}
   m_Layer: 8
   m_Name: MachinegunTrap
@@ -524,6 +523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!114 &8836939977304326257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -555,24 +555,6 @@ MonoBehaviour:
   multithreading: 1
   cellBased: 0
   snapToPixelCenter: 0
---- !u!114 &4501567493913717168
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8795879104090344160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 0
-  curHealth: 0
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &-427046386232852297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -595,6 +577,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -818,6 +803,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: currentPath
+      Entry: 6
+      Data: 
     - Name: reloadBar
       Entry: 6
       Data: 
@@ -846,13 +834,13 @@ MonoBehaviour:
   armor: 0
   maxHp: 150
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -885,14 +873,21 @@ MonoBehaviour:
   builtByWorker: 1
   buildCapacityTokens: 1
   buildDuration: 4
+  HasKillIndicator: 0
+  defaultMaterial: {fileID: 0}
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 0}
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  gamaPath: {fileID: 0}
+  hasGamaPath: 0
   seeker: {fileID: 0}
+  rvoController: {fileID: 0}
+  hasRvoController: 0
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -918,6 +913,7 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   aiStatus: 0
+  disableRvoOnIdle: 0
   hearSoundMinIntensity: 50
   minHearSoundChance: 5
   hearSoundChanceIncreasePerIntensityPoint: 1
@@ -926,7 +922,6 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
@@ -952,6 +947,8 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 10
+  meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -981,24 +978,25 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
+  defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
   trapTrigger: {fileID: 0}
   workerAccessPoint: {fileID: 0}
   tiles: []
   reloadIndicator: {fileID: 0}
+  forcedIndicatorState: 4
   triggerTiles: []
   reloadTrapSpeed: 5
   reloadTrapSpeedMul: 1
   reloadTrapSpeedAdd: 0
   assignedWorkers: []
   triggeredBy: []
-  maxTriggerDistanceFromTrap: 10
+  maxTriggerDistanceFromTrap: 7
   isReloading: 0
   canBeActivatedByFriendly: 1
   triggerThickness: 0.5
   operatedBy: {fileID: 0}
   reloadStartSound: 
   reloadEndSound: 
-  automaticReloadDuration: 0
   muzzle: {fileID: 0}
   shootingEffect: {fileID: 4099534640170459282}
   shotSound: 
@@ -1420,15 +1418,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c677b2c0676ad544b6a08c58b38824b, type: 3}
---- !u!198 &4099534640170459282 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 6154241085035783152, guid: 3c677b2c0676ad544b6a08c58b38824b,
-    type: 3}
-  m_PrefabInstance: {fileID: 7893746515115033442}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &955926755012229338 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6973853642480909240, guid: 3c677b2c0676ad544b6a08c58b38824b,
+    type: 3}
+  m_PrefabInstance: {fileID: 7893746515115033442}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &4099534640170459282 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6154241085035783152, guid: 3c677b2c0676ad544b6a08c58b38824b,
     type: 3}
   m_PrefabInstance: {fileID: 7893746515115033442}
   m_PrefabAsset: {fileID: 0}

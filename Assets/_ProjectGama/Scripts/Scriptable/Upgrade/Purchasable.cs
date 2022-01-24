@@ -7,9 +7,6 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
-using NodeCanvas.BehaviourTrees;
-using ParadoxNotion;
-using ParadoxNotion.Serialization;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -43,6 +40,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         [BoxGroup("REQUIREMENTS")]
         [Tooltip("If player owns one of disabled purchases, this purchasable will be locked.")]
         public List<Purchasable> disabledPurchases = new List<Purchasable>();
+        
+        [BoxGroup("REQUIREMENTS")]
+        [Tooltip("Player needs to build all of these builds or this purchasable will be locked.")]
+        public List<PrefabIds> requiresBuiltBuildings = new List<PrefabIds>();
         
         public virtual void Apply(Entity entity)
         {

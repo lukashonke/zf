@@ -55,15 +55,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public int maxArmor;
         
         
+        [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
+        [HideInInspector] public bool hasRb;
         [FoldoutGroup("References")][ReadOnly] public GameObject parentEntity;
         [FoldoutGroup("References")][ReadOnly] public Entity parentEntityEntity;
-        [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
         [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
         [HideInInspector][FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
         [HideInInspector][FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriberCh
 
-        [HideInInspector][FoldoutGroup("References")] public Healthbar healthbar; // TODO healthbar should be replaced by more generic statusbar
         [HideInInspector][FoldoutGroup("References")] public Statusbar statusbar;
+        
+        [HideInInspector][FoldoutGroup("References")]public StatusbarData healthBar;
+        
         [HideInInspector][FoldoutGroup("References")] protected GameObject selectedIndicator;
         
         [HideInInspector][FoldoutGroup("References")] public SpriteRenderer spriteRenderer;
@@ -161,13 +164,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         
         [HideInInspector]
         public PlayerAimingState aimingState;
-        
         public EntityEffects effects;
-
+        public bool HasKillIndicator = false;
+        
         /// <summary>
         /// saved material of this entity
         /// </summary>
-        protected Material defaultMaterial;
+        public Material defaultMaterial;
         
         protected PlayerAiming aiming;
         
@@ -187,6 +190,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public bool builtByPlayer = false;
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;
+        
+        [HideInInspector]
+        public float pushedByTrapTime;
         
         private GameObject minimapBlipInstance;
 
@@ -219,10 +225,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             }
 
             rb = GetComponent<Rigidbody2D>();
-
             if (rb != null)
             {
+                hasRb = true;
                 rb.mass *= physicalWeight;
+                if (this is Character)
+                {
+                    rb.Sleep();
+                }
             }
 
             triggerCollider = GetComponents<Collider2D>().FirstOrDefault(t => t.isTrigger);
@@ -260,17 +270,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void Start()
         {
-            healthbar = this.gameObject.GetComponent<Healthbar>();
-            if (healthbar != null)
-            {
-                healthbar.SetMaxHp(maxHp);
-                healthbar.SetMaxArmor(maxArmor);
-                healthbar.SetHp(hp);
-                healthbar.SetArmor(armor);
-            }
-
             statusbar = this.gameObject.GetComponent<Statusbar>();
-
+            if (statusbar != null)
+            {
+                GameobjectHolder.Instance.AddStatusBar(statusbar);
+                
+                healthBar = statusbar.LoadBar(StatusbarTypes.Health, false);
+                if (healthBar != null)
+                {
+                    healthBar.maxValue = maxHp;
+                    healthBar.value = hp;
+                }
+            }
+            
             fowEvents = this.gameObject.GetComponent<FogOfWarEvents>();
             
             OnEnvironmentStateChange(Gamestatus.Instance.environmentState);
@@ -293,18 +305,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                 minimapBlipInstance = go;
             }
-        }
-
-        public virtual void FixedUpdate()
-        {
-            if (this.carriedBy != null)
+            
+            if (CanRegisterObject())
             {
-                this.transform.position = carriedBy.GetCarryObjectsHoldingPoint();
+                OnEntityCreated();
+                
+                GameobjectHolder.Instance.entities.Add(this);
             }
         }
 
+        public virtual void DoFixedUpdate()
+        {
+        }
+
         // Update is called once per frame
-        public virtual void Update()
+        public virtual void DoUpdate()
         {
             //Debug.DrawLine(this.transform.position, this.transform.position + GetForwardVector(), Color.red, 1f);
 
@@ -330,7 +345,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual Vector3 GetPosition()
         {
-            if (rb != null) return this.rb.position;
+            if (hasRb) return this.rb.position;
 
             try
             {
@@ -508,11 +523,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                 hp -= toDamage;
 
-                if (healthbar != null)
-                {
-                    healthbar.SetArmor(armor);
-                    healthbar.SetHp(hp);
-                }
+                UpdateHealthBar();
                 
                 if (isCritical)
                 {
@@ -581,11 +592,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         hp = maxHp;
                     }                    
 
-                    if (healthbar != null)
-                    {
-                        healthbar.SetArmor(armor);
-                        healthbar.SetHp(hp);
-                    }
+                    UpdateHealthBar();
                 }                
             }
             return true;
@@ -637,9 +644,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public void SetRotation(Quaternion newRot)
         {
-            //TODO what if this entity does not have RB
-
-            this.rb.transform.rotation = newRot;
+            if (hasRb)
+            {
+                this.rb.transform.rotation = newRot;
+            }
+            else
+            {
+                this.transform.rotation = newRot;
+            }
         }
 
         public void SetTransformRotation(Quaternion newRot)
@@ -678,7 +690,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            AstarPath.active.UpdateGraphs(bounds);
+            Debug.Log("update graphs");
+            //AstarPath.active.UpdateGraphs(bounds);
             //AstarPath.active.FlushGraphUpdates();
         }
 
@@ -728,6 +741,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
 
+        public virtual bool CanRandomRageMoveToThisEntity()
+        {
+            return true;
+        }
+
         public virtual void OnPlaceholderStart()
         {
 
@@ -753,13 +771,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual void DeleteMe()
         {
-            if (healthbar != null)
-            {
-                healthbar.DeleteMe();
-            }
-
             if (statusbar != null)
             {
+                GameobjectHolder.Instance.RemoveStatusBar(statusbar);
+
                 statusbar.DeleteMe();
             }
             
@@ -776,6 +791,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (CanRegisterObject())
             {
                 UnregisterObject();
+                OnEntityDestroyed();
+                
+                GameobjectHolder.Instance.entities.Remove(this);
             }
 
             Clear();
@@ -1064,7 +1082,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual string GetEntityUiTitle()
         {
-            return null;
+            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
+            return nameData?.name;
         }
 
         /// <summary>
@@ -1079,9 +1098,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// <summary>
         /// returns brief UI friendly description of this entity
         /// </summary>
-        public virtual string GetUiBriefDescription()
+        public virtual string GetUiDescription()
         {
-            return null;
+            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
+            if (nameData == null) return "Unknown";
+            
+            var retValue = nameData.shortDescription 
+                           + (!string.IsNullOrEmpty(nameData.additionalDescription) ? (System.Environment.NewLine + nameData.additionalDescription) : "");
+
+            return retValue;
         }
 
         /// <summary>
@@ -1097,14 +1122,37 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             {
                 infoPanel.itemTitle.GetComponent<TextMeshProUGUI>().text = "Info";
             }
-
-            if (GetUiBriefDescription() != null)
+            
+            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
+            string briefDescription;
+            string additionalDescription;
+            if (nameData == null)
             {
-                infoPanel.itemBriefDescription.GetComponent<TextMeshProUGUI>().text = GetUiBriefDescription();
+                briefDescription =  "Unknown";
+                additionalDescription = "";
+            }
+            else
+            {
+                briefDescription = nameData.shortDescription;
+                additionalDescription = nameData.additionalDescription;
+            }
+
+            if (briefDescription != null)
+            {
+                infoPanel.itemBriefDescription.GetComponent<TextMeshProUGUI>().text = briefDescription;
             }
             else
             {
                 infoPanel.itemBriefDescription.GetComponent<TextMeshProUGUI>().text = "";
+            }
+            
+            if (additionalDescription != null)
+            {
+                infoPanel.itemAdditionalDescription.GetComponent<TextMeshProUGUI>().text = additionalDescription;
+            }
+            else
+            {
+                infoPanel.itemAdditionalDescription.GetComponent<TextMeshProUGUI>().text = "";
             }
 
             SetupContextMenuDropdown(infoPanel, 1);
@@ -1297,9 +1345,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
                                 //eventTrigger.OnPointerEnter();
 
+                                var desc = scriptableUpgrade.shortDescription;
+                                if (string.IsNullOrWhiteSpace(desc)) desc = scriptableUpgrade.longDescription;
+
                                 if (isBought)
                                 {
-                                    tooltipText.text = scriptableUpgrade.longDescription + System.Environment.NewLine + "(purchased)";
+                                    tooltipText.text = desc + System.Environment.NewLine + "(purchased)";
 
                                     costItem1.SetActive(false);
                                     costItem2.SetActive(false);
@@ -1308,7 +1359,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                                 }
                                 else if (canBeBought)
                                 {
-                                    tooltipText.text = scriptableUpgrade.longDescription;
+                                    tooltipText.text = desc;
 
                                     var costs = upgrade.buyCosts;
                                     int index = 0;
@@ -1391,7 +1442,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                                 }
                                 else
                                 {
-                                    tooltipText.text = scriptableUpgrade.longDescription + System.Environment.NewLine + "(locked)";
+                                    tooltipText.text = desc + System.Environment.NewLine + "(locked)";
 
                                     material = Gamesystem.Instance.references.actionButtonLockedMaterial;
                                     costItem1.SetActive(false);
@@ -1933,6 +1984,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         {
         }
 
+        public virtual void ReplaceBy(Entity entity)
+        {
+            DeleteMe();
+        }
+
         /// <summary>
         /// called when player intentionally destroys this entity.
         /// </summary>
@@ -1990,11 +2046,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public virtual bool IsKnownToPlayer()
         {
             return Gamesystem.Instance.FogOfWar.GetFogValue(GetPosition()) < 255;
-        }
-
-        public virtual bool IsPositionSafeForPlayer()
-        {
-            return Gamesystem.Instance.TileNotifier.IsTileSafe(Gamesystem.Instance.StructuresTilemap.WorldToCell(GetPosition()));
         }
 
         public virtual bool CanWalkOnThisEntity()
@@ -2212,6 +2263,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 }
             }
         }
+
+        public void UpdateHealthBar()
+        {
+            if (healthBar != null)
+            {
+                bool doRecalc = healthBar.value != hp || healthBar.maxValue != maxHp;
+                
+                healthBar.value = hp;
+                healthBar.maxValue = maxHp;
+
+                healthBar.show = hp < maxHp;
+
+                if (doRecalc)
+                {
+                    statusbar.Recalculate(healthBar);
+                }
+            }
+        }
         
         /// <summary>
         /// removes a line renderer from rendering
@@ -2308,10 +2377,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         }
 
-        public void TemporarilyChangeRigidBodyType(bool continous)
+        public void ActivateRigidBody(bool continous)
         {
             if (rb != null)
             {
+                rb.WakeUp();
+                
                 if (continous && rb.collisionDetectionMode == CollisionDetectionMode2D.Continuous)
                 {
                     return;
@@ -2331,8 +2402,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 StartCoroutine(ScheduleRigidBodyChange(!continous));
             }
         }
-
-        protected float pushedByTrapTime;
 
         public void SetPushedByTrap()
         {
@@ -2460,5 +2529,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
 
         public abstract void RegisterObject(GameObject prefab);
         public abstract void UnregisterObject();
+
+        public virtual void OnEntityCreated() {}
+        public virtual void OnEntityDestroyed() {}
     }
 }

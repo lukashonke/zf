@@ -44,8 +44,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 0
-  mapResolution: {x: 128, y: 128}
-  mapSize: 128
+  mapResolution: {x: 155, y: 155}
+  mapSize: 155
   mapOffset: {x: 0, y: 0}
   plane: 0
   physics: 1
@@ -62,4 +62,5 @@ MonoBehaviour:
   renderType: 0
   multithreaded: 1
   threads: 4
-  maxMillisecondsPerFrame: 3
+  maxMillisecondsPerFrame: 1
+  isFullyRevealed: 0

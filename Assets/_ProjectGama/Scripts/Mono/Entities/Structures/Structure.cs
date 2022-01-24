@@ -16,6 +16,7 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
+using FoW;
 using Newtonsoft.Json;
 using Pathfinding;
 using Shapes;
@@ -24,6 +25,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 {
@@ -119,6 +121,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public float buildingBoost = 0;
 
         public StructureMaterial material = StructureMaterial.Wood;
+        
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("TODO")]
+        public int experienceAwarded = 0;
+
+        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("If 0, experience is only awarded if the soldier deals any damage to this zombie. If > 0, experience is given to all soldiers near the zombie in this distance.")]
+        public float experienceAwardedRadius = 20f;
 
         public override void Awake()
         {
@@ -179,24 +187,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
 
                 UpdateNeighbours();
+                
+                StartCoroutine(RegenerateHpCoroutine());
+                
+                Gamesystem.Instance.MapEditor.RefreshPathVisualisers();
             }
         }
 
-        public override void FixedUpdate()
+        public virtual int GetStructurePathfindingTag()
         {
-            base.FixedUpdate();
-
-            if (this is BaseCenter)
-            {
-                
-            }
+            return Utils.pathfindingBuildingTag;
         }
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
             if (isBuilding)
             {
-                var update = new GraphUpdateObject(physicsCollider.bounds);
+                Utils.UpdatePathfindingGraph(physicsCollider.bounds, (node) => node.Tag = (uint) (destroying ? 0 : GetStructurePathfindingTag()));
+                
+                /*var update = new GraphUpdateObject(physicsCollider.bounds);
                 
                 if (!destroying)
                 {
@@ -209,7 +218,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     update.setTag = 0;
                 }
 
-                AstarPath.active.UpdateGraphs(update, Single.MinValue);
+                AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
             }
             else
             {
@@ -219,19 +228,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public bool isBuilding = false;
         
-        public override void Update()
-        {
-            base.Update();
-
-            if (hp < maxHp && !regeneratingHp)
-            {
-                StartCoroutine(RegenerateHpCoroutine());
-            }
-
-            //Gamesystem.Instance.FogOfWar.SetFog(GetPosition(), 0);
-            //this works but might not be needed
-        }
-
         public override ReceiveDamageResult ReceiveDamage(int damage, Entity dealer, bool isCritical, Vector3 damageLocation, AttackType attackType)
         {
             lastReceivedDamage = Time.time;
@@ -283,38 +279,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         private float lastReceivedDamage;
         
 
-        private bool regeneratingHp = false;
         protected virtual IEnumerator RegenerateHpCoroutine()
         {
-            regeneratingHp = true;
-
-            var waiter = new WaitForSeconds(regenerateHpIntervalSec);
-
+            var waiter = new WaitForSeconds(Random.Range(0, regenerateHpIntervalSec));
+            
             yield return waiter;
+            
+            waiter = new WaitForSeconds(regenerateHpIntervalSec);
 
-            while (isAlive && hp < maxHp)
+            while (isAlive)
             {
-                if (lastReceivedDamage + delayToRegenerateHpSinceReceivedDamage < Time.time)
+                if (hp < maxHp)
                 {
-                    hp += regenerateHpAmount;
-                    if (hp > maxHp)
+                    if (lastReceivedDamage + delayToRegenerateHpSinceReceivedDamage < Time.time)
                     {
-                        hp = maxHp;
-                    }
+                        hp += regenerateHpAmount;
+                        if (hp > maxHp)
+                        {
+                            hp = maxHp;
+                        }
+                        
+                        UpdateHealthBar();
 
-                    if (healthbar != null)
-                    {
-                        healthbar.SetHp(hp);
-                        healthbar.SetArmor(armor);
+                        UpdateDamageOverlay();
                     }
-
-                    UpdateDamageOverlay();
                 }
 
                 yield return waiter;
             }
-
-            regeneratingHp = false;
         }
 
         protected void UpdateNeighbours()
@@ -391,6 +383,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
+            
+            if (experienceAwarded > 0)
+            {
+                if (experienceAwardedRadius > 0)
+                {
+                    Collider2D[] buffer = new Collider2D[512];
+
+                    var count = Utils.GetObjectsAtPosition(GetPosition(), buffer, experienceAwardedRadius, 1 << Utils.SOLDIERS_LAYER);
+                    for (int i = 0; i < count; i++)
+                    {
+                        var collider = buffer[i];
+
+                        var entity = collider.gameObject.GetEntity();
+                        if (entity is Character ch && !ch.IsFriendly(this))
+                        {
+                            ch.AddXp(experienceAwarded);
+                        }
+                    }
+                }
+            }
             
             if (DeleteOnDie())
             {
@@ -471,6 +483,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
             RefreshTrapTriggers();
             
+            Gamesystem.Instance.MapEditor.RefreshPathVisualisers();
+            
             base.DeleteMe();
         }
 
@@ -509,6 +523,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             {
                 childObjects.Remove(obj);
             }
+        }
+
+        public virtual List<Entity> GetChildObjects()
+        {
+            return childObjects;
         }
 
         /// <summary>
@@ -656,9 +675,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             GameobjectHolder.Instance.AddStructure(this);
 
+            if (isBuilding)
+            {
+                GameobjectHolder.Instance.buildings.Add(this);
+            }
+
             if (unmaskFow)
             {
-                this.fowUnmask = FowUnmask.Create(gameObject, unmaskFowSize.x, unmaskFowSize.y);
+                this.fowUnmask = FowUnmask.Create(gameObject, unmaskFowSize.x, unmaskFowSize.y, Gamesystem.Instance.FogOfWar);
                 GameobjectHolder.Instance.fowDrawInfos.Add(this.fowUnmask);
             }
         }
@@ -666,6 +690,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void UnregisterObject()
         {
             GameobjectHolder.Instance.RemoveStructure(this);
+
+            if (isBuilding)
+            {
+                GameobjectHolder.Instance.buildings.Remove(this);
+            }
 
             if (unmaskFow)
             {
@@ -835,16 +864,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return actions.ToList();
         }
         
-        public override string GetEntityUiTitle()
-        {
-            return $"TODO";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "TODO";
-        }
-
         public override bool CanBurn()
         {
             return material == StructureMaterial.Wood;
@@ -1114,7 +1133,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             return this.GetType();
         }
-        
+
+        public override void OnEntityCreated()
+        {
+            base.OnEntityCreated();
+            
+            GameobjectHolder.Instance.AddEntity(this);
+        }
+
+        public override void OnEntityDestroyed()
+        {
+            base.OnEntityDestroyed();
+            
+            GameobjectHolder.Instance.RemoveEntity(this);
+        }
+
         public override bool EditorCheckCanExistHere(params GameObject[] ignore)
         {
             var thisTilePos = GetTilePosition(Gamesystem.Instance.StructuresTilemap);

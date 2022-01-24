@@ -75,6 +75,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             }
         }
 
+        private bool moveToPlayerOrDefaultBuildingCalculated = false;
+        private bool moveToPlayerOrDefaultBuildingCalculatedResult;
+        private Vector3 moveToPlayerOrDefaultBuildingCalculatedResultDestination;
+
         private bool OnUpdateSimpleStep(Zombie zombie, AttackWaveGroupBehaviourStep step, bool returnTrueOnlyIfStepCompleted=false)
         {
             const int aggressionToAdd = 25;
@@ -116,12 +120,61 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     }
 
                     break;
+                case AttackWaveGroupBehaviour.MoveToPlayerOrRandomBuilding:
+
+                    if (!moveToPlayerOrDefaultBuildingCalculated)
+                    {
+                        moveToPlayerOrDefaultBuildingCalculatedResult = Utils.ChanceCheck(step.chanceToMoveToBuilding);
+                        moveToPlayerOrDefaultBuildingCalculated = true;
+
+                        if (moveToPlayerOrDefaultBuildingCalculatedResult)
+                        {
+                            var randomBuilding = Utils.GetRandomPlayerBuilding(PrefabIds.ResourceCollectorBasic, PrefabIds.ResourceCollectorAdvanced);
+                            if (randomBuilding != null)
+                            {
+                                moveToPlayerOrDefaultBuildingCalculatedResultDestination = randomBuilding.GetPosition();
+                            }
+                            else
+                            {
+                                moveToPlayerOrDefaultBuildingCalculatedResultDestination = Utils.GetAttackPlayerDestination((Vector3) zombie?.GetPosition(), zombie.zombieClass);
+                            }
+                        }
+                    }
+
+                    if (moveToPlayerOrDefaultBuildingCalculatedResult)
+                    {
+                        zombie.SetMoveTarget(() => moveToPlayerOrDefaultBuildingCalculatedResultDestination, pathType: MovementPathType.ScriptedAiPath);
+
+                        if (returnTrueOnlyIfStepCompleted)
+                        {
+                            return Utils.Dist2(zombie.GetPosition(), moveToPlayerOrDefaultBuildingCalculatedResultDestination) < 10;
+                        }
+                        else
+                        {
+                            return true;
+                        }
+                    }
+                    else
+                    {
+                        zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
+
+                        if (returnTrueOnlyIfStepCompleted)
+                        {
+                            return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass)) < 10;
+                        }
+                        else
+                        {
+                            return true;
+                        }
+                    }
+                    
                 case AttackWaveGroupBehaviour.MoveToPlayer:
-                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition()), pathType: MovementPathType.ScriptedAiPath);
+
+                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
 
                     if (returnTrueOnlyIfStepCompleted)
                     {
-                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition())) < 10;
+                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass)) < 10;
                     }
                     else
                     {
@@ -130,11 +183,11 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
                 case AttackWaveGroupBehaviour.WanderToPlayer:
                     zombie.SetWandering(true);
-                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition()), pathType: MovementPathType.ScriptedAiPath);
+                    zombie.SetMoveTarget(() => Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass), pathType: MovementPathType.ScriptedAiPath);
 
                     if (returnTrueOnlyIfStepCompleted)
                     {
-                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition())) < 10;
+                        return Utils.Dist2(zombie.GetPosition(), Utils.GetAttackPlayerDestination((Vector3)zombie?.GetPosition(), zombie.zombieClass)) < 10;
                     }
                     else
                     {
@@ -142,7 +195,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
                     }
 
                 case AttackWaveGroupBehaviour.AttackPlayer:
-                    var entity = Utils.GetAttackPlayerEntity((Vector3)zombie?.GetPosition());
+                    var entity = Utils.GetAttackPlayerEntity((Vector3)zombie?.GetPosition(), zombie.zombieClass);
 
                     if (entity != null)
                     {

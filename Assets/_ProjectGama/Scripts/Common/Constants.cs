@@ -26,8 +26,6 @@ namespace Assets._ProjectGama.Scripts.Common
         public const int buildDiagonalPenalty = 2;
         public const int buildDistance2Penalty = 4;
 
-        public const float collisionDamageMultiplier = 2f;
-
         public const bool cctvSpotUsingRaycast = false;
 
         public const int activityPointsPerSecond = 1;
@@ -40,8 +38,6 @@ namespace Assets._ProjectGama.Scripts.Common
         //public static Vector3Int[] mapTilesCenter;
         
         public const bool disableAmmoEffects = true;
-
-        public const bool workerAutofindNearbytraps = true;
 
         public const string balancePrefabTabName = "BALANCE";
         

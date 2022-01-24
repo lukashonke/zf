@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +9,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using UnityEngine;
@@ -20,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     {
         public int strength = 25000;
 
-        public List<ZombieClass> classes = new List<ZombieClass>();
+        public List<MonsterClass> classes = new List<MonsterClass>();
         private List<int> classesInt;
 
         public override void Awake()
@@ -37,7 +39,33 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) =>
+            {
+                if (!destroying)
+                {
+                    if(node.repulsorEntityClasses == null) node.repulsorEntityClasses = new ConcurrentDictionary<int, uint>();
+
+                    foreach (int repulsorZombieClass in classesInt)
+                    {
+                        if (!node.repulsorEntityClasses.ContainsKey(repulsorZombieClass))
+                        {
+                            node.repulsorEntityClasses.TryAdd(repulsorZombieClass, (uint) strength);
+                        }
+                    }
+                }
+                else
+                {
+                    if (node.repulsorEntityClasses != null)
+                    {
+                        foreach (int repulsorZombieClass in classesInt)
+                        {
+                            node.repulsorEntityClasses.TryRemove(repulsorZombieClass, out _);
+                        }
+                    }
+                }
+            });
+            
+            /*var update = new GraphUpdateObject(GetPathfindingBounds());
 
             if (!destroying)
             {
@@ -53,7 +81,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                 update.repulsorEntityClasses = classesInt;
             }
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
 
         public override void SaveReferences()

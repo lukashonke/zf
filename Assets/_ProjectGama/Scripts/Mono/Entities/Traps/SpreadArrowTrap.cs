@@ -120,15 +120,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
 
             if (IsTriggered && isAlive)
             {
                 if (CanFire(Vector3.zero))
                 {
-                    Fire(Vector3.zero);
+                    Fire(Vector3.zero, null);
                 }
             }
         }
@@ -138,7 +138,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return ammo == 0;
         }
 
-        public void Fire(Vector3 target)
+        public void Fire(Vector3 target, Entity targetEntity)
         {
             int anglePerShot = 360 / arrowsShot;
 
@@ -184,23 +184,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
                 projectile.IgnoreCollider(this.parentEntity.GetComponent<Collider2D>());
             }
 
-            rb.velocity = heading * projectile.speed;
+            if (projectile.usePhysics)
+            {
+                projectile.ShootPhysics(heading * projectile.speed);
+            }
+            else
+            {
+                projectile.ShootInterpolate(projectile.speed, heading);
+            }
+            
             rb.SetRotation(angle);
         }
 
         public bool CanFire(Vector3 target)
         {
             return isAlive && ammo > 0 && Time.time > nextFireTime;
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Spread Crossbow Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Shoots arrows around itself.";
         }
 
         public override string GetUiStatsDescription()
@@ -211,11 +209,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             sb.AppendLine($"Ammo: {ammo} / {maxAmmo}");
 
             return sb.ToString();
-        }
-
-        public override Entity GetAttackThisEntity()
-        {
-            return this.parentEntity?.GetEntity() ?? this;
         }
     }
 }

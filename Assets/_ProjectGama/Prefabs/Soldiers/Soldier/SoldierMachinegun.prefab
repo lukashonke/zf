@@ -99,18 +99,16 @@ GameObject:
   m_Component:
   - component: {fileID: 7742578782498104338}
   - component: {fileID: 7742578782498104337}
-  - component: {fileID: 7742578782498104344}
+  - component: {fileID: 8717449543788337203}
   - component: {fileID: 7742578782498104348}
   - component: {fileID: 7742578782498104350}
   - component: {fileID: 7742578782498104343}
-  - component: {fileID: 859874379}
   - component: {fileID: 1814384862}
   - component: {fileID: 1435209577}
   - component: {fileID: -2247172064946855933}
   - component: {fileID: 33549632530626748}
   - component: {fileID: 2111463774410382006}
   - component: {fileID: 8489850898906807045}
-  - component: {fileID: -2394642207889841980}
   m_Layer: 11
   m_Name: SoldierMachinegun
   m_TagString: Untagged
@@ -195,7 +193,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &7742578782498104344
+--- !u!50 &8717449543788337203
 Rigidbody2D:
   serializedVersion: 4
   m_ObjectHideFlags: 0
@@ -208,7 +206,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 5
+  m_LinearDrag: 3
   m_AngularDrag: 5
   m_GravityScale: 1
   m_Material: {fileID: 0}
@@ -238,6 +236,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: healthBar
+      Entry: 6
+      Data: 
     - Name: markedCarriedById
       Entry: 7
       Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
@@ -461,6 +462,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: currentPath
+      Entry: 6
+      Data: 
     - Name: stressBar
       Entry: 6
       Data: 
@@ -517,13 +521,13 @@ MonoBehaviour:
   armor: 0
   maxHp: 150
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
-  healthbar: {fileID: 0}
   statusbar: {fileID: 0}
   spriteRenderer: {fileID: 0}
   parentCompositeStructure: {fileID: 0}
@@ -556,14 +560,20 @@ MonoBehaviour:
   builtByWorker: 0
   buildCapacityTokens: 0
   buildDuration: 4
+  HasKillIndicator: 0
   hasColliderWithWallsDisabled: 0
   builtByPlayer: 0
+  pushedByTrapTime: 0
   colliderWithWalls: {fileID: 0}
   receiveDamageEffect: {fileID: 4435837169635385919}
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 6783416928178044400}
+  gamaPath: {fileID: 0}
+  hasGamaPath: 0
   seeker: {fileID: 0}
+  rvoController: {fileID: 0}
+  hasRvoController: 0
   renderer: {fileID: 0}
   shadowRenderer: {fileID: 0}
   bloodPrefabs: []
@@ -589,6 +599,7 @@ MonoBehaviour:
   lastHeardSoundIntensity: 0
   canSeeThroughDoor: 0
   aiStatus: 0
+  disableRvoOnIdle: 1
   hearSoundMinIntensity: 50
   minHearSoundChance: 10
   hearSoundChanceIncreasePerIntensityPoint: 3
@@ -597,16 +608,15 @@ MonoBehaviour:
   isRandomRageMoving: 0
   enemiesSeenCount: 0
   aiMovementBlockedUntil: 0
-  stunnedUntil: 0
   isStunned: 0
   sedatedUntil: 0
   regenerateHpAmount: 1
   regenerateHpIntervalSec: 0.5
   regenerateHpDelaySinceReceivingDamage: 10
-  moveSpeed: 1
+  moveSpeed: 0.8
   minSeekPathPeriod: 0.5
   maxSeekPathPeriod: 1.5
-  rotationSpeed: 1500
+  rotationSpeed: 15
   currentMovementSpeedMultiplier: 1
   currentMovementSpeedAdd: 0
   nextPathAccessibleCheck: 0
@@ -623,6 +633,8 @@ MonoBehaviour:
   isMovementStoppedDueToMeleeAttack: 0
   isMovementStoppedDueToMeleeAttackTime: 0
   meleeDamage: 25
+  meleeDamageMul: 1
+  acumulatedHeatDamageMul: 2
   meleeDamageRandomAdd: 0
   meleeAttackDuration: 0.5
   meleeAttackFixedRotationDuration: 1
@@ -652,6 +664,8 @@ MonoBehaviour:
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
+  defaultSpriteColor: {r: 0, g: 0, b: 0, a: 0}
+  attackTargetVisualiser: {fileID: 0}
   movementPathVisualiser: {fileID: 0}
   onSelectedSound: 
   onOrderSound: GenericOrder
@@ -664,7 +678,7 @@ MonoBehaviour:
   fastRetreatDuration: 3
   retreatDuration: 0
   interractionDistance: 0.5
-  isAllowingRetreat: 1
+  isAllowingRetreat: 0
   activityUpdateInterval: 0.5
   isPausingActivities: 0
   meleeBarShown: 0
@@ -673,25 +687,26 @@ MonoBehaviour:
   isUnhappy: 0
   notifyPlayerWhenLevelUp: 0
   happinessMovementMul: 1
+  maxAttackers: 10
+  blockMovementOnMeleeAttackHitDuration: 0
+  maxDistanceToAutoAttackEnemy: 5
   muzzle: {fileID: 7731448838329812585}
   shootEffect: {fileID: 8934930521798205427}
   weapon: {fileID: 0}
   shotSound: PistolShot
   reloadSound: PistolReloadStart
   reloadFinishSound: PistolReloadFinish
-  attackTargetVisualiser: {fileID: 0}
   skills: []
   aggressionReduceInterval: 3
   aiUpdateInterval: 0.5
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
-  maxAttackers: 10
-  maxDistanceToAutoAttackEnemy: 5
+  heroReviveTime: 60
   meleeCriticalHitChance: 750
   meleeCriticalDamageMultiplier: 4
   rangedCriticalDamageMultiplier: 4
   aimingMovementSpeedPenalty: 1
-  soldierGuardingFocus: 0
+  soldierGuardingFocus: 4
   hasGuardTarget: 0
   guardTarget: {x: 0, y: 0, z: 0}
   hasRangedAttack: 1
@@ -700,12 +715,12 @@ MonoBehaviour:
   reloadDurationMul: 1
   aimDurationMul: 1
   canReloadWhileMoving: 1
-  magazineCapacity: 20
+  magazineCapacity: 25
   magazineAmmo: 20
   usesAmmo: 1
   isReloading: 0
   maxShootDistanceReductionInAttackOrder: 0.5
-  shootDamage: 50
+  shootDamage: 30
   shootDamageRandomAdd: 0
   maxShootDistance: 5
   maxAngleToShoot: 8
@@ -714,7 +729,7 @@ MonoBehaviour:
   projectilePierceChance: 0
   pierceChanceDecreaseWhenPenetrated: 0
   soldierType: 1
-  shootEmitNoiseIntensity: 125
+  shootEmitNoiseIntensity: 120
   aimingDurationCurve:
     serializedVersion: 2
     m_Curve:
@@ -847,7 +862,6 @@ MonoBehaviour:
   canFullAutoFire: 1
   canBurstFire: 1
   isAiming: 0
-  blockMovementOnMeleeAttackHitDuration: 0
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -872,7 +886,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 4294967295
     useGraphRaycasting: 0
-  traversableTags: -869
+  traversableTags: 2147481755
   tagPenalties: 000000000000000000000000204e0000a00f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
@@ -895,24 +909,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &859874379
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e7b8d4c0bc037543a8e4354a362ccad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 10
-  curHealth: 10
-  maxArmor: 0
-  curArmor: 0
-  displayThresholdPercent: 0.99
-  forceDraw: 0
 --- !u!114 &1814384862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -926,7 +922,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   version: 2
-  radiusBackingField: 0.09
+  radiusBackingField: 0.14
   heightBackingField: 2
   centerBackingField: 1
   locked: 0
@@ -952,12 +948,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41a6c6c2d7b271e4cb88308f5f10bfbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startHasRun: 0
+  waitingForPathCalculation: 0
+  reachedEndOfPath: 0
+  prevPosition1: {x: 0, y: 0, z: 0}
+  prevPosition2: {x: 0, y: 0, z: 0}
+  lastDeltaTime: 0
+  prevFrame: 0
   maxSpeed: 1
   endReachedDistance: 0.04
   pickNextWaypointDist: 0.04
   enableRotation: 1
   canMove: 1
   constrainInsideGraph: 0
+  currentWaypoint: 0
 --- !u!114 &-2247172064946855933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -993,6 +997,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13c82f7748094cd43a0e9a03bb9da26c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anyDirty: 0
 --- !u!114 &2111463774410382006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1050,45 +1055,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.45614815, y: 0.35160685}
   m_EdgeRadius: 0
---- !u!114 &-2394642207889841980
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7742578782498104342}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5783dbbad6a59184fa58aa75d79bcc02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shadowType: 2
-  shadowLayer: 0
-  shadowEffectLayer: 0
-  shadowDistance: 0
-  shadowTranslucency: 0
-  maskType: 0
-  maskLayer: 0
-  maskEffect: 1
-  mainShape:
-    shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 7742578782498104338}
-  shapes:
-  - shadowType: 2
-    maskType: 0
-    shadowDistance: 0
-    shadowTranslucency: 0
-    transform: {fileID: 7742578782498104338}
-  bumpMapMode:
-    type: 0
-    textureType: 0
-    texture: {fileID: 0}
-    sprite: {fileID: 0}
-  applyToChildren: 0
-  usingEvents: 0
 --- !u!1001 &198093095347371484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1832,12 +1798,6 @@ PrefabInstance:
     - {fileID: 2147349491090910162, guid: 648fadc303a338e4d98709034318503b, type: 3}
     - {fileID: 2147349491090910161, guid: 648fadc303a338e4d98709034318503b, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 648fadc303a338e4d98709034318503b, type: 3}
---- !u!4 &7731448838329812586 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b,
-    type: 3}
-  m_PrefabInstance: {fileID: 8540924124507647418}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7731448838329812585 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2147349491090910163, guid: 648fadc303a338e4d98709034318503b,
@@ -1847,6 +1807,12 @@ GameObject:
 --- !u!198 &8934930521798205427 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 970607930376483401, guid: 648fadc303a338e4d98709034318503b,
+    type: 3}
+  m_PrefabInstance: {fileID: 8540924124507647418}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7731448838329812586 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b,
     type: 3}
   m_PrefabInstance: {fileID: 8540924124507647418}
   m_PrefabAsset: {fileID: 0}

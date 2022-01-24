@@ -73,7 +73,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         {
             foreach (AttackWaveGroup @group in spawnedGroups)
             {
-                @group.Spawn(repeatedCount);
+                @group.Spawn(null, repeatedCount);
             }
         }
 

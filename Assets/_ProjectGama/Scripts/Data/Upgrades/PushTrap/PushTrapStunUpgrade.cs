@@ -31,7 +31,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.PushTrap
         {
             var trap = (Mono.Entities.Traps.PushTrap)ch;
 
-            trap.stunDuration = 4f;
+            //trap.stunDuration = 4f;
         }
 
         public override UpgradeBranch GetUpgradeBranch()

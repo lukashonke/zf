@@ -8,7 +8,6 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
-using ParadoxNotion.Design;
 using Shapes;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -44,6 +43,8 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
         public bool rotateTowardsTarget = true;
 
         public bool canAffectSelf;
+
+        public bool affectOnlyDirectLineOfSight = true;
         
         [Sirenix.OdinInspector.ShowIf("requiresAiming")]
         public PlayerAiming aiming;
@@ -144,6 +145,9 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
             {
                 results = Utils.GetObjectsAtPosition(character.GetPosition(), buffer, circleRadius);
             }
+
+            const int processTargetsPerFrame = 10;
+            int currentTargets = 0;
             
             for (int i = 0; i < results; i++)
             {
@@ -155,6 +159,11 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                     if (IsTargeted(entity, targetFilter, character))
                     {
                         if (entity == character && !canAffectSelf)
+                        {
+                            continue;
+                        }
+
+                        if (affectOnlyDirectLineOfSight && !Utils.CanSee(character.GetPosition(), entity.GetPosition()))
                         {
                             continue;
                         }
@@ -178,6 +187,12 @@ namespace Assets._ProjectGama.Scripts.Data.Skills
                         
                         entity.Message("Affected!");
                     }
+                }
+
+                if (++currentTargets >= processTargetsPerFrame)
+                {
+                    currentTargets = 0;
+                    yield return null;
                 }
             }
             

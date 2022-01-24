@@ -41,13 +41,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         {
             base.OnEnable();
 
-            var random = UnityEngine.Random.Range(-sizeVariationMax, sizeVariationMax);
-            this.transform.localScale = new Vector3(1 + random, 1 + random, 1);
+            if (sizeVariationMax > 0)
+            {
+                var random = UnityEngine.Random.Range(-sizeVariationMax, sizeVariationMax);
+                this.transform.localScale = new Vector3(1 + random, 1 + random, 1);
+            }
         }
 
         public override void Awake()
         {
             base.Awake();
+
+            // update collider to scale to the whole tile
+            var boxCollider = this.physicsCollider as BoxCollider2D;
+            if (boxCollider != null)
+            {
+                boxCollider.size = new Vector2(1, 1);
+
+                var pos = GetPosition();
+                var tileCenter = TilemapUtils.TileCenter(GetTilePosition(Gamesystem.Tilemap), Gamesystem.Tilemap);
+
+                boxCollider.offset = tileCenter - pos;
+            }
 
             if (sprites.Any())
             {
@@ -72,9 +87,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             return TilemapUtils.GetTileBounds(GetPosition());
         }
 
+        public override void DeleteMe()
+        {
+            base.DeleteMe();
+            
+            UpdatePathfindingGraph(GetPathfindingBounds(), true);
+        }
+
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
         {
-            var update = new GraphUpdateObject(GetPathfindingBounds());
+            Utils.UpdatePathfindingGraph(GetPathfindingBounds(), (node) => node.Tag = (uint) (destroying ? 0 : 6));
+            
+            /*var update = new GraphUpdateObject(GetPathfindingBounds());
 
             if (!destroying)
             {
@@ -87,7 +111,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
                 update.setTag = 0;
             }
 
-            AstarPath.active.UpdateGraphs(update, Single.MinValue);
+            AstarPath.active.UpdateGraphs(update, Single.MinValue);*/
         }
         
         //TODO finish somehow

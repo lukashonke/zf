@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 342976093, guid: 5eb872180e6624b46b2fa8b2229cc7ac, type: 3}
+  m_Name: UltimateTextDamage-log
+  m_EditorClassIdentifier: 
+  ruleName: UltimateTextDamage
+  rootDirectoryGUID: 0f3d3820b8bf45045b930c1b5fef8c78
+  rules:
+  - sourcePath: Assets\UltimateTextDamage\Editor\UltimateTextDamageManagerEditor.cs
+    sourceGUID: 0a6678ef528c0eb41b0cbf8a195e171c
+    targetPath: Assets\Standard Assets\Editor\UltimateTextDamage\Editor\UltimateTextDamageManagerEditor.cs
+  - sourcePath: Assets\UltimateTextDamage\Editor\UltimateTextDamageWindow.cs
+    sourceGUID: 6b083f4781a522044a23aad77c947e6f
+    targetPath: Assets\Standard Assets\Editor\UltimateTextDamage\Editor\UltimateTextDamageWindow.cs
+  - sourcePath: Assets\UltimateTextDamage\Scripts\ForceLayout.cs
+    sourceGUID: 5f58712850b92a54580da0d89c2c51b0
+    targetPath: Assets\Standard Assets\UltimateTextDamage\Scripts\ForceLayout.cs
+  - sourcePath: Assets\UltimateTextDamage\Scripts\NumberConvertor.cs
+    sourceGUID: ece147651a3343d47bde1edc9d1d4373
+    targetPath: Assets\Standard Assets\UltimateTextDamage\Scripts\NumberConvertor.cs
+  - sourcePath: Assets\UltimateTextDamage\Scripts\UITextDamage.cs
+    sourceGUID: 3271ff202fb4a374d93d829affcbba99
+    targetPath: Assets\Standard Assets\UltimateTextDamage\Scripts\UITextDamage.cs
+  - sourcePath: Assets\UltimateTextDamage\Scripts\UltimateTextDamageManager.cs
+    sourceGUID: 5196d1eb0db9b314cbecde430274b018
+    targetPath: Assets\Standard Assets\UltimateTextDamage\Scripts\UltimateTextDamageManager.cs
+  forRemoval: 0
+  forRemovalDeleteEmptyDirs: 0
+  persistent: 1

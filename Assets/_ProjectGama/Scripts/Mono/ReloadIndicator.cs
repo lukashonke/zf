@@ -6,7 +6,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 {
     public class ReloadIndicator : MonoBehaviour
     {
-        public ReloadState currentState = ReloadState.NotLoaded;
+        public TrapIndicatorState currentState = TrapIndicatorState.NotLoaded;
         public Sprite sprite;
         
         protected SpriteRenderer renderer;
@@ -18,7 +18,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             Refresh();
         }
 
-        public void UpdateState(ReloadState state)
+        public void UpdateState(TrapIndicatorState state)
         {
             this.currentState = state;
 
@@ -44,25 +44,42 @@ namespace Assets._ProjectGama.Scripts.Mono
             
             switch (currentState)
             {
-                case ReloadState.NotLoaded:
+                case TrapIndicatorState.NotLoaded:
                     this.renderer.sprite = Gamesystem.Instance.references.reloadIndicatorRed;
                     break;
-                case ReloadState.Reloading:
+                case TrapIndicatorState.Reloading:
                     this.renderer.sprite = Gamesystem.Instance.references.reloadIndicatorYellow;
                     break;
-                case ReloadState.Reloaded:
+                case TrapIndicatorState.Reloaded:
                     this.renderer.sprite = Gamesystem.Instance.references.reloadIndicatorGreen;
+                    break;
+                case TrapIndicatorState.Default:
+                    this.renderer.sprite = Gamesystem.Instance.references.trapIndicatorDefault;
+                    break;
+                case TrapIndicatorState.Upgrade1:
+                    this.renderer.sprite = Gamesystem.Instance.references.trapIndicatorUpgrade1;
+                    break;
+                case TrapIndicatorState.Upgrade2:
+                    this.renderer.sprite = Gamesystem.Instance.references.trapIndicatorUpgrade2;
+                    break;
+                case TrapIndicatorState.Unknown:
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
         }
         
-        public enum ReloadState
+        public enum TrapIndicatorState
         {
+            Unknown,
+            
             NotLoaded,
             Reloading,
-            Reloaded
+            Reloaded,
+            
+            Default,
+            Upgrade1,
+            Upgrade2
         }
     }
 }

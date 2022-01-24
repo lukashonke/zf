@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
         {
             var zombie = (Zombie)character;
 
-            if (zombie.rootedBy || zombie.isStunned || zombie.HasPathOfType(MovementPathType.ScriptedAiPath)) return;
+            if (zombie.rootedBy || zombie.IsStunned() || zombie.HasPathOfType(MovementPathType.ScriptedAiPath)) return;
 
             if (zombie.HasAnyAggressionPoints()) return;
             
@@ -64,24 +64,33 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
 
         private bool TrySetRandomWanderTarget(Zombie zombie)
         {
-            Func<Path> pathFunc = () =>
+            if (zombie.damagedByUnknownTargetEntity != null && zombie.damagedByUnknownTargetEntity.isAlive && zombie.damagedByUnknownTargetEntity.CanRandomRageMoveToThisEntity())
             {
-                var range = Random.Range(8000, 25000);
-                RandomPath rp = RandomPath.Construct(zombie.GetPosition(), range);
-
-                /*if (zombie.damagedByUnknownTargetPos.HasValue)
+                var pos = zombie.damagedByUnknownTargetEntity.GetPosition();
+                zombie.SetMoveTarget(() => pos);
+            }
+            else
+            {
+                Func<Path> pathFunc = () =>
                 {
-                    rp.aim = zombie.damagedByUnknownTargetPos.Value;
-                    rp.aimStrength = 1000f;
-                }*/
+                    var range = Random.Range(8000, 25000);
+                    RandomPath rp = RandomPath.Construct(zombie.GetPosition(), range);
 
-                rp.spread = 1000;
+                    /*if (zombie.damagedByUnknownTargetPos.HasValue)
+                    {
+                        rp.aim = zombie.damagedByUnknownTargetPos.Value;
+                        rp.aimStrength = 1000f;
+                    }*/
 
-                rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
-                return rp;
-            };
+                    rp.spread = 1000;
 
-            zombie.SetPath(pathFunc);
+                    rp.traversalProvider = Gamesystem.Instance.ZombieTraversalProvider;
+                    return rp;
+                };
+
+                zombie.SetPath(pathFunc);
+            }
+            
             return true;
         }
     }

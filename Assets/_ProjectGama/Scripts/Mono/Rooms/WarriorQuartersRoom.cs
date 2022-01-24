@@ -28,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
 
             var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
-            bool hasSoldierSpawner = structures.Any(s => s.prefabId == PrefabIds.WarriorPortal);
+            bool hasSoldierSpawner = structures.Any(s => s.prefabId == PrefabIds.Barracks);
 
             if (!hasSoldierSpawner)
             {

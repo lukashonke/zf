@@ -10,10 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 957530943665517522}
   - component: {fileID: 5809507805542098641}
-  - component: {fileID: 7967586250280897880}
   - component: {fileID: 8064605235688982099}
   - component: {fileID: 1911623984962386023}
-  - component: {fileID: -3565278556429745648}
   m_Layer: 23
   m_Name: ImprovedArrow
   m_TagString: Untagged
@@ -86,27 +84,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &7967586250280897880
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8996022978090475691}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 0.5
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 0
 --- !u!114 &8064605235688982099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,13 +187,72 @@ MonoBehaviour:
     - Name: ignoredColliders
       Entry: 6
       Data: 
+    - Name: interpolateParams
+      Entry: 7
+      Data: Assets._ProjectGama.Scripts.Mono.Entities.Projectiles.Projectile+InterpolatePositionParams,
+        Assembly-CSharp
+    - Name: targetPos
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: direction
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: speed
+      Entry: 4
+      Data: 0
+    - Name: shotFrom
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: targetEntity
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   hp: 0
   armor: 0
   maxHp: 0
   maxArmor: 0
+  rb: {fileID: 0}
+  hasRb: 0
   parentEntity: {fileID: 0}
   parentEntityEntity: {fileID: 0}
-  rb: {fileID: 0}
   triggerCollider: {fileID: 0}
   physicsCollider: {fileID: 0}
   fowEvents: {fileID: 0}
@@ -268,7 +304,7 @@ MonoBehaviour:
   critRate: 0
   entitiesDealtDamageTo: 0
   speed: 20
-  range: 0
+  range: 10
   projectileLifetime: 1
   damage: 10
   damageRandomAdd: 0
@@ -281,6 +317,7 @@ MonoBehaviour:
   destroyOnContact: 0
   lifetimeUntilDespawned: 5
   ignores: []
+  usePhysics: 0
 --- !u!96 &1911623984962386023
 TrailRenderer:
   serializedVersion: 2
@@ -388,29 +425,3 @@ TrailRenderer:
   m_MinVertexDistance: 0.1
   m_Autodestruct: 0
   m_Emitting: 1
---- !u!61 &-3565278556429745648
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8996022978090475691}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.25}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.23293173, y: 0.7550201}
-    newSize: {x: 0.23293173, y: 0.7550201}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.3, y: 0.3}
-  m_EdgeRadius: 0

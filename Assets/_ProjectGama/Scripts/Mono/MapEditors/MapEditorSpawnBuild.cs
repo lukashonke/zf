@@ -1,5 +1,8 @@
-﻿using System.Linq;
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -18,7 +21,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
             return true;
         }
 
-        public static void Handle(BuildMenuItem activeBuildingItem, SpawnBuildEntity spawnEntity, Vector3 mousePositionWorld, ICanQueueBuild buildQueue, bool forceBuild)
+        private static IEnumerator HandleAsCoroutine(BuildMenuItem activeBuildingItem, SpawnBuildEntity spawnEntity, Vector3 mousePositionWorld, ICanQueueBuild buildQueue, bool forceBuild)
         {
             Vector3 targetPos;
             if (spawnEntity.snapToTileCenter)
@@ -38,10 +41,20 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
             {
                 if (!CanUse(activeBuildingItem, spawnEntity, buildQueue))
                 {
-                    return;
+                    yield break;
                 }
                 
-                if (MapEditor.CanBuildAtPosition(activeBuildingItem, targetPos, false, true))
+                if (activeBuildingItem.placeWallBelowItem != null)
+                {
+                    //TODO return if success
+                    MapEditorTiledBuild.Handle(activeBuildingItem.placeWallBelowItem,
+                        (TiledBuildEntity) activeBuildingItem.placeWallBelowItem.entity, targetPos, true);
+
+                    yield return null;
+                    yield return null;
+                }
+                
+                if (MapEditor.CanBuildAtPosition(activeBuildingItem, targetPos, false, true, builder: buildQueue))
                 {
                     if (MapEditor.CanBuy(activeBuildingItem))
                     {
@@ -52,7 +65,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
                         var isBuiltByWorker = spawnEntity.prefab.GetEntity()?.builtByWorker ?? false;
                         
-                        if (activeBuildingItem.buildDuration > 0 && !isBuiltByWorker)
+                        if (activeBuildingItem.buildDuration > 0 && !isBuiltByWorker && activeBuildingItem.id != PrefabIds.AdminPlaceholder)
                         {
                             bool canScheduleBuild = false;
 
@@ -152,17 +165,44 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                 if (MapEditor.placeholder == null)
                 {
                     MapEditor.placeholder = MapEditor.CreatePlaceholder(spawnEntity.prefab);
+                    
+                    if (activeBuildingItem.placeWallBelowItem != null)
+                    {
+                        MapEditor.placeholders = new Dictionary<Vector3, GameObject>();
+                        MapEditor.placeholders.Add(targetPos, MapEditor.CreatePlaceholder((activeBuildingItem.placeWallBelowItem.entity as TiledBuildEntity).prefab));
+                    }
                 }
 
                 if (spawnEntity.snapToTileCenter)
                 {
                     MapEditor.placeholder.transform.position = targetPos;
+                    
+                    if (MapEditor.placeholders != null)
+                    {
+                        foreach (var p in MapEditor.placeholders.Values)
+                        {
+                            p.transform.position = targetPos;
+                        }
+                    }
                 }
                 else
                 {
                     MapEditor.placeholder.transform.position = targetPos;
+
+                    if (MapEditor.placeholders != null)
+                    {
+                        foreach (var p in MapEditor.placeholders.Values)
+                        {
+                            p.transform.position = targetPos;
+                        }
+                    }
                 }
             }
+        }
+
+        public static void Handle(BuildMenuItem activeBuildingItem, SpawnBuildEntity spawnEntity, Vector3 mousePositionWorld, ICanQueueBuild buildQueue, bool forceBuild)
+        {
+            Gamesystem.Instance.StartCoroutine(HandleAsCoroutine(activeBuildingItem, spawnEntity, mousePositionWorld, buildQueue, forceBuild));
         }
     }
 }

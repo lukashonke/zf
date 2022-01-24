@@ -4,12 +4,15 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Scriptable;
+using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
@@ -34,6 +37,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         [FoldoutGroup("References")]
         public ReloadIndicator reloadIndicator;
+
+        [HideInInspector]
+        public ReloadIndicator.TrapIndicatorState forcedIndicatorState = ReloadIndicator.TrapIndicatorState.Default;
 
         [FoldoutGroup("Trap")][Tooltip("List of tiles where this trap can be triggered.")]
         public List<Vector3Int> triggerTiles = new List<Vector3Int>();
@@ -90,6 +96,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
 
             this.originalRotation = transform.rotation;
+
+            forcedIndicatorState = ReloadIndicator.TrapIndicatorState.Default;
+            if (reloadIndicator != null)
+            {
+                reloadIndicator.UpdateState(forcedIndicatorState);
+            }
 
             if (trapTrigger == null)
             {
@@ -728,7 +740,32 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             return true;
         }
-        
+
+        public override bool BuyAndApplyUpgrade(PurchasableWrapper upgrade, bool payCost = true)
+        {
+            var retValue = base.BuyAndApplyUpgrade(upgrade, payCost);
+
+            if (upgrade.purchasable is ScriptableEntityUpgrade trapUpgrade)
+            {
+                switch (trapUpgrade.upgradeBranch)
+                {
+                    case UpgradeBranch.Branch1:
+                        forcedIndicatorState = ReloadIndicator.TrapIndicatorState.Upgrade1;
+                        break;
+                    case UpgradeBranch.Branch2:
+                        forcedIndicatorState = ReloadIndicator.TrapIndicatorState.Upgrade2;
+                        break;
+                }
+                
+                if (reloadIndicator != null)
+                {
+                    reloadIndicator.UpdateState(forcedIndicatorState);
+                }
+            }
+
+            return retValue;
+        }
+
         public override bool EditorCheckCanExistHere(params GameObject[] ignore)
         {
             var thisTilePos = GetTilePosition(Gamesystem.Instance.StructuresTilemap);

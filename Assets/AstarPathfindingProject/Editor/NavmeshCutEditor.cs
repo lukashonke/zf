@@ -5,36 +5,68 @@ namespace Pathfinding {
 	[CustomEditor(typeof(NavmeshCut))]
 	[CanEditMultipleObjects]
 	public class NavmeshCutEditor : EditorBase {
+		string[] graphLabels = new string[32];
+
+		GUIContent[] MeshTypeOptions = new [] {
+			new GUIContent("Rectangle (legacy)"),
+			new GUIContent("Circle (legacy)"),
+			new GUIContent("Custom Mesh"),
+			new GUIContent("Box"),
+			new GUIContent("Sphere"),
+			new GUIContent("Capsule"),
+		};
+
 		protected override void Inspector () {
+			// Make sure graphs are deserialized.
+			// The gizmos on the navmesh cut uses the graph information to visualize the character radius
+			AstarPath.FindAstarPath();
+
 			EditorGUI.BeginChangeCheck();
 			var type = FindProperty("type");
 			var circleResolution = FindProperty("circleResolution");
-			PropertyField("type");
+			Popup("type", MeshTypeOptions, label: "Shape");
+			EditorGUI.indentLevel++;
 
 			if (!type.hasMultipleDifferentValues) {
 				switch ((NavmeshCut.MeshType)type.intValue) {
 				case NavmeshCut.MeshType.Circle:
-					PropertyField("circleRadius");
-					PropertyField("circleResolution");
+				case NavmeshCut.MeshType.Capsule:
+					FloatField("circleRadius", "Radius", min: 0.01f);
+					PropertyField("circleResolution", "Resolution");
+					FloatField("height", min: 0f);
 
 					if (circleResolution.intValue >= 20) {
-						EditorGUILayout.HelpBox("Be careful with large values. It is often better with a relatively low resolution since it generates cleaner navmeshes with fewer nodes.", MessageType.Warning);
+						EditorGUILayout.HelpBox("Be careful with large resolutions. It is often better with a relatively low resolution since it generates cleaner navmeshes with fewer nodes.", MessageType.Warning);
+					}
+					break;
+				case NavmeshCut.MeshType.Sphere:
+					FloatField("circleRadius", "Radius", min: 0.01f);
+					PropertyField("circleResolution", "Resolution");
+
+					if (circleResolution.intValue >= 20) {
+						EditorGUILayout.HelpBox("Be careful with large resolutions. It is often better with a relatively low resolution since it generates cleaner navmeshes with fewer nodes.", MessageType.Warning);
 					}
 					break;
 				case NavmeshCut.MeshType.Rectangle:
 					PropertyField("rectangleSize");
+					FloatField("height", min: 0f);
+					break;
+				case NavmeshCut.MeshType.Box:
+					PropertyField("rectangleSize.x", "Width");
+					PropertyField("height", "Height");
+					PropertyField("rectangleSize.y", "Depth");
 					break;
 				case NavmeshCut.MeshType.CustomMesh:
 					PropertyField("mesh");
 					PropertyField("meshScale");
+					FloatField("height", min: 0f);
 					EditorGUILayout.HelpBox("This mesh should be a planar surface. Take a look at the documentation for an example.", MessageType.Info);
 					break;
 				}
 			}
 
-			FloatField("height", min: 0f);
-
 			PropertyField("center");
+			EditorGUI.indentLevel--;
 
 			EditorGUILayout.Separator();
 			PropertyField("updateDistance");
@@ -46,12 +78,34 @@ namespace Pathfinding {
 
 			PropertyField("isDual");
 			PropertyField("cutsAddedGeom");
+			PropertyField("radiusExpansionMode", "Radius Expansion");
+
+			for (int i = 0; i < graphLabels.Length; i++) {
+				if (AstarPath.active == null || AstarPath.active.data.graphs == null || i >= AstarPath.active.data.graphs.Length || AstarPath.active.data.graphs[i] == null) graphLabels[i] = "Graph " + i + (i == 31 ? "+" : "");
+				else {
+					if (AstarPath.active.data.graphs[i] is NavmeshBase) {
+						graphLabels[i] = AstarPath.active.data.graphs[i].name + " (graph " + i + ")";
+					} else {
+						graphLabels[i] = AstarPath.active.data.graphs[i].name + " (not a recast/navmesh graph)";
+					}
+				}
+			}
+
+			EditorGUI.BeginChangeCheck();
+			Mask("graphMask.value", graphLabels, "Affected Graphs");
+			bool changedMask = EditorGUI.EndChangeCheck();
 
 			serializedObject.ApplyModifiedProperties();
 
 			if (EditorGUI.EndChangeCheck()) {
 				foreach (NavmeshCut tg in targets) {
 					tg.ForceUpdate();
+					// If the mask is changed we disable and then enable the component
+					// to make sure it is removed from the right graphs and then added back
+					if (changedMask && tg.enabled) {
+						tg.enabled = false;
+						tg.enabled = true;
+					}
 				}
 			}
 		}

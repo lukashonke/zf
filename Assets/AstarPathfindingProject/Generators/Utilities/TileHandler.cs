@@ -9,6 +9,9 @@ using UnityEngine.Profiling;
 namespace Pathfinding.Util {
 	using Pathfinding;
 	using Pathfinding.Poly2Tri;
+	using Unity.Collections;
+	using Unity.Collections.LowLevel.Unsafe;
+	using Unity.Mathematics;
 
 	/// <summary>
 	/// Utility class for updating tiles of navmesh/recast graphs.
@@ -410,8 +413,8 @@ namespace Pathfinding.Util {
 			// Nothing to do here
 			if (verts.Length == 0 || tris.Length == 0) {
 				return new CuttingResult {
-						   verts = ArrayPool<Int3>.Claim (0),
-						   tris = ArrayPool<int>.Claim (0)
+						   verts = ArrayPool<Int3>.Claim(0),
+						   tris = ArrayPool<int>.Claim(0)
 				};
 			}
 
@@ -442,9 +445,13 @@ namespace Pathfinding.Util {
 			// NavmeshAdd components will be clipped against this rectangle. It is assumed that the input vertices do not extend outside the region.
 			// For navmesh tiles, cutRegionSize is set to the size of a single tile.
 			var cutRegionSize = new Vector2(graphSpaceBounds.size.x, graphSpaceBounds.size.z);
+			var characterRadius = 0.0f;
+			if (this.graph is RecastGraph recastGraph) {
+				characterRadius = recastGraph.characterRadius;
+			}
 
 			if ((mode & CutMode.CutExtra) != 0) {
-				extraClipShape = ListPool<IntPoint>.Claim (extraShape.Length);
+				extraClipShape = ListPool<IntPoint>.Claim(extraShape.Length);
 				for (int i = 0; i < extraShape.Length; i++) {
 					var p = transform.InverseTransform(extraShape[i]);
 					extraClipShape.Add(new IntPoint(p.x, p.z));
@@ -462,31 +469,31 @@ namespace Pathfinding.Util {
 			List<NavmeshCut> navmeshCuts;
 			if (mode == CutMode.CutExtra) {
 				// Not needed when only cutting extra
-				navmeshCuts = ListPool<NavmeshCut>.Claim ();
+				navmeshCuts = ListPool<NavmeshCut>.Claim();
 			} else {
 				navmeshCuts = cuts.QueryRect<NavmeshCut>(tiles);
 			}
 
 			// Find all NavmeshAdd components that could be inside the bounds
 			List<NavmeshAdd> navmeshAdds = cuts.QueryRect<NavmeshAdd>(tiles);
-			var intersectingCuts = ListPool<int>.Claim ();
+			var intersectingCuts = ListPool<int>.Claim();
 
-			var cutInfos = PrepareNavmeshCutsForCutting(navmeshCuts, transform, bounds, perturbate, navmeshAdds.Count > 0);
+			var cutInfos = PrepareNavmeshCutsForCutting(navmeshCuts, transform, bounds, perturbate, navmeshAdds.Count > 0, characterRadius);
 
-			var outverts = ListPool<Int3>.Claim (verts.Length*2);
-			var outtris = ListPool<int>.Claim (tris.Length);
+			var outverts = ListPool<Int3>.Claim(verts.Length*2);
+			var outtris = ListPool<int>.Claim(tris.Length);
 
 			if (navmeshCuts.Count == 0 && navmeshAdds.Count == 0 && (mode & ~(CutMode.CutAll | CutMode.CutDual)) == 0 && (mode & CutMode.CutAll) != 0) {
 				// Fast path for the common case, no cuts or adds to the navmesh, so we just copy the vertices
 				CopyMesh(verts, tris, outverts, outtris);
 			} else {
-				var poly = ListPool<IntPoint>.Claim ();
+				var poly = ListPool<IntPoint>.Claim();
 				var point2Index = new Dictionary<TriangulationPoint, int>();
-				var polypoints = ListPool<Poly2Tri.PolygonPoint>.Claim ();
+				var polypoints = ListPool<Poly2Tri.PolygonPoint>.Claim();
 
 				var clipResult = new Pathfinding.ClipperLib.PolyTree();
-				var intermediateClipResult = ListPool<List<IntPoint> >.Claim ();
-				var polyCache = StackPool<Poly2Tri.Polygon>.Claim ();
+				var intermediateClipResult = ListPool<List<IntPoint> >.Claim();
+				var polyCache = StackPool<Poly2Tri.Polygon>.Claim();
 
 				// If we failed the previous iteration
 				// use a higher quality cutting
@@ -702,11 +709,11 @@ namespace Pathfinding.Util {
 					}
 				}
 
-				if (vertexBuffer != null) ArrayPool<Int3>.Release (ref vertexBuffer);
-				StackPool<Poly2Tri.Polygon>.Release (polyCache);
-				ListPool<List<IntPoint> >.Release (ref intermediateClipResult);
-				ListPool<IntPoint>.Release (ref poly);
-				ListPool<Poly2Tri.PolygonPoint>.Release (ref polypoints);
+				if (vertexBuffer != null) ArrayPool<Int3>.Release(ref vertexBuffer);
+				StackPool<Poly2Tri.Polygon>.Release(polyCache);
+				ListPool<List<IntPoint> >.Release(ref intermediateClipResult);
+				ListPool<IntPoint>.Release(ref poly);
+				ListPool<Poly2Tri.PolygonPoint>.Release(ref polypoints);
 			}
 
 			// This next step will remove all duplicate vertices in the data (of which there are quite a few)
@@ -720,16 +727,16 @@ namespace Pathfinding.Util {
 			}
 
 			// Release back to pools
-			ListPool<Int3>.Release (ref outverts);
-			ListPool<int>.Release (ref outtris);
-			ListPool<int>.Release (ref intersectingCuts);
+			ListPool<Int3>.Release(ref outverts);
+			ListPool<int>.Release(ref outtris);
+			ListPool<int>.Release(ref intersectingCuts);
 
 			for (int i = 0; i < cutInfos.Count; i++) {
-				ListPool<IntPoint>.Release (cutInfos[i].contour);
+				ListPool<IntPoint>.Release(cutInfos[i].contour);
 			}
 
-			ListPool<Cut>.Release (ref cutInfos);
-			ListPool<NavmeshCut>.Release (ref navmeshCuts);
+			ListPool<Cut>.Release(ref cutInfos);
+			ListPool<NavmeshCut>.Release(ref navmeshCuts);
 			return result;
 		}
 
@@ -739,14 +746,15 @@ namespace Pathfinding.Util {
 		///
 		/// transform should transform a point from cut space to world space.
 		/// </summary>
-		static List<Cut> PrepareNavmeshCutsForCutting (List<NavmeshCut> navmeshCuts, GraphTransform transform, IntRect cutSpaceBounds, int perturbate, bool anyNavmeshAdds) {
+		static List<Cut> PrepareNavmeshCutsForCutting (List<NavmeshCut> navmeshCuts, GraphTransform transform, IntRect cutSpaceBounds, int perturbate, bool anyNavmeshAdds, float characterRadius) {
 			System.Random rnd = null;
 			if (perturbate > 0) {
 				rnd = new System.Random();
 			}
 
-			var contourBuffer = ListPool<List<Vector3> >.Claim ();
-			var result = ListPool<Cut>.Claim ();
+			var contourVertices = new UnsafeList<float2>(0, Allocator.Temp);
+			var contours = new UnsafeList<NavmeshCut.ContourBurst>(0, Allocator.Temp);
+			var result = ListPool<Cut>.Claim();
 			for (int i = 0; i < navmeshCuts.Count; i++) {
 				// Generate random perturbation for this obstacle if required
 				Int2 perturbation = new Int2(0, 0);
@@ -761,51 +769,55 @@ namespace Pathfinding.Util {
 					if (perturbation.y >= 0) perturbation.y++;
 				}
 
-				contourBuffer.Clear();
-				navmeshCuts[i].GetContour(contourBuffer);
+				unsafe {
+					navmeshCuts[i].GetContourBurst(&contourVertices, &contours, transform.inverseMatrix, characterRadius);
+				}
 
-				var y0 = (int)(navmeshCuts[i].GetY(transform) * Int3.FloatPrecision);
-				for (int j = 0; j < contourBuffer.Count; j++) {
-					List<Vector3> worldContour = contourBuffer[j];
+				for (int j = 0; j < contours.Length; j++) {
+					NavmeshCut.ContourBurst contour = contours[j];
 
-					if (worldContour.Count == 0) {
+					if (contour.endIndex <= contour.startIndex) {
 						Debug.LogError("A NavmeshCut component had a zero length contour. Ignoring that contour.");
 						continue;
 					}
 
 					// TODO: transform should include cutting offset
-					List<IntPoint> contour = ListPool<IntPoint>.Claim (worldContour.Count);
-					for (int q = 0; q < worldContour.Count; q++) {
-						var p = (Int3)transform.InverseTransform(worldContour[q]);
+					List<IntPoint> i3contour = ListPool<IntPoint>.Claim(contour.endIndex - contour.startIndex);
+					for (int q = contour.startIndex; q < contour.endIndex; q++) {
+						var p = contourVertices[q] * Int3.FloatPrecision;
+						var ip = new IntPoint((long)p.x, (long)p.y);
 						if (perturbate > 0) {
-							p.x += perturbation.x;
-							p.z += perturbation.y;
+							ip.X += perturbation.x;
+							ip.Y += perturbation.y;
 						}
 
-						contour.Add(new IntPoint(p.x, p.z));
+						i3contour.Add(ip);
 					}
 
-					IntRect contourBounds = new IntRect((int)contour[0].X, (int)contour[0].Y, (int)contour[0].X, (int)contour[0].Y);
+					IntRect contourBounds = new IntRect((int)i3contour[0].X, (int)i3contour[0].Y, (int)i3contour[0].X, (int)i3contour[0].Y);
 
-					for (int q = 0; q < contour.Count; q++) {
-						IntPoint p = contour[q];
+					for (int q = 0; q < i3contour.Count; q++) {
+						IntPoint p = i3contour[q];
 						contourBounds = contourBounds.ExpandToContain((int)p.X, (int)p.Y);
 					}
 
 					Cut cut = new Cut();
 
 					// Calculate bounds on the y axis
-					int halfHeight = (int)(navmeshCuts[i].height * 0.5f * Int3.Precision);
-					cut.boundsY = new Int2(y0 - halfHeight, y0 + halfHeight);
+					cut.boundsY = new Int2((int)(contour.ymin * Int3.FloatPrecision), (int)(contour.ymax * Int3.FloatPrecision));
 					cut.bounds = contourBounds;
 					cut.isDual = navmeshCuts[i].isDual;
 					cut.cutsAddedGeom = navmeshCuts[i].cutsAddedGeom;
-					cut.contour = contour;
+					cut.contour = i3contour;
 					result.Add(cut);
 				}
+
+				contours.Clear();
+				contourVertices.Clear();
 			}
 
-			ListPool<List<Vector3> >.Release (ref contourBuffer);
+			contours.Dispose();
+			contourVertices.Dispose();
 			return result;
 		}
 
@@ -1142,7 +1154,7 @@ namespace Pathfinding.Util {
 				// If this was not the correct settings to load with, ignore
 				if (!(activeTileOffsets[index] == yoffset && activeTileRotations[index] == rotation && activeTileTypes[index] == tile)) return true;
 
-				GraphModifier.TriggerEvent(GraphModifier.EventType.PreUpdate);
+				context.PreUpdate();
 
 				Int3[] verts;
 				int[] tris;
@@ -1176,12 +1188,9 @@ namespace Pathfinding.Util {
 				graph.ReplaceTile(x, z, cuttingResult.verts, cuttingResult.tris);
 				Profiler.EndSample();
 
-				if (!isBatching) {
-				    // Trigger post update event
-				    // This can trigger for example recalculation of navmesh links
-				    // TODO: Does this need to be inside an if statement?
-					context.SetGraphDirty(graph);
-				}
+				// Trigger post update event
+				// This can trigger for example recalculation of navmesh links
+				context.SetGraphDirty(graph);
 
 				return true;
 			}));

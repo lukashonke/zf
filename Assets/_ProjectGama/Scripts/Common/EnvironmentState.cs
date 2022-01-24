@@ -3,6 +3,7 @@
     public enum EnvironmentState
     {
         Night,
-        Day
+        Day,
+        Attack
     }
 }

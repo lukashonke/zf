@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62462fb950cd4dd3bff38e051d9a01ce, type: 3}
+  m_Name: SoulExtractorTrap_Upgrade1
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: upgradeEffects
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  name: TODO
+  shortDescription: This upgrade has no effects yet.
+  longDescription: 
+  icon: {fileID: 0}
+  requiresUnlocked: 
+  requiresPurchased:
+  - {fileID: 11400000, guid: ecf3a8da223e14243b18089774cbb121, type: 2}
+  disabledPurchases:
+  - {fileID: 11400000, guid: 9628ccfda235bce42b65d81a1d2af5d5, type: 2}
+  requiresBuiltBuildings: 
+  upgradeIndex: 0
+  upgradeBranch: 0
+  behaviourTree: {fileID: 0}
+  behaviourTreeRepeated: 0
+  statChanges: []

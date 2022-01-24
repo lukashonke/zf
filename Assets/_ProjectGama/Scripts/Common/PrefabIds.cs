@@ -1,4 +1,7 @@
-﻿namespace Assets._ProjectGama.Scripts.Common
+﻿using System;
+using Pathfinding.Ionic.Zip;
+
+namespace Assets._ProjectGama.Scripts.Common
 {
     public enum PrefabIds
     {
@@ -14,7 +17,7 @@
         Soldier = 6,
         Worker = 7,
 
-        Zombiebait = 8,
+        ZombieBait = 8,
         WoodenDoor = 9,
 
         Tree = 10,
@@ -64,7 +67,7 @@
         DemonEssenceResource = 41,
 
         Bed = 42,
-        WarriorPortal = 43,
+        Barracks = 43,
         FruitBush = 44,
         CropField = 45,
 
@@ -81,7 +84,7 @@
         Spearman = 53,
         Bowman = 54,
         Crossbowman = 55,
-        Blunderbussman = 56,
+        Gunman = 56,
         Knight = 57,
         Machinegunman = 58,
         BlowupManTrap = 59,
@@ -97,7 +100,7 @@
         Scientist = 66,
         WoodenBarricade = 67,
 
-        PathVisualiser = 68,
+        ZombiePathVisualiser = 68,
         DecoyTrap = 69,
 
         MonsterExtractor = 70,
@@ -109,7 +112,7 @@
         WerewolfRepulsor = 74,
         SkeletonRepulsor = 75,
         ShipCannonTrap = 76,
-        CorpsePullTrap = 77,
+        SoulExtractorTrap = 77,
 
         ZombieFatWeak = 78,
         ZombieSkinnyWeak = 79,
@@ -197,10 +200,158 @@
         
         AdminPlaceholder = 136,
         
-        PathBait = 137,
-        PathBaitTile = 138,
+        ZombiePathBait = 137,
+        ZombiePathBaitTile = 138,
         HealingWell = 139,
         
         ZombieBloaterWeak = 140,       
+        VeryStrongZombieHouse = 141,
+        
+        SkeletonPathBait = 142,
+        SkeletonPathBaitTile = 143,
+        WerewolfPathBait = 144,
+        WerewolfPathBaitTile = 145,
+        VampirePathBait = 146,
+        VampirePathBaitTile = 147,
+        WoodDemonPathBait = 148,
+        WoodDemonPathBaitTile = 149,
+        
+        SkeletonPathVisualiser = 150,
+        WerewolfPathVisualiser = 151,
+        VampirePathVisualiser = 152,
+        WoodDemonPathVisualiser = 153,
+        
+        VodyanoyMiniBoss = 154,
+        
+        VampireRepulsor = 155,
+        WoodDemonRepulsor = 156,
     } // pro lepsi mergovani, na konci radku vzdy carku
+
+    public enum PrefabIdType
+    {
+        Unknown,
+        Worker,
+        Soldier,
+        Trap,
+        Wall,
+        Building,
+        Monster,
+        Bait
+    }
+
+    public static class PrefabIdsUtils
+    {
+        public static PrefabIdType GetPrefabIdType(this PrefabIds id)
+        {
+            switch (id)
+            {
+                case PrefabIds.Worker:
+                    return PrefabIdType.Worker;
+                case PrefabIds.Bowman:
+                case PrefabIds.Spearman:
+                case PrefabIds.Knight:
+                case PrefabIds.Gunman:
+                case PrefabIds.Machinegunman:
+                case PrefabIds.Scientist:
+                case PrefabIds.VanDinci:
+                    return PrefabIdType.Soldier;
+                case PrefabIds.StoneBunker:
+                case PrefabIds.StoneDoor:
+                case PrefabIds.StonePassage:
+                case PrefabIds.StoneWall:
+                case PrefabIds.StoneThinWall:
+                case PrefabIds.WoodenBarricade:
+                case PrefabIds.WoodenBunker:
+                case PrefabIds.WoodenDoor:
+                case PrefabIds.WoodenWall:
+                case PrefabIds.ThinWoodenWall:
+                case PrefabIds.WoodenPassage:
+                    return PrefabIdType.Wall;
+                case PrefabIds.Cottage:
+                case PrefabIds.ResourceCollectorBasic:
+                case PrefabIds.ResourceCollectorAdvanced:
+                case PrefabIds.Forge:
+                case PrefabIds.CentralStorage:
+                case PrefabIds.BaseCenter:
+                case PrefabIds.Tavern:
+                case PrefabIds.HealingWell:
+                case PrefabIds.SmallObelisk:
+                case PrefabIds.Barracks:
+                case PrefabIds.WorkerPortal:
+                    return PrefabIdType.Building;
+                case PrefabIds.ArrowTrap:
+                case PrefabIds.BallistaTrap:
+                case PrefabIds.BearTrap:
+                case PrefabIds.DecoyTrap:
+                case PrefabIds.FlamethrowerTrap:
+                case PrefabIds.GunTrap:
+                case PrefabIds.MachinegunTrap:
+                case PrefabIds.MudTrap:
+                case PrefabIds.PushTrap:
+                case PrefabIds.ShotgunTrap:
+                case PrefabIds.StunTrap:
+                case PrefabIds.BlowupManTrap:
+                case PrefabIds.RotateChainTrap:
+                case PrefabIds.RotatingArrowTrap:
+                case PrefabIds.RotatingGunTrap:
+                case PrefabIds.RotatingStunTrap:
+                case PrefabIds.ShipCannonTrap:
+                case PrefabIds.SpreadArrowTrap:
+                case PrefabIds.WallSpikesTrap:
+                case PrefabIds.SoulExtractorTrap:
+                    return PrefabIdType.Trap;
+                case PrefabIds.ZombiePathBait: 
+                case PrefabIds.SkeletonPathBait:
+                case PrefabIds.WerewolfPathBait:
+                case PrefabIds.VampirePathBait:
+                case PrefabIds.ZombiePathBaitTile:
+                case PrefabIds.WoodDemonPathBait:
+                case PrefabIds.SkeletonPathBaitTile:
+                case PrefabIds.WerewolfPathBaitTile:
+                case PrefabIds.VampirePathBaitTile:
+                case PrefabIds.WoodDemonPathBaitTile:
+                    
+                case PrefabIds.SkeletonBait:
+                case PrefabIds.VampireBait:
+                case PrefabIds.WerewolfBait:
+                case PrefabIds.WoodDemonBait:
+                case PrefabIds.ZombieBait:
+                    return PrefabIdType.Bait;
+                case PrefabIds.Zombie:
+                case PrefabIds.Possessed:
+                case PrefabIds.ShootingTarget:
+                case PrefabIds.Infected:
+                case PrefabIds.InfectedRunner:
+                case PrefabIds.InfectedArmored:
+                case PrefabIds.Werewolf:
+                case PrefabIds.ArmoredSkeleton:
+                case PrefabIds.ZombieEnhanced:
+                case PrefabIds.ZombieFat:
+                case PrefabIds.ZombieSkinny:
+                case PrefabIds.ZombieWeak:
+                case PrefabIds.ZombieFatWeak:
+                case PrefabIds.ZombieSkinnyWeak:
+                case PrefabIds.ZombieFatEnhanced:
+                case PrefabIds.ZombieSkinnyEnhanced:
+                case PrefabIds.ZombieBloater:
+                case PrefabIds.ZombieCrippled:
+                case PrefabIds.ZombieSkinnyCrippled:
+                case PrefabIds.ZombieFatCrippled:
+                case PrefabIds.Leshy:
+                case PrefabIds.Vodyanoy:
+                case PrefabIds.Skeleton:
+                case PrefabIds.BloaterZombie:
+                case PrefabIds.Wolf:
+                case PrefabIds.Vampire:
+                case PrefabIds.Dryad:
+                case PrefabIds.BloaterZombieEnhanced:
+                case PrefabIds.LycanSpreader:
+                case PrefabIds.DemonicLeshy:
+                case PrefabIds.ZombieBloaterWeak:
+                    return PrefabIdType.Monster;
+            }
+
+            return PrefabIdType.Unknown;
+        }
+    }
 }

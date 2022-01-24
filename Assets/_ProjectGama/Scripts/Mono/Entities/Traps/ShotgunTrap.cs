@@ -27,9 +27,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             this.animator = GetComponent<Animator>();
         }
        
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
             if (isReloading)
             {
                 if(animator != null) this.animator.SetTrigger("reloading");
@@ -38,33 +38,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         private int lastMuzzle = 0;
         
-        public override Vector3 GetMuzzleForProjectilePosition()
+        public override Vector3 GetMuzzleForProjectilePosition(int index)
         {
             lastMuzzle++;
             if(lastMuzzle >= muzzles.Length) lastMuzzle = 0;
             return muzzles[lastMuzzle].transform.position;
         }
         
-        public override Vector3 GetMuzzleForEffectPosition()
+        public override Vector3 GetMuzzleForEffectPosition(int index)
         {
             return muzzlesForEffects[lastMuzzle].transform.position;
         }
 
-        public override void Fire(Vector3 target)
+        public override void Fire(Vector3 target, Entity targetEntity)
         {
-            base.Fire(target);
+            base.Fire(target, targetEntity);
             
             if(animator != null) this.animator.SetTrigger("shooting");
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Shotgun Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return $"Has magazine for two strong bullets with low range.";
         }
 
         public override string GetUiStatsDescription()

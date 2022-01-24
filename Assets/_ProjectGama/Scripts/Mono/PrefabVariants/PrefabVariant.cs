@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types;
+using Assets._ProjectGama.Scripts.Util;
+using FunkyCode;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -17,20 +19,20 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
         {
             if (this.transform == null) return;
             if (this.transform.childCount == 0) return;
-            
-            var child = this.transform.GetChild(0);
 
-            child.transform.parent = this.transform.parent;
+            List<Transform> transforms = new List<Transform>();
 
-            ApplyOnStart(child.gameObject);
+            foreach (Transform tr in transform)
+                transforms.Add(tr);
 
-            var light = this.gameObject.GetComponent<Light2D>();
-            if (light != null) // workaround - light not being disabled when object is destroyed
+            foreach (Transform child in transforms)
             {
-                light.enabled = false;
+                child.transform.parent = this.transform.parent;
+                
+                ApplyOnStart(child.gameObject);    
             }
-
-            Destroy(this);
+            
+            Destroy(gameObject);
         }
 
         public void ApplyOnStart(GameObject e)
@@ -39,7 +41,17 @@ namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
             {
                 foreach (var variantType in variantTypes)
                 {
-                    variantType.ApplyOnStart(this.gameObject, e);
+                    if (variantType != null)
+                    {
+                        if (Utils.ChanceCheck(variantType.chance))
+                        {
+                            variantType.ApplyOnStart(this.gameObject, e);
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogError("PrefabVariant:ApplyOnStart:43-variantType is null");
+                    }
                 }
             }   
         }

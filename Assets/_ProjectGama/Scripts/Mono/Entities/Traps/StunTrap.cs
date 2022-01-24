@@ -33,24 +33,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             base.Awake();
         }
 
-        public override void Update()
+        public override void DoUpdate()
         {
-            base.Update();
+            base.DoUpdate();
         }
 
         protected override bool CanAutoAttack(Entity target)
         {
-            return target is Character character && !character.isStunned;
-        }
-
-        public override string GetEntityUiTitle()
-        {
-            return $"Stun Trap";
-        }
-
-        public override string GetUiBriefDescription()
-        {
-            return "Shoots stunning projectiles to slow down enemies.";
+            return target is Character character && !character.IsStunned();
         }
 
         public override string GetUiStatsDescription()
