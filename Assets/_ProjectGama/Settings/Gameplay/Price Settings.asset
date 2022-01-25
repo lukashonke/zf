@@ -60,7 +60,7 @@ MonoBehaviour:
     sellReceive:
     - resource: 2
       ammount: 1
-    needsUnlocking: 0
+    needsUnlocking: 1
     buildDuration: 10
   - preview: {fileID: 21300000, guid: f5028f54730840040b5e866b872c8512, type: 3}
     prefabId: 37
@@ -70,7 +70,7 @@ MonoBehaviour:
     sellReceive:
     - resource: 2
       ammount: 1
-    needsUnlocking: 0
+    needsUnlocking: 1
     buildDuration: 10
   - preview: {fileID: 21300000, guid: 0c5901de8c795dd4bac67d47070544ca, type: 3}
     prefabId: 9
@@ -86,7 +86,7 @@ MonoBehaviour:
     - resource: 2
       ammount: 4
     sellReceive: []
-    needsUnlocking: 0
+    needsUnlocking: 1
     buildDuration: 10
   - preview: {fileID: 21300000, guid: 25a005a35966919418ddbde0e8d8ec92, type: 3}
     prefabId: 107
@@ -358,7 +358,7 @@ MonoBehaviour:
     - resource: 2
       ammount: 50
     sellReceive: []
-    needsUnlocking: 0
+    needsUnlocking: 1
     buildDuration: 12
   - preview: {fileID: 0}
     prefabId: 133

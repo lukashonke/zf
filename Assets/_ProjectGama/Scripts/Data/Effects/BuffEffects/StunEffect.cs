@@ -18,8 +18,9 @@ namespace _ProjectGama.Scripts.Data.Effects.BuffEffects
                 character.isStunned = true;
                 if (character.renderer != null)
                 {
-                    character.StartCoroutine(EffectUtils.Flicker(character.renderer, character.defaultSpriteColor, Color.cyan, 1f, effectData.duration));
+                    character.StartCoroutine(EffectUtils.Flicker(character.renderer, character.defaultSpriteColor, Color.cyan, 0.3f, effectData.duration));
                 }
+                character.RecalculateMovementSpeed();
             }
         }
 

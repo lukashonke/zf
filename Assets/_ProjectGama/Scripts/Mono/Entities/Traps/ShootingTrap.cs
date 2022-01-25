@@ -123,7 +123,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             Ai = new BaseAi(this, 0f);
             Ai.Modules = new List<AiModule>();
 
-            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, CanAutoAttack, false, TrapTargetAttackClosest.TargetPriority.ClosestFirst));
+            Ai.Modules.Add(new TrapTargetAttackClosest(0.2f, maxTriggerDistanceFromTrap, true, () => CanAutoAim(), originalRotation, CanAutoAttack, false, GetTargetPriority()));
+        }
+
+        protected virtual TrapTargetAttackClosest.TargetPriority GetTargetPriority()
+        {
+            return TrapTargetAttackClosest.TargetPriority.ClosestFirst;
         }
 
         protected virtual bool CanAutoAttack(Entity target)

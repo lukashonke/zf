@@ -143,7 +143,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                         break;
                     case TargetPriority.ByStrongest:
                         nearby = targets
-                            .OrderByDescending(c => Utils.GetZombieClassPriority(((Zombie)c).zombieClass))
+                            .OrderByDescending(c => ((Zombie)c).strengthIndex)
                             .FirstOrDefault();
                         break;
                     default:

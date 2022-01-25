@@ -636,6 +636,7 @@ MonoBehaviour:
   isZombieLeader: 0
   zombieLeadRange: 5
   zombieClass: 8
+  strengthIndex: 20
   damagedByUnknownTarget: 0
   lastDamagedbyUnknownTargetTime: 0
   lastDamagedTime: 0

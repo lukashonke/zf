@@ -608,7 +608,7 @@ MonoBehaviour:
       Data: 10|_ProjectGama.Scripts.Data.Effects.BuffEffects.StunEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
-      Data: 4
+      Data: 6
     - Name: onlyOneEffectOfThisTypeOnEntity
       Entry: 5
       Data: true

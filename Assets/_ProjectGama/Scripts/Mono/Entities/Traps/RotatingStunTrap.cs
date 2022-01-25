@@ -5,6 +5,7 @@ using System.Text;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
+using Assets._ProjectGama.Scripts.Data.Ai.Modules.Other;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
 using Assets._ProjectGama.Scripts.Data.Upgrades.ArrowTrap;
 using Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap;
@@ -42,6 +43,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         protected override bool CanAutoAttack(Entity target)
         {
             return target is Character character && !character.IsStunned();
+        }
+
+        protected override TrapTargetAttackClosest.TargetPriority GetTargetPriority()
+        {
+            return TrapTargetAttackClosest.TargetPriority.ByStrongest;
         }
 
         public override string GetUiStatsDescription()

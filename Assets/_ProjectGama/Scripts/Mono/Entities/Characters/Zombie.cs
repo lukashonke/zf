@@ -177,6 +177,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup("Main")][Tooltip("Main class of the zombie. This is to categorize zombies in zombie storage.")]
         public MonsterClass zombieClass;
 
+        [FoldoutGroup("Main")][Tooltip("Number representing how strong this monster is. Can affect targetting of traps which are set to target strongest first.")]
+        public int strengthIndex;
+
         [FoldoutGroup("Combat")][Tooltip("If true, this zombie was recently damaged but the zombie has no attack target.")][ReadOnly]
         public bool damagedByUnknownTarget = false;
 

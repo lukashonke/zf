@@ -110,7 +110,7 @@ GameObject:
   - component: {fileID: 2111463774410382006}
   - component: {fileID: 8489850898906807045}
   m_Layer: 11
-  m_Name: SoldierMachinegun
+  m_Name: Machinegun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -110,7 +110,7 @@ GameObject:
   - component: {fileID: 376360248444996035}
   - component: {fileID: 4760270669870375528}
   m_Layer: 11
-  m_Name: SoldierSpearman
+  m_Name: Spearman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
