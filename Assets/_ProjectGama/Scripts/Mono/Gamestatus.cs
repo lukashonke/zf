@@ -891,6 +891,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public bool IsLocked(PrefabIds id)
         {
+            if (Gamesystem.Instance.StartSettings.IsLockedInThisScene(id))
+            {
+                return true;
+            }
+            
             if (currentCosts.ContainsKey(id))
             {
                 return currentCosts[id].needsUnlocking;

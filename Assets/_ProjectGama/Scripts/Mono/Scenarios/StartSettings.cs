@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
@@ -10,6 +11,7 @@ using Assets._ProjectGama.Scripts.Scriptable;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
+using Sirenix.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -30,6 +32,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         [ShowIf("useCustomPopulationLimitBoost")]
         public int customPopulationLimitBoostValue = 10;
+
+        public List<PrefabIds> lockedBuilds = new List<PrefabIds>();
+
+        [NonSerialized] private HashSet<PrefabIds> lockedBuildsHashset;
 
         private List<AttackWave> attackWavesCopy;
 
@@ -78,6 +84,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     }
                 }
             }
+        }
+
+        public bool IsLockedInThisScene(PrefabIds prefabIds)
+        {
+            if (lockedBuildsHashset == null) lockedBuildsHashset = lockedBuilds.ToHashSet();
+            
+            return lockedBuildsHashset.Contains(prefabIds);
         }
     }
 }

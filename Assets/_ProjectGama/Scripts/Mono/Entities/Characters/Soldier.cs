@@ -72,8 +72,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
         [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)] [Upgradable] [Tooltip("Revive time for hero.")]
-        public float heroReviveTime = 60f;
+        public bool reviveOnDie = false;
         
+        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)] [Upgradable] [Tooltip("Revive time for hero.")][ShowIf("reviveOnDie")]
+        public float reviveTime = 60f;
 
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")][ShowIf("hasMeleeAttack")]
         public int meleeCriticalHitChance = 0;
@@ -722,10 +724,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             base.OnDie(killer);
             
-            if (soldierType == SoldierType.VanDinci)
+            if (reviveOnDie)
             {
                 // It's possible, because there will be only one BaseCenter in scene at the time.
-                Gamesystem.Instance.StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero(PrefabIds.VanDinci, this.level, this.heroReviveTime));
+                Gamesystem.Instance.StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero(prefabId, this.level, this.reviveTime));
             }
         }
 

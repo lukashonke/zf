@@ -16,6 +16,7 @@ using EZCameraShake;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Serialization;
@@ -26,14 +27,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
     public class ScenarioSettings : SerializedMonoBehaviour
     {
-        public PlayableDirector director;
+        [Sirenix.OdinInspector.ReadOnly] public PlayableDirector director;
+        [Sirenix.OdinInspector.ReadOnly] public bool continuousAttacksPaused;
         
-        public Dictionary<string, Transform> monsterSpawns;
-        
-        public bool continuousAttacksPaused;
-
         [Tooltip("Podle vzdalenosti k attack targetu pri random crawlovani, sance ze zombik se rozbehne zautocit se vynasobi timto cislem. Vzdalenost je v druhe mocnine.")]
         public AnimationCurve chanceReducePerDistanceToAttackRightAway;
+        
+        public Dictionary<string, Transform> monsterSpawns;
+
+        public bool enableResearch = true;
+
+        public List<VictoryCondition> victoryConditions;
+        
+        public List<LoseCondition> loseConditions;
+
         
         public void Awake()
         {
@@ -53,6 +60,69 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             Debug.Log("continuos attacks paused val " + val);
             continuousAttacksPaused = val;
         }
+    }
+
+    [Serializable]
+    public class LoseCondition
+    {
+        public LoseConditionType conditionType;
+        
+        public Message notificationMessage;
+
+        public bool CanTrigger()
+        {
+            switch (conditionType)
+            {
+                case LoseConditionType.LostBaseCenter:
+                    return true;
+            }
+
+            return false;
+        }
+        
+        public void Trigger()
+        {
+            if (notificationMessage != null)
+            {
+                notificationMessage.Trigger();
+            }
+        }
+    }
+    
+    public enum LoseConditionType
+    {
+        LostBaseCenter
+    }
+
+    public class VictoryCondition
+    {
+        public VictoryConditionType conditionType;
+        
+        public Message notificationMessage;
+
+        public bool CanTrigger()
+        {
+            switch (conditionType)
+            {
+                case VictoryConditionType.Time:
+                    return true;
+            }
+
+            return false;
+        }
+        
+        public void Trigger()
+        {
+            if (notificationMessage != null)
+            {
+                notificationMessage.Trigger();
+            }
+        }
+    }
+
+    public enum VictoryConditionType
+    {
+        Time
     }
     
     /*[Serializable]
@@ -264,17 +334,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public void Trigger()
         {
-            if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;
             
             guid = Guid.NewGuid();
 
             switch (type)
             {
                 case MessageType.ScreenMessage:
+                    if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;
+                    
                     Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, text,
                         showDuration, false, 0f, textColor);
                     break;
                 case MessageType.Notification:
+                    if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;
                     Gamesystem.Instance.NotificationSystem.AddNotification(
                         NotificationSystem.MessageType.Generic, guid.ToString().GetHashCode(),
                         title, text, showDuration, icon, false, null,
@@ -282,6 +354,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                         closable);
                     break;
                 case MessageType.BottomNotification:
+                    if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;
                     Gamesystem.Instance.NotificationSystem.AddNotification(
                         NotificationSystem.MessageType.BottomGeneric, guid.ToString().GetHashCode(),
                         title, text, showDuration, icon, false, null,
@@ -292,16 +365,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     Gamesystem.Instance.MapEditor.OpenPopupPage(popupPage);
                     break;
                 case MessageType.NotificationBuild:
+                    if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Build,
                         guid.ToString().GetHashCode(), title, text,
                         showDuration, icon);
                     break;
                 case MessageType.NotificationInfo:
+                    if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;
                     Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info,
                         guid.ToString().GetHashCode(), title, text,
                         showDuration, icon);
                     break;
                 case MessageType.NotificationWarning:
+                    if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;
                     Gamesystem.Instance.NotificationSystem.AddNotification(
                         NotificationSystem.MessageType.Warning, guid.ToString().GetHashCode(),
                         title, text, showDuration, icon);
@@ -770,13 +846,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [TableColumnWidth(250, resizable: false)]
         public bool spawnOnAllSpawns;
         
-        [HideInInspector][ReadOnly][NonSerialized] public float nextSpawnTime;
+        [HideInInspector][Sirenix.OdinInspector.ReadOnly][NonSerialized] public float nextSpawnTime;
 
-        [HideInInspector][ReadOnly][NonSerialized] public float lastSpawnTime = 0;
+        [HideInInspector][Sirenix.OdinInspector.ReadOnly][NonSerialized] public float lastSpawnTime = 0;
         
-        [HideInInspector][ReadOnly][NonSerialized] public float startAtTime = 0;
+        [HideInInspector][Sirenix.OdinInspector.ReadOnly][NonSerialized] public float startAtTime = 0;
         
-        [HideInInspector][ReadOnly][NonSerialized] public float endAtTime = 0;
+        [HideInInspector][Sirenix.OdinInspector.ReadOnly][NonSerialized] public float endAtTime = 0;
 
         public void Recalculate(float time)
         {

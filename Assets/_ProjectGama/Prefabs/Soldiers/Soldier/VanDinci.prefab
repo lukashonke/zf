@@ -732,7 +732,8 @@ MonoBehaviour:
   aiUpdateInterval: 0.5
   visibilityRange: 7
   instantRotateTowardsTargetBeforeFiring: 0
-  heroReviveTime: 60
+  reviveOnDie: 1
+  reviveTime: 60
   meleeCriticalHitChance: 100
   meleeCriticalDamageMultiplier: 2
   rangedCriticalDamageMultiplier: 2

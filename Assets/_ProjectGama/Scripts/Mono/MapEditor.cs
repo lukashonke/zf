@@ -131,6 +131,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public GameObject spawnWaypoint;
 
+        public GameObject researchButtonGo;
+
         public RoomBuildWizard roomBuildWizard = null;
 
         public GameObject researchItemPrefab;
@@ -203,6 +205,11 @@ namespace Assets._ProjectGama.Scripts.Mono
         private void Start()
         {
             Init();
+
+            if (!Gamesystem.Instance.scenarioSettings.enableResearch)
+            {
+                researchButtonGo.SetActive(false);
+            }
         }
 
         public void Init()
@@ -3148,6 +3155,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 visualiser.OnPathVisualisationSettingsChange();
             }
+            
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(PathBait)))
+            {
+                var pathBaitStructures = GameobjectHolder.Instance.structures[typeof(PathBait)];
+
+                foreach (var structure in pathBaitStructures)
+                {
+                    var pathBait = (PathBait) structure;
+                    pathBait.CheckIsEnabled();
+                }
+            }
         }
 
         public void RefreshPathVisualisers()
@@ -3171,6 +3189,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 visualiser.OnPathVisualisationSettingsChange();
             }
+            
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(PathBait)))
+            {
+                var pathBaitStructures = GameobjectHolder.Instance.structures[typeof(PathBait)];
+
+                foreach (var structure in pathBaitStructures)
+                {
+                    var pathBait = (PathBait) structure;
+                    pathBait.CheckIsEnabled();
+                }
+            }
         }
         
         public void TogglePathVisualiser(MonsterClass monsterClass)
@@ -3180,6 +3209,17 @@ namespace Assets._ProjectGama.Scripts.Mono
             foreach (PathVisualiser visualiser in pathVisualisers)
             {
                 visualiser.OnPathVisualisationSettingsChange();
+            }
+            
+            if (GameobjectHolder.Instance.structures.ContainsKey(typeof(PathBait)))
+            {
+                var pathBaitStructures = GameobjectHolder.Instance.structures[typeof(PathBait)];
+
+                foreach (var structure in pathBaitStructures)
+                {
+                    var pathBait = (PathBait) structure;
+                    pathBait.CheckIsEnabled();
+                }
             }
         }
 

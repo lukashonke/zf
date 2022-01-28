@@ -1616,7 +1616,7 @@ GameObject:
   - component: {fileID: 6473182602174560699}
   - component: {fileID: 1587509263439925621}
   m_Layer: 5
-  m_Name: ResearchUIPanel
+  m_Name: ResearchUIPanel_full
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

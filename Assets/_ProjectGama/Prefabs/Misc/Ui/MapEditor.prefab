@@ -73242,6 +73242,7 @@ MonoBehaviour:
   zombieStorageOpened: 0
   automaticContinousConstruction: 1
   spawnWaypoint: {fileID: 0}
+  researchButtonGo: {fileID: 1635215671128178351}
   researchItemPrefab: {fileID: 5021199777631957109, guid: 615cea4dbd798e341bc82367a9a4594e,
     type: 3}
   buildWizard: {fileID: 4874506273257354222}

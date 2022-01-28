@@ -84,6 +84,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     tilePositions.Clear();
                 }
             }
+
+            CheckIsEnabled();
         }
         
         public override void UpdatePathfindingGraph(Bounds bounds, bool destroying)
@@ -107,6 +109,31 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             base.DeleteMe();
             
             NotifyNearbyEntities(Utils.seeEntitesSoldiersMask);
+        }
+
+        public void ToggleEnabled(bool b)
+        {
+            foreach (var gameObject in tileObjects)
+            {
+                gameObject.GetComponent<SpriteRenderer>().enabled = b;
+            }
+        }
+
+        public void CheckIsEnabled()
+        {
+            if (!Gamesystem.Instance.MapEditor.pathIndicatorsEnabled)
+            {
+                ToggleEnabled(false);
+            }
+                
+            if (affectedMonsterClass.Any(c => !Gamesystem.Instance.MapEditor.IsPathVisualiserEnabled(c)))
+            {
+                ToggleEnabled(false);
+            }
+            else
+            {
+                ToggleEnabled(true);
+            }
         }
 
         private HashSet<Vector3Int> GetFloodableIgnoreTiles(Vector3 pos)

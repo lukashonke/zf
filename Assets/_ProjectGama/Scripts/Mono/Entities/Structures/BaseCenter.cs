@@ -10,6 +10,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -66,7 +67,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public override void OnDie(Entity killer)
         {
             base.OnDie(killer);
-            Gamesystem.Instance.GamespaceCanvas.AddSingleScreenMessage(Vector3.zero, "This is a temporary solution to tell you that you lost!", 20f, false, 0f, Color.red);
+
+            var loseCondition = Gamesystem.Instance.scenarioSettings.loseConditions.FirstOrDefault(c => c.conditionType == LoseConditionType.LostBaseCenter);
+            if (loseCondition != null)
+            {
+                if (loseCondition.CanTrigger())
+                {
+                    loseCondition.Trigger();
+                }
+            }
         }
     }
 }

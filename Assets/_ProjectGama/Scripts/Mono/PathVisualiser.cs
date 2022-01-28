@@ -173,6 +173,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private bool PathVisualiserEnabled()
         {
+            if(Gamesystem.Instance.MapEditor.pathIndicatorsEnabled)
+            
             if (!Gamesystem.Instance.MapEditor.IsPathVisualiserEnabled(simulatedMonsterClass))
             {
                 return false;

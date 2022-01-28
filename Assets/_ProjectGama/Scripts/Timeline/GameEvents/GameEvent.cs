@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Sirenix.OdinInspector;
+using UnityEngine;
 
 namespace _ProjectGama.Scripts.Timeline.GameEvents
 {
@@ -29,7 +31,15 @@ namespace _ProjectGama.Scripts.Timeline.GameEvents
                     Gamesystem.Instance.scenarioSettings.SetContinuousAttacksPaused(true);
                     break;
                 case GameEventType.WinMission:
-                    //TODO not implemented
+                    var condition = Gamesystem.Instance.scenarioSettings.victoryConditions.FirstOrDefault(v => v.conditionType == VictoryConditionType.Time);
+                    if (condition == null)
+                    {
+                        Debug.LogError("No Time condition! Cannot win mission.");
+                    }
+                    else if (condition.CanTrigger())
+                    {
+                        condition.Trigger();
+                    }
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
