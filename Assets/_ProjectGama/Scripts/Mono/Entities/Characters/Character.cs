@@ -95,7 +95,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector] public SpriteRenderer shadowRenderer;
         [HideInInspector][Tooltip("Objects spawned when this entity receives damage")] 
         public GameObject[] bloodPrefabs;
-
+        
         [SoundGroup][FoldoutGroup("Sounds")] public string onSpotEnemySound;
         [SoundGroup] [FoldoutGroup("Sounds")] public string onVelocityDamageSound;
         [SoundGroup][FoldoutGroup("Sounds")] public string meleeStartSoundEffect;

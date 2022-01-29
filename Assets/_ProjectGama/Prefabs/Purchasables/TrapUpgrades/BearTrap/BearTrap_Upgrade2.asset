@@ -39,13 +39,10 @@ MonoBehaviour:
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 
-  requiresPurchased:
-  - {fileID: 11400000, guid: ecf3a8da223e14243b18089774cbb121, type: 2}
+  requiresPurchased: []
   disabledPurchases:
   - {fileID: 11400000, guid: 26cfe0e7d24c41f4fb418f4d2c0db40e, type: 2}
   requiresBuiltBuildings: 
   upgradeIndex: 0
   upgradeBranch: 1
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges: []

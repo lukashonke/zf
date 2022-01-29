@@ -565,12 +565,8 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: a392653421fedc44285cea979ec5f1d6, type: 3}
     prefabId: 53
     name: Sperman
-    shortDescription: Melee soldier effective at dealing damage to single monsters.
-      Damage dealer.
-    additionalDescription: '- High attack range for a melee soldier
-
-      - Medium
-      Armor'
+    shortDescription: Melee soldier effective at dealing with single monsters.
+    additionalDescription: '- Medium Armor'
   - preview: {fileID: 21300000, guid: 7e43d8d99d971a44abe09b41d2110948, type: 3}
     prefabId: 54
     name: Bowman

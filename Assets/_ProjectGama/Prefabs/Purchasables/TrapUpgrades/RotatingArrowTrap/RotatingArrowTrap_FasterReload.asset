@@ -39,15 +39,12 @@ MonoBehaviour:
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 
-  requiresPurchased:
-  - {fileID: 11400000, guid: ecf3a8da223e14243b18089774cbb121, type: 2}
+  requiresPurchased: []
   disabledPurchases:
   - {fileID: 11400000, guid: b5a4370ab67e19a40828e03733d7d1a8, type: 2}
   requiresBuiltBuildings: 
   upgradeIndex: 0
   upgradeBranch: 0
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges:
   - field:
       _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Traps.RotatingArrowTrap|reloadTrapSpeed

@@ -78,8 +78,7 @@ MonoBehaviour:
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 
-  requiresPurchased:
-  - {fileID: 11400000, guid: ecf3a8da223e14243b18089774cbb121, type: 2}
+  requiresPurchased: []
   disabledPurchases:
   - {fileID: 11400000, guid: 2572d16c7afdcbb4fb81e1a005cd4c75, type: 2}
   requiresBuiltBuildings: 
