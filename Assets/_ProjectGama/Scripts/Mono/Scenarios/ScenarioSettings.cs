@@ -635,7 +635,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
         }
 
-        private float nextCurvesUpdate;
+        [NonSerialized] private float nextCurvesUpdate = 0;
 
         public void OnUpdate(bool isPaused)
         {
@@ -742,7 +742,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         [TableColumnWidth(200, resizable: false)]
         [HideLabel]
-        [HideIf("useFromToCount")]
+        //[HideIf("useFromToCount")]
         [VerticalGroup("Count per minute")]
         public float countPerMinute;
         
