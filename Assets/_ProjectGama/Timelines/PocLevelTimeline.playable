@@ -47,10 +47,17 @@ MonoBehaviour:
         entitiesToSpawn:
         - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
             type: 3}
-          minCount: 20
-          maxCount: 20
+          minCount: 40
+          maxCount: 40
           increaseWithRepetition: 0
           radius: 2
+          specialType: 0
+        - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
+            type: 3}
+          minCount: 2
+          maxCount: 2
+          increaseWithRepetition: 0
+          radius: 1
           specialType: 0
         percentKilledToMarkAsKilled: 95
         behaviourType: 0
@@ -81,10 +88,10 @@ MonoBehaviour:
     settings:
       newState: 0
       displayName: SURVIVE
-      displayCountdownSeconds: 510
+      displayCountdownSeconds: 520
       displayNameColor: {r: 0.8509804, g: 0, b: 0, a: 1}
       displayIcon: {fileID: 0}
-      displayScreenMessage: Night begins...
+      displayScreenMessage: 
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
       descriptors:
@@ -116,8 +123,8 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 1
-        countPerMinute: 8.080421
-        countPerMinuteFrom: 7
+        countPerMinute: 14.972925
+        countPerMinuteFrom: 3
         countPerMinuteTo: 15
         hasUpdateCurve: 0
         useFromToCount: 1
@@ -290,7 +297,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 510.03333333333256
+    m_Start: 520.0333333333325
     m_ClipIn: 0
     m_Asset: {fileID: 9007437052411009804}
     m_Duration: 10
@@ -359,7 +366,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: ATTACK
   - m_Version: 1
-    m_Start: 1000.0333333333326
+    m_Start: 1010.0333333333326
     m_ClipIn: 0
     m_Asset: {fileID: 5950671510049673560}
     m_Duration: 10
@@ -431,7 +438,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: -3338774313632225289}
-    m_Duration: 510.0333333333329
+    m_Duration: 520.0333333333327
     m_TimeScale: 1
     m_ParentTrack: {fileID: -687928545104702481}
     m_EaseInDuration: 0
@@ -497,7 +504,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: SURVIVE
   - m_Version: 1
-    m_Start: 520.0333333333325
+    m_Start: 530.0333333333325
     m_ClipIn: 0
     m_Asset: {fileID: 1818586118446856439}
     m_Duration: 480
@@ -627,7 +634,7 @@ MonoBehaviour:
       displayCountdownSeconds: 480
       displayNameColor: {r: 0.8509804, g: 0, b: 0, a: 1}
       displayIcon: {fileID: 0}
-      displayScreenMessage: Night begins...
+      displayScreenMessage: 
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
       descriptors:
@@ -659,7 +666,7 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 1
-        countPerMinute: 29.991146
+        countPerMinute: 29.995472
         countPerMinuteFrom: 15
         countPerMinuteTo: 30
         hasUpdateCurve: 0
@@ -715,7 +722,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
       - monsterClass: 2
-        countPerMinute: 14.99336
+        countPerMinute: 14.997585
         countPerMinuteFrom: 7
         countPerMinuteTo: 15
         hasUpdateCurve: 0
@@ -779,7 +786,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 30.033333333333335
+    m_Start: 40.03333333333333
     m_ClipIn: 0
     m_Asset: {fileID: -3287333864567124177}
     m_Duration: 240
@@ -848,7 +855,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Zombies
   - m_Version: 1
-    m_Start: 520.0333333333325
+    m_Start: 530.0333333333324
     m_ClipIn: 0
     m_Asset: {fileID: 8709628455170018135}
     m_Duration: 480
@@ -917,7 +924,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Zombies
   - m_Version: 1
-    m_Start: 270.0333333333327
+    m_Start: 280.0333333333326
     m_ClipIn: 0
     m_Asset: {fileID: 1891392007198161880}
     m_Duration: 240
@@ -1041,7 +1048,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 490.03333333333256
+    m_Start: 500.0333333333326
     m_ClipIn: 0
     m_Asset: {fileID: 4514910712678012728}
     m_Duration: 30
@@ -1110,7 +1117,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Pause Continuous  Attacks
   - m_Version: 1
-    m_Start: 980.0333333333325
+    m_Start: 990.0333333333324
     m_ClipIn: 0
     m_Asset: {fileID: 1320004541342048988}
     m_Duration: 30
@@ -1179,7 +1186,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: Pause Continuous  Attacks
   - m_Version: 1
-    m_Start: 1010.0333333333325
+    m_Start: 1023.3166666666667
     m_ClipIn: 0
     m_Asset: {fileID: 2032067115415977377}
     m_Duration: 25.350000000002183
@@ -1265,7 +1272,7 @@ MonoBehaviour:
     settings:
       newState: 2
       displayName: ATTACK INCOMING
-      displayCountdownSeconds: 30
+      displayCountdownSeconds: 10
       displayNameColor: {r: 1, g: 0, b: 0, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Attack incoming!
@@ -1306,7 +1313,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 510.03333333333256
+    m_Start: 520.0333333333324
     m_ClipIn: 0
     m_Asset: {fileID: -4115131436360948148}
     m_Duration: 10
@@ -1375,7 +1382,7 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: AttackWavesClip
   - m_Version: 1
-    m_Start: 1000.0333333333325
+    m_Start: 1010.0333333333326
     m_ClipIn: 0
     m_Asset: {fileID: 7322227196264207092}
     m_Duration: 10
@@ -1515,15 +1522,15 @@ MonoBehaviour:
         entitiesToSpawn:
         - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
             type: 3}
-          minCount: 40
-          maxCount: 40
+          minCount: 60
+          maxCount: 60
           increaseWithRepetition: 0
           radius: 2
           specialType: 0
         - prefab: {fileID: 7315946960774672195, guid: f444e82a163ec47459c9b5221a37b75c,
             type: 3}
-          minCount: 4
-          maxCount: 4
+          minCount: 8
+          maxCount: 8
           increaseWithRepetition: 0
           radius: 2
           specialType: 0
@@ -1581,9 +1588,9 @@ MonoBehaviour:
     settings:
       settings:
       - monsterClass: 2
-        countPerMinute: 16.00448
-        countPerMinuteFrom: 15
-        countPerMinuteTo: 30
+        countPerMinute: 79.93911
+        countPerMinuteFrom: 40
+        countPerMinuteTo: 80
         hasUpdateCurve: 0
         useFromToCount: 1
         randomizeCount: 0
@@ -1636,122 +1643,10 @@ MonoBehaviour:
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
-      - monsterClass: 11
-        countPerMinute: 4.2678614
-        countPerMinuteFrom: 4
-        countPerMinuteTo: 8
-        hasUpdateCurve: 0
-        useFromToCount: 1
-        randomizeCount: 0
-        randomizeMul: 0.5
-        randomizePeriod: 10
-        randomizeAdd: 0
-        randomizeShift: 0
-        randomizeIncreasePerSecond: 0
-        randomizeAbs: 0
-        curve:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0.0020833334
-            outSlope: 0.0020833334
-            tangentMode: 34
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 480
-            value: 2
-            inSlope: 0.0020833334
-            outSlope: 0.0020833334
-            tangentMode: 34
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        wanderTowardsPlayerTilesPerSecond: 0.016
-        ai:
-          behaviour: 1
-          moveToPoint: {fileID: 0}
-          wanderToPoint: {fileID: 0}
-          guardTarget: {fileID: 0}
-          maxGuardDistance: 0
-          attackOnlyPlayer: 0
-          targetToAttack: {fileID: 0}
-          attackOnlyTarget: 0
-          chanceToMoveToBuilding: 0
-        spawns: []
-        spawnOnAllSpawns: 0
-        randomizePreview:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-      - monsterClass: 1
-        countPerMinute: 31.00448
-        countPerMinuteFrom: 30
-        countPerMinuteTo: 45
-        hasUpdateCurve: 0
-        useFromToCount: 1
-        randomizeCount: 0
-        randomizeMul: 0.5
-        randomizePeriod: 10
-        randomizeAdd: 0
-        randomizeShift: 0
-        randomizeIncreasePerSecond: 0
-        randomizeAbs: 0
-        curve:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 10
-            inSlope: 0.00625
-            outSlope: 0.00625
-            tangentMode: 34
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 480
-            value: 13
-            inSlope: 0.00625
-            outSlope: 0.00625
-            tangentMode: 34
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        wanderTowardsPlayerTilesPerSecond: 0.016
-        ai:
-          behaviour: 1
-          moveToPoint: {fileID: 0}
-          wanderToPoint: {fileID: 0}
-          guardTarget: {fileID: 0}
-          maxGuardDistance: 0
-          attackOnlyPlayer: 0
-          targetToAttack: {fileID: 0}
-          attackOnlyTarget: 0
-          chanceToMoveToBuilding: 10
-        spawns: []
-        spawnOnAllSpawns: 0
-        randomizePreview:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
       - monsterClass: 4
-        countPerMinute: 2.1339307
-        countPerMinuteFrom: 2
-        countPerMinuteTo: 4
+        countPerMinute: 17.981731
+        countPerMinuteFrom: 6
+        countPerMinuteTo: 18
         hasUpdateCurve: 0
         useFromToCount: 1
         randomizeCount: 0
@@ -1769,7 +1664,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         wanderTowardsPlayerTilesPerSecond: 0.016
         ai:
-          behaviour: 0
+          behaviour: 1
           moveToPoint: {fileID: 0}
           wanderToPoint: {fileID: 0}
           guardTarget: {fileID: 0}
@@ -1807,7 +1702,7 @@ MonoBehaviour:
     settings:
       newState: 2
       displayName: ATTACK INCOMING
-      displayCountdownSeconds: 30
+      displayCountdownSeconds: 10
       displayNameColor: {r: 1, g: 0, b: 0, a: 1}
       displayIcon: {fileID: 0}
       displayScreenMessage: Attack incoming!

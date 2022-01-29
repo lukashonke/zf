@@ -425,6 +425,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [LabelText("Spawned monsters")]
         public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
 
+        public void Initialize()
+        {
+            wasSpawned = false;
+        }
+
         /*public void Initialize()
         {
             

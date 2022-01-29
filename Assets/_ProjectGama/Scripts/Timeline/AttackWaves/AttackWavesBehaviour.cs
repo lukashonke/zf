@@ -32,6 +32,7 @@ namespace _ProjectGama.Scripts.Timeline.AttackWaves
             {
                 if (!wasStarted)
                 {
+                    settings.Initialize();
                     wasStarted = true;
                     if (settings.notifyAboutAttackInAdvance)
                     {
