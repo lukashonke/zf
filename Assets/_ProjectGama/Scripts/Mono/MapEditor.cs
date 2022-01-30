@@ -3013,7 +3013,28 @@ namespace Assets._ProjectGama.Scripts.Mono
         
         public void ToggleResearchWindow()
         {
-            researchPanelWindow.SetActive(!researchPanelWindow.activeInHierarchy);
+            if (researchPanelWindow.activeInHierarchy)
+            {
+                CloseResearchWindow();
+            }
+            else
+            {
+                OpenResearchWindow();
+            }
+        }
+
+        public void OpenResearchWindow()
+        {
+            StopTime(true);
+            
+            researchPanelWindow.SetActive(true);
+        }
+
+        public void CloseResearchWindow()
+        {
+            ResumeTime();
+            
+            researchPanelWindow.SetActive(false);
         }
 
         [Command("unlockall")]
