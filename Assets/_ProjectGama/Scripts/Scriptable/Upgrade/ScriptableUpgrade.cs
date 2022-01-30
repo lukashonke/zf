@@ -19,6 +19,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         [Title("Player can buy one in the whole level.")]
         public bool canBuyOnlyOneGlobally = false;
 
+        [BoxGroup("REQUIREMENTS")]
+        [Title("Can be purchased only if player has one of the following soldiers.")]
+        public List<PrefabIds> requiresBuiltSoldier;
+
         [BoxGroup("METADATA")]
         [Tooltip("Who receives this upgrade's effects")]
         public ScriptableUpgradeTarget target;

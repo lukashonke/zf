@@ -64,32 +64,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 2|_ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect,
-        Assembly-CSharp
-    - Name: duration
-      Entry: 4
-      Data: 15
-    - Name: onlyOneEffectOfThisTypeOnEntity
-      Entry: 5
-      Data: false
-    - Name: refreshWhenEffectAdded
-      Entry: 5
-      Data: false
-    - Name: chance
-      Entry: 3
-      Data: 1000
-    - Name: multiply
-      Entry: 4
-      Data: -0.7
-    - Name: add
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 3|_ProjectGama.Scripts.Data.Effects.BuffEffects.AccuracyDebuffEffect,
+      Data: 2|_ProjectGama.Scripts.Data.Effects.BuffEffects.AccuracyDebuffEffect,
         Assembly-CSharp
     - Name: duration
       Entry: 4
@@ -109,6 +84,24 @@ MonoBehaviour:
     - Name: add
       Entry: 4
       Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 3|_ProjectGama.Scripts.Data.Effects.BuffEffects.StunEffect, Assembly-CSharp
+    - Name: duration
+      Entry: 4
+      Data: 15
+    - Name: onlyOneEffectOfThisTypeOnEntity
+      Entry: 5
+      Data: false
+    - Name: refreshWhenEffectAdded
+      Entry: 5
+      Data: true
+    - Name: chance
+      Entry: 3
+      Data: 1000
     - Name: 
       Entry: 8
       Data: 
@@ -194,8 +187,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
   skillName: Lungs of God Lv2
-  description: 'For 15 seconds, enemies will have 50% attack accuracy and will move
-    40% slower. Applies damage over time. '
+  description: 'For 15 seconds, enemies will be stunned and will have -50% attack
+    accuracy and low movement speed. Applies damage over time. '
   reuseDelay: 45
   castDuration: 0.5
   defaultIcon: {fileID: 21300000, guid: 66a3783e7fe2f644898bcd4cb98395d5, type: 3}

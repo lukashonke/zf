@@ -16,7 +16,7 @@ MonoBehaviour:
   deleteDllAfterBuilds: 1
   AutomateForAllAOTPlatforms: 1
   automateForPlatforms: 1300000005000000
-  lastScan: 637787409012741356
+  lastScan: 637790873715322894
   supportSerializedTypes:
   - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType,
       Assembly-CSharp
@@ -56,10 +56,6 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.AnimationClip, UnityEngine.AnimationModule
-    IsCustom: 0
-    Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AttackNearbyStructurePrefabVariantType,
-      Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Common.AttackType, Assembly-CSharp
@@ -106,10 +102,6 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Common.BuildTool, Assembly-CSharp
-    IsCustom: 0
-    Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.ChampionPrefabVariantType,
-      Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.ChangeRayEffect, Assembly-CSharp
@@ -514,6 +506,10 @@ MonoBehaviour:
       Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Scenarios.VictoryCondition,
+      Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
       Assembly-CSharp]], mscorlib
     IsCustom: 0
@@ -544,6 +540,12 @@ MonoBehaviour:
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeDamageBuffEffect,
       Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Scenarios.Message, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Scenarios.MessageType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect,
@@ -578,6 +580,9 @@ MonoBehaviour:
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData,
       Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.Page, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.PageTextSection, Assembly-CSharp
@@ -725,6 +730,12 @@ MonoBehaviour:
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.Vector3Int, UnityEngine.CoreModule
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Scenarios.VictoryCondition, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Scenarios.VictoryConditionType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,

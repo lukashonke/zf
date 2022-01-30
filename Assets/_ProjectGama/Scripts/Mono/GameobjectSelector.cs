@@ -942,10 +942,15 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                     previousActions = actions;
 
-                    foreach (PlayerOrder action in actions)
+                    /*foreach (PlayerOrder action in actions)
                     {
                         action.Activate();
-                    }
+                    }*/
+                }
+                
+                foreach (PlayerOrder action in actions)
+                {
+                    action.Activate();
                 }
 
                 Gamesystem.Instance.MapEditor.ordersPanel.SetActive(true);
