@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using QFSW.QC;
@@ -138,6 +139,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                         }
                     }
                 }
+                else
+                {
+                    var singleSelectedEntity = Gamesystem.Instance.GameobjectSelector.GetSingleSelectedEntity();
+                    if (singleSelectedEntity != null)
+                    {
+                        if (singleSelectedEntity is Trap trap)
+                        {
+                            if (trap.OnRightClickWhileSelected())
+                            {
+                                handleSelection = false;
+                            }                        
+                        }
+                    }
+                }
+                
             }
             else if (Input.GetMouseButtonDown(0))
             {

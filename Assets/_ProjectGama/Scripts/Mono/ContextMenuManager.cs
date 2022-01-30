@@ -51,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (Gamesystem.Instance.MapEditor.IsEnabled()) return;
 
-            if (Input.GetMouseButtonDown(1))
+            if (Input.GetMouseButtonDown(0))
             {
                 var pos = Utils.GetMousePosition();
 

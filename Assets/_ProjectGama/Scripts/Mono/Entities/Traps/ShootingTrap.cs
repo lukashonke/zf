@@ -101,6 +101,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
         public float nextCanResetRotationTime;
         
+        public Entity playerForcedAttackTarget;
+        
         public override void Awake()
         {
             base.Awake();
@@ -444,6 +446,26 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
 
             return isAlive && ammo >= ammoConsumedOnShot && Time.time > nextFireTime;
+        }
+        
+        public override bool OnRightClickWhileSelected()
+        {
+            var position = Utils.GetMousePosition();
+            var objectsAt = Utils.GetObjectsAtPosition(position, 0.2f);
+            foreach (Collider2D coll in objectsAt)
+            {
+                if (coll != null && coll.gameObject != null)
+                {
+                    var entity = coll.gameObject.GetEntity();
+                    if (entity != null && entity.isAlive && !entity.IsFriendly(this))
+                    {
+                        playerForcedAttackTarget = entity;
+                        //TODO better visualisation
+                    }
+                }
+            }
+
+            return true;
         }
 
         public override IEnumerable<ContextAction> GetContextMenuActions()

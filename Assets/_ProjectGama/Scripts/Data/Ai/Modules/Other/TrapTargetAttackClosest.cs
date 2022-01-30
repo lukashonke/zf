@@ -60,15 +60,14 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                 return;
             }
 
-            float range = 1;
-            float autoshootAngle = 0;
-            if (character is ShootingTrap trap)
-            {
-                range = trap.maxTriggerDistanceFromTrap;
-                autoshootAngle = trap.maxAngleToAutoFire;
-            }
+            ShootingTrap trap = (ShootingTrap) character;
+
+            float range = trap.maxTriggerDistanceFromTrap;
+            float autoshootAngle = trap.maxAngleToAutoFire;
 
             targets.Clear();
+
+            Entity attackTarget = null;
 
             var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), range, buffer, 
                 onlyDead.HasValue 
@@ -122,48 +121,55 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
                     }
                 }
 
+                if (trap.playerForcedAttackTarget == targetEntity)
+                {
+                    attackTarget = trap.playerForcedAttackTarget;
+                }
+
                 targets.Add(targetEntity);
             }
 
             var pos = character.GetPosition();
 
-            Entity nearby;
-            if (getTargetFromCandidatesFunc != null)
+            if (attackTarget == null)
             {
-                nearby = getTargetFromCandidatesFunc(targets);
-            }
-            else
-            {
-                switch (targetPriority)
+                if (getTargetFromCandidatesFunc != null)
                 {
-                    case TargetPriority.ClosestFirst:
-                        nearby = targets
-                            .OrderBy(c => Utils.Dist2(pos, c.GetBoundsPosition(character.GetPosition())))
-                            .FirstOrDefault();
-                        break;
-                    case TargetPriority.ByStrongest:
-                        nearby = targets
-                            .OrderByDescending(c => ((Zombie)c).strengthIndex)
-                            .FirstOrDefault();
-                        break;
-                    default:
-                        throw new NotImplementedException("no implementation for " + targetPriority);
+                    attackTarget = getTargetFromCandidatesFunc(targets);
+                }
+                else
+                {
+                    switch (targetPriority)
+                    {
+                        case TargetPriority.ClosestFirst:
+                            attackTarget = targets
+                                .OrderBy(c => Utils.Dist2(pos, c.GetBoundsPosition(character.GetPosition())))
+                                .FirstOrDefault();
+                            break;
+                        case TargetPriority.ByStrongest:
+                            attackTarget = targets
+                                .OrderByDescending(c => ((Zombie)c).strengthIndex)
+                                .FirstOrDefault();
+                            break;
+                        default:
+                            throw new NotImplementedException("no implementation for " + targetPriority);
+                    }
                 }
             }
 
-            if (nearby != null)
+            if (attackTarget != null)
             {
                 if (character is ShootingTrap shootingTrap)
                 {
                     shootingTrap.nextCanResetRotationTime = Time.time + 1.5f;
                 }
                 
-                character.SetAttackTarget(nearby);
+                character.SetAttackTarget(attackTarget);
 
                 if (setRotationTarget)
                 {
                     character.SetMovementAutorotation(false);
-                    character.SetRotationTarget(nearby.GetPosition());
+                    character.SetRotationTarget(attackTarget.GetPosition());
                 }
             }
             else
