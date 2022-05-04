@@ -58,6 +58,7 @@ MonoBehaviour:
     - DrawingEditor
     - Sirenix.OdinInspector.Modules.UnityMathematics
     - DrawingPackageToolsEditor
+    - JetBrains.Frontend.2020.2
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1
