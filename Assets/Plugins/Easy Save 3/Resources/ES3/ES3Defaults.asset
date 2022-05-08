@@ -52,6 +52,7 @@ MonoBehaviour:
     - QFSW.QC.Editor
     - AstarPathfindingProjectEditor
     - InsaneScatterbrain.Common.Editor
+    - JetBrains.Frontend.2020.2
     - CodeStage.AFPSCounter.Editor
     - AstarPackageToolsEditor
     - QFSW.QC.Editor.Tools
