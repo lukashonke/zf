@@ -13,10 +13,6 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
     {
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
         public int populationLimitGenerate;
-        
-        public Cottage()
-        {
-        }
 
         public override void Start()
         {
