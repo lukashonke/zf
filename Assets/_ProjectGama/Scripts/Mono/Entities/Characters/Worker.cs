@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Mono.Entities.Characters;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
@@ -727,7 +728,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (status == SoldierMentalStatus.Panic || status == SoldierMentalStatus.FastRetreat || !IsDefaultAiState())
             {
-                StopWorkActivities();
+                StopAllWorkActivities();
             }
         }
 
@@ -1024,7 +1025,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 return;
             }
 
-            StopWorkActivities();
+            StopAllWorkActivities();
             ClearWorkFocus();
 
             this.focus = focus;

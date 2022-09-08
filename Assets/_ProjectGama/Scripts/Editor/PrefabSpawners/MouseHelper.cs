@@ -1,16 +1,16 @@
 ﻿using UnityEditor;
 using UnityEngine;
 
-namespace Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners
+namespace _ProjectGama.Scripts.Editor.PrefabSpawners
 {
     [InitializeOnLoad]
-    public class MouseHelper : Editor
+    public class MouseHelper : UnityEditor.Editor
     {
-        static Vector2 position;
+        static Vector2 _position;
 
         public static Vector2 Position
         {
-            get { return position; }
+            get { return _position; }
         }
 
         static MouseHelper()
@@ -22,7 +22,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners
         {
             if (Event.current != null)
             {
-                position = new Vector2(Event.current.mousePosition.x + sceneView.position.x, Event.current.mousePosition.y + sceneView.position.y);
+                _position = new Vector2(Event.current.mousePosition.x + sceneView.position.x, Event.current.mousePosition.y + sceneView.position.y);
             }
         }
     }

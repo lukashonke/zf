@@ -2,6 +2,7 @@
 using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
+using _ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules.Soldiers;
 using Assets._ProjectGama.Scripts.Extensions;

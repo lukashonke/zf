@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
@@ -700,7 +701,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         
                         if (!this.IsFriendly(entity))
                         {
-                            OverriddeAttackTarget(entity);
+                            OverrideAttackTarget(entity);
                             //Gamesystem.Instance.GamespaceCanvas.AddMessage(this.GetPosition(), "I'll kill him!", 1f);
                             return true;
                         }

@@ -1,6 +1,4 @@
-﻿using System.Linq;
-using Sirenix.OdinInspector;
-using Sirenix.OdinInspector.Editor;
+﻿using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
@@ -30,7 +28,7 @@ namespace _ProjectGama.Scripts.Editor
             tree.Config.DrawSearchToolbar = true;
             tree.Selection.SupportsMultiSelect = false;
             
-            tree.AddAllAssetsAtPath(null, "Assets/_ProjectGama/Settings/", typeof(ScriptableObject), true, false);
+            tree.AddAllAssetsAtPath(null, "Assets/_ProjectGama/Settings/", typeof(ScriptableObject), true);
             
             return tree;
         }

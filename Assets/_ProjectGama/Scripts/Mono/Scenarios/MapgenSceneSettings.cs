@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using _ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.PrefabVariants;

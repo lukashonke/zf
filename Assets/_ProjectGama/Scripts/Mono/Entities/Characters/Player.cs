@@ -9,7 +9,10 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Activities;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Actions;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
@@ -18,8 +21,9 @@ using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
+namespace _ProjectGama.Scripts.Mono.Entities.Characters
 {
     /// <summary>
     /// represents an entity that can is controlled by player - worker or soldier
@@ -27,17 +31,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Player : Character
     {
-        [HideInInspector][FoldoutGroup("References")]public StatusbarData stressBar;
-        [HideInInspector][FoldoutGroup("References")]public StatusbarData meleeBar;
+        [FoldoutGroup("References")] 
+        public StatusbarData stressBar;
         
-        [FoldoutGroup("References")][Sirenix.OdinInspector.ReadOnly]
+        [FoldoutGroup("References")] 
+        public StatusbarData meleeBar;
+        
+        [FoldoutGroup("References")][ReadOnly] 
         public GameObject attackTargetVisualiser;
         
         [FoldoutGroup("References")][ReadOnly]
         public GameObject movementPathVisualiser;
 
-        [SoundGroup][FoldoutGroup("Sounds")] public string onSelectedSound;
-        [SoundGroup][FoldoutGroup("Sounds")] public string onOrderSound;
+        [SoundGroup][FoldoutGroup("Sounds")] 
+        public string onSelectedSound;
+        
+        [SoundGroup][FoldoutGroup("Sounds")] 
+        public string onOrderSound;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to panic per single zombie seen")][ReadOnly] 
         public SoldierMentalStatus mentalStatus;
@@ -61,40 +71,39 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float fastRetreatDuration = 3f;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("how long does a retreat take")] 
-        public float retreatDuration = 0f;
+        public float retreatDuration;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which this worker can still closely interract with something.")] 
-        public float interractionDistance = 0.5f;
+        [FormerlySerializedAs("interractionDistance")] [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which this worker can still closely interact with something.")] 
+        public float interactionDistance = 0.5f;
 
         [JsonProperty] [FoldoutGroup("AI")] [Tooltip("The soldier is ordered to retreat if zombie gets too close.")]
         public bool isAllowingRetreat = true;
         
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("How often is Update() method called in activites.")] 
+        [JsonProperty][FoldoutGroup("AI")][Tooltip("How often is Update() method called in activities.")] 
         public float activityUpdateInterval = .5f;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("List of activities running on this entity.")] 
         public List<Activity> activities = new List<Activity>();
         
-        //[HideInInspector]
         public List<PlayerOrder> skillActions;
 
         [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, activities are currently paused and not running.")][ReadOnly] 
-        public bool isPausingActivities = false;
+        public bool isPausingActivities;
 
         [HideInInspector][Tooltip("If melee attack status bar is shown.")] 
-        public bool meleeBarShown = false;
+        public bool meleeBarShown;
 
         [JsonProperty][FoldoutGroup("Health")][Tooltip("TODO")]
         public float delayToResurrectZombie = 5f;
 
         [FoldoutGroup("AI")][Tooltip("TODO")]
-        public bool fleeTowardsSafeZone = false;
+        public bool fleeTowardsSafeZone;
 
         [FoldoutGroup("Obsolete")][Tooltip("TODO")]
         public bool isUnhappy;
         
-        [FoldoutGroup("Main")][Tooltip("Sends a notification whenever this player is leveled up.")]
-        public bool notifyPlayerWhenLevelUp = false;
+        [NonSerialized] [FoldoutGroup("Main")][Tooltip("Sends a notification whenever this player is leveled up.")]
+        public bool notifyPlayerWhenLevelUp;
 
         [FoldoutGroup("Movement")][Tooltip("TODO")]
         public float happinessMovementMul = 1f;
@@ -111,15 +120,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("When enemies are closer than this distance, the soldier will auto attack them (go to them and fight them).")]
         public float maxDistanceToAutoAttackEnemy = 5f;
 
-        private bool visualiseOrderCoroutineRunning = false;
+        private bool _visualiseOrderCoroutineRunning;
         protected bool visualiseOrder;
-        
-        protected bool fixedAttackTargetByPlayer = false;
-
-        public override void Awake()
-        {
-            base.Awake();
-        }
+        protected bool fixedAttackTargetByPlayer;
 
         public override void Start()
         {
@@ -135,25 +138,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         /// <summary>
-        /// stop All activities of type Work
+        /// Stop All activities of type Work
         /// </summary>
-        public void StopWorkActivities()
+        public void StopAllWorkActivities()
         {
             foreach (var activity in activities.Where(a => a.GetActivityType() == ActivityType.Work))
-            {
                 activity.Terminate();
-            }
         }
-
-        /// <summary>
-        /// stops All activities
-        /// </summary>
-        public void StopActivities()
+        
+        public void StopAllActivities()
         {
             foreach (var activity in activities)
-            {
                 activity.Terminate();
-            }
         }
 
         /// <summary>
@@ -161,7 +157,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void SetMainActivity(Activity a)
         {
-            StopActivities();
+            StopAllActivities();
             ((PlayerAi)this.Ai).AddActivity(this, a);
         }
 
@@ -170,7 +166,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public void SetMainWorkActivity(Activity a)
         {
-            StopWorkActivities();
+            StopAllWorkActivities();
             ((PlayerAi)this.Ai).AddActivity(this, a);
         }
 
@@ -187,7 +183,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// </summary>
         public bool HasActivity(Type t)
         {
-            //TODO optimize
+            //TODO Optimize
             return this.activities.Any(a => a.GetType() == t);
         }
 
@@ -223,11 +219,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         public void AddSkill(EntitySkill skill, bool rebuildSkills=false)
         {
-            if (skillData.ContainsKey(skill.skill))
-            {
-                // already has it 
-                return;
-            }
+            if (skillData.ContainsKey(skill.skill)) return; // already has it 
 
             foreach (EntitySkill existingSkill in skillData.Values)
             {
@@ -268,7 +260,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     preferedSlotIndex = skill.actionGridIndex.Value,
                     icon = skill.skill.defaultIcon ? skill.skill.defaultIcon : Gamesystem.References.genericIcon,
                     defaultLabel = skill.skill.skillName,
-                    defaultDescription = $"{skill.skill.description}{System.Environment.NewLine}{System.Environment.NewLine}Shortcut: [{skill.hotkey.GetHotkeyUiName()}]"
+                    defaultDescription = $"{skill.skill.description}{Environment.NewLine}{Environment.NewLine}Shortcut: [{skill.hotkey.GetHotkeyUiName()}]"
                 };
 
                 skillActions.Add(order);    
@@ -311,12 +303,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (!canLevelUp) return;
             
             level ++;
-
-            if (!silent)
-            {
-                Message("Level up!");
-            }
-
+            
+            if (!silent) Message("Level up!");
+            
             bool anySkillAdded = false;
 
             var skillInfo = Gamesystem.Instance.progressSettings.GetProgressInfo(this.prefabId);
@@ -368,15 +357,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (colliderGo != null)
             {
                 var colliderEntity = colliderGo.GetEntity();
-                if (colliderEntity != null)
+                if (colliderEntity == null) return;
+                if (colliderEntity is Door { opened: false } door)
                 {
-                    if (colliderEntity is Door door)
-                    {
-                        if (!door.opened)
-                        {
-                            door.Open();
-                        }
-                    }
+                    door.Open();
                 }
             }
         }
@@ -449,13 +433,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// <summary>
         /// turns of 'Flashlight' object of player - used in night
         /// </summary>
-        public void SetFlashlightEnabled(bool enabled)
+        public void SetFlashlightEnabled(bool isEnabled)
         {
             foreach (Transform o in gameObject.transform)
             {
                 if (o.gameObject.name == "Flashlight")
                 {
-                    o.gameObject.SetActive(enabled);
+                    o.gameObject.SetActive(isEnabled);
                     break;
                 }
             }
@@ -467,7 +451,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (killer != null && killer is Zombie zombie && (zombie.zombieClass.IsZombieType()))
             {
-                Invoke("ResurrectSoldierAsZombie", delayToResurrectZombie);
+                Invoke(nameof(ResurrectSoldierAsZombie), delayToResurrectZombie);
             }
 
             Gamestatus.Instance.RecalculatePlayerPopulation();
@@ -539,7 +523,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public virtual bool OnGoToOrder(Vector3 goToPosition)
         {
             var mousePos = Utils.GetMousePosition();
-            var objectsAt = Utils.GetObjectsAtPosition(goToPosition, 0.2f);
+            var objectsAt = Utils.GetObjectsAtPosition(goToPosition);
             foreach (Collider2D coll in objectsAt)
             {
                 if (coll != null && coll.gameObject != null)
@@ -557,7 +541,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         
                         if (!this.IsFriendly(entity))
                         {
-                            OverriddeAttackTarget(entity);
+                            OverrideAttackTarget(entity);
                             return true;
                         }
                     }
@@ -568,8 +552,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         }
 
         /// <summary>
-        /// temporarily pauses all activities. Means Update method of activites will not be called.
-        /// Activites can resume later.
+        /// temporarily pauses all activities. Means Update method of activities will not be called.
+        /// Activities can resume later.
         /// </summary>
         public virtual void PauseActivities(bool val)
         {
@@ -615,10 +599,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         public override bool CanWork()
         {
-            if (this is Worker worker)
-            {
-                if (worker.isCurrentlyGettingAwayFromDangerousArea) return false;
-            }
+            if (this is Worker { isCurrentlyGettingAwayFromDangerousArea: true }) return false;
 
             return attackTarget == null && mentalStatus == SoldierMentalStatus.None && !isRooted;
         }
@@ -672,7 +653,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         private IEnumerator VisualiseOrderCoroutine()
         {
-            visualiseOrderCoroutineRunning = true;
+            _visualiseOrderCoroutineRunning = true;
 
             while (visualiseOrder)
             {
@@ -683,21 +664,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             DeleteOrderVisualisers();
 
-            visualiseOrderCoroutineRunning = false;
+            _visualiseOrderCoroutineRunning = false;
         }
 
         public virtual void UpdateOrderVisualization()
         {
-            if (HasOrdersToVisualize())
-            {
-                visualiseOrder = true;
-            }
-            else
-            {
-                visualiseOrder = false;
-            }
+            visualiseOrder = HasOrdersToVisualize();
 
-            if (visualiseOrder && !visualiseOrderCoroutineRunning)
+            if (visualiseOrder && !_visualiseOrderCoroutineRunning)
             {
                 StartCoroutine(VisualiseOrderCoroutine());
             }
@@ -714,44 +688,24 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
         
-        protected void OverriddeAttackTarget(Entity target)
+        protected void OverrideAttackTarget(Entity target)
         {
             SetAttackTarget(target, true);
-
             fixedAttackTargetByPlayer = true;
-
             AbortPlayerMoveOrderIfAny();
-
             UpdateOrderVisualization();
-
-            // hate new target so much to attack it
-            /*var mostHated = Ai.GetMostHatedEntity();
-            int aggroToAdd = 0;
-
-            if (mostHated.Key != null)
-            {
-                aggroToAdd = mostHated.Value * 2;
-            }
-
-            aggroToAdd = Math.Max(1500, aggroToAdd);
-
-            Ai.AddAggression(target, aggroToAdd, aggroToAdd);*/
         }
         
         public override void OnPlayerMovementTargetChange()
         {
             base.OnPlayerMovementTargetChange();
-
-            // move order resets previous attack order
-            fixedAttackTargetByPlayer = false;
-
+            fixedAttackTargetByPlayer = false; // TODO move order resets previous attack order
             UpdateOrderVisualization();
         }
         
         public override void OnKill(Entity target)
         {
             base.OnKill(target);
-
             if (fixedAttackTargetByPlayer && attackTarget != null && target == attackTarget)
             {
                 fixedAttackTargetByPlayer = false;
@@ -761,15 +715,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         public virtual void DeleteOrderVisualisers()
         {
-            if (movementPathVisualiser != null)
-            {
-                Destroy(movementPathVisualiser);
-            }
-
-            if (attackTargetVisualiser != null)
-            {
-                Destroy(attackTargetVisualiser);
-            }
+            if (movementPathVisualiser != null) Destroy(movementPathVisualiser);
+            if (attackTargetVisualiser != null) Destroy(attackTargetVisualiser);
         }
         
         public virtual bool HasOrdersToVisualize()
@@ -829,15 +776,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (skill.hotkey == hotkey)
                     {
-                        var triggerData = new SkillTriggerData()
-                        {
-
-                        };
+                        var triggerData = new SkillTriggerData();
 
                         if (skill.CanUse(this, triggerData))
                         {
                             skill.OnTrigger(this, TriggerType.ClickOnSkill, triggerData);
-                            //skill.skillUiOrder.RefreshIn(skill.skill.castDuration + skill.skill.reuseDelay + 0.1f);
                         }
                     }
                 }
@@ -846,8 +789,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         private static void OnStop(List<Entity> obj, int val)
         {
-            foreach (Player soldier in obj.Where(o => o is Player))
+            foreach (var entity in obj.Where(o => o is Player))
             {
+                var soldier = (Player)entity;
                 soldier.StopMovement();
             }
         }
@@ -885,25 +829,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
         
-        private static PlayerOrder[] actions;
+        private static PlayerOrder[] _actions;
         public static List<PlayerOrder> GetActions()
         {
-            if (actions == null)
+            _actions ??= new[]
             {
-                actions = new PlayerOrder[]
+                new PlayerOrder
                 {
-                    new PlayerOrder
-                    {
-                        preferedSlotIndex = 0,
-                        defaultLabel = "Stop Movement",
-                        defaultDescription = "Shortcut: S",
-                        onClick = OnStop,
-                        icon = Gamesystem.References.orderStopIcon
-                    },
-                };
-            }
+                    preferedSlotIndex = 0,
+                    defaultLabel = "Stop Movement",
+                    defaultDescription = "Shortcut: S",
+                    onClick = OnStop,
+                    icon = Gamesystem.References.orderStopIcon
+                },
+            };
 
-            return actions.ToList();
+            return _actions.ToList();
         }
     }
 }

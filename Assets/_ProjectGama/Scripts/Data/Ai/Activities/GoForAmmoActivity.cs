@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Linq;
+using _ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -95,7 +96,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
             if (CanUpdate(player) && !CanTerminate(player))
             {
-                if (Utils.Dist1(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interractionDistance)
+                if (Utils.Dist1(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interactionDistance)
                 {
                     //player.Resupply();
                 }
@@ -114,7 +115,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             else if (targetAmmobox != null && !isFetchingAmmo)
             {
                 var player = (Player) character;
-                if (Utils.Dist1(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interractionDistance)
+                if (Utils.Dist1(player.GetPosition(), targetAmmobox.GetBoundsPosition(player.GetPosition())) < player.interactionDistance)
                 {
                     player.StartCoroutine(Reload(player));
                 }
@@ -126,7 +127,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
 
                         if (pos.HasValue)
                         {
-                            if (Utils.Dist1(player.GetPosition(), pos.Value) < player.interractionDistance)
+                            if (Utils.Dist1(player.GetPosition(), pos.Value) < player.interactionDistance)
                             {
                                 // move a bit closer towards the object
                                 player.SetMoveTarget(() => targetAmmobox.GetBoundsPosition(player.GetPosition()), false, null, () => PathNotAccessibleAction(character), true);

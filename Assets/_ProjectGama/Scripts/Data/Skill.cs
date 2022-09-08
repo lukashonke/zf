@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using _ProjectGama.Scripts.Common;
+using _ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Actions;
