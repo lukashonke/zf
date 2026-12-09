@@ -15,34 +15,27 @@ MonoBehaviour:
   automateBeforeBuilds: 1
   deleteDllAfterBuilds: 1
   AutomateForAllAOTPlatforms: 1
-  automateForPlatforms: 1300000005000000
-  lastScan: 637790873715322894
+  automateForPlatforms: 1300000005000000i
   supportSerializedTypes:
-  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.AccuracyDebuffEffect,
-      Assembly-CSharp
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.AccuracyDebuffEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Action`1[[_ProjectGama.Scripts.Common.Aiming.AimingCallbackType,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Action`1[[_ProjectGama.Scripts.Common.Aiming.AimingCallbackType, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Action`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-      Assembly-CSharp],[System.Boolean, mscorlib]], mscorlib
+  - TypeName: System.Action`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity, Assembly-CSharp],[System.Boolean, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-      mscorlib
+  - TypeName: System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AggressivePrefabVariantType,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AggressivePrefabVariantType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Common.Aiming.AimingCallbackType, Assembly-CSharp
@@ -51,8 +44,7 @@ MonoBehaviour:
   - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.AimSpeedBuffEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.AnimationClip, UnityEngine.AnimationModule
@@ -76,8 +68,7 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.BoostFieldOfView, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.BoostKillRewardEffect,
-      Assembly-CSharp
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.BoostKillRewardEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffect, Assembly-CSharp
@@ -110,8 +101,7 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Character, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat.CharacterCombat,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat.CharacterCombat, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.Collider2D, UnityEngine.Physics2DModule
@@ -132,102 +122,73 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.DamageOverlayType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.DamageOverTimeDebuffEffect,
-      Assembly-CSharp
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.DamageOverTimeDebuffEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.DamageOverlayType,
-      Assembly-CSharp],[System.Collections.Generic.List`1[[UnityEngine.Sprite, UnityEngine.CoreModule]],
-      mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.DamageOverlayType, Assembly-CSharp],[System.Collections.Generic.List`1[[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-      Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity, Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[_ProjectGama.Scripts.Common.EnvironmentState,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[_ProjectGama.Scripts.Common.EnvironmentState, Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.FruitBushType,
-      Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.FruitBushType, Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-      Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource, Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib],[UnityEngine.Sprite,
-      UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single,
-      mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32,
-      mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.ShadowType,
-      Assembly-CSharp],[UnityEngine.Color, UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.ShadowType, Assembly-CSharp],[UnityEngine.Color, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.ShadowType,
-      Assembly-CSharp],[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.ShadowType, Assembly-CSharp],[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Data.Skill,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Data.EntitySkill, Assembly-CSharp]],
-      mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Data.Skill, Assembly-CSharp],[Assets._ProjectGama.Scripts.Data.EntitySkill, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AnimationClip,
-      UnityEngine.AnimationModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AnimationClip, UnityEngine.AnimationModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Boolean,
-      mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Boolean, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.GameObject,
-      UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Sprite,
-      UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Transform,
-      UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Transform, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.StructureSpriteType,
-      Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.StructureSpriteType, Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[UnityEngine.Tilemaps.TileBase,
-      UnityEngine.TilemapModule],[Assets._ProjectGama.Scripts.Scriptable.TileSettingsItem,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[UnityEngine.Tilemaps.TileBase, UnityEngine.TilemapModule],[Assets._ProjectGama.Scripts.Scriptable.TileSettingsItem, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[_ProjectGama.Scripts.Data.DamageModifiers.DamageModifier,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[_ProjectGama.Scripts.Data.DamageModifiers.DamageModifier, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp]],
-      mscorlib],[System.Int32, mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp]], mscorlib],[System.Int32, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Data.Effect, Assembly-CSharp
@@ -239,39 +200,10 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Data.EntitySkill, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.DamageOverlayType,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.EnumEqualityComparer`1[[_ProjectGama.Scripts.Common.EnvironmentState,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.FruitBushType,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.ShadowType,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.StructureSpriteType,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
   - TypeName: _ProjectGama.Scripts.Common.EnvironmentState, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: _ProjectGama.Scripts.Data.Effects.DebuffEffects.FearEffect, Assembly-CSharp
@@ -283,12 +215,10 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.FruitBushType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Func`2[[System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-      Assembly-CSharp]], mscorlib],[System.Boolean, mscorlib]], mscorlib
+  - TypeName: System.Func`2[[System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity, Assembly-CSharp]], mscorlib],[System.Boolean, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Func`1[[System.Collections.Generic.List`1[[System.String, mscorlib]],
-      mscorlib]], mscorlib
+  - TypeName: System.Func`1[[System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: System.Func`1[[System.String, mscorlib]], mscorlib
@@ -303,126 +233,37 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Common.GameResource, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.GenericEqualityComparer`1[[System.Int32,
-      mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Character, Assembly-CSharp]], System.Core
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.GenericEqualityComparer`1[[System.Int64,
-      mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.HashSet`1[[UnityEngine.Collider2D, UnityEngine.Physics2DModule]], System.Core
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.GenericEqualityComparer`1[[System.String,
-      mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity, Assembly-CSharp]], System.Core
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.GenericEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp]],
-      mscorlib]], mscorlib
+  - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]], System.Core
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Character,
-      Assembly-CSharp]], System.Core
+  - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.Purchasable, Assembly-CSharp]], System.Core
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.HashSet`1[[UnityEngine.Collider2D, UnityEngine.Physics2DModule]],
-      System.Core
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-      Assembly-CSharp]], System.Core
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp]], System.Core
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.Purchasable,
-      Assembly-CSharp]], System.Core
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.HashSet`1[[UnityEngine.Vector3Int, UnityEngine.CoreModule]],
-      System.Core
+  - TypeName: System.Collections.Generic.HashSet`1[[UnityEngine.Vector3Int, UnityEngine.CoreModule]], System.Core
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.HealFullyEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.HealOverTimeBuffEffect,
-      Assembly-CSharp
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.HealOverTimeBuffEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.DamageOverlayType,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[_ProjectGama.Scripts.Common.EnvironmentState,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.FruitBushType,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[System.Int32, mscorlib]],
-      mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[System.Int64, mscorlib]],
-      mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.ShadowType,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[Assets._ProjectGama.Scripts.Data.Skill,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[System.String, mscorlib]],
-      mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.StructureSpriteType,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[UnityEngine.Tilemaps.TileBase,
-      UnityEngine.TilemapModule]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[System.Type, mscorlib]],
-      mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.IEqualityComparer`1[[System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp]],
-      mscorlib]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Linq.ILookup`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-      Assembly-CSharp]], System.Core
+  - TypeName: System.Linq.ILookup`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], System.Core
     IsCustom: 0
     Emit: 1
   - TypeName: System.Int32, mscorlib
@@ -440,60 +281,46 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Mono.Building.ItemCost[], Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettingsItem, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Actions.PlayerOrder,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Actions.PlayerOrder, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Rooms.RoomType,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Rooms.RoomType, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.ScheduledBuild,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.ScheduledBuild, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[UnityEngine.Sprite, UnityEngine.CoreModule]],
-      mscorlib
+  - TypeName: System.Collections.Generic.List`1[[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
@@ -502,16 +329,13 @@ MonoBehaviour:
   - TypeName: System.Collections.Generic.List`1[[System.Type, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Scenarios.VictoryCondition,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Scenarios.VictoryCondition, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
-      Assembly-CSharp]], mscorlib
+  - TypeName: System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: System.Int64, mscorlib
@@ -520,9 +344,7 @@ MonoBehaviour:
   - TypeName: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Linq.Lookup`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-      Assembly-CSharp]], System.Core
+  - TypeName: System.Linq.Lookup`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], System.Core
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.MapGenReplaceSettings, Assembly-CSharp
@@ -534,12 +356,10 @@ MonoBehaviour:
   - TypeName: UnityEngine.Material, UnityEngine.CoreModule
     IsCustom: 0
     Emit: 1
-  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeAttackSpeedBuffEffect,
-      Assembly-CSharp
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeAttackSpeedBuffEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeDamageBuffEffect,
-      Assembly-CSharp
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeDamageBuffEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Scenarios.Message, Assembly-CSharp
@@ -548,12 +368,10 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Mono.Scenarios.MessageType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect,
-      Assembly-CSharp
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.MultipleCustomAmmoEffect,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.MultipleCustomAmmoEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
@@ -562,24 +380,7 @@ MonoBehaviour:
   - TypeName: System.Object, mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Mono.Entities.Entity,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.ObjectEqualityComparer`1[[Assets._ProjectGama.Scripts.Data.Skill,
-      Assembly-CSharp]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.ObjectEqualityComparer`1[[UnityEngine.Tilemaps.TileBase,
-      UnityEngine.TilemapModule]], mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: System.Collections.Generic.ObjectEqualityComparer`1[[System.Type, mscorlib]],
-      mscorlib
-    IsCustom: 0
-    Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.Page, Assembly-CSharp
@@ -588,8 +389,7 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.PageTextSection, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.PassivePrefabVariantType,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.PassivePrefabVariantType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Pathfinding.Path, AstarPathfindingProject
@@ -616,27 +416,25 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Projectiles.Projectile+InterpolatePositionParams,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Projectiles.Projectile+InterpolatePositionParams, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.Purchasable, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.ReloadSpeedBuffEffect,
-      Assembly-CSharp
+  - TypeName: _ProjectGama.Scripts.Data.Effects.BuffEffects.ReloadSpeedBuffEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Mono.Rooms.RoomType, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Building.ScheduledBuild, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.SetAttackType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.ShadowType, Assembly-CSharp
-    IsCustom: 0
-    Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.Building.ScheduledBuild, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Data.Skill, Assembly-CSharp
@@ -696,8 +494,7 @@ MonoBehaviour:
   - TypeName: UnityEngine.Transform, UnityEngine.CoreModule
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.TurnToAnotherEntityAmmoEffect,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Data.AmmoEffects.TurnToAnotherEntityAmmoEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: System.Type, mscorlib
@@ -709,9 +506,7 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-      Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp]],
-      mscorlib
+  - TypeName: System.ValueTuple`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.Vector2, UnityEngine.CoreModule
@@ -738,8 +533,7 @@ MonoBehaviour:
   - TypeName: Assets._ProjectGama.Scripts.Mono.Scenarios.VictoryConditionType, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo,
-      Assembly-CSharp
+  - TypeName: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: Assets._ProjectGama.Scripts.Common.ZombieCorpseDamage, Assembly-CSharp
