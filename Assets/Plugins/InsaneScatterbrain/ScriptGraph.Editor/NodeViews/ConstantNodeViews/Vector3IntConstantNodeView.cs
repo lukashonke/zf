@@ -1,4 +1,4 @@
-using UnityEditor.UIElements;
+
 using UnityEngine;
 
 namespace InsaneScatterbrain.ScriptGraph.Editor
@@ -9,7 +9,7 @@ namespace InsaneScatterbrain.ScriptGraph.Editor
         public Vector3IntConstantNodeView(ConstantNode node, ScriptGraphView graphView) : base(node, graphView)
         {
             var vector3IntValue = (Vector3Int) node.Value;
-            AddDefaultField<Vector3Int, Vector3IntField>(vector3IntValue);
+            AddDefaultField<Vector3Int, UnityEngine.UIElements.Vector3IntField>(vector3IntValue);
         }
     }
 }

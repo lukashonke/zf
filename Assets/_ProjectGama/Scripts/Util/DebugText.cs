@@ -51,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Util
                 }
             }
 
-            if(deleteAny) debugMessages = debugMessages.Where(m => m.until > Time.time).ToHashSet();
+            if(deleteAny) debugMessages = System.Linq.Enumerable.ToHashSet(debugMessages.Where(m => m.until > Time.time));
 
             debugTextInfoGo.transform.position = parent.transform.position;
             debugTextInfo.text = sb.ToString();

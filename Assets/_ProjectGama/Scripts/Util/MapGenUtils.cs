@@ -107,7 +107,7 @@ namespace Assets._ProjectGama.Scripts.Util
             var prefabsThisIteration = prefabs.Where(p => p.priority == maxPrio);
             prefabs = prefabs.Except(prefabsThisIteration).ToList();
             
-            var pointsSet = pointsList.ToHashSet();
+            var pointsSet = System.Linq.Enumerable.ToHashSet(pointsList);
 
             List<Vector2Int> remainingPoints = new List<Vector2Int>();
 

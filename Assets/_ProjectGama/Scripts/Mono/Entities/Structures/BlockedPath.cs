@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     }
                 }
 
-                if (removeAny) corpses = corpses.Where(c => c.linkedPathBlockId == GetEntityId()).ToHashSet();
+                if (removeAny) corpses = System.Linq.Enumerable.ToHashSet(corpses.Where(c => c.linkedPathBlockId == GetEntityId()));
 
                 foreach (var newDeadBody in newDeadBodies)
                 {

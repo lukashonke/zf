@@ -6,11 +6,11 @@ using UnityEngine.Rendering;
 namespace Shapes {
 
 	public static class UnityInfo {
-		public static bool UsingSRP => GraphicsSettings.renderPipelineAsset != null;
+		public static bool UsingSRP => GraphicsSettings.defaultRenderPipeline != null;
 
 		#if UNITY_EDITOR
 		public static RenderPipeline GetCurrentRenderPipelineInUse() {
-			RenderPipelineAsset rpa = GraphicsSettings.renderPipelineAsset;
+			RenderPipelineAsset rpa = GraphicsSettings.defaultRenderPipeline;
 			if( rpa != null ) {
 				switch( rpa.GetType().Name ) {
 					case "UniversalRenderPipelineAsset": return RenderPipeline.URP;

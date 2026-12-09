@@ -1,4 +1,4 @@
-using UnityEditor.UIElements;
+
 
 namespace InsaneScatterbrain.ScriptGraph.Editor
 {
@@ -8,7 +8,7 @@ namespace InsaneScatterbrain.ScriptGraph.Editor
         public IntConstantNodeView(ConstantNode node, ScriptGraphView graphView) : base(node, graphView)
         {
             var intValue = (int) node.Value;
-            AddDefaultField<int, IntegerField>(intValue);
+            AddDefaultField<int, UnityEngine.UIElements.IntegerField>(intValue);
         }
     }
 }

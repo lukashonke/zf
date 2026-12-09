@@ -93,7 +93,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (deleteAny)
                 {
-                    drawnRequests = drawnRequests.Where(r => r.until > Time.unscaledTime && r.go != null).ToHashSet();
+                    drawnRequests = System.Linq.Enumerable.ToHashSet(drawnRequests.Where(r => r.until > Time.unscaledTime && r.go != null));
                 }
             }
 

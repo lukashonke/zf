@@ -117,7 +117,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             {
                 if (isShootingForward)
                 {
-                    if (handle.rb.velocity.sqrMagnitude < .01f)
+                    if (handle.rb.linearVelocity.sqrMagnitude < .01f)
                     {
                         handle.SwitchCollider(false);
                     }
@@ -201,7 +201,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             var heading = GetForwardVector(0);
 
-            handle.rb.velocity = heading * shootSpeed;
+            handle.rb.linearVelocity = heading * shootSpeed;
 
             handle.SwitchCollider(true);
 

@@ -324,7 +324,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             if (usePhysics)
             {
-                rb.velocity = new Vector2();
+                rb.linearVelocity = new Vector2();
                 rb.isKinematic = true;
                 triggerCollider.enabled = false;
             }
@@ -421,7 +421,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         
         public void ShootPhysics(Vector3 velocity, Entity target=null)
         {
-            rb.velocity = velocity;
+            rb.linearVelocity = velocity;
         }
 
         public enum HitResult
@@ -652,7 +652,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
                 {
                     var armorTypeMul = Utils.GetAttackToArmorDamageMultiplier(attackType, ch.armorType);
                     
-                    ch.ApplyForce(this.rb.velocity.normalized * forceApply * armorTypeMul);
+                    ch.ApplyForce(this.rb.linearVelocity.normalized * forceApply * armorTypeMul);
                 }
 
                 entitiesDealtDamageTo ++;

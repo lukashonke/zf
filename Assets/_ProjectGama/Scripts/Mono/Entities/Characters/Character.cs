@@ -1530,7 +1530,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     {
                         var velocity = collision.relativeVelocity.magnitude;
 
-                        Debug.Log($"Collision Enter: with: " + collision.gameObject.name + ", RELATIVE VEL: " + velocity + ", RB: " + collision.rigidbody?.velocity.magnitude + " (" + collision.rigidbody?.gameObject.name + "), Other RB: " + collision.otherRigidbody?.velocity.magnitude + "(" + collision.otherRigidbody?.gameObject.name + ")");
+                        Debug.Log($"Collision Enter: with: " + collision.gameObject.name + ", RELATIVE VEL: " + velocity + ", RB: " + collision.rigidbody?.linearVelocity.magnitude + " (" + collision.rigidbody?.gameObject.name + "), Other RB: " + collision.otherRigidbody?.linearVelocity.magnitude + "(" + collision.otherRigidbody?.gameObject.name + ")");
                         ApplyCollisionDamage(collisionBehaviour.GetParent(), velocity, collision);
                     }
                 }
@@ -2258,7 +2258,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
                 if (hasRb)
                 {
-                    this.rb.velocity = Vector2.zero;
+                    this.rb.linearVelocity = Vector2.zero;
                 }
                 
                 DisableMovement();

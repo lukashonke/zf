@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public bool IsLockedInThisScene(PrefabIds prefabIds)
         {
-            if (lockedBuildsHashset == null) lockedBuildsHashset = lockedBuilds.ToHashSet();
+            if (lockedBuildsHashset == null) lockedBuildsHashset = System.Linq.Enumerable.ToHashSet(lockedBuilds);
             
             return lockedBuildsHashset.Contains(prefabIds);
         }

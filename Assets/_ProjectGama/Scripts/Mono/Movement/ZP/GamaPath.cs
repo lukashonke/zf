@@ -54,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement.ZP
         {
             if (hasRb)
             {
-                if (rb.velocity.sqrMagnitude > 0.05f)
+                if (rb.linearVelocity.sqrMagnitude > 0.05f)
                 {
                     return false;
                 }

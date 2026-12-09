@@ -8,9 +8,9 @@ namespace InsaneScatterbrain.MapGraph.Editor
 {
     public static class MapGraphCreateMenu
     {
-        private class CreateTilemapPrefabAction : EndNameEditAction
+        private class CreateTilemapPrefabAction : AssetCreationEndAction
         {
-            public override void Action(int instanceId, string path, string resourceFile)
+            public override void Action(EntityId entityId, string path, string resourceFile)
             {
                 var gameObject = new GameObject();
                 gameObject.AddComponent<MapGraphTilemapPrefab>();
@@ -49,7 +49,7 @@ namespace InsaneScatterbrain.MapGraph.Editor
             var createAction = ScriptableObject.CreateInstance<CreateTilemapPrefabAction>();
             var path = Path.Combine(CurrentProjectPath(), "Tilemap Prefab.prefab");
 
-            ProjectWindowUtil.StartNameEditingIfProjectWindowExists(0, createAction, path, EditorGUIUtility.FindTexture("Prefab Icon"), null);
+            ProjectWindowUtil.StartNameEditingIfProjectWindowExists(EntityId.None, createAction, path, EditorGUIUtility.FindTexture("Prefab Icon"), null);
         }
 
         [MenuItem("GameObject/Map Graph/Graph Runner", priority = 49)]

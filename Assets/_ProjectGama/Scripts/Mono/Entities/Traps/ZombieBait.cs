@@ -56,7 +56,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 
             if (monsterClasses != null)
             {
-                monsterClassHashset = monsterClasses.ToHashSet();
+                monsterClassHashset = System.Linq.Enumerable.ToHashSet(monsterClasses);
             }
         }
 

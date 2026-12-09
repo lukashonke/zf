@@ -157,7 +157,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (deleteAny)
             {
-                messages = messages.Where(m => m.until > Time.time).ToHashSet();
+                messages = System.Linq.Enumerable.ToHashSet(messages.Where(m => m.until > Time.time));
             }
         }
 

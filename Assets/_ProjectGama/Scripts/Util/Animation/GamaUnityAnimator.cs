@@ -27,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Util.Animation
 
             if (animator != null)
             {
-                parameters = animator.parameters.Select(p => p.name).ToHashSet();
+                parameters = System.Linq.Enumerable.ToHashSet(animator.parameters.Select(p => p.name));
             }
         }
 

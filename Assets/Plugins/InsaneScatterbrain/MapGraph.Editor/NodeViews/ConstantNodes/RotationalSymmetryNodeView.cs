@@ -1,7 +1,7 @@
 using System;
 using InsaneScatterbrain.ScriptGraph;
 using InsaneScatterbrain.ScriptGraph.Editor;
-using UnityEditor.UIElements;
+
 
 namespace InsaneScatterbrain.MapGraph.Editor
 {
@@ -11,7 +11,7 @@ namespace InsaneScatterbrain.MapGraph.Editor
         public RotationalSymmetryNodeView(ConstantNode node, ScriptGraphView graphView) : base(node, graphView)
         {
             var value = (RotationalSymmetry) node.Value;
-            var field = AddDefaultField<Enum, EnumField>(value);
+            var field = AddDefaultField<Enum, UnityEngine.UIElements.EnumField>(value);
             field.Init(value);
         }
     }

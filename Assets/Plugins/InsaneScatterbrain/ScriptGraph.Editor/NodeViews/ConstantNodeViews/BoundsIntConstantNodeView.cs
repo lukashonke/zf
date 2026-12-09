@@ -1,4 +1,4 @@
-using UnityEditor.UIElements;
+
 using UnityEngine;
 
 namespace InsaneScatterbrain.ScriptGraph.Editor
@@ -9,7 +9,7 @@ namespace InsaneScatterbrain.ScriptGraph.Editor
         public BoundsIntConstantNodeView(ConstantNode node, ScriptGraphView graphView) : base(node, graphView)
         {
             var boundsIntValue = (BoundsInt) node.Value;
-            AddDefaultField<BoundsInt, BoundsIntField>(boundsIntValue);
+            AddDefaultField<BoundsInt, UnityEngine.UIElements.BoundsIntField>(boundsIntValue);
         }
     }
 }

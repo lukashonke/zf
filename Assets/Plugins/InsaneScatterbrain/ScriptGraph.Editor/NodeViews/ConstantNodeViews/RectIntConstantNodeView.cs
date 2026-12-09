@@ -1,4 +1,4 @@
-using UnityEditor.UIElements;
+
 using UnityEngine;
 
 namespace InsaneScatterbrain.ScriptGraph.Editor
@@ -9,7 +9,7 @@ namespace InsaneScatterbrain.ScriptGraph.Editor
         public RectIntConstantNodeView(ConstantNode node, ScriptGraphView graphView) : base(node, graphView)
         {
             var rectIntValue = (RectInt) node.Value;
-            AddDefaultField<RectInt, RectIntField>(rectIntValue);
+            AddDefaultField<RectInt, UnityEngine.UIElements.RectIntField>(rectIntValue);
         }
     }
 }

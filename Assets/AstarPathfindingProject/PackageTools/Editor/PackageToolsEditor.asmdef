@@ -29,8 +29,8 @@
             "define": "MODULE_COLLECTIONS"
         },
         {
-            "name": "com.unity.jobs",
-            "expression": "0.7.0-preview.17",
+            "name": "com.unity.collections",
+            "expression": "1.0.0",
             "define": "MODULE_JOBS"
         },
         {

@@ -1235,7 +1235,7 @@ namespace DarkTonic.MasterAudio {
         public int InstanceId {
             get {
                 if (_instanceId < 0) {
-                    _instanceId = GetInstanceID();
+                    _instanceId = GetHashCode();
                 }
 
                 return _instanceId;

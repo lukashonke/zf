@@ -111,10 +111,10 @@ namespace InsaneScatterbrain.MapGraph.Editor
         }
 
         [OnOpenAsset(0)]
-        public static bool OnOpenMapGraph(int instanceId, int line)
+        public static bool OnOpenMapGraph(EntityId instanceId, int line)
         {
-            var obj = EditorUtility.InstanceIDToObject(instanceId);
-            var type = EditorUtility.InstanceIDToObject(instanceId).GetType();
+            var obj = EditorUtility.EntityIdToObject(instanceId);
+            var type = EditorUtility.EntityIdToObject(instanceId).GetType();
 
             if (type != typeof(MapGraphGraph)) return false;
             
