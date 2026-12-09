@@ -79,3 +79,7 @@ crashlytics-build.properties
 test-*.scene
 
 
+
+# Unity 6 generated solution and IDE settings
+*.slnx
+.vscode/
