@@ -18,13 +18,6 @@ public class LevelSmokeTest
     const float SimulatedSeconds = 60f;
     const float RealTimeLimit = 120f;
 
-    // Odin Inspector 2.x serializes its data again while Unity imports an asset and drops
-    // references to assets that are imported later. On a fresh Library the gunman and the
-    // hero lose their projectile prefab that way, so every shot throws. The files on disk
-    // are correct. Remove this entry once Odin is updated.
-    static readonly string[] KnownExceptions = { "PathologicalGames.SpawnPool.Spawn" };
-
-
     [UnityTest, Timeout(300000)]
     public IEnumerator Level1_runs_without_exceptions()
     {
@@ -40,7 +33,6 @@ public class LevelSmokeTest
     static IEnumerator RunLevel(string scenePath, string name)
     {
         var exceptions = new Dictionary<string, int>();
-        var known = new Dictionary<string, int>();
         void OnLog(string condition, string stackTrace, LogType type)
         {
             // The game catches exceptions in its update loop and logs them as errors.
@@ -48,8 +40,7 @@ public class LevelSmokeTest
             if (!isException) return;
             var lines = (condition + "\n" + stackTrace).Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).ToArray();
             var key = string.Join(" | ", lines.Take(2));
-            var bucket = KnownExceptions.Any(k => key.Contains(k)) ? known : exceptions;
-            bucket[key] = bucket.TryGetValue(key, out var n) ? n + 1 : 1;
+            exceptions[key] = exceptions.TryGetValue(key, out var n) ? n + 1 : 1;
         }
 
         // The game logs its own errors; exceptions are collected and asserted below.
@@ -85,8 +76,7 @@ public class LevelSmokeTest
         }
 
         var report = string.Join("\n", exceptions.OrderByDescending(e => e.Value).Select(e => e.Value + "x " + e.Key));
-        var knownReport = string.Join("\n", known.Select(e => e.Value + "x (known) " + e.Key));
-        File.WriteAllText(Path.Combine("Logs", "smoke-" + name + "-exceptions.txt"), report + "\n" + knownReport);
+        File.WriteAllText(Path.Combine("Logs", "smoke-" + name + "-exceptions.txt"), report);
         Assert.IsEmpty(exceptions, "Exceptions while running " + name + ":\n" + report);
     }
 
