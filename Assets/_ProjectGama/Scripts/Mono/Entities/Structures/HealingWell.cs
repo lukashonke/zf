@@ -43,7 +43,7 @@ public class HealingWell : Structure
     }
     private void SpotAllies()
     {
-        var colliderCount = Physics2D.OverlapCircleNonAlloc(GetPosition(), visibilityRangeTiles, buffer, Utils.seeLayerMask);
+        var colliderCount = Physics2D.OverlapCircle(GetPosition(), visibilityRangeTiles, Utils.LegacyContactFilter(Utils.seeLayerMask), buffer);
         
         for (int i = 0; i < colliderCount; i++)
         {

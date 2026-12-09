@@ -91,7 +91,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [HideInInspector] protected RaycastModifier raycastModifier;
         [HideInInspector]public RVOController rvoController;
         [HideInInspector]public bool hasRvoController;
-        [HideInInspector]public new SpriteRenderer renderer;
+        [HideInInspector]public SpriteRenderer renderer;
         [HideInInspector] public SpriteRenderer shadowRenderer;
         [HideInInspector][Tooltip("Objects spawned when this entity receives damage")] 
         public GameObject[] bloodPrefabs;

@@ -218,7 +218,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             }
         }
 
-        public virtual long GetEntityId()
+        public new virtual long GetEntityId()
         {
             return entityId;
         }

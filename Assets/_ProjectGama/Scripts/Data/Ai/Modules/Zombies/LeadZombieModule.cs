@@ -51,7 +51,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Zombies
             {
                 character.AddAggression(selectedTarget, aggressionToAdd, aggressionToAdd, aggressionToAdd);
 
-                var collidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), zombie.zombieLeadRange, buffer, Utils.seeLayerMask);
+                var collidersCount = Physics2D.OverlapCircle(character.GetPosition(), zombie.zombieLeadRange, Utils.LegacyContactFilter(Utils.seeLayerMask), buffer);
 
                 for (int i = 0; i < collidersCount; i++)
                 {

@@ -69,10 +69,10 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
 
             Entity attackTarget = null;
 
-            var colllidersCount = Physics2D.OverlapCircleNonAlloc(character.GetPosition(), range, buffer, 
-                onlyDead.HasValue 
-                    ? (onlyDead == true ? Utils.seeLayerDeadBodyMask : Utils.seeLayerMask) 
-                    : Utils.seeLayerDeadBodyAndAliveMask);
+            var colllidersCount = Physics2D.OverlapCircle(character.GetPosition(), range,
+                Utils.LegacyContactFilter(onlyDead.HasValue
+                    ? (onlyDead == true ? Utils.seeLayerDeadBodyMask : Utils.seeLayerMask)
+                    : Utils.seeLayerDeadBodyAndAliveMask), buffer);
             for (int i = 0; i < colllidersCount; i++)
             {
                 var collider = buffer[i];
@@ -190,7 +190,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
             Physics2D.queriesHitTriggers = false;
 
-            var hits = Physics2D.LinecastNonAlloc(character.GetPosition(), target, hitsResult, 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER);
+            var hits = Physics2D.Linecast(character.GetPosition(), target, Utils.LegacyContactFilter(1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER), hitsResult);
 
             for (int i = 0; i < hits; i++)
             {

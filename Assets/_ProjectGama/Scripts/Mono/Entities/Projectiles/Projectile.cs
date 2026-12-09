@@ -325,7 +325,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
             if (usePhysics)
             {
                 rb.linearVelocity = new Vector2();
-                rb.isKinematic = true;
+                rb.bodyType = RigidbodyType2D.Kinematic;
                 triggerCollider.enabled = false;
             }
             
@@ -340,7 +340,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Projectiles
         {
             if (usePhysics)
             {
-                rb.isKinematic = false;
+                rb.bodyType = RigidbodyType2D.Dynamic;
                 triggerCollider.enabled = true;
             }
 

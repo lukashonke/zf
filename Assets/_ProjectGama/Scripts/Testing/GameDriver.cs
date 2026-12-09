@@ -1,0 +1,374 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using _ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using PathologicalGames;
+using Pathfinding;
+using UnityEngine;
+using UnityEngine.Playables;
+using Zf.TestBridge;
+using Side = Zf.TestBridge.Side;
+
+namespace Assets._ProjectGama.Scripts.Testing
+{
+    /// <summary>
+    /// The game side of the test seam (see Assets/_ProjectGama/TestBridge): implements IGameDriver on top of the
+    /// running level's singletons. Tests never see game types; everything crosses the seam as plain values.
+    /// Only tests call into this class; the game itself never does.
+    /// </summary>
+    public class GameDriver : IGameDriver
+    {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Register()
+        {
+            GameBridge.Driver = new GameDriver();
+        }
+
+        public string DescribeLevel()
+        {
+            var holder = GameobjectHolder.Instance;
+            var sb = new StringBuilder();
+            sb.AppendLine($"time {Time.time:F1}s, timeScale {Time.timeScale}, game time {GameTimeSeconds:F0}, environment {Gamestatus.Instance.environmentState}");
+            sb.AppendLine($"soldiers {holder.soldiers.Count}, workers {holder.workers.Count}, zombies {holder.zombies.Count}, traps {holder.traps.Count}, entities {holder.entities.Count}");
+            var units = holder.soldiers.Cast<Character>().Concat(holder.workers).Concat(holder.zombies).Concat(holder.traps)
+                .Where(e => e != null).ToList();
+            if (units.Count <= 10)
+            {
+                foreach (var unit in units)
+                {
+                    var target = unit.attackTarget != null ? $"#{unit.attackTarget.GetEntityId()} {unit.attackTarget.prefabId}" : "none";
+                    sb.AppendLine($"  #{unit.GetEntityId()} {unit.prefabId} hp {unit.hp}/{unit.maxHp} at {unit.GetPosition():F1}, " +
+                                  $"attack target {target}, enemies seen {unit.enemiesSeenCount}, visible in fog {unit.IsVisibleInFogOfWar()}");
+                }
+            }
+            else
+            {
+                foreach (var group in units.GroupBy(e => e.prefabId))
+                {
+                    sb.AppendLine($"  {group.Key}: {group.Count()} at {string.Join(", ", group.Take(5).Select(e => e.GetPosition().ToString("F1")))}");
+                }
+            }
+
+            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawns;
+            if (spawns != null)
+            {
+                sb.AppendLine("monster spawns: " + string.Join(", ", spawns.Select(s => $"{s.Key} {(s.Value != null ? s.Value.position.ToString("F1") : "null")}")));
+            }
+
+            var bases = holder.structures.SelectMany(s => s.Value).Where(s => s is BaseCenter).ToList();
+            sb.AppendLine("base centers: " + string.Join(", ", bases.Select(b => b.GetPosition().ToString("F1"))));
+            sb.AppendLine("camera holder: " + (Gamesystem.Instance.CameraHolder != null ? Gamesystem.Instance.CameraHolder.transform.position.ToString("F1") : "null"));
+            return sb.ToString();
+        }
+
+        public bool IsLevelReady =>
+            Gamesystem.Instance != null
+            && Gamestatus.Instance != null
+            && GameobjectHolder.Instance != null
+            && Gamestatus.Instance.resources.Count > 0
+            && Gamesystem.Instance.timeManager != null
+            && Gamesystem.Instance.timeManager.GetTimeInGameSeconds() > 0
+            && AstarPath.active != null
+            && !AstarPath.active.isScanning;
+
+        public void PrepareArena()
+        {
+            var gamesystem = Gamesystem.Instance;
+            var holder = GameobjectHolder.Instance;
+
+            // Scripted scenario (timeline): attack waves, continuous attacks, environment changes.
+            // The timeline is frozen rather than stopped: its clips keep coroutines that read the playable graph.
+            gamesystem.scenarioSettings.SetContinuousAttacksPaused(true);
+            var director = gamesystem.scenarioSettings.director;
+            if (director != null && director.playableGraph.IsValid())
+            {
+                for (var i = 0; i < director.playableGraph.GetRootPlayableCount(); i++)
+                {
+                    director.playableGraph.GetRootPlayable(i).SetSpeed(0);
+                }
+            }
+
+            // Level AttackSettings: continuous attacks and timed waves.
+            gamesystem.AttackSettings.continousAttacks = null;
+            gamesystem.AttackSettings.attackWaves = new List<AttackWave>();
+            gamesystem.AttackSettings.ApplyOnStart();
+
+            // Enemy spawners: unregistered, so TimeManager no longer ticks them, but kept in the scene because their
+            // transforms are the level's monster spawn points.
+            if (holder.genericObjects.TryGetValue(typeof(ZombieHole), out var holes))
+            {
+                foreach (var hole in holes.OfType<ZombieHole>().ToList())
+                {
+                    hole.UnregisterObject();
+                }
+            }
+
+            // Every acting unit.
+            var toRemove = new List<Entity>();
+            toRemove.AddRange(holder.zombies);
+            toRemove.AddRange(holder.soldiers);
+            toRemove.AddRange(holder.workers);
+            toRemove.AddRange(holder.traps);
+
+            foreach (var entity in toRemove.Where(e => e != null).Distinct().ToList())
+            {
+                entity.DeleteMe();
+            }
+
+            PoolManager.Pools[Pools.Projectiles].DespawnAll();
+
+            arenaCenter = FindArenaCenter();
+        }
+
+        private Vector3? arenaCenter;
+
+        public Vector3 ArenaCenter => arenaCenter ?? throw new InvalidOperationException("Call PrepareArena first.");
+
+        private Vector3 FindArenaCenter()
+        {
+            var baseCenter = GameobjectHolder.Instance.structures.Values.SelectMany(s => s).OfType<BaseCenter>().FirstOrDefault();
+            var spawn = Gamesystem.Instance.scenarioSettings.monsterSpawns?.Values.FirstOrDefault(t => t != null);
+            if (baseCenter == null || spawn == null)
+            {
+                throw new InvalidOperationException("The level needs a BaseCenter and a monster spawn point to place the test arena.");
+            }
+
+            return NearestWalkable(Vector3.Lerp(baseCenter.GetPosition(), spawn.position, 0.5f));
+        }
+
+        public void RevealMap()
+        {
+            Gamesystem.Instance.FogOfWar.SetFullyRevealed(true);
+        }
+
+        public Vector3 NearestWalkable(Vector3 position)
+        {
+            var nearest = AstarPath.active.GetNearest(position, NNConstraint.Default);
+            if (nearest.node == null)
+            {
+                throw new InvalidOperationException($"No walkable pathfinding node near {position}");
+            }
+
+            var result = nearest.position;
+            result.z = position.z;
+            return result;
+        }
+
+        public long Spawn(string prefabId, Vector3 position)
+        {
+            var id = ParseEnum<PrefabIds>(prefabId);
+            var prefab = Gamesystem.Instance.GetPrefabById((int) id);
+            if (prefab == null)
+            {
+                throw new ArgumentException($"Prefab {prefabId} is not in Gamesystem's prefab list (References + allPrefabs in Gamesystem.OnEnable).");
+            }
+
+            var go = Gamesystem.CreateObject(prefab, position, true);
+            var entity = go.GetEntity();
+            if (entity == null)
+            {
+                throw new InvalidOperationException($"Prefab {prefabId} has no Entity component.");
+            }
+
+            return entity.GetEntityId();
+        }
+
+        public EntityState Get(long id)
+        {
+            var entity = Find(id);
+            if (entity == null)
+            {
+                return EntityState.Missing(id);
+            }
+
+            return new EntityState(
+                id,
+                true,
+                IsRegistered(entity),
+                entity.prefabId.ToString(),
+                entity.team == Team.Player ? Side.Player : Side.Enemy,
+                entity.hp,
+                entity.maxHp,
+                entity.armor,
+                entity.isAlive,
+                entity.GetPosition());
+        }
+
+        public void Damage(long targetId, int amount, long dealerId = 0)
+        {
+            var target = Require(targetId);
+            var dealer = dealerId != 0 ? Require(dealerId) : null;
+            target.ReceiveDamage(amount, dealer, false, target.GetPosition(), AttackType.Default);
+        }
+
+        public void Remove(long id)
+        {
+            Require(id).DeleteMe();
+        }
+
+        public void OrderAttack(long attackerId, long targetId)
+        {
+            if (!(Require(attackerId) is Character attacker))
+            {
+                throw new ArgumentException($"Entity {attackerId} is not a Character and cannot attack.");
+            }
+
+            // The AI re-picks its target from its aggression list every tick, so make this target the most hated one.
+            var target = Require(targetId);
+            attacker.Ai.AddAggression(target, OrderedAggression, OrderedAggression);
+            attacker.SetAttackTarget(target, true);
+        }
+
+        private const int OrderedAggression = 100000;
+
+        public IReadOnlyCollection<long> DamagedBy(long enemyId)
+        {
+            if (Require(enemyId) is Zombie zombie && zombie.wasAttackedBy != null)
+            {
+                return zombie.wasAttackedBy.Where(e => e != null).Select(e => e.GetEntityId()).ToList();
+            }
+
+            return Array.Empty<long>();
+        }
+
+        public IReadOnlyList<long> AliveIds(Side side)
+        {
+            var team = side == Side.Player ? Team.Player : Team.Zombies;
+            var holder = GameobjectHolder.Instance;
+            return holder.soldiers.Cast<Character>()
+                .Concat(holder.workers)
+                .Concat(holder.zombies)
+                .Concat(holder.traps)
+                .Where(c => c != null && c.isAlive && c.team == team)
+                .Select(c => c.GetEntityId())
+                .Distinct()
+                .ToList();
+        }
+
+        public int GetResource(string resource)
+        {
+            return Gamestatus.Instance.resources[ParseEnum<GameResource>(resource)];
+        }
+
+        public void AddResource(string resource, int amount)
+        {
+            Gamestatus.Instance.AddResource(amount, ParseEnum<GameResource>(resource));
+        }
+
+        public int GetResourceCapacity(string resource)
+        {
+            return Gamestatus.Instance.GetResourceCapacityLimit(ParseEnum<GameResource>(resource));
+        }
+
+        public bool Pay(string resource, int amount)
+        {
+            return Gamestatus.Instance.Pay(amount, false, ParseEnum<GameResource>(resource));
+        }
+
+        public double GameTimeSeconds => Gamesystem.Instance.timeManager.GetTimeInGameSeconds();
+
+        public double SecondsSinceLevelStart => Gamesystem.Instance.timeManager.GetSecondsSinceStart();
+
+        public void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart)
+        {
+            var prefab = Gamesystem.Instance.GetPrefabById((int) ParseEnum<PrefabIds>(enemyPrefabId));
+            if (prefab == null || prefab.GetZombie() == null)
+            {
+                throw new ArgumentException($"{enemyPrefabId} is not an enemy prefab in Gamesystem's prefab list.");
+            }
+
+            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawns;
+            if (spawns == null || spawns.Count == 0)
+            {
+                throw new InvalidOperationException("The level has no monster spawn points (ScenarioSettings.monsterSpawns).");
+            }
+
+            var settings = Gamesystem.Instance.AttackSettings;
+            settings.attackWaves.Add(new AttackWave
+            {
+                waveName = "test wave " + enemyPrefabId,
+                doTrigger = true,
+                durationIsTimeSeconds = true,
+                durationSinceStart = atSecondsSinceLevelStart,
+                waveType = WaveType.Once,
+                spawnedGroups = new List<AttackWaveGroup>
+                {
+                    new AttackWaveGroup
+                    {
+                        spawnPosition = spawns.Keys.First(),
+                        // Scene-authored groups always carry a behaviour step; zombies read it every background check.
+                        behaviour = new AttackWaveGroupBehaviourStep { behaviour = AttackWaveGroupBehaviour.Idle },
+                        entitiesToSpawn = new List<AttackWaveGroupEntity>
+                        {
+                            // Random.Range(int, int) excludes the maximum, so min == max spawns exactly count.
+                            new AttackWaveGroupEntity { prefab = prefab, minCount = count, maxCount = count },
+                        },
+                    },
+                },
+            });
+            settings.ApplyOnStart();
+        }
+
+        public int ActiveProjectiles => PoolManager.Pools[Pools.Projectiles].Count;
+
+        private static Entity Find(long id)
+        {
+            var holder = GameobjectHolder.Instance;
+            if (holder == null || !holder.references.TryGetValue(id, out var entity) || entity == null)
+            {
+                return null;
+            }
+
+            return entity;
+        }
+
+        private static Entity Require(long id)
+        {
+            var entity = Find(id);
+            if (entity == null)
+            {
+                throw new ArgumentException($"No live entity with id {id}.");
+            }
+
+            return entity;
+        }
+
+        private static bool IsRegistered(Entity entity)
+        {
+            var holder = GameobjectHolder.Instance;
+            if (!holder.entities.Contains(entity))
+            {
+                return false;
+            }
+
+            switch (entity)
+            {
+                case Zombie zombie: return holder.zombies.Contains(zombie);
+                case Soldier soldier: return holder.soldiers.Contains(soldier);
+                case Worker worker: return holder.workers.Contains(worker);
+                case Trap trap: return holder.traps.Contains(trap);
+                case Structure structure: return holder.structures.Values.Any(list => list.Contains(structure));
+                default: return holder.genericObjects.Values.Any(list => list.Contains(entity));
+            }
+        }
+
+        private static T ParseEnum<T>(string name) where T : struct, Enum
+        {
+            if (Enum.TryParse<T>(name, false, out var value) && Enum.IsDefined(typeof(T), value))
+            {
+                return value;
+            }
+
+            throw new ArgumentException($"'{name}' is not a {typeof(T).Name}. Valid values: {string.Join(", ", Enum.GetNames(typeof(T)))}");
+        }
+    }
+}

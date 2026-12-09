@@ -727,7 +727,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if (reviveOnDie)
             {
                 // It's possible, because there will be only one BaseCenter in scene at the time.
-                Gamesystem.Instance.StartCoroutine(FindObjectOfType<BaseCenter>().ReviveHero(prefabId, this.level, this.reviveTime));
+                Gamesystem.Instance.StartCoroutine(FindAnyObjectByType<BaseCenter>().ReviveHero(prefabId, this.level, this.reviveTime));
             }
         }
 

@@ -10,7 +10,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils
         public PushTrap parent;
         public Rigidbody2D rb;
         public DistanceJoint2D handleJoint;
-        public new Collider2D collider;
+        public Collider2D collider;
 
         void Awake()
         {

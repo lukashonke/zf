@@ -66,14 +66,15 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 ## Assemblies and vendor code
 
 - Game code compiles into `Assembly-CSharp` (no asmdef). Vendor scripts sit in `Assets/Plugins` and `Assets/Standard Assets` (firstpass; Mad Compile Time Optimizer moved the scripts of the `Assets/<Vendor>` art packages there) or in their own asmdefs (A*, InsaneScatterbrain, Shapes, Quantum Console, CFXR, AFPSCounter).
-- Tests live in `Assets/Tests/PlayMode` (asmdef `Zf.SmokeTests`). An asmdef cannot reference `Assembly-CSharp`, so tests can only observe logs and rendered frames, not call game code.
+- Tests live in `Assets/Tests/PlayMode` (asmdef `Zf.PlayModeTests`). An asmdef cannot reference `Assembly-CSharp`, so tests reach the game only through the test seam: `Zf.TestBridge` (`Assets/_ProjectGama/TestBridge`, auto-referenced, no references) declares `IGameDriver` in plain types, and `Scripts/Testing/GameDriver.cs` implements it in `Assembly-CSharp` and registers itself on play mode entry. Details: `docs/testing.md`.
 - Vendor code: everything outside `Assets/_ProjectGama`, `Assets/Tests` and `Assets/Editor/OdinReferenceImportGuard.cs`. Change it only as far as a fix needs.
 
 ## Conventions and gotchas
 
 - Namespaces mirror folders as `Assets._ProjectGama.Scripts.<Folder>`; some newer files use `_ProjectGama.Scripts.<Folder>`. Follow the file's neighbours. Public fields are camelCase; Odin attributes (`[FoldoutGroup]`, `[Required]`, `[ShowIf]`, `[Button]`) drive the inspectors.
 - Logging is plain `Debug.Log/LogWarning/LogError`; there is no wrapper.
-- `Entity` and `Room` define their own `long GetEntityId()`, which hides Unity 6's `Object.GetEntityId()`. Keep that in mind when a call resolves unexpectedly.
+- `Entity` and `Room` define their own `long GetEntityId()` (the game's entity id), declared `new` because it hides Unity 6's `Object.GetEntityId()`. On any other `UnityEngine.Object` the same call returns Unity's `EntityId`.
+- Query 2D physics into a buffer with `Physics2D.OverlapCircle/Linecast/BoxCast(..., Utils.LegacyContactFilter(layerMask), buffer)`; the `*NonAlloc` variants are deprecated.
 - Write `System.Linq.Enumerable.ToHashSet(x)`, not `x.ToHashSet()`: the extension is ambiguous between System.Linq and Sirenix.Utilities.
 - `Assets/Editor/OdinReferenceImportGuard.cs` re-imports assets whose Odin references were dropped during import. Keep it.
 - `Entity.attackers` is a `List` in the editor and a `HashSet` in players (`#if UNITY_EDITOR`).
@@ -90,9 +91,10 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 Claim only what the highest rung you reached proves.
 
 1. Compile: `/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/MacOS/Unity -batchmode -quit -projectPath <project> -logFile <log>`, then grep the log for `error CS[0-9]+`.
-2. Smoke tests: the same binary with `-batchmode -runTests -testPlatform PlayMode -testResults <xml> -logFile <log>`. Never combine `-quit` with `-runTests`. The verdict comes from the NUnit XML; a missing XML is a failure. `LevelSmokeTest` loads Level1 and Level4, simulates 60 s and fails on any exception.
-3. Look at the frames it writes: `Logs/smoke-<Level>.png`, exceptions in `Logs/smoke-<Level>-exceptions.txt`.
-4. Ask the human for a visual check of anything gameplay- or UI-related. Tests cannot drive input (legacy Input Manager).
+2. Tests: `tools/test.sh [filter]` runs the play mode suite in batch mode (about 2 minutes; the filter is a `-testFilter` regex such as `CombatTests`) and prints total / passed / failed with each failure's message. It exits non-zero on compile errors, a missing or unparsable result XML or any failed test, and warns about tracked files the run modified. The suite: `LevelSmokeTest` (Level1 and Level4 run 60 s without an exception) and gameplay tests that assert on game state through the seam. Running Unity by hand: never combine `-quit` with `-runTests`, and take the verdict from the NUnit XML.
+3. Look at the frames the smoke test writes: `Logs/smoke-<Level>.png`, exceptions in `Logs/smoke-<Level>-exceptions.txt`.
+4. Player build (IL2CPP, about 15 minutes the first time): the same binary with `-batchmode -quit -buildTarget StandaloneOSX -buildOSXUniversalPlayer <out>/zf.app -logFile <log>`; the log must contain `Build Finished, Result: Success.` Run `<out>/zf.app/Contents/MacOS/ProjectGama -batchmode -logFile <log>` for a minute and check that log for exceptions. Needed only for changes that can behave differently outside the editor (`#if UNITY_EDITOR`, reflection, stripping).
+5. Ask the human for a visual check of anything gameplay- or UI-related. Tests cannot drive input (legacy Input Manager); they drive the game through `IGameDriver`.
 
 Batch mode cannot open the project while a GUI editor has it open, and `unity test` refuses for the same reason. Against a running editor use the Unity CLI from the project root:
 
@@ -100,12 +102,39 @@ Batch mode cannot open the project while a GUI editor has it open, and `unity te
 - `unity recompile .`: prints one row per compile error; an empty table means a clean compile.
 - `unity command test run --mode playmode --async-tests true`, then poll `unity command test status` until `status: completed` and read its `summary` and `results`.
 
+## Adding a test for a new feature
+
+Every new feature gets a play mode test that asserts on game state. Full guide and gotchas: `docs/testing.md`.
+
+1. If the test must do or observe something `IGameDriver` lacks, add one member to `Assets/_ProjectGama/TestBridge/GameBridge.cs` (plain types; game enums as their value names) and implement it in `Scripts/Testing/GameDriver.cs` through the game's own code path.
+2. Add a `[UnityTest]` to the fixture of that system in `Assets/Tests/PlayMode`, or a new `<System>Tests : ArenaTest`. Each test gets a fresh, quiet Level1 (no waves, spawners, units or traps) at 4x speed.
+3. Spawn near `At(x, y)`, act through `Game`, wait with `SimulateUntil(condition, simulatedSeconds, message)`, assert on `Game.Get(id)` and friends. Touch `Game` before the first `yield`.
+4. Break the behaviour, run `tools/test.sh <Fixture>`, check it fails with a message that names the cause, restore. Then run the whole suite.
+
+```csharp
+public class TrapTests : ArenaTest
+{
+    [UnityTest]
+    public IEnumerator Rotating_gun_trap_damages_an_enemy()
+    {
+        Game.RevealMap(); // traps only shoot enemies revealed from the fog of war
+        var trap = Game.Spawn("RotatingGunTrap", At(-1, 0));
+        var enemy = Game.Spawn("ShootingTarget", At(2, 0));
+        yield return null;
+        var hp = Game.Get(enemy).Hp;
+
+        yield return SimulateUntil(() => Game.Get(enemy).Hp < hp, 20f, () => $"No damage: {Game.Get(trap)}");
+        Assert.That(Game.DamagedBy(enemy), Has.Member(trap));
+    }
+}
+```
+
 ## Git
 
 - Commit simple changes directly to master. For complex work, or when several agents work in parallel, use a branch in a git worktree and open a draft PR so it gets reviewed. A worktree needs its own `Library`: clone it with `cp -c -R` (APFS copy-on-write) while no editor is open.
-- A play mode run creates `Assets/InitTestScene*.unity` while it runs (git-ignored). If a run leaves tracked files modified, find out why before committing them: Unity re-saves assets it upgrades, plugins rewrite their own settings.
+- A play mode run creates `Assets/InitTestScene*.unity` while it runs (git-ignored). If a run leaves tracked files modified, find out why before committing them: Unity re-saves assets it upgrades, plugins rewrite their own settings. Easy Save lists assembly names in `ES3Defaults.asset`: after adding, removing or renaming an asmdef, commit that file's change with it.
 
 ## Known open issues
 
 - About 1650 assets are still in an old serialization format (Unity logs "re-save to upgrade").
-- `Gamesystem.cs`, `Scriptable/Upgrade/StatChange.cs`, `Data/Ai/Modules/Zombies/DestroyNearbyTouchingStructures.cs` and `DestroyStructuresOnPath.cs` have an unguarded `using UnityEditor;`, which breaks player builds.
+- The main menu flow is broken: only `Level1` is enabled in the build and `MenuHandler` loads build indices that no longer exist.
