@@ -1,8 +1,9 @@
 {
-    "name": "Zf.SmokeTests",
+    "name": "Zf.PlayModeTests",
     "references": [
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "Zf.TestBridge"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
