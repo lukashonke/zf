@@ -83,3 +83,11 @@ test-*.scene
 # Unity 6 generated solution and IDE settings
 *.slnx
 .vscode/
+
+# Unity Test Framework scratch scene, present only during a play mode run
+/Assets/InitTestScene*.unity
+/Assets/InitTestScene*.unity.meta
+
+# Odin Inspector per-user Visual Designer data
+/Assets/Plugins/Sirenix/Odin Inspector/Visual Designer/
+/Assets/Plugins/Sirenix/Odin Inspector/Visual Designer.meta
