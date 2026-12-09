@@ -31,34 +31,32 @@ MonoBehaviour:
     assemblyNames:
     - Assembly-CSharp
     - Assembly-CSharp-firstpass
-    - AstarPathfindingProject
-    - QFSW.QC.Grammar
+    - InsaneScatterbrain.ScriptGraph
+    - CodeStage.AFPSCounter.Runtime
     - InsaneScatterbrain.MapGraph
     - QFSW.QC
-    - InsaneScatterbrain.ScriptGraph
-    - InsaneScatterbrain.Common
-    - QFSW.QC.Parsers
-    - QFSW.QC.Extras
-    - QFSW.QC.Serializers
-    - Sirenix.OdinInspector.CompatibilityLayer
-    - QFSW.QC.UI
-    - PackageTools
-    - CodeStage.AFPSCounter.Runtime
-    - Drawing
-    - InsaneScatterbrain.MapGraph.Editor
-    - InsaneScatterbrain.ScriptGraph.Editor
-    - Sirenix.OdinInspector.CompatibilityLayer.Editor
-    - QFSW.QC.QGUI
-    - QFSW.QC.Editor
     - AstarPathfindingProjectEditor
-    - InsaneScatterbrain.Common.Editor
-    - JetBrains.Frontend.2020.2
-    - CodeStage.AFPSCounter.Editor
+    - InsaneScatterbrain.Common
+    - QFSW.QC.Extras
+    - AstarPathfindingProject
+    - InsaneScatterbrain.ScriptGraph.Editor
+    - QFSW.QC.Grammar
+    - QFSW.QC.Parsers
+    - InsaneScatterbrain.MapGraph.Editor
     - AstarPackageToolsEditor
+    - Drawing
+    - QFSW.QC.QGUI
+    - CodeStage.AFPSCounter.Editor
     - QFSW.QC.Editor.Tools
-    - DrawingEditor
-    - Sirenix.OdinInspector.Modules.UnityMathematics
     - DrawingPackageToolsEditor
+    - PackageTools
+    - QFSW.QC.UI
+    - InsaneScatterbrain.Common.Editor
+    - DrawingEditor
+    - QFSW.QC.Serializers
+    - QFSW.QC.Editor
+    - Zf.SmokeTests
+    - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1
