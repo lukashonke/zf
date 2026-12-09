@@ -76,10 +76,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_button:
     m_Name: button
     m_Normal:
@@ -140,8 +143,7 @@ MonoBehaviour:
       m_Right: 0
       m_Top: 0
       m_Bottom: 1
-    m_Font: {fileID: -2339589663860864360, guid: 0000000000000000d000000000000000,
-      type: 0}
+    m_Font: {fileID: -2339589663860864360, guid: 0000000000000000d000000000000000, type: 0}
     m_FontSize: 12
     m_FontStyle: 0
     m_Alignment: 4
@@ -150,10 +152,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_toggle:
     m_Name: toggle
     m_Normal:
@@ -217,10 +222,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_label:
     m_Name: label
     m_Normal:
@@ -284,10 +292,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_textField:
     m_Name: textfield
     m_Normal:
@@ -351,10 +362,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 3
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_textArea:
     m_Name: textarea
     m_Normal:
@@ -418,10 +432,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_window:
     m_Name: window
     m_Normal:
@@ -485,10 +502,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: -18}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_horizontalSlider:
     m_Name: horizontalslider
     m_Normal:
@@ -552,10 +572,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 12
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_horizontalSliderThumb:
     m_Name: horizontalsliderthumb
     m_Normal:
@@ -619,10 +642,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 12
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_verticalSlider:
     m_Name: verticalslider
     m_Normal:
@@ -686,10 +712,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 12
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 1
+    m_IsSDF: 0
   m_verticalSliderThumb:
     m_Name: verticalsliderthumb
     m_Normal:
@@ -753,10 +782,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 12
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 1
+    m_IsSDF: 0
   m_horizontalScrollbar:
     m_Name: horizontalscrollbar
     m_Normal:
@@ -820,10 +852,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 15
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_horizontalScrollbarThumb:
     m_Name: horizontalscrollbarthumb
     m_Normal:
@@ -887,10 +922,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 13
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_horizontalScrollbarLeftButton:
     m_Name: horizontalscrollbarleftbutton
     m_Normal:
@@ -954,10 +992,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_horizontalScrollbarRightButton:
     m_Name: horizontalscrollbarrightbutton
     m_Normal:
@@ -1021,10 +1062,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_verticalScrollbar:
     m_Name: verticalscrollbar
     m_Normal:
@@ -1088,10 +1132,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 15
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_verticalScrollbarThumb:
     m_Name: verticalscrollbarthumb
     m_Normal:
@@ -1155,10 +1202,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 15
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 1
+    m_IsSDF: 0
   m_verticalScrollbarUpButton:
     m_Name: verticalscrollbarupbutton
     m_Normal:
@@ -1222,10 +1272,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_verticalScrollbarDownButton:
     m_Name: verticalscrollbardownbutton
     m_Normal:
@@ -1289,10 +1342,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_ScrollView:
     m_Name: scrollview
     m_Normal:
@@ -1356,10 +1412,13 @@ MonoBehaviour:
     m_TextClipping: 1
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_CustomStyles:
   - m_Name: PixelBox
     m_Normal:
@@ -1423,10 +1482,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: ColorInterpolationBox
     m_Normal:
       m_Background: {fileID: 2800000, guid: 0790ee8db18ed49ed8369be285199835, type: 3}
@@ -1489,10 +1551,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 12
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: StretchWidth
     m_Normal:
       m_Background: {fileID: 0}
@@ -1555,10 +1620,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: BoxHeader
     m_Normal:
       m_Background: {fileID: 0}
@@ -1621,10 +1689,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 3
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 18
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: TopBoxHeader
     m_Normal:
       m_Background: {fileID: 0}
@@ -1687,10 +1758,13 @@ MonoBehaviour:
     m_TextClipping: 3
     m_ImagePosition: 3
     m_ContentOffset: {x: 0, y: 5}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 24
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: PixelBox3
     m_Normal:
       m_Background: {fileID: 2800000, guid: 7991166a167af4b4793b4fc8fcc3bfe2, type: 3}
@@ -1754,10 +1828,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: PixelButton
     m_Normal:
       m_Background: {fileID: 2800000, guid: b5a4a564ac2dc4261a13719673f157e1, type: 3}
@@ -1822,10 +1899,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 16
     m_FixedHeight: 16
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: LinkButton
     m_Normal:
       m_Background: {fileID: 2800000, guid: 53ee29e7cbeb545bcb1ca238a2736fb8, type: 3}
@@ -1888,10 +1968,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 34
     m_FixedHeight: 34
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: CloseButton
     m_Normal:
       m_Background: {fileID: 2800000, guid: 9496521dd08a64ed2a92bc4e90a3a271, type: 3}
@@ -1954,10 +2037,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 13
     m_FixedHeight: 13
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: GridPivotSelectButton
     m_Normal:
       m_Background: {fileID: 2800000, guid: 37972c32346084c13bfddb8c3dbed143, type: 3}
@@ -2020,10 +2106,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: GridPivotSelectBackground
     m_Normal:
       m_Background: {fileID: 2800000, guid: 11b8d44fcb3cf4c048a576df708e0ec6, type: 3}
@@ -2086,10 +2175,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: CollisionHeader
     m_Normal:
       m_Background: {fileID: 0}
@@ -2152,10 +2244,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 3
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: InfoButton
     m_Normal:
       m_Background: {fileID: 2800000, guid: 1986ec06d68774254928f44b896a3913, type: 3}
@@ -2222,10 +2317,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 16
     m_FixedHeight: 16
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: PixelBox3Separator
     m_Normal:
       m_Background: {fileID: 2800000, guid: 3a08de11a34c44da28de4c086fd13461, type: 3}
@@ -2288,10 +2386,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 4
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: GridSizeLock
     m_Normal:
       m_Background: {fileID: 2800000, guid: c43744025f7024e20b5fe880600d19a7, type: 3}
@@ -2358,10 +2459,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 27
     m_FixedHeight: 28
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: UpArrow
     m_Normal:
       m_Background: {fileID: 2800000, guid: b1722c752c8754c5281b2efd6cf8477c, type: 3}
@@ -2424,10 +2528,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 11
     m_FixedHeight: 10
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: DownArrow
     m_Normal:
       m_Background: {fileID: 2800000, guid: 12ea2fbedc5cc4bd191d795f44b2de75, type: 3}
@@ -2490,10 +2597,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 11
     m_FixedHeight: 10
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: SmallReset
     m_Normal:
       m_Background: {fileID: 2800000, guid: fb3e1d793e4f0459f8b913d0d2d76e6c, type: 3}
@@ -2556,10 +2666,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 12
     m_FixedHeight: 12
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: GizmoButton
     m_Normal:
       m_Background: {fileID: 2800000, guid: b05124c2b9dc5429a84ef0195a916fce, type: 3}
@@ -2626,10 +2739,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 16
     m_FixedHeight: 16
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: EditButton
     m_Normal:
       m_Background: {fileID: 2800000, guid: 705155b2c3fce47f0a818ac32d5abe3f, type: 3}
@@ -2696,10 +2812,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 16
     m_FixedHeight: 16
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: SceneBoxDark
     m_Normal:
       m_Background: {fileID: 2800000, guid: a4bb5812f98bf40a68d9c1a69ad860cb, type: 3}
@@ -2764,10 +2883,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 3
     m_ContentOffset: {x: 0, y: -16}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: ScenePrefixLabel
     m_Normal:
       m_Background: {fileID: 0}
@@ -2831,10 +2953,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 0
     m_ContentOffset: {x: 0, y: -3}
+    m_ContentSpacing: 1
     m_FixedWidth: 0
     m_FixedHeight: 0
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 1
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: HexagonDiameter
     m_Normal:
       m_Background: {fileID: 2800000, guid: aec40eb6c450c4bdea484100ff9fb9a4, type: 3}
@@ -2899,10 +3024,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 32
     m_FixedHeight: 32
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: HexagonWidth
     m_Normal:
       m_Background: {fileID: 2800000, guid: 43a4af66a8c594a2daa4744ed77da2dd, type: 3}
@@ -2967,10 +3095,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 32
     m_FixedHeight: 32
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   - m_Name: SimpleDeleteButton
     m_Normal:
       m_Background: {fileID: 2800000, guid: 5d7e9740bfd1d470180f5e4823171712, type: 3}
@@ -3036,10 +3167,13 @@ MonoBehaviour:
     m_TextClipping: 0
     m_ImagePosition: 2
     m_ContentOffset: {x: 0, y: 0}
+    m_ContentSpacing: 1
     m_FixedWidth: 16
     m_FixedHeight: 16
+    m_ImageIsTopAligned: 0
     m_StretchWidth: 0
     m_StretchHeight: 0
+    m_IsSDF: 0
   m_Settings:
     m_DoubleClickSelectsWord: 1
     m_TripleClickSelectsLine: 1

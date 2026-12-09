@@ -24,15 +24,13 @@ MonoBehaviour:
     SerializationNodes:
     - Name: upgradeEffects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 1|Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect,
-        Assembly-CSharp
+      Data: 1|Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect, Assembly-CSharp
     - Name: ammoEffect
       Entry: 7
       Data: 2|Assets._ProjectGama.Scripts.Data.AmmoEffects.StunAmmoEffect, Assembly-CSharp
@@ -79,8 +77,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Stronger Projectile
-  shortDescription: Monsters will be stunned 3 times longer, also deals 100% more
-    raw damage.
+  shortDescription: Monsters will be stunned 3 times longer, also deals 100% more raw damage.
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 

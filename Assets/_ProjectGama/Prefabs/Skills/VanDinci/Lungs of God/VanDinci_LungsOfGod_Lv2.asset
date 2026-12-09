@@ -23,15 +23,13 @@ MonoBehaviour:
     SerializationNodes:
     - Name: effects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
     - Name: 
       Entry: 7
-      Data: 1|_ProjectGama.Scripts.Data.Effects.BuffEffects.DamageOverTimeDebuffEffect,
-        Assembly-CSharp
+      Data: 1|_ProjectGama.Scripts.Data.Effects.BuffEffects.DamageOverTimeDebuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 15
@@ -64,8 +62,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 2|_ProjectGama.Scripts.Data.Effects.BuffEffects.AccuracyDebuffEffect,
-        Assembly-CSharp
+      Data: 2|_ProjectGama.Scripts.Data.Effects.BuffEffects.AccuracyDebuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 15
@@ -187,27 +184,23 @@ MonoBehaviour:
       Entry: 8
       Data: 
   skillName: Lungs of God Lv2
-  description: 'For 15 seconds, enemies will be stunned and will have -50% attack
-    accuracy and low movement speed. Applies damage over time. '
+  description: 'For 15 seconds, enemies will be stunned and will have -50% attack accuracy and low movement speed. Applies damage over time. '
   reuseDelay: 45
   castDuration: 0.5
   defaultIcon: {fileID: 21300000, guid: 66a3783e7fe2f644898bcd4cb98395d5, type: 3}
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 0}
   areaType: 0
-  hitEffectPrefab: {fileID: 31179728922446851, guid: 40f4ba8458bd8604c856f4ef584eef0b,
-    type: 3}
+  hitEffectPrefab: {fileID: 31179728922446851, guid: 40f4ba8458bd8604c856f4ef584eef0b, type: 3}
   hitEffectLifetime: 5
   castEffectPrefab: {fileID: 0}
   castEffectLifetime: 0
-  aimingHelperPrefab: {fileID: 2762501142584390747, guid: e2d4ae92a2168f245ba8d97d29a30395,
-    type: 3}
+  aimingHelperPrefab: {fileID: 2762501142584390747, guid: e2d4ae92a2168f245ba8d97d29a30395, type: 3}
   circleRadius: 0
   targetFilter: 1
   requiresAiming: 1
   rotateTowardsTarget: 1
   canAffectSelf: 0
   affectOnlyDirectLineOfSight: 1
-  prefabToSpawnOnTargets: {fileID: 4820539300550631127, guid: 6b7d9a0b34f896e47abe0830696ac9c9,
-    type: 3}
+  prefabToSpawnOnTargets: {fileID: 4820539300550631127, guid: 6b7d9a0b34f896e47abe0830696ac9c9, type: 3}
   prefabToSpawnOnTargetsLifetime: 15

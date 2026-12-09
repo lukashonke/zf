@@ -24,8 +24,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: sections
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 4
@@ -85,11 +84,7 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: "<i>You are playing a very early version of a new strategy game, which
-        is a mix between RTS, Tower Defense and little bit of offline DOTA. </i>\n\nThis
-        is the first mission, which only has a few mechanics and buildings enabled.
-        \n\nThere is only one activity you will do - survive attacks by building
-        defenses.\n"
+      Data: "<i>You are playing a very early version of a new strategy game, which is a mix between RTS, Tower Defense and little bit of offline DOTA. </i>\n\nThis is the first mission, which only has a few mechanics and buildings enabled. \n\nThere is only one activity you will do - survive attacks by building defenses.\n"
     - Name: 
       Entry: 8
       Data: 
@@ -119,11 +114,7 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: "In this mission, you will be attacked by <color=#D95E5B><b>zombies</b>.\n\nRead
-        the <color=#5B92A2><b>codex</b></color> to find out their weaknesses and
-        resistances. \n\nGeneral advices:\n- Use <color=#D9965B><b>Baits</b></color>
-        to control where your monsters will move and eliminate them there. \n- Use
-        your Spearman to clear single zombies\n- Use gold to upgrade Traps"
+      Data: "In this mission, you will be attacked by <color=#D95E5B><b>zombies</b>.\n\nRead the <color=#5B92A2><b>codex</b></color> to find out their weaknesses and resistances. \n\nGeneral advices:\n- Use <color=#D9965B><b>Baits</b></color> to control where your monsters will move and eliminate them there. \n- Use your Spearman to clear single zombies\n- Use gold to upgrade Traps"
     - Name: 
       Entry: 8
       Data: 

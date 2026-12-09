@@ -30,14 +30,12 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 860c1773fdcf19840ba58a9099b0c839, type: 3}
     prefabId: 63
     name: Attack Bait (Werewolf)
-    shortDescription: Werewolves  will attack this bait. Use this to control their
-      movement.
+    shortDescription: Werewolves  will attack this bait. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 9210568527506fd4fbd63dbf4d210883, type: 3}
     prefabId: 64
     name: Attack Bait (Skeleton)
-    shortDescription: Skeletons will attack this bait. Use this to control their
-      movement.
+    shortDescription: Skeletons will attack this bait. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 121
@@ -47,14 +45,12 @@ MonoBehaviour:
   - preview: {fileID: 0}
     prefabId: 122
     name: Attack Bait (Wood Demon)
-    shortDescription: Wood Demons will attack this bait. Use this to control their
-      movement.
+    shortDescription: Wood Demons will attack this bait. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: cab4ee9c698cc524099e43d2d43fafcc, type: 3}
     prefabId: 137
     name: Path Bait (Zombie)
-    shortDescription: Zombies prefer to walk near this trap. Use this to control
-      their movement.
+    shortDescription: Zombies prefer to walk near this trap. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: a2e60f45869cd454e89bd10c8c56cbed, type: 3}
     prefabId: 138
@@ -64,8 +60,7 @@ MonoBehaviour:
   - preview: {fileID: 0}
     prefabId: 142
     name: Path Bait (Skeleton)
-    shortDescription: Skeletons prefer to walk near this trap. Use this to control
-      their movement.
+    shortDescription: Skeletons prefer to walk near this trap. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 143
@@ -75,8 +70,7 @@ MonoBehaviour:
   - preview: {fileID: 0}
     prefabId: 144
     name: Path Bait (Werewolf)
-    shortDescription: Werewolves prefer to walk near this trap. Use this to control
-      their movement.
+    shortDescription: Werewolves prefer to walk near this trap. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 145
@@ -86,8 +80,7 @@ MonoBehaviour:
   - preview: {fileID: 0}
     prefabId: 146
     name: Path Bait (Vampire)
-    shortDescription: Vampires prefer to walk near this trap. Use this to control
-      their movement.
+    shortDescription: Vampires prefer to walk near this trap. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 147
@@ -97,8 +90,7 @@ MonoBehaviour:
   - preview: {fileID: 0}
     prefabId: 148
     name: Path Bait (Wood Demon)
-    shortDescription: Wood Demons prefer to walk near this trap. Use this to control
-      their movement.
+    shortDescription: Wood Demons prefer to walk near this trap. Use this to control their movement.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 149
@@ -111,8 +103,7 @@ MonoBehaviour:
     shortDescription: Basic zombie. Fast and dangerous. Attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 5
     name: Possessed
@@ -141,123 +132,106 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
     prefabId: 38
     name: Werewolf
-    shortDescription: Fast and fierce monster that is especially dangerous to your
-      soldiers.
+    shortDescription: Fast and fierce monster that is especially dangerous to your soldiers.
     additionalDescription: '- No particular resistance
 
-      - Vulnerabe to fire
-      and poison'
+      - Vulnerabe to fire and poison'
   - preview: {fileID: 21300000, guid: 76722759954b2604e8c2c4b08d835c42, type: 3}
     prefabId: 39
     name: Armored Skeleton
     shortDescription: 'Fast and armored skeleton. '
-    additionalDescription: "- Rresistant to bullets and arrows, piercing attacks,
-      stun, poison and fire. \n- Vulnerable to physical force, explosion and smashing
-      attacks."
+    additionalDescription: "- Rresistant to bullets and arrows, piercing attacks, stun, poison and fire. \n- Vulnerable to physical force, explosion and smashing attacks."
   - preview: {fileID: 0}
     prefabId: 60
     name: Zombie Enhanced
     shortDescription: Mutated zombie. Fast and dangerous. Attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
     prefabId: 61
     name: Fat Zombie
     shortDescription: Basic zombie. Fast and dangerous. Attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
     prefabId: 62
     name: Skinny Zombie
     shortDescription: Basic zombie. Fast and dangerous. Attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 65
     name: Weak Zombie
     shortDescription: Weakened zombie. Slow and attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 78
     name: Fat Weak Zombie
     shortDescription: Weakened zombie. Slow and attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 79
     name: Skinny Weak Zombie
     shortDescription: Weakened zombie. Slow and attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 80
     name: Fat Enhanced Zombie
     shortDescription: Mutated zombie. Fast and dangerous. Attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 81
     name: Skinny Enhanced Zombie
     shortDescription: Mutated zombie. Fast and dangerous. Attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 21300000, guid: 5ab0b9d6f04439847b125dcf40720faf, type: 3}
     prefabId: 82
     name: Zombie Bloater
     shortDescription: 'Giant bloated zombie with lots of health. '
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 96
     name: Crippled Zombie
     shortDescription: Weakest zombie. Very slow and attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 97
     name: Skinny Cripled Zombie
     shortDescription: Weakest zombie. Very slow and attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 0}
     prefabId: 98
     name: Fat Crippled Zombie
     shortDescription: Weakest zombie. Very slow and attacks in hordes.
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 21300000, guid: 5f1a5a0f738349e41830257f9b81d491, type: 3}
     prefabId: 99
     name: Leshy
     shortDescription: 'Wwooden demon. Very slow and hard to kill. '
     additionalDescription: '- Very resistant against arrows and piercing attacks
 
-      -
-      Resistant against bullets and piercing attacks
+      - Resistant against bullets and piercing attacks
 
       - Weak against fire'
   - preview: {fileID: 21300000, guid: 41e546dc527081b4eb4fa8a09569c71f, type: 3}
@@ -269,40 +243,33 @@ MonoBehaviour:
     prefabId: 112
     name: Skeleton
     shortDescription: 'Fast armed skeleton. '
-    additionalDescription: "- Rresistant to bullets and arrows, piercing attacks,
-      stun, poison and fire. \n- Vulnerable to physical force, explosion and smashing
-      attacks."
+    additionalDescription: "- Rresistant to bullets and arrows, piercing attacks, stun, poison and fire. \n- Vulnerable to physical force, explosion and smashing attacks."
   - preview: {fileID: 0}
     prefabId: 113
     name: Zombie Bloater
     shortDescription: 'Giant bloated zombie with lots of health. '
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 21300000, guid: 639b86ee7e0670a43b5c3ff438ffc804, type: 3}
     prefabId: 114
     name: Wolf
     shortDescription: Fast companion to usually more dangerous werewolves.
     additionalDescription: '- No particular resistance
 
-      - Vulnerabe to fire
-      and poison'
+      - Vulnerabe to fire and poison'
   - preview: {fileID: 21300000, guid: 467e14275db6fdf4fae5bf4ffb6c26b5, type: 3}
     prefabId: 115
     name: Vampire
-    shortDescription: Ancient blood-sucking demon with resistances to almost all
-      attacks.
-    additionalDescription: "- Very resistant to almost everything. \n- Weak against
-      bleed"
+    shortDescription: Ancient blood-sucking demon with resistances to almost all attacks.
+    additionalDescription: "- Very resistant to almost everything. \n- Weak against bleed"
   - preview: {fileID: 21300000, guid: 8bc31ad43f37a7b4793922df0b26b8d2, type: 3}
     prefabId: 116
     name: Dryad
     shortDescription: A servant to wooden demons. Attacks in groups.
     additionalDescription: '- Very resistant against arrows and piercing attacks
 
-      -
-      Resistant against bullets and piercing attacks
+      - Resistant against bullets and piercing attacks
 
       - Weak against fire'
   - preview: {fileID: 21300000, guid: 5ab0b9d6f04439847b125dcf40720faf, type: 3}
@@ -311,24 +278,21 @@ MonoBehaviour:
     shortDescription: 'Giant bloated mutated zombie with lots of health. '
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
     prefabId: 119
     name: Lycan Spreader
     shortDescription: A werewolf capable of turning hit enemies into werewolves.
     additionalDescription: '- No particular resistance
 
-      - Vulnerabe to fire
-      and poison'
+      - Vulnerabe to fire and poison'
   - preview: {fileID: 0}
     prefabId: 120
     name: Demonic Leshy
     shortDescription: 'Advanced wooden demon. Very slow and hard to kill. '
     additionalDescription: '- Very resistant against arrows and piercing attacks
 
-      -
-      Resistant against bullets and piercing attacks
+      - Resistant against bullets and piercing attacks
 
       - Weak against fire'
   - preview: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
@@ -337,8 +301,7 @@ MonoBehaviour:
     shortDescription: 'Giant bloated  zombie with lots of health. '
     additionalDescription: '- Resistant to poisons and stuns
 
-      - No particular
-      weakness'
+      - No particular weakness'
   - preview: {fileID: 21300000, guid: ee6c1469e13449948b1ad6d120f489b5, type: 3}
     prefabId: 43
     name: Barracks
@@ -357,14 +320,12 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 78a862e77a172e14bb829bfd04590ba2, type: 3}
     prefabId: 124
     name: Cottage
-    shortDescription: Extends population limit, allows you to hire more soldiers
-      and workers.
+    shortDescription: Extends population limit, allows you to hire more soldiers and workers.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 8b4754e0243b2e14e8a368c61ae5b077, type: 3}
     prefabId: 125
     name: Obelisk
-    shortDescription: Extends Build Area, allowing you to build further from your
-      Base Center.
+    shortDescription: Extends Build Area, allowing you to build further from your Base Center.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 35821b45928f86644a296b9beb41e442, type: 3}
     prefabId: 126
@@ -414,20 +375,17 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: f5028f54730840040b5e866b872c8512, type: 3}
     prefabId: 37
     name: Stone Wall
-    shortDescription: Strong protection against monsters. Monsters are less likely
-      to punch through.
+    shortDescription: Strong protection against monsters. Monsters are less likely to punch through.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 223e015d7e914eb489287067a43cadcf, type: 3}
     prefabId: 67
     name: Wooden Barricade
-    shortDescription: Weak protection against monsters. You can see and shoot through
-      barricades.
+    shortDescription: Weak protection against monsters. You can see and shoot through barricades.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: b571e08ca54f1624cbf5e68113eb63ef, type: 3}
     prefabId: 84
     name: Stone Door
-    shortDescription: Strong protection against monsters. Monsters are less likely
-      to punch through.
+    shortDescription: Strong protection against monsters. Monsters are less likely to punch through.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: a79bbb6ffd8859348b54a5368a75edbe, type: 3}
     prefabId: 88
@@ -447,8 +405,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 06af050be7518b54081e0ff20df96d5c, type: 3}
     prefabId: 106
     name: Stone Wall
-    shortDescription: Strong protection against monsters. Monsters are less likely
-      to punch through.
+    shortDescription: Strong protection against monsters. Monsters are less likely to punch through.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 25a005a35966919418ddbde0e8d8ec92, type: 3}
     prefabId: 107
@@ -468,14 +425,12 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 9b787e14f3d00e24b8df89afdb58e268, type: 3}
     prefabId: 26
     name: Mud Trap
-    shortDescription: 'A tile of mud which slows down monsters and soldiers walking
-      on it. '
+    shortDescription: 'A tile of mud which slows down monsters and soldiers walking on it. '
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 3e52b2c311c07c6438773b5af2f9dd09, type: 3}
     prefabId: 27
     name: Wall Spikes Trap
-    shortDescription: 'Makes walking by the walls dangerous. Effective when combined
-      with Push Traps. '
+    shortDescription: 'Makes walking by the walls dangerous. Effective when combined with Push Traps. '
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 4888e0423977dfe489056d84c84b67ff, type: 3}
     prefabId: 28
@@ -495,8 +450,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 797285e3cd61aa248b4d48c64973992e, type: 3}
     prefabId: 59
     name: Explosive Decoy Trap
-    shortDescription: Monsters will attack this trap upon seeing it. Explodes when
-      destroyed.
+    shortDescription: Monsters will attack this trap upon seeing it. Explodes when destroyed.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 0102fb0b4af7b8f47813b99b18aaf412, type: 3}
     prefabId: 69
@@ -516,8 +470,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: b97369046f20f564389ef90dd95898c6, type: 3}
     prefabId: 77
     name: Soul Extractor Trap
-    shortDescription: Enables you to harvest dead monster souls and converts them
-      into Monster Essence.
+    shortDescription: Enables you to harvest dead monster souls and converts them into Monster Essence.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: 939f47275e0ddec48b17853c663eb875, type: 3}
     prefabId: 83
@@ -537,14 +490,12 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 97430fed1d15eae41bb7713700f3cbc8, type: 3}
     prefabId: 92
     name: Stun Trap
-    shortDescription: Ranged trap which shoots bullets that stun enemies. Useful
-      to slow down strong monsters.
+    shortDescription: Ranged trap which shoots bullets that stun enemies. Useful to slow down strong monsters.
     additionalDescription: '- Prioritizes targetting stronger monsters'
   - preview: {fileID: 21300000, guid: 91e16aa82b1018a4c9dc745bbc5c613b, type: 3}
     prefabId: 123
     name: Ballista Trap
-    shortDescription: Powerful ranged trap which shoots giant arrows which hurt single
-      monsters.
+    shortDescription: Powerful ranged trap which shoots giant arrows which hurt single monsters.
     additionalDescription: 
   - preview: {fileID: 0}
     prefabId: 133
@@ -559,8 +510,7 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: 06eab448811e2c84f91c018635840630, type: 3}
     prefabId: 135
     name: Shotgun Trap
-    shortDescription: Powerful ranged trap with magazine for two strong bullets and
-      low range.
+    shortDescription: Powerful ranged trap with magazine for two strong bullets and low range.
     additionalDescription: 
   - preview: {fileID: 21300000, guid: a392653421fedc44285cea979ec5f1d6, type: 3}
     prefabId: 53
@@ -573,35 +523,30 @@ MonoBehaviour:
     shortDescription: Quick soldier equipped with bow which excels in high numbers.
     additionalDescription: '- Generates little noise when shooting
 
-      - Light
-      Armor'
+      - Light Armor'
   - preview: {fileID: 21300000, guid: 4e710e748264748489510b8f551615ec, type: 3}
     prefabId: 56
     name: Gunman
-    shortDescription: 'Armored soldier equipped with a bone-shattering gun with better
-      piercing and higher damage than arrow. '
+    shortDescription: 'Armored soldier equipped with a bone-shattering gun with better piercing and higher damage than arrow. '
     additionalDescription: '- Generates noise when shooting
 
       - Medium Armor'
   - preview: {fileID: 21300000, guid: 660aabb96cd66af489d93984927f1dff, type: 3}
     prefabId: 57
     name: Knight
-    shortDescription: Armored soldier equipped with two-handed hammer. Effective
-      at tanking and dealing with groups of enemies.
+    shortDescription: Armored soldier equipped with two-handed hammer. Effective at tanking and dealing with groups of enemies.
     additionalDescription: '- Slow movement
 
       - Heavy Armor'
   - preview: {fileID: 21300000, guid: 253ae4c868bb43c4890567ee3e28b02f, type: 3}
     prefabId: 58
     name: Machinegunman
-    shortDescription: Elite soldier equipped with a machinegun. Great at dealing
-      lots of damage in short burst.
+    shortDescription: Elite soldier equipped with a machinegun. Great at dealing lots of damage in short burst.
     additionalDescription: '- High rate of fire
 
       - Slow movement
 
-      - Light
-      Armor'
+      - Light Armor'
   - preview: {fileID: 21300000, guid: 80dc76ed57530ac44b04dff1a05e4752, type: 3}
     prefabId: 66
     name: Scientist
@@ -876,8 +821,7 @@ MonoBehaviour:
     prefabId: 131
     name: Solar Burner Trap
     shortDescription: 'Burns corpses and deals burning damage. '
-    additionalDescription: '- Damage increases over time when concentrating fire
-      on single target'
+    additionalDescription: '- Damage increases over time when concentrating fire on single target'
   - preview: {fileID: 0}
     prefabId: 136
     name: Unknown

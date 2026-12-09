@@ -23,8 +23,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: sections
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 5
@@ -114,18 +113,7 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: "There is day / night cycle. Monsters attack at night. At the end of
-        each Night, there is a wawe of monsters, so be prepared. \n\nMonsters will
-        focus on attacking your base center or soldiers, not your walls or traps.
-        Take advantage of that. Work with the visual arrows to see what path will
-        monsters take during attack. Eliminate monsters before they reach your base!\n\nUse
-        Monster Baits to control what path will monsters take. You can force them
-        to go into corridors filled with traps. Make sure those corridors are wide
-        enough though - if they are not, monsters will become stuck and will go rampage
-        and destroy nearby walls! \n\nClear out corpses with <b>Solar Burner Trap</b>.
-        Piles of corpses create unwalkable passages. \n\nDo not create mazes - monsters
-        don't have a lot of patience and when they sense they are lost, they will
-        go rampage and destroy nearby walls. "
+      Data: "There is day / night cycle. Monsters attack at night. At the end of each Night, there is a wawe of monsters, so be prepared. \n\nMonsters will focus on attacking your base center or soldiers, not your walls or traps. Take advantage of that. Work with the visual arrows to see what path will monsters take during attack. Eliminate monsters before they reach your base!\n\nUse Monster Baits to control what path will monsters take. You can force them to go into corridors filled with traps. Make sure those corridors are wide enough though - if they are not, monsters will become stuck and will go rampage and destroy nearby walls! \n\nClear out corpses with <b>Solar Burner Trap</b>. Piles of corpses create unwalkable passages. \n\nDo not create mazes - monsters don't have a lot of patience and when they sense they are lost, they will go rampage and destroy nearby walls. "
     - Name: 
       Entry: 8
       Data: 
@@ -185,25 +173,18 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: '- gather Wood and build basic defenses to survive the first minutes
-        of attacks
+      Data: '- gather Wood and build basic defenses to survive the first minutes of attacks
 
-        - use your main Hero to clear out nearby monsters. As
-        he levels up, he becomes much stronger!
+        - use your main Hero to clear out nearby monsters. As he levels up, he becomes much stronger!
 
-        - when day starts, focus
-        on exploring and expanding your base especially to mine new resources
+        - when day starts, focus on exploring and expanding your base especially to mine new resources
 
-        -
-        save money for Research to unlock new powerful items
+        - save money for Research to unlock new powerful items
 
-        - by exploring,
-        you may find Treasure chests filled with resources or mini bosses that give
-        lots of XP to your Hero
+        - by exploring, you may find Treasure chests filled with resources or mini bosses that give lots of XP to your Hero
 
 
-        - walls are cheap, but unless you put a
-        trap on them, you can''t shoot through them
+        - walls are cheap, but unless you put a trap on them, you can''t shoot through them
 
 '
     - Name: 

@@ -23,15 +23,13 @@ MonoBehaviour:
     SerializationNodes:
     - Name: effects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 1|_ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect,
-        Assembly-CSharp
+      Data: 1|_ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 10

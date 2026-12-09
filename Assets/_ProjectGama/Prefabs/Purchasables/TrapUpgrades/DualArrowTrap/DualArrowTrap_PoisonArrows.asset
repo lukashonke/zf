@@ -24,15 +24,13 @@ MonoBehaviour:
     SerializationNodes:
     - Name: upgradeEffects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 1|Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect,
-        Assembly-CSharp
+      Data: 1|Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect, Assembly-CSharp
     - Name: ammoEffect
       Entry: 7
       Data: 2|Assets._ProjectGama.Scripts.Data.AmmoEffects.CustomAmmoEffect, Assembly-CSharp
@@ -50,8 +48,7 @@ MonoBehaviour:
       Data: 0
     - Name: effect
       Entry: 7
-      Data: 3|_ProjectGama.Scripts.Data.Effects.BuffEffects.DamageOverTimeDebuffEffect,
-        Assembly-CSharp
+      Data: 3|_ProjectGama.Scripts.Data.Effects.BuffEffects.DamageOverTimeDebuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 20
@@ -95,8 +92,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Poison Arrows
-  shortDescription: Applies poison to hit targets. Poison is effective against living
-    enemies, but not against undeads.
+  shortDescription: Applies poison to hit targets. Poison is effective against living enemies, but not against undeads.
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 

@@ -24,16 +24,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: tiles
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[UnityEngine.Tilemaps.TileBase,
-        UnityEngine.TilemapModule],[Assets._ProjectGama.Scripts.Scriptable.TileSettingsItem,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[UnityEngine.Tilemaps.TileBase,
-        UnityEngine.TilemapModule]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 0|System.Collections.Generic.Dictionary`2[[UnityEngine.Tilemaps.TileBase, UnityEngine.TilemapModule],[Assets._ProjectGama.Scripts.Scriptable.TileSettingsItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -45,7 +36,7 @@ MonoBehaviour:
       Data: 0
     - Name: $v
       Entry: 7
-      Data: 2|Assets._ProjectGama.Scripts.Scriptable.TileSettingsItem, Assembly-CSharp
+      Data: 1|Assets._ProjectGama.Scripts.Scriptable.TileSettingsItem, Assembly-CSharp
     - Name: canBuildOn
       Entry: 5
       Data: false

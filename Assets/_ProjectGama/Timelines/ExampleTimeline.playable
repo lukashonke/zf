@@ -22,6 +22,8 @@ MonoBehaviour:
       displayScreenMessage: Day begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -43,7 +45,10 @@ MonoBehaviour:
       settings:
       - monsterClass: 3
         countPerMinute: 120
+        countPerMinuteFrom: 0
+        countPerMinuteTo: 0
         hasUpdateCurve: 0
+        useFromToCount: 0
         randomizeCount: 0
         randomizeMul: 0.5
         randomizePeriod: 10
@@ -67,11 +72,9 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 0
         spawns: []
         spawnOnAllSpawns: 0
-        nextSpawnTime: 17.795881
-        lastSpawnTime: 17.295881
-        startAtTime: 0
         randomizePreview:
           serializedVersion: 2
           m_Curve: []
@@ -103,6 +106,8 @@ MonoBehaviour:
       displayScreenMessage: Night begins...
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -584,6 +589,8 @@ MonoBehaviour:
       displayScreenMessage: 
       displayScreenMessageColor: {r: 1, g: 1, b: 1, a: 1}
       specialEffects: 0
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
       shakeScreen: 0
@@ -614,6 +621,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
+        popupPage: {fileID: 0}
         closable: 0
       notifyAboutAttackInAdvance: 1
       messageInAdvance:
@@ -626,13 +634,13 @@ MonoBehaviour:
         bgColor: {r: 0.2627451, g: 0.08235294, b: 0.09803922, a: 0.9019608}
         notificationHeight: 96
         icon: {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
+        popupPage: {fileID: 0}
         closable: 0
       preAttackNotifySeconds: 5
       spawnedGroups:
       - spawnPosition: 
         entitiesToSpawn:
-        - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
-            type: 3}
+        - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}
           minCount: 10
           maxCount: 10
           increaseWithRepetition: 0
@@ -649,6 +657,7 @@ MonoBehaviour:
           attackOnlyPlayer: 0
           targetToAttack: {fileID: 0}
           attackOnlyTarget: 0
+          chanceToMoveToBuilding: 0
         behaviourSteps: []
 --- !u!114 &4955921526459094860
 MonoBehaviour:
@@ -879,6 +888,8 @@ MonoBehaviour:
       displayScreenMessage: Attack incoming!
       displayScreenMessageColor: {r: 0.8113208, g: 0, b: 0, a: 1}
       specialEffects: 1
+      descriptors: []
+      pathVisualisers: []
       lightingColorBlink: {r: 0.43529412, g: 0.14901961, b: 0.14901961, a: 0.8509804}
       lightingColorBlinkDuration: 2
       shakeScreen: 0

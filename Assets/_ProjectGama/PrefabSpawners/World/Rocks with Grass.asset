@@ -22,8 +22,7 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   prefabs:
-  - prefab: {fileID: 1182004999883027893, guid: f79715d53a4b37d44adde01dbed909a5,
-      type: 3}
+  - prefab: {fileID: 1182004999883027893, guid: f79715d53a4b37d44adde01dbed909a5, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -47,8 +46,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7009694955172517950, guid: 7ead2d0ed831c18488639aebf09d3106,
-      type: 3}
+  - prefab: {fileID: 7009694955172517950, guid: 7ead2d0ed831c18488639aebf09d3106, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -56,8 +54,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 8524102611933506367, guid: e98244da89e865a47a7cede09d0a647e,
-      type: 3}
+  - prefab: {fileID: 8524102611933506367, guid: e98244da89e865a47a7cede09d0a647e, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -73,8 +70,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 3033167253919154660, guid: fe4e9cbdb91f5ac4c86dd0069621ca6f,
-      type: 3}
+  - prefab: {fileID: 3033167253919154660, guid: fe4e9cbdb91f5ac4c86dd0069621ca6f, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -82,8 +78,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7208345250874143519, guid: cc222917bdcc12a41ab14f74814ded4e,
-      type: 3}
+  - prefab: {fileID: 7208345250874143519, guid: cc222917bdcc12a41ab14f74814ded4e, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -91,8 +86,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 1790266360640819521, guid: 66684f7d65a5efd45acde2e06826ae1d,
-      type: 3}
+  - prefab: {fileID: 1790266360640819521, guid: 66684f7d65a5efd45acde2e06826ae1d, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -100,8 +94,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 2469479717379950716, guid: cb8d1a4b5c26ebb45ade89321f0bdf4d,
-      type: 3}
+  - prefab: {fileID: 2469479717379950716, guid: cb8d1a4b5c26ebb45ade89321f0bdf4d, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -109,8 +102,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 1862346799143333090, guid: 4fc13ef727877334e9e800400f2207a7,
-      type: 3}
+  - prefab: {fileID: 1862346799143333090, guid: 4fc13ef727877334e9e800400f2207a7, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -118,8 +110,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 2401316579176342145, guid: 318473fcbf624b14e8597195d9d06f9b,
-      type: 3}
+  - prefab: {fileID: 2401316579176342145, guid: 318473fcbf624b14e8597195d9d06f9b, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -127,8 +118,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 2827834886786193094, guid: cb1d8535ca1cd5b4ca59449e86c635bc,
-      type: 3}
+  - prefab: {fileID: 2827834886786193094, guid: cb1d8535ca1cd5b4ca59449e86c635bc, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -136,8 +126,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7436785031932587932, guid: ed6f825f716676d458edf7caf00840b8,
-      type: 3}
+  - prefab: {fileID: 7436785031932587932, guid: ed6f825f716676d458edf7caf00840b8, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -145,8 +134,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 1890034855804090478, guid: f3b5b6071f9a816439e433534663634a,
-      type: 3}
+  - prefab: {fileID: 1890034855804090478, guid: f3b5b6071f9a816439e433534663634a, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -154,3 +142,4 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
+  variants: []

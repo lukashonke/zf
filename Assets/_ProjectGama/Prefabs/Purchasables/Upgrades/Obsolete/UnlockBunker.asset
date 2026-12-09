@@ -24,4 +24,9 @@ MonoBehaviour:
   name: Unlock Bunker
   shortDescription: Unlocks bunker in walls that soldiers can shoot from
   longDescription: 
-  unlocks: 6b000000
+  icon: {fileID: 0}
+  requiresUnlocked: 
+  requiresPurchased: []
+  disabledPurchases: []
+  requiresBuiltBuildings: 
+  unlocks: 6b000000i

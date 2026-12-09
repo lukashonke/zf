@@ -24,8 +24,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: sections
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 2

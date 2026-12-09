@@ -116,8 +116,7 @@ MonoBehaviour:
       Data: 
     - Name: items
       Entry: 7
-      Data: 2|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
+      Data: 2|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 7
@@ -453,8 +452,7 @@ MonoBehaviour:
       Data: true
     - Name: upgrades
       Entry: 7
-      Data: 18|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp]], mscorlib
+      Data: 18|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 4
@@ -604,8 +602,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: Basic barricade to slow down monsters. Soldiers and monsters can see
-        and shoot through.
+      Data: Basic barricade to slow down monsters. Soldiers and monsters can see and shoot through.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -785,8 +782,7 @@ MonoBehaviour:
       Data: 
     - Name: description
       Entry: 1
-      Data: More durable wall which also makes monsters less likely to decide to
-        claw their way through it.
+      Data: More durable wall which also makes monsters less likely to decide to claw their way through it.
     - Name: descriptionFunc
       Entry: 6
       Data: 
@@ -837,8 +833,7 @@ MonoBehaviour:
       Data: true
     - Name: upgrades
       Entry: 7
-      Data: 35|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp]], mscorlib
+      Data: 35|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -1018,8 +1013,7 @@ MonoBehaviour:
       Data: true
     - Name: upgrades
       Entry: 7
-      Data: 43|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp]], mscorlib
+      Data: 43|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 5
@@ -1406,8 +1400,7 @@ MonoBehaviour:
       Data: 
     - Name: items
       Entry: 7
-      Data: 57|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
+      Data: 57|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 0
@@ -1440,8 +1433,7 @@ MonoBehaviour:
       Data: 
     - Name: items
       Entry: 7
-      Data: 59|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
+      Data: 59|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 15
@@ -3904,8 +3896,7 @@ MonoBehaviour:
       Data: 
     - Name: items
       Entry: 7
-      Data: 151|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
+      Data: 151|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 9
@@ -5555,8 +5546,7 @@ MonoBehaviour:
       Data: 
     - Name: items
       Entry: 7
-      Data: 220|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
+      Data: 220|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 20
@@ -5724,8 +5714,7 @@ MonoBehaviour:
       Data: 230|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
-      Data: Assets._ProjectGama.Scripts.Mono.Entities.Structures.DynamicSpriteWall,
-        Assembly-CSharp
+      Data: Assets._ProjectGama.Scripts.Mono.Entities.Structures.DynamicSpriteWall, Assembly-CSharp
     - Name: 
       Entry: 8
       Data: 
@@ -9439,8 +9428,7 @@ MonoBehaviour:
       Data: 
     - Name: items
       Entry: 7
-      Data: 389|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
+      Data: 389|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 7
@@ -9473,8 +9461,7 @@ MonoBehaviour:
       Data: 52
     - Name: onSpawnAction
       Entry: 7
-      Data: 392|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 392|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 7
       Data: 393|Assets._ProjectGama.Scripts.Scriptable.BuildingSettings+<>c, Assembly-CSharp
@@ -9714,8 +9701,7 @@ MonoBehaviour:
       Data: 53
     - Name: onSpawnAction
       Entry: 7
-      Data: 406|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 406|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -9934,8 +9920,7 @@ MonoBehaviour:
       Data: 54
     - Name: onSpawnAction
       Entry: 7
-      Data: 416|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 416|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -10154,8 +10139,7 @@ MonoBehaviour:
       Data: 55
     - Name: onSpawnAction
       Entry: 7
-      Data: 426|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 426|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -10374,8 +10358,7 @@ MonoBehaviour:
       Data: 56
     - Name: onSpawnAction
       Entry: 7
-      Data: 436|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 436|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -10978,8 +10961,7 @@ MonoBehaviour:
       Data: 
     - Name: items
       Entry: 7
-      Data: 462|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
+      Data: 462|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 20
@@ -13994,8 +13976,7 @@ MonoBehaviour:
       Data: 
     - Name: items
       Entry: 7
-      Data: 563|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], mscorlib
+      Data: 563|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 12
@@ -14028,8 +14009,7 @@ MonoBehaviour:
       Data: 59
     - Name: onSpawnAction
       Entry: 7
-      Data: 566|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 566|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -14209,8 +14189,7 @@ MonoBehaviour:
       Data: 59
     - Name: onSpawnAction
       Entry: 7
-      Data: 573|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 573|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -14390,8 +14369,7 @@ MonoBehaviour:
       Data: 60
     - Name: onSpawnAction
       Entry: 7
-      Data: 580|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 580|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -14571,8 +14549,7 @@ MonoBehaviour:
       Data: 61
     - Name: onSpawnAction
       Entry: 7
-      Data: 587|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 587|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -14752,8 +14729,7 @@ MonoBehaviour:
       Data: 62
     - Name: onSpawnAction
       Entry: 7
-      Data: 594|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 594|System.Action`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: target
       Entry: 9
       Data: 393
@@ -15962,9 +15938,7 @@ MonoBehaviour:
       Data: 
     - Name: ItemsLookup
       Entry: 7
-      Data: 633|System.Linq.Lookup`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem,
-        Assembly-CSharp]], System.Core
+      Data: 633|System.Linq.Lookup`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[Assets._ProjectGama.Scripts.Mono.Building.BuildMenuItem, Assembly-CSharp]], System.Core
     - Name: 
       Entry: 8
       Data: 

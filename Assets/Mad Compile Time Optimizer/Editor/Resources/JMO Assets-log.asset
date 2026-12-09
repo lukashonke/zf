@@ -47,16 +47,13 @@ MonoBehaviour:
     targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Easy Editor\Editor\CFXEasyEditor.cs
   - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_ExpressionParser.cs
     sourceGUID: ce7d96d3a4d4f3b4681ab437a9710d60
-    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR
-      Assets\Editor\CFXR_ExpressionParser.cs
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_ExpressionParser.cs
   - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_MaterialInspector.cs
     sourceGUID: 4fb4c15e772a1cc4baecc7a958bf9cc7
-    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR
-      Assets\Editor\CFXR_MaterialInspector.cs
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_MaterialInspector.cs
   - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_Styles.cs
     sourceGUID: 26306333afc273640814fd7a7b3968e0
-    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR
-      Assets\Editor\CFXR_Styles.cs
+    targetPath: Assets\Standard Assets\Editor\JMO Assets\Cartoon FX Remaster\CFXR Assets\Editor\CFXR_Styles.cs
   - sourcePath: Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.CameraShake.cs
     sourceGUID: 04efd1cc0f5c31c4da57d931c6665976
     targetPath: Assets\Standard Assets\JMO Assets\Cartoon FX Remaster\CFXR Assets\Scripts\CFXR_Effect.CameraShake.cs

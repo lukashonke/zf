@@ -23,21 +23,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: resourcesGained
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.GameResource,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.GameResource, Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -60,9 +46,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   skillName: Masterpiece Lv1
-  description: Van Dinci begins working on one of his masterpiece paintings. When
-    painting is finished, gold will be received. Painting can be interrupted and
-    resumed later.
+  description: Van Dinci begins working on one of his masterpiece paintings. When painting is finished, gold will be received. Painting can be interrupted and resumed later.
   reuseDelay: 1
   castDuration: 60
   defaultIcon: {fileID: 21300000, guid: 88ca89629c6993449b7e8534c0522627, type: 3}

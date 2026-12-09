@@ -28,8 +28,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: sections
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 8
@@ -107,8 +106,7 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: Skeleton is an ugly monster with resistances to most projectiles, but
-        weaknesses to physical force, explosions and melee slashing attacks.
+      Data: Skeleton is an ugly monster with resistances to most projectiles, but weaknesses to physical force, explosions and melee slashing attacks.
     - Name: 
       Entry: 8
       Data: 
@@ -162,8 +160,7 @@ MonoBehaviour:
       Data: 
     - Name: stats
       Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
-        Assembly-CSharp]], mscorlib
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 8
@@ -436,8 +433,7 @@ MonoBehaviour:
       Data: 
     - Name: stats
       Entry: 7
-      Data: 15|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
-        Assembly-CSharp]], mscorlib
+      Data: 15|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 4
@@ -626,21 +622,15 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: '- Basic shooting traps such as <b>Arrow Trap </b>or <b>Gun Traps</b>
-        don''t do much damage to them. It''s hard to hit a bone!
+      Data: '- Basic shooting traps such as <b>Arrow Trap </b>or <b>Gun Traps</b> don''t do much damage to them. It''s hard to hit a bone!
 
-        - Use Push
-        Traps and smash them into walls combined with <b>Wall Spikes</b>
+        - Use Push Traps and smash them into walls combined with <b>Wall Spikes</b>
 
-        -
-        Use smashing melee soldiers such as <b>Knight</b> or <b>Van Dinci</b>
+        - Use smashing melee soldiers such as <b>Knight</b> or <b>Van Dinci</b>
 
-        -
-        Smashing traps such as <b>Rotate Chain Trap</b> are also quite effective
+        - Smashing traps such as <b>Rotate Chain Trap</b> are also quite effective
 
-        -
-        Use <b>Solar Burner Trap</b> to eliminate corpses so they don''t clot up
-        your paths'
+        - Use <b>Solar Burner Trap</b> to eliminate corpses so they don''t clot up your paths'
     - Name: 
       Entry: 8
       Data: 

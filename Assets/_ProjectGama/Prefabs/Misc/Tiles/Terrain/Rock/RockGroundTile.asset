@@ -20,12 +20,14 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 44131db2fa3df6340bb769f332da15b0, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
-    m_Neighbors: 02000000020000000200000001000000
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 02000000020000000200000001000000i
     m_NeighborPositions:
     - {x: -1, y: 1, z: 0}
     - {x: 0, y: 1, z: 0}
@@ -36,12 +38,14 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 274a1f8ad0105ff42b5e38dfce1ff56e, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
-    m_Neighbors: 02000000010000000200000002000000
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 02000000010000000200000002000000i
     m_NeighborPositions:
     - {x: 1, y: 1, z: 0}
     - {x: -1, y: -1, z: 0}
@@ -52,12 +56,14 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 558e91944197a1f48b1e5c50881f70ac, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
-    m_Neighbors: 02000000010000000200000002000000
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 02000000010000000200000002000000i
     m_NeighborPositions:
     - {x: 1, y: -1, z: 0}
     - {x: -1, y: 1, z: 0}
@@ -68,12 +74,14 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 092f2f2b438fb544d95725b4f4223513, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
-    m_Neighbors: 02000000010000000200000002000000
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 02000000010000000200000002000000i
     m_NeighborPositions:
     - {x: -1, y: -1, z: 0}
     - {x: 1, y: 1, z: 0}
@@ -84,12 +92,14 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 2ac95426e81e8c54c812feedfc8e13e3, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
-    m_Neighbors: 0200000001000000
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 0200000001000000i
     m_NeighborPositions:
     - {x: 1, y: 0, z: 0}
     - {x: -1, y: 0, z: 0}
@@ -98,12 +108,14 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 102af5a000d082141b4989d443cb17d6, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
-    m_Neighbors: 0200000001000000
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 0200000001000000i
     m_NeighborPositions:
     - {x: 0, y: 1, z: 0}
     - {x: 0, y: -1, z: 0}
@@ -112,12 +124,14 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 5dbb5d64f986fb74e94a7ff8c4f680ac, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
-    m_Neighbors: 0200000001000000
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 0200000001000000i
     m_NeighborPositions:
     - {x: 0, y: -1, z: 0}
     - {x: 0, y: 1, z: 0}
@@ -126,12 +140,14 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 4836e514db09d40499a796e3d8639201, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
-    m_Neighbors: 0200000001000000
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 0200000001000000i
     m_NeighborPositions:
     - {x: -1, y: 0, z: 0}
     - {x: 1, y: 0, z: 0}
@@ -140,11 +156,13 @@ MonoBehaviour:
     m_Sprites:
     - {fileID: 21300000, guid: 4da50548c586b5641a7f28337a511fe1, type: 3}
     m_GameObject: {fileID: 0}
-    m_AnimationSpeed: 1
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
     m_Output: 0
     m_ColliderType: 1
     m_RandomTransform: 0
+    m_Scroll: {x: 0.5, y: 0.5}
     m_Neighbors: 
     m_NeighborPositions: []
     m_RuleTransform: 0

@@ -23,8 +23,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: effects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -62,17 +61,14 @@ MonoBehaviour:
       Entry: 6
       Data: 
   skillName: Perfect Human Lv2
-  description: Van Dinci becomes so perfect that nearby enemies will begin to flee
-    for 10 seconds and nearby soldiers will temporarily receive buffs.
+  description: Van Dinci becomes so perfect that nearby enemies will begin to flee for 10 seconds and nearby soldiers will temporarily receive buffs.
   reuseDelay: 45
   castDuration: 0.8
   defaultIcon: {fileID: 21300000, guid: be9dcb1dc9132ba42a88ab1adc5a9a23, type: 3}
   canMoveWhileCasting: 0
-  additionalSkillCalled: {fileID: 11400000, guid: 63b02e629f579cd49957a65131c8ba9e,
-    type: 2}
+  additionalSkillCalled: {fileID: 11400000, guid: 63b02e629f579cd49957a65131c8ba9e, type: 2}
   areaType: 1
-  hitEffectPrefab: {fileID: 75147540361147898, guid: 2263f4f5a56d156409128072d5e2d008,
-    type: 3}
+  hitEffectPrefab: {fileID: 75147540361147898, guid: 2263f4f5a56d156409128072d5e2d008, type: 3}
   hitEffectLifetime: 5
   castEffectPrefab: {fileID: 0}
   castEffectLifetime: 0

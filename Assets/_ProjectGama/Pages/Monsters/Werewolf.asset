@@ -28,8 +28,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: sections
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 8
@@ -107,10 +106,7 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: 'Werewolves and wolves are fast and dangerous especially to your soldiers.
-        Not many soldiers would surive a direct confrontation with one of them. Particularly
-        dangerous are the infamous Lycan Spreaders, who are capable of turning any
-        human being into one of their own. '
+      Data: 'Werewolves and wolves are fast and dangerous especially to your soldiers. Not many soldiers would surive a direct confrontation with one of them. Particularly dangerous are the infamous Lycan Spreaders, who are capable of turning any human being into one of their own. '
     - Name: 
       Entry: 8
       Data: 
@@ -164,8 +160,7 @@ MonoBehaviour:
       Data: 
     - Name: stats
       Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
-        Assembly-CSharp]], mscorlib
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
@@ -288,8 +283,7 @@ MonoBehaviour:
       Data: 
     - Name: stats
       Entry: 7
-      Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
-        Assembly-CSharp]], mscorlib
+      Data: 10|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 4
@@ -480,18 +474,13 @@ MonoBehaviour:
       Entry: 1
       Data: '- Hit them with everything you have - they have no great resistances
 
-        -
-        Utilize their weakness to fire - spray them with lots of <b>Solar Burner
-        Traps</b> to burn them down
+        - Utilize their weakness to fire - spray them with lots of <b>Solar Burner Traps</b> to burn them down
 
-        - Keep your soldiers at distance - they
-        have strong attack
+        - Keep your soldiers at distance - they have strong attack
 
-        - Upgrade shooting traps such as <b>Arrow Trap</b>
-        with poison to kill them much faster
+        - Upgrade shooting traps such as <b>Arrow Trap</b> with poison to kill them much faster
 
-        - Use <b>Solar Burner Trap</b>
-        to eliminate corpses so they don''t clot up your paths'
+        - Use <b>Solar Burner Trap</b> to eliminate corpses so they don''t clot up your paths'
     - Name: 
       Entry: 8
       Data: 

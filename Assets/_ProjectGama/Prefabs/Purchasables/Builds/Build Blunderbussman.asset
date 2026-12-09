@@ -24,4 +24,9 @@ MonoBehaviour:
   name: Bluderbussman
   shortDescription: Train a bluderbussman
   longDescription: 
+  icon: {fileID: 0}
+  requiresUnlocked: 
+  requiresPurchased: []
+  disabledPurchases: []
+  requiresBuiltBuildings: 
   prefab: 56
