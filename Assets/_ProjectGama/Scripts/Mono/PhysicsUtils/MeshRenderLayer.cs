@@ -5,7 +5,7 @@ namespace Assets._ProjectGama.Scripts.Mono.PhysicsUtils
 {
     public class MeshRenderLayer : MonoBehaviour
     {
-        public new MeshRenderer renderer;
+        public MeshRenderer renderer;
         public string layerName;
 
         void OnEnable()

@@ -47,7 +47,7 @@ ExportedObj/
 *.opendb
 *.VC.db
 
-.idea/*
+.idea/
 
 # Unity3D generated meta files
 *.pidb.meta
@@ -91,3 +91,6 @@ test-*.scene
 # Odin Inspector per-user Visual Designer data
 /Assets/Plugins/Sirenix/Odin Inspector/Visual Designer/
 /Assets/Plugins/Sirenix/Odin Inspector/Visual Designer.meta
+
+# Chromium crash log some tools drop into the project root
+/debug.log

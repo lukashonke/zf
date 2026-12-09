@@ -171,7 +171,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Modules.Other
         {
             Physics2D.queriesHitTriggers = false;
 
-            var hits = Physics2D.LinecastNonAlloc(character.GetPosition(), target, hitsResult, 1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER);
+            var hits = Physics2D.Linecast(character.GetPosition(), target, Utils.LegacyContactFilter(1 << Utils.UNWALKABLE_LAYER | 1 << Utils.DOOR_LAYER), hitsResult);
 
             for (int i = 0; i < hits; i++)
             {

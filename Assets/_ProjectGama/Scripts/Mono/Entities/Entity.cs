@@ -992,7 +992,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             this.entityId = entityId;
         }
 
-        public virtual long GetEntityId()
+        public new virtual long GetEntityId()
         {
             return entityId;
         }

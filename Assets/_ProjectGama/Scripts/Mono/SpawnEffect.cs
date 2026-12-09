@@ -44,8 +44,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private void PlayEffect()
         {
-            effect.loop = false;
-            var duration = effect.duration;
+            var main = effect.main;
+            main.loop = false;
+            var duration = main.duration;
             effect.Play(true);
             this.DestroyItself(duration);
         }
