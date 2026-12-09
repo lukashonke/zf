@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "unity@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(unity status *)",
+      "Bash(unity recompile *)",
+      "Bash(unity test *)",
+      "Bash(unity commands *)"
+    ],
+    "deny": [
+      "Edit(/Library/**)",
+      "Edit(/Temp/**)",
+      "Edit(**/*.meta)",
+      "Edit(**/*.unity)",
+      "Edit(**/*.prefab)"
+    ]
+  }
+}
