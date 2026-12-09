@@ -1,0 +1,111 @@
+# zf
+
+Top-down 2D base-defense game in Unity. The player builds walls, doors, traps and rooms on a tilemap, hires soldiers and workers, gathers resources (wood, stone, iron, food, corpses, ammo) and survives attack waves of zombies, werewolves, skeletons, vampires and wood demons. Single developer, revived in December 2026 after a 2022 pause.
+
+## Stack
+
+- Unity 6000.7.0f1 (6.7 LTS, Apple silicon), migrated from 2020.3 in December 2026. Built-in Render Pipeline, legacy Input Manager (`UnityEngine.Input`), uGUI + TextMesh Pro (TMP lives in `com.unity.ugui`).
+- Odin Inspector 4.1.0.1. Most game classes derive from `SerializedMonoBehaviour` / `SerializedScriptableObject`, so polymorphic fields (`BaseAmmoEffect`, `CharacterCombat`, `StatChange`, `UpgradeEffect`, dictionaries, `HashSet`s) are serialized by Odin, not Unity.
+- A* Pathfinding Project 4.3.47 in `Assets/AstarPathfindingProject`. Save games use Easy Save 3 plus Newtonsoft.Json (`[JsonProperty]` on entity fields, see `Gamesaver`).
+- Map generation uses InsaneScatterbrain MapGraph (`Assets/Plugins/InsaneScatterbrain`, graphs in `Assets/_ProjectGama/MapGraphs`).
+
+## Layout
+
+All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets/` is vendor content.
+
+- `Mono/`: MonoBehaviours. Managers at the top level, `Entities/` (the class hierarchy below), `Rooms/`, `Scenarios/` (per-level settings and attack waves), `MapEditors/` + `Building/` (player build/upgrade tools), `Actions/` (context-menu orders), `UI/`.
+- `Data/`: plain serialized classes: `Ai/` (modules, activities, worker orchestrators), `AmmoEffects/`, `Effects/` (buffs, debuffs, damage over time), `Skills/`, `DamageModifiers/`.
+- `Scriptable/`: settings ScriptableObjects and `Upgrade/` (purchasables).
+- `Common/`: enums and constants (`PrefabIds`, `Pools`, `Team`, `SoldierType`, ...). `Util/`, `Extensions/`: helpers (`Utils` is the 1700-line grab bag).
+- `Timeline/`: custom Timeline tracks (attack waves, messages, environment state, game events).
+- `Editor/`: Odin editor windows under the `Gama/` menu (Game Settings, Prefab Settings, Scene Settings, Prefab Spawner).
+- Data assets: `Assets/_ProjectGama/Settings/{Gameplay,System,MapGen}` (settings SOs, including `System/References.asset`), `Prefabs/` (by kind: Soldiers, Enemies, Traps, Structures, Projectiles, Purchasables, Skills, ...), `PrefabSpawners/` (editor placement groups).
+- `Obsolete/` folders and `Data/Upgrades/` (71 code-defined `Upgrade` subclasses) look dead: nothing instantiates them; live upgrades are assets (see below). Do not extend them.
+
+## Runtime architecture
+
+- `Gamesystem` (`Mono/Gamesystem.cs`) is the hub singleton: `Gamesystem.Instance`, static `Gamesystem.References`. It is `[ExecuteInEditMode]`; `OnEnable` finds managers and tilemaps by GameObject name (`GameObject.Find("Gamestatus")`, `"Structures"`, `"Level"`, ...), so renaming scene objects breaks it. It holds every settings SO, builds the prefab-by-`PrefabIds` lookup from a hand-written array in `OnEnable`, and spawns entities.
+- Other singletons: `Gamestatus` (resources, storage, activity points, UI status), `GameobjectHolder` (registry of all live entities by type and id), `Gamesaver`. `TimeManager` is reached via `Gamesystem.Instance.timeManager`; it advances game time (144 game seconds per real second, from 06:00) and ticks `AttackSettings` and `ZombieHole`s once per game minute.
+- Spawn entities with `Gamesystem.CreateObject(prefab, ..., register: true)`, which assigns the entity id and registers it with `Gamestatus` and `GameobjectHolder`. Projectiles and hit effects are pooled instead: `PoolManager.Pools[Pools.Projectiles|Pools.Effects].Spawn/Despawn` (PathologicalGames PoolManager).
+- Level scenes carry a `Level` object with `AttackSettings` (waves), `StartSettings` (prebuilt rooms/upgrades) and `MapgenSceneSettings`.
+
+## Entity hierarchy
+
+`Entity : SerializedMonoBehaviour` (hp, armor, `prefabId`, `team`, upgrades, sounds; 2500 lines) is the base of everything that lives in the world.
+
+- `Character : Entity`: AI (`BaseAi` + `AiModule`s), movement, skills, effects, `selectedAmmoEffect`.
+  - `Player : Character` means a player-team unit, not the human: `Soldier` (combat chosen in `Awake` by `SoldierType`) and `Worker` (driven by `Data/Ai/Orchestrator`).
+  - `Zombie : Character` is every enemy monster; `ZombieBait : Character`.
+  - `Trap : Character` (traps are characters, with AI and attack targets) -> `ReloadingTrap` -> `ShootingTrap` -> `GunTrap`, `ArrowTrap`, `StunTrap`, ...
+- `Structure : Entity`: walls, doors, storage, buildings (`Structures/Buildings`), `StationaryTrap` (mud, wall spikes).
+- `NaturalObject` (trees, rocks, bushes), `Resource` (carried items), `Projectile`.
+
+## Combat, effects, skills, upgrades
+
+- Combat behaviour is a plain `CharacterCombat` object (`Entities/Characters/Combat`): `ShootingSoldierCombat`, `GenericMeleeCombat`, `KnightCombat`, `SpearmanCombat`, `HybridCharacterCombat` (switches between several).
+- `BaseAmmoEffect` subclasses (`Data/AmmoEffects`) hook damage calculation, projectile hit and melee hit; soldiers, shooting traps, projectiles, skills and upgrade effects hold one as an Odin-serialized field.
+- Skills are `Skill` ScriptableObjects (`Data/Skills`, created via `Gama/Skills/...`), instantiated per entity through `SkillSystem.CreateEntitySkill`.
+- Upgrades and research are `Purchasable` assets (`Scriptable/Upgrade`: `ScriptableUpgrade`, `ScriptableEntityUpgrade`, `UnlockUpgrade`, `PurchasableBuild`) stored in `Prefabs/Purchasables`. `PurchasableSettings` maps each `PrefabIds` to its purchasables. `StatChange` modifies fields marked `[Upgradable]` by reflection, so renaming such a field silently breaks existing upgrade assets.
+- Prices, build menu, damage and XP live in `PriceSettings`, `BuildingSettings`, `DamageSettings`, `ProgressSettings`, all keyed by `PrefabIds`.
+
+## Map generation
+
+A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.ProcessTilemap` replaces its tiles with prefabs per `MapGenSettings` into `World_Generated`. Both are run from buttons on `MapgenSceneSettings` or on start when its flags are set.
+
+## Adding content (soldier, enemy, trap, structure)
+
+1. Add a value to `PrefabIds` with an explicit new number. Never renumber or reuse values: prefabs and save files store them.
+2. Create the prefab (via an editor script, see Hard rules) with the matching `Entity` subclass and `prefabId`. For new behaviour subclass the nearest existing class (`ShootingTrap`, `Soldier` + a `SoldierType` and `CharacterCombat`, `Zombie`).
+3. Add a field to `References` and add it to the `allPrefabs` array in `Gamesystem.OnEnable`; without it `GetPrefabById` (save/load, map gen) cannot find the prefab.
+4. Register price, build menu entry and purchasables in the settings assets above; add a `PrefabSpawners` entry if it should be placeable in the editor.
+
+## Scenes
+
+`ProjectSettings/EditorBuildSettings.asset` lists `Level4` (disabled) and `Level1` (enabled). `Menu`, `PoC2`, `PoC2_DEF`, `PoC2_current_backup` and `GraphicsAndAnimationsShowcase` are older prototypes and showcases outside the build; `MenuHandler` loads build indices 1 and 2, which no longer match.
+
+## Assemblies and vendor code
+
+- Game code compiles into `Assembly-CSharp` (no asmdef). Vendor scripts sit in `Assets/Plugins` and `Assets/Standard Assets` (firstpass; Mad Compile Time Optimizer moved the scripts of the `Assets/<Vendor>` art packages there) or in their own asmdefs (A*, InsaneScatterbrain, Shapes, Quantum Console, CFXR, AFPSCounter).
+- Tests live in `Assets/Tests/PlayMode` (asmdef `Zf.SmokeTests`). An asmdef cannot reference `Assembly-CSharp`, so tests can only observe logs and rendered frames, not call game code.
+- Vendor code: everything outside `Assets/_ProjectGama`, `Assets/Tests` and `Assets/Editor/OdinReferenceImportGuard.cs`. Change it only as far as a fix needs.
+
+## Conventions and gotchas
+
+- Namespaces mirror folders as `Assets._ProjectGama.Scripts.<Folder>`; some newer files use `_ProjectGama.Scripts.<Folder>`. Follow the file's neighbours. Public fields are camelCase; Odin attributes (`[FoldoutGroup]`, `[Required]`, `[ShowIf]`, `[Button]`) drive the inspectors.
+- Logging is plain `Debug.Log/LogWarning/LogError`; there is no wrapper.
+- `Entity` and `Room` define their own `long GetEntityId()`, which hides Unity 6's `Object.GetEntityId()`. Keep that in mind when a call resolves unexpectedly.
+- Write `System.Linq.Enumerable.ToHashSet(x)`, not `x.ToHashSet()`: the extension is ambiguous between System.Linq and Sirenix.Utilities.
+- `Assets/Editor/OdinReferenceImportGuard.cs` re-imports assets whose Odin references were dropped during import. Keep it.
+- `Entity.attackers` is a `List` in the editor and a `HashSet` in players (`#if UNITY_EDITOR`).
+
+## Hard rules
+
+- Change `.unity`, `.prefab`, `.asset`, `.meta`, `ProjectSettings/*.asset` and `Packages/manifest.json` only through Unity: editor scripts using `PrefabUtility` / `EditorSceneManager` / `AssetDatabase`, run via `-executeMethod` or the Unity CLI. Never hand-edit them.
+- Never write into `Library/`, `Temp/`, `Logs/` or the generated `.csproj` / `.sln`.
+- Add `[FormerlySerializedAs("old")]` when renaming a serialized field (and check `[Upgradable]` / `[JsonProperty]` users).
+- Runtime code references `UnityEditor` only inside `#if UNITY_EDITOR` or an `Editor` folder.
+
+## Verification ladder
+
+Claim only what the highest rung you reached proves.
+
+1. Compile: `/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/MacOS/Unity -batchmode -quit -projectPath <project> -logFile <log>`, then grep the log for `error CS[0-9]+`.
+2. Smoke tests: the same binary with `-batchmode -runTests -testPlatform PlayMode -testResults <xml> -logFile <log>`. Never combine `-quit` with `-runTests`. The verdict comes from the NUnit XML; a missing XML is a failure. `LevelSmokeTest` loads Level1 and Level4, simulates 60 s and fails on any exception.
+3. Look at the frames it writes: `Logs/smoke-<Level>.png`, exceptions in `Logs/smoke-<Level>-exceptions.txt`.
+4. Ask the human for a visual check of anything gameplay- or UI-related. Tests cannot drive input (legacy Input Manager).
+
+Batch mode cannot open the project while a GUI editor has it open, and `unity test` refuses for the same reason. Against a running editor use the Unity CLI from the project root:
+
+- `unity status`: the editor must be listed as `ready`.
+- `unity recompile .`: prints one row per compile error; an empty table means a clean compile.
+- `unity command test run --mode playmode --async-tests true`, then poll `unity command test status` until `status: completed` and read its `summary` and `results`.
+
+## Git
+
+- Commit simple changes directly to master. For complex work, or when several agents work in parallel, use a branch in a git worktree and open a draft PR so it gets reviewed. A worktree needs its own `Library`: clone it with `cp -c -R` (APFS copy-on-write) while no editor is open.
+- A play mode run creates `Assets/InitTestScene*.unity` while it runs (git-ignored). If a run leaves tracked files modified, find out why before committing them: Unity re-saves assets it upgrades, plugins rewrite their own settings.
+
+## Known open issues
+
+- About 1650 assets are still in an old serialization format (Unity logs "re-save to upgrade").
+- `Gamesystem.cs`, `Scriptable/Upgrade/StatChange.cs`, `Data/Ai/Modules/Zombies/DestroyNearbyTouchingStructures.cs` and `DestroyStructuresOnPath.cs` have an unguarded `using UnityEditor;`, which breaks player builds.
