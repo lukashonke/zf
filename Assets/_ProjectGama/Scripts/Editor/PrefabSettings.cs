@@ -28,11 +28,11 @@ namespace _ProjectGama.Scripts.Editor
             window.Show();
         }
         
-        protected override void OnGUI()
+        protected override void OnImGUI()
         {
             SirenixEditorGUI.Title("Change main parameters of all important Prefabs.", null, TextAlignment.Center, true);
 
-            base.OnGUI();
+            base.OnImGUI();
         }
 
         protected override void DrawEditor(int index)

@@ -496,7 +496,7 @@ namespace _ProjectGama.Scripts.Editor
             
         }
         
-        protected override void OnGUI()
+        protected override void OnImGUI()
         {
 
             SirenixEditorGUI.BeginHorizontalToolbar();
@@ -513,7 +513,7 @@ namespace _ProjectGama.Scripts.Editor
             
             SirenixEditorGUI.EndHorizontalToolbar();
             
-            base.OnGUI();
+            base.OnImGUI();
         }
     }
 

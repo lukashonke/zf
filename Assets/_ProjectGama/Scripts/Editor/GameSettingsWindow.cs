@@ -17,11 +17,11 @@ namespace _ProjectGama.Scripts.Editor
             window.Show();
         }
         
-        protected override void OnGUI()
+        protected override void OnImGUI()
         {
             SirenixEditorGUI.Title("Change game-wide parameters (not specific to current scene).", null, TextAlignment.Center, true);
 
-            base.OnGUI();
+            base.OnImGUI();
         }
         
         protected override OdinMenuTree BuildMenuTree()
