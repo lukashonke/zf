@@ -36,7 +36,7 @@ namespace EZCameraShake
         void Awake()
         {
             Instance = this;
-            instanceList.Add(gameObject.name, this);
+            instanceList[gameObject.name] = this;
         }
 
         void Update()
