@@ -686,7 +686,12 @@ namespace Assets._ProjectGama.Scripts.Util
             CopySeekerSettingsToPath(owner, path, applyTraversalProvider);
 
             AstarPath.StartPath(path);
-            path.callback = path1 => result(path1);
+            // the path returns frames later; skip it if its owner was destroyed in the meantime
+            path.callback = path1 =>
+            {
+                if (owner == null) return;
+                result(path1);
+            };
         }
 
         public static IEnumerator FindPath(Entity owner, Vector3 from, Vector3 to, Action<ABPath> result)

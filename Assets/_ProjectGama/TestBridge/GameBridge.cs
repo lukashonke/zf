@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+// The seam between the game (Assembly-CSharp, which no asmdef can reference) and the play mode tests.
+// This assembly has no game references: the game implements IGameDriver and registers it in GameBridge
+// at startup; tests reference this assembly and drive the game only through the interface.
+// Ids such as prefab and resource names are the names of the game's PrefabIds and GameResource enum values;
+// the driver throws on an unknown name, so a renamed value fails loudly instead of silently.
+namespace Zf.TestBridge
+{
+    public enum Side
+    {
+        Player,
+        Enemy,
+    }
+
+    /// <summary>A snapshot of one entity, taken when <see cref="IGameDriver.Get"/> was called.</summary>
+    public readonly struct EntityState
+    {
+        public readonly long Id;
+        /// <summary>False once the GameObject is destroyed (a dead body that disappeared, or a removed entity).</summary>
+        public readonly bool Exists;
+        /// <summary>True while the entity is listed in the game's registries (GameobjectHolder).</summary>
+        public readonly bool IsRegistered;
+        public readonly string PrefabId;
+        public readonly Side Side;
+        public readonly int Hp;
+        public readonly int MaxHp;
+        public readonly int Armor;
+        public readonly bool IsAlive;
+        public readonly Vector3 Position;
+
+        public EntityState(long id, bool exists, bool isRegistered, string prefabId, Side side, int hp, int maxHp, int armor, bool isAlive, Vector3 position)
+        {
+            Id = id;
+            Exists = exists;
+            IsRegistered = isRegistered;
+            PrefabId = prefabId;
+            Side = side;
+            Hp = hp;
+            MaxHp = maxHp;
+            Armor = armor;
+            IsAlive = isAlive;
+            Position = position;
+        }
+
+        public static EntityState Missing(long id) => new EntityState(id, false, false, null, Side.Player, 0, 0, 0, false, Vector3.zero);
+
+        public override string ToString() => Exists
+            ? $"#{Id} {PrefabId} ({Side}) hp {Hp}/{MaxHp} armor {Armor} {(IsAlive ? "alive" : "dead")} at {Position}{(IsRegistered ? "" : " unregistered")}"
+            : $"#{Id} (destroyed)";
+    }
+
+    /// <summary>What a test may do to and observe in a running level. Implemented by the game.</summary>
+    public interface IGameDriver
+    {
+        /// <summary>True once a level scene is loaded and its Gamesystem, Gamestatus and pathfinding have started.</summary>
+        bool IsLevelReady { get; }
+
+        /// <summary>
+        /// Turns the running level into a quiet test arena: stops the scenario timeline, attack waves, continuous
+        /// attacks and enemy spawners, and removes every character and trap, so only what the test spawns acts.
+        /// Buildings may still produce workers later; tests should follow the ids they spawned.
+        /// </summary>
+        void PrepareArena();
+
+        /// <summary>An open walkable point between the player's base and the enemy spawn points, for tests to spawn around.</summary>
+        Vector3 ArenaCenter { get; }
+
+        /// <summary>
+        /// Lifts the player's fog of war over the whole map (the game's "fow" console command). Without it, player
+        /// units and traps only see enemies near player units that reveal the fog.
+        /// </summary>
+        void RevealMap();
+
+        /// <summary>The closest walkable pathfinding node to a position.</summary>
+        Vector3 NearestWalkable(Vector3 position);
+
+        /// <summary>Spawns a prefab through the game's own Gamesystem.CreateObject and returns its entity id.</summary>
+        long Spawn(string prefabId, Vector3 position);
+
+        EntityState Get(long id);
+
+        /// <summary>Applies raw damage through Entity.ReceiveDamage (armor applies, damage modifiers do not).</summary>
+        void Damage(long targetId, int amount, long dealerId = 0);
+
+        /// <summary>Removes an entity the way the game does (Entity.DeleteMe).</summary>
+        void Remove(long id);
+
+        /// <summary>Orders a character to attack a target (Character.SetAttackTarget).</summary>
+        void OrderAttack(long attackerId, long targetId);
+
+        /// <summary>Ids of the entities that have damaged an enemy (Zombie.wasAttackedBy). Empty for other entities.</summary>
+        IReadOnlyCollection<long> DamagedBy(long enemyId);
+
+        /// <summary>Ids of the registered, living characters and traps of a side.</summary>
+        IReadOnlyList<long> AliveIds(Side side);
+
+        int GetResource(string resource);
+        void AddResource(string resource, int amount);
+
+        /// <summary>The most of a resource the player can hold (storage capacity); 0 means unlimited.</summary>
+        int GetResourceCapacity(string resource);
+
+        /// <summary>Gamestatus.Pay: spends the amount if the player has it and returns whether it did.</summary>
+        bool Pay(string resource, int amount);
+
+        /// <summary>Game clock in game seconds (TimeManager, 144 game seconds per simulated second).</summary>
+        double GameTimeSeconds { get; }
+
+        /// <summary>Simulated seconds since the level started, as the attack wave schedule counts them.</summary>
+        double SecondsSinceLevelStart { get; }
+
+        /// <summary>
+        /// Adds a one-time attack wave to the level's AttackSettings that spawns the enemies at the level's first
+        /// monster spawn point once <see cref="SecondsSinceLevelStart"/> reaches the given value.
+        /// </summary>
+        void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart);
+
+        /// <summary>Number of projectiles currently spawned from the projectile pool.</summary>
+        int ActiveProjectiles { get; }
+
+        /// <summary>A human-readable summary of the level (units per prefab, spawn points), for failure messages.</summary>
+        string DescribeLevel();
+    }
+
+    // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+    public static class GameBridge
+    {
+        /// <summary>Set by the game at startup.</summary>
+        public static IGameDriver Driver { get; set; }
+
+        public static IGameDriver RequireDriver()
+        {
+            if (Driver == null)
+            {
+                throw new InvalidOperationException(
+                    "No IGameDriver registered. The game registers it in a [RuntimeInitializeOnLoadMethod]; check that Assembly-CSharp compiled.");
+            }
+
+            return Driver;
+        }
+    }
+}

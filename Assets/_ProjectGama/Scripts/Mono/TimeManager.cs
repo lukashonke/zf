@@ -43,6 +43,14 @@ namespace Assets._ProjectGama.Scripts.Mono
             return totalGameSeconds;
         }
 
+        /// <summary>
+        /// simulated seconds since the level started; attack waves are scheduled in these units
+        /// </summary>
+        public double GetSecondsSinceStart()
+        {
+            return (totalGameSeconds - startAtSeconds) / secondsPerSecond;
+        }
+
         /*public void ToggleNight(bool setNight)
         {
             isNight = setNight;

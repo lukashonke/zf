@@ -53,9 +53,10 @@ MonoBehaviour:
     - QFSW.QC.UI
     - InsaneScatterbrain.Common.Editor
     - DrawingEditor
+    - Zf.PlayModeTests
     - QFSW.QC.Serializers
     - QFSW.QC.Editor
-    - Zf.SmokeTests
+    - Zf.TestBridge
     - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
