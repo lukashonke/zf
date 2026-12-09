@@ -146,7 +146,7 @@ public class FlamethrowerTrap : ShootingTrap
 
     private void SquarecastAndDamage(Vector3 position, Vector3 direction)
     {
-        var hits = Physics2D.BoxCastNonAlloc(position, new Vector2(.8f, .8f), 0, direction, buffer, attackDistance, layerMask: Utils.seeLayerMask);
+        var hits = Physics2D.BoxCast(position, new Vector2(.8f, .8f), 0, direction, Utils.LegacyContactFilter(Utils.seeLayerMask), buffer, attackDistance);
 
         for (int i = 0; i < hits; i++)
         {

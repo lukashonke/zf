@@ -80,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void Awake()
         {
             if (canvas == null)
-                canvas = FindObjectOfType<Canvas>();
+                canvas = FindAnyObjectByType<Canvas>();
      
             if (selectionBox != null)
             {

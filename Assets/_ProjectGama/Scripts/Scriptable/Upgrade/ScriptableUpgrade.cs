@@ -104,7 +104,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
         public List<StatChange> statChanges = new List<StatChange>();
 
         [TabGroup("C) PREBUILT EFFECTS")]
-        [ListDrawerSettings(Expanded = true)]
+        [ListDrawerSettings(ShowFoldout = true)]
         public List<UpgradeEffect> upgradeEffects = new List<UpgradeEffect>();
         
         [TabGroup("D) UNLOCK")]

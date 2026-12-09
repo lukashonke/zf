@@ -93,14 +93,26 @@ namespace Assets._ProjectGama.Scripts.Util
             return Physics2D.OverlapCircleAll(pos, radius);
         }
 
+        /// <summary>
+        /// The filter the removed Physics2D *NonAlloc queries applied: the given layers, any depth,
+        /// and triggers only while Physics2D.queriesHitTriggers is on.
+        /// </summary>
+        public static ContactFilter2D LegacyContactFilter(int layerMask = Physics2D.DefaultRaycastLayers)
+        {
+            var filter = new ContactFilter2D { useTriggers = Physics2D.queriesHitTriggers };
+            filter.SetLayerMask(layerMask);
+            filter.SetDepth(float.NegativeInfinity, float.PositiveInfinity);
+            return filter;
+        }
+
         public static int GetObjectsAtPosition(Vector3 pos, Collider2D[] buffer, float radius=0.2f)
         {
-            return Physics2D.OverlapCircleNonAlloc(pos, radius, buffer);
+            return Physics2D.OverlapCircle(pos, radius, LegacyContactFilter(), buffer);
         }
 
         public static int GetObjectsAtPosition(Vector3 pos, Collider2D[] buffer, float radius, int layerMask)
         {
-            return Physics2D.OverlapCircleNonAlloc(pos, radius, buffer, layerMask);
+            return Physics2D.OverlapCircle(pos, radius, LegacyContactFilter(layerMask), buffer);
         }
 
         /// <summary>
@@ -117,7 +129,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static int GetObjectsAtSquare(Vector3 pos, Collider2D[] buffer, float sizeX, float sizeY)
         {
-            return Physics2D.OverlapAreaNonAlloc(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY), buffer);
+            return Physics2D.OverlapArea(new Vector2(pos.x, pos.y), new Vector2(pos.x + sizeX, pos.y + sizeY), LegacyContactFilter(), buffer);
         }
 
         /// <summary>

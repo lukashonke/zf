@@ -283,7 +283,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
 
             anySpotted = false;
 
-            var collidersCount = Physics2D.OverlapCircleNonAlloc(GetPosition(), visibilityRangeTiles, buffer, Utils.seeLayerMask);
+            var collidersCount = Physics2D.OverlapCircle(GetPosition(), visibilityRangeTiles, Utils.LegacyContactFilter(Utils.seeLayerMask), buffer);
 
             for (int i = 0; i < collidersCount; i++)
             {
