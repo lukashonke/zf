@@ -15,56 +15,54 @@ MonoBehaviour:
   serializedObjectVersion:
     version: 1.10
   nodes:
-  - id: 0
-  - id: 1
-  - id: 2
-  - id: 3
-  - id: 4
-  - id: 5
-  - id: 6
-  - id: 7
-  - id: 8
-  - id: 9
-  - id: 10
-  - id: 11
+  - rid: 0
+  - rid: 1
+  - rid: 2
+  - rid: 3
+  - rid: 4
+  - rid: 5
+  - rid: 6
+  - rid: 7
+  - rid: 8
+  - rid: 9
+  - rid: 10
+  - rid: 11
   consumerNodes:
-  - id: 0
-  - id: 3
-  - id: 4
-  - id: 5
-  - id: 6
-  - id: 8
-  - id: 9
+  - rid: 0
+  - rid: 3
+  - rid: 4
+  - rid: 5
+  - rid: 6
+  - rid: 8
+  - rid: 9
   processorNodes:
-  - id: 0
-  - id: 3
-  - id: 4
-  - id: 8
+  - rid: 0
+  - rid: 3
+  - rid: 4
+  - rid: 8
   inputNodes:
-  - id: 1
-  - id: 2
-  - id: 7
-  - id: 10
-  - id: 11
+  - rid: 1
+  - rid: 2
+  - rid: 7
+  - rid: 10
+  - rid: 11
   outputNodes:
-  - id: 5
-  - id: 6
-  - id: 9
+  - rid: 5
+  - rid: 6
+  - rid: 9
   sortedProcessorNodes:
-  - id: 0
-  - id: 3
-  - id: 4
-  - id: 8
+  - rid: 0
+  - rid: 3
+  - rid: 4
+  - rid: 8
   inputParameters:
     elements:
     - id: c1b9747a-a166-4221-abd5-c253954b4436
       name: Texture
-      typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
-        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - id: ec9d55bb-7c7d-4a5c-aa44-204799ade2be
       name: Color To Extract
-      typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+      typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - id: a111ac54-ab03-4886-92e6-89dfbd0e4dd5
       name: Precise?
       typeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
@@ -86,17 +84,13 @@ MonoBehaviour:
     elements:
     - id: bf64358b-4af5-44f3-8b76-b1994f5107b9
       name: Area Graph
-      typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph,
-        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - id: b79fbd96-bcb1-453f-8740-322ef2f42bc6
       name: Unused Edges
-      typeName: InsaneScatterbrain.MapGraph.AreaGraphEdge[], InsaneScatterbrain.MapGraph,
-        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      typeName: InsaneScatterbrain.MapGraph.AreaGraphEdge[], InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - id: f9a2c7ee-836c-424c-a783-74e6011d17c7
       name: Connected Points
-      typeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int,
-        UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][],
-        InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      typeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][], InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     orderedIds:
     - bf64358b-4af5-44f3-8b76-b1994f5107b9
     - b79fbd96-bcb1-453f-8740-322ef2f42bc6
@@ -110,8 +104,9 @@ MonoBehaviour:
   nodePath: Areas
   namedColorSet: {fileID: 0}
   references:
-    version: 1
-    00000000:
+    version: 2
+    RefIds:
+    - rid: 0
       type: {class: ExtractAreasNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
       data:
         graph: {fileID: 11400000}
@@ -123,26 +118,26 @@ MonoBehaviour:
           height: 349
         note: 
         providerNode:
-          id: 12
+          rid: 12
         consumerNode:
-          id: 13
+          rid: 13
         textureIn:
-          id: 14
+          rid: 14
         areaColorIn:
-          id: 15
+          rid: 15
         maxAreaSizeIn:
-          id: 16
+          rid: 16
         connectDiagonalsIn:
-          id: 17
+          rid: 17
         areasOut:
-          id: 18
+          rid: 18
         outerAreasOut:
-          id: 19
+          rid: 19
         innerAreasOut:
-          id: 20
+          rid: 20
         textureOut:
-          id: 21
-    00000001:
+          rid: 21
+    - rid: 1
       type: {class: InputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
@@ -154,11 +149,10 @@ MonoBehaviour:
           height: 41
         note: 
         outPorts:
-        - id: 22
+        - rid: 22
         inputParameterId: c1b9747a-a166-4221-abd5-c253954b4436
-        inputTypeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    00000002:
+        inputTypeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 2
       type: {class: InputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
@@ -170,11 +164,10 @@ MonoBehaviour:
           height: 41
         note: 
         outPorts:
-        - id: 23
+        - rid: 23
         inputParameterId: ec9d55bb-7c7d-4a5c-aa44-204799ade2be
-        inputTypeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-    00000003:
+        inputTypeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 3
       type: {class: GenerateAreaGraphNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
       data:
         graph: {fileID: 11400000}
@@ -186,14 +179,14 @@ MonoBehaviour:
           height: 277
         note: 
         providerNode:
-          id: 24
+          rid: 24
         consumerNode:
-          id: 25
+          rid: 25
         areasIn:
-          id: 26
+          rid: 26
         areaGraphOut:
-          id: 27
-    00000004:
+          rid: 27
+    - rid: 4
       type: {class: GenerateMstAreaGraphNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
       data:
         graph: {fileID: 11400000}
@@ -205,18 +198,18 @@ MonoBehaviour:
           height: 301
         note: 
         providerNode:
-          id: 28
+          rid: 28
         consumerNode:
-          id: 29
+          rid: 29
         areaGraphIn:
-          id: 30
+          rid: 30
         preciseIn:
-          id: 31
+          rid: 31
         areaGraphOut:
-          id: 32
+          rid: 32
         unusedEdgesOut:
-          id: 33
-    00000005:
+          rid: 33
+    - rid: 5
       type: {class: OutputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
@@ -228,11 +221,10 @@ MonoBehaviour:
           height: 41
         note: 
         inPorts:
-        - id: 34
+        - rid: 34
         outputParameterId: bf64358b-4af5-44f3-8b76-b1994f5107b9
-        outputTypeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    00000006:
+        outputTypeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 6
       type: {class: OutputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
@@ -244,11 +236,10 @@ MonoBehaviour:
           height: 41
         note: 
         inPorts:
-        - id: 35
+        - rid: 35
         outputParameterId: b79fbd96-bcb1-453f-8740-322ef2f42bc6
-        outputTypeName: InsaneScatterbrain.MapGraph.AreaGraphEdge[], InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    00000007:
+        outputTypeName: InsaneScatterbrain.MapGraph.AreaGraphEdge[], InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 7
       type: {class: InputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
@@ -260,13 +251,11 @@ MonoBehaviour:
           height: 41
         note: 
         outPorts:
-        - id: 36
+        - rid: 36
         inputParameterId: a111ac54-ab03-4886-92e6-89dfbd0e4dd5
-        inputTypeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
-          PublicKeyToken=b77a5c561934e089
-    00000008:
-      type: {class: ConnectAreaGraphClosestBorderPointsNode, ns: InsaneScatterbrain.MapGraph,
-        asm: InsaneScatterbrain.MapGraph}
+        inputTypeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+    - rid: 8
+      type: {class: ConnectAreaGraphClosestBorderPointsNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -277,14 +266,14 @@ MonoBehaviour:
           height: 77
         note: 
         providerNode:
-          id: 37
+          rid: 37
         consumerNode:
-          id: 38
+          rid: 38
         areaGraphIn:
-          id: 39
+          rid: 39
         connectedPointsOut:
-          id: 40
-    00000009:
+          rid: 40
+    - rid: 9
       type: {class: OutputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
@@ -296,12 +285,10 @@ MonoBehaviour:
           height: 41
         note: 
         inPorts:
-        - id: 41
+        - rid: 41
         outputParameterId: f9a2c7ee-836c-424c-a783-74e6011d17c7
-        outputTypeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int,
-          UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][],
-          InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    0000000A:
+        outputTypeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][], InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 10
       type: {class: InputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
@@ -313,11 +300,10 @@ MonoBehaviour:
           height: 41
         note: 
         outPorts:
-        - id: 42
+        - rid: 42
         inputParameterId: cf537ce4-78ed-48f3-b771-6f2b92f7053f
-        inputTypeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
-          PublicKeyToken=b77a5c561934e089
-    0000000B:
+        inputTypeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+    - rid: 11
       type: {class: InputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
@@ -329,13 +315,11 @@ MonoBehaviour:
           height: 41
         note: 
         outPorts:
-        - id: 43
+        - rid: 43
         inputParameterId: 574f6e84-c5af-4b27-87ca-83806367a159
-        inputTypeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
-          PublicKeyToken=b77a5c561934e089
-    0000000C:
-      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph,
-        asm: InsaneScatterbrain.ScriptGraph}
+        inputTypeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+    - rid: 12
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -346,13 +330,12 @@ MonoBehaviour:
           height: 0
         note: 
         outPorts:
-        - id: 18
-        - id: 19
-        - id: 20
-        - id: 21
-    0000000D:
-      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph,
-        asm: InsaneScatterbrain.ScriptGraph}
+        - rid: 18
+        - rid: 19
+        - rid: 20
+        - rid: 21
+    - rid: 13
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -363,112 +346,103 @@ MonoBehaviour:
           height: 0
         note: 
         inPorts:
-        - id: 14
-        - id: 15
-        - id: 16
-        - id: 17
-    0000000E:
+        - rid: 14
+        - rid: 15
+        - rid: 16
+        - rid: 17
+    - rid: 14
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Texture
         owner:
-          id: 0
-        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 0
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedOut:
-          id: 22
+          rid: 22
         isConnectionRequired: 1
-    0000000F:
+    - rid: 15
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Color To Extract
         owner:
-          id: 0
-        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+          rid: 0
+        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedOut:
-          id: 23
+          rid: 23
         isConnectionRequired: 0
-    00000010:
+    - rid: 16
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Max. Area Size
         owner:
-          id: 0
+          rid: 0
         typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         connectedOut:
-          id: 42
+          rid: 42
         isConnectionRequired: 0
-    00000011:
+    - rid: 17
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Connect Diagonals?
         owner:
-          id: 0
+          rid: 0
         typeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         connectedOut:
-          id: 43
+          rid: 43
         isConnectionRequired: 0
-    00000012:
+    - rid: 18
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Areas
         owner:
-          id: 0
-        typeName: InsaneScatterbrain.MapGraph.Area[], InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 0
+        typeName: InsaneScatterbrain.MapGraph.Area[], InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts:
-        - id: 26
-    00000013:
+        - rid: 26
+    - rid: 19
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Outer Areas
         owner:
-          id: 0
-        typeName: InsaneScatterbrain.MapGraph.Area[], InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 0
+        typeName: InsaneScatterbrain.MapGraph.Area[], InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts: []
-    00000014:
+    - rid: 20
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Inner Areas
         owner:
-          id: 0
-        typeName: InsaneScatterbrain.MapGraph.Area[], InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 0
+        typeName: InsaneScatterbrain.MapGraph.Area[], InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts: []
-    00000015:
+    - rid: 21
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Texture
         owner:
-          id: 0
-        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 0
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts: []
-    00000016:
+    - rid: 22
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: 
         owner:
-          id: 1
-        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 1
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts:
-        - id: 14
-    00000017:
+        - rid: 14
+    - rid: 23
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: 
         owner:
-          id: 2
-        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-          PublicKeyToken=null
+          rid: 2
+        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts:
-        - id: 15
-    00000018:
-      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph,
-        asm: InsaneScatterbrain.ScriptGraph}
+        - rid: 15
+    - rid: 24
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -479,10 +453,9 @@ MonoBehaviour:
           height: 0
         note: 
         outPorts:
-        - id: 27
-    00000019:
-      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph,
-        asm: InsaneScatterbrain.ScriptGraph}
+        - rid: 27
+    - rid: 25
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -493,31 +466,28 @@ MonoBehaviour:
           height: 0
         note: 
         inPorts:
-        - id: 26
-    0000001A:
+        - rid: 26
+    - rid: 26
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Areas
         owner:
-          id: 3
-        typeName: InsaneScatterbrain.MapGraph.Area[], InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 3
+        typeName: InsaneScatterbrain.MapGraph.Area[], InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedOut:
-          id: 18
+          rid: 18
         isConnectionRequired: 1
-    0000001B:
+    - rid: 27
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Area Graph
         owner:
-          id: 3
-        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 3
+        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts:
-        - id: 30
-    0000001C:
-      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph,
-        asm: InsaneScatterbrain.ScriptGraph}
+        - rid: 30
+    - rid: 28
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -528,11 +498,10 @@ MonoBehaviour:
           height: 0
         note: 
         outPorts:
-        - id: 32
-        - id: 33
-    0000001D:
-      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph,
-        asm: InsaneScatterbrain.ScriptGraph}
+        - rid: 32
+        - rid: 33
+    - rid: 29
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -543,84 +512,78 @@ MonoBehaviour:
           height: 0
         note: 
         inPorts:
-        - id: 30
-        - id: 31
-    0000001E:
+        - rid: 30
+        - rid: 31
+    - rid: 30
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Area Graph
         owner:
-          id: 4
-        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 4
+        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedOut:
-          id: 27
+          rid: 27
         isConnectionRequired: 1
-    0000001F:
+    - rid: 31
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Precise?
         owner:
-          id: 4
+          rid: 4
         typeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         connectedOut:
-          id: 36
+          rid: 36
         isConnectionRequired: 0
-    00000020:
+    - rid: 32
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: MST Area Graph
         owner:
-          id: 4
-        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 4
+        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts:
-        - id: 34
-        - id: 39
-    00000021:
+        - rid: 34
+        - rid: 39
+    - rid: 33
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Unused Edges
         owner:
-          id: 4
-        typeName: InsaneScatterbrain.MapGraph.AreaGraphEdge[], InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 4
+        typeName: InsaneScatterbrain.MapGraph.AreaGraphEdge[], InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts:
-        - id: 35
-    00000022:
+        - rid: 35
+    - rid: 34
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: 
         owner:
-          id: 5
-        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 5
+        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedOut:
-          id: 32
+          rid: 32
         isConnectionRequired: 0
-    00000023:
+    - rid: 35
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: 
         owner:
-          id: 6
-        typeName: InsaneScatterbrain.MapGraph.AreaGraphEdge[], InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 6
+        typeName: InsaneScatterbrain.MapGraph.AreaGraphEdge[], InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedOut:
-          id: 33
+          rid: 33
         isConnectionRequired: 0
-    00000024:
+    - rid: 36
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: 
         owner:
-          id: 7
+          rid: 7
         typeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         connectedInPorts:
-        - id: 31
-    00000025:
-      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph,
-        asm: InsaneScatterbrain.ScriptGraph}
+        - rid: 31
+    - rid: 37
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -631,10 +594,9 @@ MonoBehaviour:
           height: 0
         note: 
         outPorts:
-        - id: 40
-    00000026:
-      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph,
-        asm: InsaneScatterbrain.ScriptGraph}
+        - rid: 40
+    - rid: 38
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         graph: {fileID: 11400000}
         rect:
@@ -645,56 +607,51 @@ MonoBehaviour:
           height: 0
         note: 
         inPorts:
-        - id: 39
-    00000027:
+        - rid: 39
+    - rid: 39
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Area Graph
         owner:
-          id: 8
-        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph,
-          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 8
+        typeName: InsaneScatterbrain.MapGraph.AreaGraph, InsaneScatterbrain.MapGraph, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedOut:
-          id: 32
+          rid: 32
         isConnectionRequired: 1
-    00000028:
+    - rid: 40
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: Connected Points
         owner:
-          id: 8
-        typeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int,
-          UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][],
-          InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 8
+        typeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][], InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedInPorts:
-        - id: 41
-    00000029:
+        - rid: 41
+    - rid: 41
       type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: 
         owner:
-          id: 9
-        typeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int,
-          UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][],
-          InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          rid: 9
+        typeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][], InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         connectedOut:
-          id: 40
+          rid: 40
         isConnectionRequired: 0
-    0000002A:
+    - rid: 42
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: 
         owner:
-          id: 10
+          rid: 10
         typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         connectedInPorts:
-        - id: 16
-    0000002B:
+        - rid: 16
+    - rid: 43
       type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
       data:
         name: 
         owner:
-          id: 11
+          rid: 11
         typeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
         connectedInPorts:
-        - id: 17
+        - rid: 17
