@@ -24,15 +24,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: dynamicReference
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.GameObject,
-        UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
@@ -91,358 +83,200 @@ MonoBehaviour:
   resourceMoneyIcon: {fileID: 21300000, guid: 5f64e408e51d2c245a929426573d1e9e, type: 3}
   resourceWoodIcon: {fileID: 21300000, guid: fbbafa709888fcd4fa6d65e6cbb6b6b7, type: 3}
   resourceFoodIcon: {fileID: 21300000, guid: 082eebc8b42b8c94d81131044e5e20f9, type: 3}
-  resourceDemonEssenceIcon: {fileID: 21300000, guid: 5d789cdcb1c283441b8f8294c08ab2ec,
-    type: 3}
+  resourceDemonEssenceIcon: {fileID: 21300000, guid: 5d789cdcb1c283441b8f8294c08ab2ec, type: 3}
   resourceWheatIcon: {fileID: 21300000, guid: ab46278f043262b4cbe4e452f85bba7e, type: 3}
   resourceCorpseIcon: {fileID: 21300000, guid: 41298dacdcb159741ad4ec028c92dcec, type: 3}
   resourceStoneIcon: {fileID: 21300000, guid: 051c5441200d26f4ba9572f6b59ea7f7, type: 3}
-  resourceExplosiumIcon: {fileID: 21300000, guid: d22be2126a8d7534d91c8a49ffcc7e2a,
-    type: 3}
+  resourceExplosiumIcon: {fileID: 21300000, guid: d22be2126a8d7534d91c8a49ffcc7e2a, type: 3}
   resourceIronIcon: {fileID: 21300000, guid: 0fcf319a4d043a84f9e5223868c5c6b2, type: 3}
   resourceArrowsIcon: {fileID: 21300000, guid: 4fd4d39b53ff908448248524a784a28f, type: 3}
-  resourceStoneBulletIcon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f,
-    type: 3}
-  resourcePiercingArrowsIcon: {fileID: 21300000, guid: 4fd4d39b53ff908448248524a784a28f,
-    type: 3}
-  resourcePiercingStoneBulletIcon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f,
-    type: 3}
-  resourceShotgunAmmoIcon: {fileID: 21300000, guid: 529769bfbb2b98942942817e49271cb6,
-    type: 3}
+  resourceStoneBulletIcon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f, type: 3}
+  resourcePiercingArrowsIcon: {fileID: 21300000, guid: 4fd4d39b53ff908448248524a784a28f, type: 3}
+  resourcePiercingStoneBulletIcon: {fileID: 21300000, guid: ed2f43c58f405e5448d3c7fd1eb07c5f, type: 3}
+  resourceShotgunAmmoIcon: {fileID: 21300000, guid: 529769bfbb2b98942942817e49271cb6, type: 3}
   resourceLockedIcon: {fileID: 21300000, guid: a077cd9c967b69b4f9640f0de340e48e, type: 3}
   resourceCheckIcon: {fileID: 21300000, guid: dce5d6183ad801e4fad90477b29cbeb9, type: 3}
-  resourceUpgrade1Icon: {fileID: 21300000, guid: 291adfb25dd7d9d4ca078aa1f7deeb1e,
-    type: 3}
-  resourceUpgrade2Icon: {fileID: 21300000, guid: 528939d241e451642aaf011382d40ebc,
-    type: 3}
-  resourceUpgrade3Icon: {fileID: 21300000, guid: 5b67c58366bab4a44bc307fda2a93215,
-    type: 3}
+  resourceUpgrade1Icon: {fileID: 21300000, guid: 291adfb25dd7d9d4ca078aa1f7deeb1e, type: 3}
+  resourceUpgrade2Icon: {fileID: 21300000, guid: 528939d241e451642aaf011382d40ebc, type: 3}
+  resourceUpgrade3Icon: {fileID: 21300000, guid: 5b67c58366bab4a44bc307fda2a93215, type: 3}
   zombieDeadBodyIcon: {fileID: 21300000, guid: 84512996faa4c9e4ea414ed1f278b804, type: 3}
   orderAiFireIcon: {fileID: 21300000, guid: f3588f8b3b271f049a028e92e1b9b5ba, type: 3}
   orderAutoFireIcon: {fileID: 21300000, guid: eb3597a77f5f4cb418dc86471d615511, type: 3}
   orderBurstFireIcon: {fileID: 21300000, guid: 1852b6994521ac8408a9e6040bd2fff0, type: 3}
-  orderContinueWorkIcon: {fileID: 21300000, guid: 04474adbd47b1ce41846bb25784408c8,
-    type: 3}
+  orderContinueWorkIcon: {fileID: 21300000, guid: 04474adbd47b1ce41846bb25784408c8, type: 3}
   orderStopIcon: {fileID: 21300000, guid: 51cff732c57ba1f4bb93ab8d87883991, type: 3}
   orderGuardIcon: {fileID: 21300000, guid: 40de2f21f36e57a49bfa0bd3507b9697, type: 3}
   orderHoldFireIcon: {fileID: 21300000, guid: e48b4d06095a3e24baf73c35ab1af087, type: 3}
   orderPauseWorkIcon: {fileID: 21300000, guid: f63b2e0e247c10241813b1619fceedbe, type: 3}
-  orderResumeFireIcon: {fileID: 21300000, guid: c3c6c7970377e49428977a4849b47430,
-    type: 3}
-  orderSingleFireIcon: {fileID: 21300000, guid: 430a55cc004d9b94882fb6f8be9d751f,
-    type: 3}
+  orderResumeFireIcon: {fileID: 21300000, guid: c3c6c7970377e49428977a4849b47430, type: 3}
+  orderSingleFireIcon: {fileID: 21300000, guid: 430a55cc004d9b94882fb6f8be9d751f, type: 3}
   orderStopGuardIcon: {fileID: 21300000, guid: 8a177b8cabe840145ac5ce1fabf51abb, type: 3}
   deleteCursor: {fileID: 2800000, guid: c730485723dee4bcbad9d8a7593a8799, type: 3}
-  woodenWallPrefab: {fileID: 3494488319911573077, guid: 70fe2c95703ca2f4fb1682c07b2fd85f,
-    type: 3}
-  woodenBarricadeSeeThroughPrefab: {fileID: 3494488319911573077, guid: 1fe5d13ffa7f5114d8f7c8fefb5ed600,
-    type: 3}
-  thinWoodenWall: {fileID: 3494488319911573077, guid: 426acd5077dc472498f3b1f75e05f3e3,
-    type: 3}
-  woodenBarricade: {fileID: 3494488319911573077, guid: fdda4a3aaaf552b4a8cb4b4f810e0fa2,
-    type: 3}
-  stoneWallPrefab: {fileID: 3494488319911573077, guid: 80e81acd4eca97340b04b3d50f2b0a41,
-    type: 3}
-  woodenDoor: {fileID: 3494488319911573077, guid: bb57a5eec15bd6846953cd103262b9e3,
-    type: 3}
-  stoneDoor: {fileID: 3494488319911573077, guid: ee3485f333e269949b5e41b6b88c6e06,
-    type: 3}
-  treePrefab: {fileID: 8424574509163431537, guid: d8cd543d13342e844953705830d3655c,
-    type: 3}
-  tree2Prefab: {fileID: 8424574509163431537, guid: 64cba44f179b8e04190d12ba8e11fd74,
-    type: 3}
-  deadTreePrefab: {fileID: 8424574509163431537, guid: 631f0e97c421a194ba2e89859e70d986,
-    type: 3}
-  fruitBushPrefab: {fileID: 8424574509163431537, guid: 815bf3a5092bcc54eb13ebde7db2836f,
-    type: 3}
-  stoneRockPrefab: {fileID: 8424574509163431537, guid: e8df9407e0bb8884db6be7f4af8a8586,
-    type: 3}
-  explosiumRockPrefab: {fileID: 8424574509163431537, guid: a51d245b805fbf5458395e5a013fb5e3,
-    type: 3}
-  ironRockPrefab: {fileID: 8424574509163431537, guid: b45c05747ca31e84eabd202e822ddc54,
-    type: 3}
-  lampPrefab: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0,
-    type: 3}
+  woodenWallPrefab: {fileID: 3494488319911573077, guid: 70fe2c95703ca2f4fb1682c07b2fd85f, type: 3}
+  woodenBarricadeSeeThroughPrefab: {fileID: 3494488319911573077, guid: 1fe5d13ffa7f5114d8f7c8fefb5ed600, type: 3}
+  thinWoodenWall: {fileID: 3494488319911573077, guid: 426acd5077dc472498f3b1f75e05f3e3, type: 3}
+  woodenBarricade: {fileID: 3494488319911573077, guid: fdda4a3aaaf552b4a8cb4b4f810e0fa2, type: 3}
+  stoneWallPrefab: {fileID: 3494488319911573077, guid: 80e81acd4eca97340b04b3d50f2b0a41, type: 3}
+  woodenDoor: {fileID: 3494488319911573077, guid: bb57a5eec15bd6846953cd103262b9e3, type: 3}
+  stoneDoor: {fileID: 3494488319911573077, guid: ee3485f333e269949b5e41b6b88c6e06, type: 3}
+  treePrefab: {fileID: 8424574509163431537, guid: d8cd543d13342e844953705830d3655c, type: 3}
+  tree2Prefab: {fileID: 8424574509163431537, guid: 64cba44f179b8e04190d12ba8e11fd74, type: 3}
+  deadTreePrefab: {fileID: 8424574509163431537, guid: 631f0e97c421a194ba2e89859e70d986, type: 3}
+  fruitBushPrefab: {fileID: 8424574509163431537, guid: 815bf3a5092bcc54eb13ebde7db2836f, type: 3}
+  stoneRockPrefab: {fileID: 8424574509163431537, guid: e8df9407e0bb8884db6be7f4af8a8586, type: 3}
+  explosiumRockPrefab: {fileID: 8424574509163431537, guid: a51d245b805fbf5458395e5a013fb5e3, type: 3}
+  ironRockPrefab: {fileID: 8424574509163431537, guid: b45c05747ca31e84eabd202e822ddc54, type: 3}
+  lampPrefab: {fileID: 2101307183541214743, guid: b8add7250685c2d4fa05f6488b60c3b0, type: 3}
   ammoBox: {fileID: 6493893002837801300, guid: 086b69093a2e8f3498662a25a55b9611, type: 3}
-  storageBox: {fileID: 1302649538763812383, guid: d46c648cf45365e42a6e221e83230f97,
-    type: 3}
-  largeStorageBox: {fileID: 5966447498515307276, guid: 73f008b9763fa544cb3989fecac7892a,
-    type: 3}
-  largeWoodStorageBox: {fileID: 5966447498515307276, guid: d2c7c26bd7b226444a2bd30dc955fe33,
-    type: 3}
-  largeCorpseStorageBox: {fileID: 5966447498515307276, guid: fa8cf5472baa5ef41ae9eec9b36369d7,
-    type: 3}
-  corpseStorageBox: {fileID: 1302649538763812383, guid: 48a1cabe1ef313d4db151889fd762dcb,
-    type: 3}
+  storageBox: {fileID: 1302649538763812383, guid: d46c648cf45365e42a6e221e83230f97, type: 3}
+  largeStorageBox: {fileID: 5966447498515307276, guid: 73f008b9763fa544cb3989fecac7892a, type: 3}
+  largeWoodStorageBox: {fileID: 5966447498515307276, guid: d2c7c26bd7b226444a2bd30dc955fe33, type: 3}
+  largeCorpseStorageBox: {fileID: 5966447498515307276, guid: fa8cf5472baa5ef41ae9eec9b36369d7, type: 3}
+  corpseStorageBox: {fileID: 1302649538763812383, guid: 48a1cabe1ef313d4db151889fd762dcb, type: 3}
   cctv: {fileID: 2306889248763664602, guid: 2c23f571d08cd054e9fd8d7c191540ab, type: 3}
-  cctvSmall: {fileID: 2306889248763664602, guid: 32dd01f459b089f47895fadbee2b6ab8,
-    type: 3}
-  workshopBench: {fileID: 5966447498515307276, guid: d61c28ec000268c488184f53a688840e,
-    type: 3}
+  cctvSmall: {fileID: 2306889248763664602, guid: 32dd01f459b089f47895fadbee2b6ab8, type: 3}
+  workshopBench: {fileID: 5966447498515307276, guid: d61c28ec000268c488184f53a688840e, type: 3}
   bed: {fileID: 5966447498515307276, guid: 88c10ff681d31d2438dd1b59635ba184, type: 3}
   oven: {fileID: 1302649538763812383, guid: 62cc520ebb632cc4383ee882d802021f, type: 3}
-  monsterExtractor: {fileID: 1302649538763812383, guid: c7387dcf36816a9448ba9b61c80ff416,
-    type: 3}
-  warriorPortal: {fileID: 1302649538763812383, guid: ab914acd5edaada448c97c91fd2f05dc,
-    type: 3}
-  workerPortal: {fileID: 1302649538763812383, guid: 31e449b4e94bf3f4baad7b6f716b4c16,
-    type: 3}
-  cropField: {fileID: 2306889248763664602, guid: 09f8e57fc910c634f9b4ea14c2137468,
-    type: 3}
-  zombieRepulsor: {fileID: 1302649538763812383, guid: 3e8d115e96736694b88c8b7b9aed872c,
-    type: 3}
-  werewolfRepulsor: {fileID: 1302649538763812383, guid: 07b6633d32b90294c9f92bf071e90b8b,
-    type: 3}
-  skeletonRepulsor: {fileID: 1302649538763812383, guid: b95d41a4f7f41b64ab1190fc2173b1f9,
-    type: 3}
-  woodDemonRepulsor: {fileID: 1302649538763812383, guid: 3902789b21f5e6048aff346340250648,
-    type: 3}
-  vampireRepulsor: {fileID: 1302649538763812383, guid: 2023c92bc037bdf44bf545e69337d045,
-    type: 3}
+  monsterExtractor: {fileID: 1302649538763812383, guid: c7387dcf36816a9448ba9b61c80ff416, type: 3}
+  warriorPortal: {fileID: 1302649538763812383, guid: ab914acd5edaada448c97c91fd2f05dc, type: 3}
+  workerPortal: {fileID: 1302649538763812383, guid: 31e449b4e94bf3f4baad7b6f716b4c16, type: 3}
+  cropField: {fileID: 2306889248763664602, guid: 09f8e57fc910c634f9b4ea14c2137468, type: 3}
+  zombieRepulsor: {fileID: 1302649538763812383, guid: 3e8d115e96736694b88c8b7b9aed872c, type: 3}
+  werewolfRepulsor: {fileID: 1302649538763812383, guid: 07b6633d32b90294c9f92bf071e90b8b, type: 3}
+  skeletonRepulsor: {fileID: 1302649538763812383, guid: b95d41a4f7f41b64ab1190fc2173b1f9, type: 3}
+  woodDemonRepulsor: {fileID: 1302649538763812383, guid: 3902789b21f5e6048aff346340250648, type: 3}
+  vampireRepulsor: {fileID: 1302649538763812383, guid: 2023c92bc037bdf44bf545e69337d045, type: 3}
   obelisk: {fileID: 3494488319911573077, guid: 93c351a1907d528429f37b6b2ea02cb0, type: 3}
-  miniObelisk: {fileID: 2306889248763664602, guid: 69b74e3ce12eec646942f8e831dfc871,
-    type: 3}
-  zombieHouse: {fileID: 8100728291685034358, guid: dce8a2ba29d832243ab80ea313d59ae9,
-    type: 3}
-  zombieHouseStrong: {fileID: 4301589151745487146, guid: f9ddde49e4d6730429741b0c5027bacf,
-    type: 3}
-  zombieHouseVeryStrong: {fileID: 4301589151745487146, guid: 6e80f060042165c4f83e4ba155ea23f6,
-    type: 3}
+  miniObelisk: {fileID: 2306889248763664602, guid: 69b74e3ce12eec646942f8e831dfc871, type: 3}
+  zombieHouse: {fileID: 8100728291685034358, guid: dce8a2ba29d832243ab80ea313d59ae9, type: 3}
+  zombieHouseStrong: {fileID: 4301589151745487146, guid: f9ddde49e4d6730429741b0c5027bacf, type: 3}
+  zombieHouseVeryStrong: {fileID: 4301589151745487146, guid: 6e80f060042165c4f83e4ba155ea23f6, type: 3}
   farm: {fileID: 7408188350029805069, guid: 3f1f9a86a39d4c442a460248876c8b1a, type: 3}
   stairs: {fileID: 3494488319911573077, guid: 3ddb39f6eb6ed3046bd4bd1ba362b21c, type: 3}
-  woodenBunker: {fileID: 4874623402725623362, guid: e8ec1139cf3dd664bbdb2f98c8c6ab68,
-    type: 3}
-  thinStoneWall: {fileID: 3494488319911573077, guid: bab8ae7be019a144faf555caae92b661,
-    type: 3}
-  treasureChest: {fileID: 8100728291685034358, guid: dd06e38437c013e458366c43f1b152f7,
-    type: 3}
-  healingWell: {fileID: 5094739368462863260, guid: 76938d9e2cf09e94a9adc773ea8b7f09,
-    type: 3}
-  centralStorage: {fileID: 1302649538763812383, guid: 2e94db4b2e3da27448cbd3918e4b8cb5,
-    type: 3}
+  woodenBunker: {fileID: 4874623402725623362, guid: e8ec1139cf3dd664bbdb2f98c8c6ab68, type: 3}
+  thinStoneWall: {fileID: 3494488319911573077, guid: bab8ae7be019a144faf555caae92b661, type: 3}
+  treasureChest: {fileID: 8100728291685034358, guid: dd06e38437c013e458366c43f1b152f7, type: 3}
+  healingWell: {fileID: 5094739368462863260, guid: 76938d9e2cf09e94a9adc773ea8b7f09, type: 3}
+  centralStorage: {fileID: 1302649538763812383, guid: 2e94db4b2e3da27448cbd3918e4b8cb5, type: 3}
   cottage: {fileID: 1302649538763812383, guid: da82fd1a76c845f48a60936950d25885, type: 3}
   forge: {fileID: 1302649538763812383, guid: 6c10acb1836e4e345b8c3203a0036d40, type: 3}
   heroPub: {fileID: 1302649538763812383, guid: 2a0c116f5e0b6894bac128851ec3e73a, type: 3}
-  resourceCollectorBasic: {fileID: 1302649538763812383, guid: 5709122b6fd86be468d77ecc772a0d96,
-    type: 3}
-  resourceCollectorAdvanced: {fileID: 1302649538763812383, guid: 62eee8fd65cdc2a4b84025d0546410ae,
-    type: 3}
-  arrowTrapPrefab: {fileID: 8795879104090344160, guid: a182350df14b52c42b6dc35affdbe19a,
-    type: 3}
-  rotatingArrowTrapPrefab: {fileID: 8795879104090344160, guid: 53e29e8ac49c1684181975bf2f326607,
-    type: 3}
+  resourceCollectorBasic: {fileID: 1302649538763812383, guid: 5709122b6fd86be468d77ecc772a0d96, type: 3}
+  resourceCollectorAdvanced: {fileID: 1302649538763812383, guid: 62eee8fd65cdc2a4b84025d0546410ae, type: 3}
+  arrowTrapPrefab: {fileID: 8795879104090344160, guid: a182350df14b52c42b6dc35affdbe19a, type: 3}
+  rotatingArrowTrapPrefab: {fileID: 8795879104090344160, guid: 53e29e8ac49c1684181975bf2f326607, type: 3}
   mudTrap: {fileID: 4951417741800214609, guid: 739a5eb264374884caf8f0907b82bf5a, type: 3}
-  bearTrap: {fileID: 7101245214731153500, guid: 919cf0ab56f64cb4cbc445f162a2b9a9,
-    type: 3}
-  wallSpikesTrap: {fileID: 4730649405698225348, guid: 9957ce0e553a0094ba782249724b6a91,
-    type: 3}
-  pushTrap: {fileID: 8795879104090344160, guid: 36113427698d71b49a599ef80e94b1ad,
-    type: 3}
-  zombieSpawnerPrefab: {fileID: 7133796177211762843, guid: 9f8e7fb38f8b1a143b616330c92a218e,
-    type: 3}
-  rotateChainTrap: {fileID: 6482010053053118006, guid: c1a50731249408445b4ab881e9338249,
-    type: 3}
+  bearTrap: {fileID: 7101245214731153500, guid: 919cf0ab56f64cb4cbc445f162a2b9a9, type: 3}
+  wallSpikesTrap: {fileID: 4730649405698225348, guid: 9957ce0e553a0094ba782249724b6a91, type: 3}
+  pushTrap: {fileID: 8795879104090344160, guid: 36113427698d71b49a599ef80e94b1ad, type: 3}
+  zombieSpawnerPrefab: {fileID: 7133796177211762843, guid: 9f8e7fb38f8b1a143b616330c92a218e, type: 3}
+  rotateChainTrap: {fileID: 6482010053053118006, guid: c1a50731249408445b4ab881e9338249, type: 3}
   gunTrap: {fileID: 8795879104090344160, guid: c97c0b4935634584d818c03789732c14, type: 3}
-  rotatingGunTrap: {fileID: 8795879104090344160, guid: 1f3f8bcc5f937bc429dd6b57fa634f82,
-    type: 3}
-  shipCannonTrap: {fileID: 8795879104090344160, guid: 4bf0ac765a81a2c4b90e3506755c9dbd,
-    type: 3}
-  rotatingStunTrap: {fileID: 8795879104090344160, guid: 4f67e38ab69974546a399106baa93a2d,
-    type: 3}
-  blowupManTrap: {fileID: 7101245214731153500, guid: 9d07b19e5e073ef41b770bff466da1a5,
-    type: 3}
-  decoyTrap: {fileID: 7101245214731153500, guid: 0ef190197c5b162459c302ca1858c848,
-    type: 3}
-  corpsePullTrap: {fileID: 8795879104090344160, guid: bc0c02bf2e0b2f9418a9b09f8b8a5391,
-    type: 3}
-  solarBurnerTrap: {fileID: 8795879104090344160, guid: fab9623926ce98d4d8596af3f60613e0,
-    type: 3}
-  ballistaTrap: {fileID: 8795879104090344160, guid: b8067123f02ae47428baefa7e13306a8,
-    type: 3}
-  flamethrowerTrap: {fileID: 8795879104090344160, guid: ae9405782fc89b846a311dcb90bacb3f,
-    type: 3}
-  machinegunTrap: {fileID: 8795879104090344160, guid: b0ce3a499f84de7429631151910dedc6,
-    type: 3}
-  shotgunTrap: {fileID: 8795879104090344160, guid: 5de3c95f9d8c5f34ab6f994c3777fb70,
-    type: 3}
-  zombieBaitPrefab: {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a,
-    type: 3}
-  werewolfBaitPrefab: {fileID: 4221405765708741739, guid: 1d97a738f8183c24fae7f6c771e50d54,
-    type: 3}
-  skeletonBaitPrefab: {fileID: 4221405765708741739, guid: b9350e63494623f469f187e3cfedcb1a,
-    type: 3}
-  vampireBaitPrefab: {fileID: 4221405765708741739, guid: 80eefd3a33c7ea14d9a34eff5a0baa28,
-    type: 3}
-  woodDemonBaitPrefab: {fileID: 4221405765708741739, guid: a597ef1229fd13b4a8cbf86c15add80c,
-    type: 3}
-  zombiePathBaitTileTrap: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1,
-    type: 3}
-  zombiePathBaitTrap: {fileID: 1302649538763812383, guid: 68c5c76c0bb09fb40a8f0caf49142b37,
-    type: 3}
-  skeletonPathBaitTileTrap: {fileID: 4951417741800214609, guid: e6bdc024cc030da4b80949083d0fe9cc,
-    type: 3}
-  skeletonPathBaitTrap: {fileID: 1302649538763812383, guid: 3a954df81b8da4842a2d3a3391f510d9,
-    type: 3}
-  werewolfPathBaitTileTrap: {fileID: 4951417741800214609, guid: 1be539d7188adf84ba4b0c0282f249ee,
-    type: 3}
-  werewolfPathBaitTrap: {fileID: 1302649538763812383, guid: e7c27b33cee935e49af2c9f932f50f26,
-    type: 3}
-  vampirePathBaitTileTrap: {fileID: 4951417741800214609, guid: 8e9d180883b88c349ba70ffd41206c70,
-    type: 3}
-  vampirePathBaitTrap: {fileID: 1302649538763812383, guid: 2326faac776f0b14ea828380f9a43942,
-    type: 3}
-  woodDemonPathBaitTileTrap: {fileID: 4951417741800214609, guid: fe565e636d0a65a47a7ce5b6b0f658ac,
-    type: 3}
-  woodDemonPathBaitTrap: {fileID: 1302649538763812383, guid: 1364a16b962aaed48a21dd63b243964b,
-    type: 3}
-  soldierSpearmanPrefab: {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243,
-    type: 3}
-  soldierKnightPrefab: {fileID: 7742578782498104342, guid: c31d7dfb6e6629647adc7675cc85fbd4,
-    type: 3}
-  soldierBlunderbussPrefab: {fileID: 7742578782498104342, guid: 5c6e5c62b1af76441b2bb5b3d2ead041,
-    type: 3}
-  soldierBowPrefab: {fileID: 7742578782498104342, guid: 78b57ea9dad337d4cadb7807cd8b3e70,
-    type: 3}
-  soldierMagePrefab: {fileID: 7742578782498104342, guid: 73c06f464457d8a47a994d766782438a,
-    type: 3}
-  soldierMachinegunPrefab: {fileID: 7742578782498104342, guid: bdb079d37a5d6fa42b44997acc3e8f8d,
-    type: 3}
-  workerPrefab: {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd,
-    type: 3}
-  heroVanDinci: {fileID: 7742578782498104342, guid: e3310b5ceaa8aea4c926ed00a5d7be57,
-    type: 3}
-  zombieCrippledPrefab: {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92,
-    type: 3}
-  zombieCrippledFatPrefab: {fileID: 7315946960774672195, guid: 0015345e4ecaa274ba1fe6580fdb9111,
-    type: 3}
-  zombieCrippledSkinnyPrefab: {fileID: 7315946960774672195, guid: 9e8c00ea186a234428a12245e406f7b3,
-    type: 3}
-  zombieWeakPrefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
-    type: 3}
-  zombieWeakFatPrefab: {fileID: 7315946960774672195, guid: 4e78e3d9e9f85e440a11717cd4384c66,
-    type: 3}
-  zombieWeakSkinnyPrefab: {fileID: 7315946960774672195, guid: a2d38fb5658392744bcda76864783378,
-    type: 3}
-  zombiePrefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
-    type: 3}
-  zombieFatPrefab: {fileID: 7315946960774672195, guid: e8d67b15bf76774499ccf3339283ae18,
-    type: 3}
-  zombieSkinnyPrefab: {fileID: 7315946960774672195, guid: 1e2d86d23c0bf6645963db4ec42558ed,
-    type: 3}
-  zombieEnhancedPrefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
-    type: 3}
-  zombieCorpsePrefab: {fileID: 7315946960774672195, guid: 8d63c7475a7d63b47bf3d5a537a6e723,
-    type: 3}
-  zombieEnhancedFatPrefab: {fileID: 7315946960774672195, guid: ec9ce6c466ba04b43b1dad3cde237449,
-    type: 3}
-  zombieEnhancedSkinnyPrefab: {fileID: 7315946960774672195, guid: 33476571a96521a4b9c8f972b0bcae98,
-    type: 3}
-  werewolfPrefab: {fileID: 7315946960774672195, guid: 754dc1b08eb335e46b87de3bbbe51037,
-    type: 3}
-  leshyPrefab: {fileID: 7315946960774672195, guid: 51c185a11258170498f45ad93b07e4ec,
-    type: 3}
-  demonicLeshyPrefab: {fileID: 7315946960774672195, guid: 9999db5264689874aa51a0b4d8b6d55f,
-    type: 3}
-  vodyanoyPrefab: {fileID: 7315946960774672195, guid: 30306725f8c03f04798312e96cc6ba12,
-    type: 3}
-  vodyanoyMiniBossPrefab: {fileID: 7315946960774672195, guid: 1fc8d40ea7a0f2a46946e203a148aae4,
-    type: 3}
-  armoredSkeleton: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d,
-    type: 3}
-  shootingTargetPrefab: {fileID: 7315946960774672195, guid: 35801611ece1873459058cd9010ece12,
-    type: 3}
-  skeleton: {fileID: 7315946960774672195, guid: 20ab17fa15b2396418dc3ede935258b2,
-    type: 3}
-  bloaterZombie: {fileID: 7315946960774672195, guid: f444e82a163ec47459c9b5221a37b75c,
-    type: 3}
-  bloaterZombieEnhanced: {fileID: 7315946960774672195, guid: b526a4d1ef5890b49b695ee351bc84c1,
-    type: 3}
-  bloaterZombieWeak: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
-    type: 3}
+  rotatingGunTrap: {fileID: 8795879104090344160, guid: 1f3f8bcc5f937bc429dd6b57fa634f82, type: 3}
+  shipCannonTrap: {fileID: 8795879104090344160, guid: 4bf0ac765a81a2c4b90e3506755c9dbd, type: 3}
+  rotatingStunTrap: {fileID: 8795879104090344160, guid: 4f67e38ab69974546a399106baa93a2d, type: 3}
+  blowupManTrap: {fileID: 7101245214731153500, guid: 9d07b19e5e073ef41b770bff466da1a5, type: 3}
+  decoyTrap: {fileID: 7101245214731153500, guid: 0ef190197c5b162459c302ca1858c848, type: 3}
+  corpsePullTrap: {fileID: 8795879104090344160, guid: bc0c02bf2e0b2f9418a9b09f8b8a5391, type: 3}
+  solarBurnerTrap: {fileID: 8795879104090344160, guid: fab9623926ce98d4d8596af3f60613e0, type: 3}
+  ballistaTrap: {fileID: 8795879104090344160, guid: b8067123f02ae47428baefa7e13306a8, type: 3}
+  flamethrowerTrap: {fileID: 8795879104090344160, guid: ae9405782fc89b846a311dcb90bacb3f, type: 3}
+  machinegunTrap: {fileID: 8795879104090344160, guid: b0ce3a499f84de7429631151910dedc6, type: 3}
+  shotgunTrap: {fileID: 8795879104090344160, guid: 5de3c95f9d8c5f34ab6f994c3777fb70, type: 3}
+  zombieBaitPrefab: {fileID: 4221405765708741739, guid: 5584e6d05ef1b8943b8a51e5450bff4a, type: 3}
+  werewolfBaitPrefab: {fileID: 4221405765708741739, guid: 1d97a738f8183c24fae7f6c771e50d54, type: 3}
+  skeletonBaitPrefab: {fileID: 4221405765708741739, guid: b9350e63494623f469f187e3cfedcb1a, type: 3}
+  vampireBaitPrefab: {fileID: 4221405765708741739, guid: 80eefd3a33c7ea14d9a34eff5a0baa28, type: 3}
+  woodDemonBaitPrefab: {fileID: 4221405765708741739, guid: a597ef1229fd13b4a8cbf86c15add80c, type: 3}
+  zombiePathBaitTileTrap: {fileID: 4951417741800214609, guid: c55d0eedcc7fcb64684de274e751c2d1, type: 3}
+  zombiePathBaitTrap: {fileID: 1302649538763812383, guid: 68c5c76c0bb09fb40a8f0caf49142b37, type: 3}
+  skeletonPathBaitTileTrap: {fileID: 4951417741800214609, guid: e6bdc024cc030da4b80949083d0fe9cc, type: 3}
+  skeletonPathBaitTrap: {fileID: 1302649538763812383, guid: 3a954df81b8da4842a2d3a3391f510d9, type: 3}
+  werewolfPathBaitTileTrap: {fileID: 4951417741800214609, guid: 1be539d7188adf84ba4b0c0282f249ee, type: 3}
+  werewolfPathBaitTrap: {fileID: 1302649538763812383, guid: e7c27b33cee935e49af2c9f932f50f26, type: 3}
+  vampirePathBaitTileTrap: {fileID: 4951417741800214609, guid: 8e9d180883b88c349ba70ffd41206c70, type: 3}
+  vampirePathBaitTrap: {fileID: 1302649538763812383, guid: 2326faac776f0b14ea828380f9a43942, type: 3}
+  woodDemonPathBaitTileTrap: {fileID: 4951417741800214609, guid: fe565e636d0a65a47a7ce5b6b0f658ac, type: 3}
+  woodDemonPathBaitTrap: {fileID: 1302649538763812383, guid: 1364a16b962aaed48a21dd63b243964b, type: 3}
+  soldierSpearmanPrefab: {fileID: 7742578782498104342, guid: 605c89c8867214d4e8480183a37a3243, type: 3}
+  soldierKnightPrefab: {fileID: 7742578782498104342, guid: c31d7dfb6e6629647adc7675cc85fbd4, type: 3}
+  soldierBlunderbussPrefab: {fileID: 7742578782498104342, guid: 5c6e5c62b1af76441b2bb5b3d2ead041, type: 3}
+  soldierBowPrefab: {fileID: 7742578782498104342, guid: 78b57ea9dad337d4cadb7807cd8b3e70, type: 3}
+  soldierMagePrefab: {fileID: 7742578782498104342, guid: 73c06f464457d8a47a994d766782438a, type: 3}
+  soldierMachinegunPrefab: {fileID: 7742578782498104342, guid: bdb079d37a5d6fa42b44997acc3e8f8d, type: 3}
+  workerPrefab: {fileID: 5436768287058948171, guid: c69b7a4516cdc8a47a680e57c64c5bbd, type: 3}
+  heroVanDinci: {fileID: 7742578782498104342, guid: e3310b5ceaa8aea4c926ed00a5d7be57, type: 3}
+  zombieCrippledPrefab: {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92, type: 3}
+  zombieCrippledFatPrefab: {fileID: 7315946960774672195, guid: 0015345e4ecaa274ba1fe6580fdb9111, type: 3}
+  zombieCrippledSkinnyPrefab: {fileID: 7315946960774672195, guid: 9e8c00ea186a234428a12245e406f7b3, type: 3}
+  zombieWeakPrefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f, type: 3}
+  zombieWeakFatPrefab: {fileID: 7315946960774672195, guid: 4e78e3d9e9f85e440a11717cd4384c66, type: 3}
+  zombieWeakSkinnyPrefab: {fileID: 7315946960774672195, guid: a2d38fb5658392744bcda76864783378, type: 3}
+  zombiePrefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}
+  zombieFatPrefab: {fileID: 7315946960774672195, guid: e8d67b15bf76774499ccf3339283ae18, type: 3}
+  zombieSkinnyPrefab: {fileID: 7315946960774672195, guid: 1e2d86d23c0bf6645963db4ec42558ed, type: 3}
+  zombieEnhancedPrefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1, type: 3}
+  zombieCorpsePrefab: {fileID: 7315946960774672195, guid: 8d63c7475a7d63b47bf3d5a537a6e723, type: 3}
+  zombieEnhancedFatPrefab: {fileID: 7315946960774672195, guid: ec9ce6c466ba04b43b1dad3cde237449, type: 3}
+  zombieEnhancedSkinnyPrefab: {fileID: 7315946960774672195, guid: 33476571a96521a4b9c8f972b0bcae98, type: 3}
+  werewolfPrefab: {fileID: 7315946960774672195, guid: 754dc1b08eb335e46b87de3bbbe51037, type: 3}
+  leshyPrefab: {fileID: 7315946960774672195, guid: 51c185a11258170498f45ad93b07e4ec, type: 3}
+  demonicLeshyPrefab: {fileID: 7315946960774672195, guid: 9999db5264689874aa51a0b4d8b6d55f, type: 3}
+  vodyanoyPrefab: {fileID: 7315946960774672195, guid: 30306725f8c03f04798312e96cc6ba12, type: 3}
+  vodyanoyMiniBossPrefab: {fileID: 7315946960774672195, guid: 1fc8d40ea7a0f2a46946e203a148aae4, type: 3}
+  armoredSkeleton: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d, type: 3}
+  shootingTargetPrefab: {fileID: 7315946960774672195, guid: 35801611ece1873459058cd9010ece12, type: 3}
+  skeleton: {fileID: 7315946960774672195, guid: 20ab17fa15b2396418dc3ede935258b2, type: 3}
+  bloaterZombie: {fileID: 7315946960774672195, guid: f444e82a163ec47459c9b5221a37b75c, type: 3}
+  bloaterZombieEnhanced: {fileID: 7315946960774672195, guid: b526a4d1ef5890b49b695ee351bc84c1, type: 3}
+  bloaterZombieWeak: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a, type: 3}
   wolf: {fileID: 7315946960774672195, guid: 71eda6f8d8415c94a8e7f43f75bfbafe, type: 3}
   vampire: {fileID: 7315946960774672195, guid: a3d3c728c08145045b977566c4d6c598, type: 3}
   dryad: {fileID: 7315946960774672195, guid: 128c738d10d3dd24aa67dfd969e00c6e, type: 3}
-  lycanSpreader: {fileID: 7315946960774672195, guid: ff3250c92be04a84a9170dbd68f24549,
-    type: 3}
-  woodResource: {fileID: 7884421441954127986, guid: 51610f9b2675b334d8047d825babd04c,
-    type: 3}
-  wheatResource: {fileID: 7884421441954127986, guid: 2fe9ccce7bea80b4381ddbbb5fe42682,
-    type: 3}
-  foodResource: {fileID: 7884421441954127986, guid: 8907212aa6566ac4b8eace539144259d,
-    type: 3}
-  demonEssenceResource: {fileID: 7884421441954127986, guid: d9b84bc7b01f7f445948f5fbf51fa550,
-    type: 3}
-  stoneResource: {fileID: 7884421441954127986, guid: 88e8c76bee0ef0b4996aafd21405cedb,
-    type: 3}
-  explosiumResource: {fileID: 7884421441954127986, guid: 3b289cc67c9730d46b88136af344dc57,
-    type: 3}
-  defaultArrowResource: {fileID: 8996022978090475691, guid: 14d2b19d3478c1342b049523b30f080d,
-    type: 3}
-  defaultStoneBulletResource: {fileID: 8996022978090475691, guid: c17ecb78c82c286429a8f924f9361a51,
-    type: 3}
-  piercingArrowResource: {fileID: 8996022978090475691, guid: 30c35891fd1e0fe479f79c2d73e579be,
-    type: 3}
-  piercingStoneBulletResource: {fileID: 8996022978090475691, guid: 8b8814b5577864c43bca4cac3bfb1603,
-    type: 3}
-  corpseResource: {fileID: 7884421441954127986, guid: fdab1606b5c6983428cd10140171f665,
-    type: 3}
-  ironResource: {fileID: 7884421441954127986, guid: 8712d99be7fad6149a134430a799ca35,
-    type: 3}
-  baracksRoomPrefab: {fileID: 1863273048242744104, guid: 2888fb029e1e3f0478b1254f44419620,
-    type: 3}
-  monsterExtractorRoomPrefab: {fileID: 1863273048242744104, guid: 2d435cf54aed74b44a47aa528b3e4e82,
-    type: 3}
-  resourceStorageRoomPrefab: {fileID: 1863273048242744104, guid: 830221ffe26300f4f853f8596be9d211,
-    type: 3}
-  workshopRoomPrefab: {fileID: 1863273048242744104, guid: fd1b8930ecc104b4e9c0c79060a25c75,
-    type: 3}
-  farmRoomPrefab: {fileID: 1863273048242744104, guid: 43de652fc1cb3a343a84f483a574efab,
-    type: 3}
-  warriorPortalRoomPrefab: {fileID: 1863273048242744104, guid: ba9a89ebfd7374941bac1f7aebd2f33d,
-    type: 3}
-  workerPortalRoomPrefab: {fileID: 1863273048242744104, guid: e6ed2eae2c761304ea762eebba9ef142,
-    type: 3}
-  woodcuttersHutRoomPrefab: {fileID: 1863273048242744104, guid: 4af4617840d4aa54ab8a7ab915640d12,
-    type: 3}
-  minersHutRoomPrefab: {fileID: 1863273048242744104, guid: 82abd39e0d9fe744dbf8e6041b65415c,
-    type: 3}
-  defaultArrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6,
-    type: 3}
-  piercingArrow: {fileID: 8996022978090475691, guid: 88d5c5e1dae62f04fbd7a68b91234909,
-    type: 3}
-  defaultMagicBullet: {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7,
-    type: 3}
+  lycanSpreader: {fileID: 7315946960774672195, guid: ff3250c92be04a84a9170dbd68f24549, type: 3}
+  woodResource: {fileID: 7884421441954127986, guid: 51610f9b2675b334d8047d825babd04c, type: 3}
+  wheatResource: {fileID: 7884421441954127986, guid: 2fe9ccce7bea80b4381ddbbb5fe42682, type: 3}
+  foodResource: {fileID: 7884421441954127986, guid: 8907212aa6566ac4b8eace539144259d, type: 3}
+  demonEssenceResource: {fileID: 7884421441954127986, guid: d9b84bc7b01f7f445948f5fbf51fa550, type: 3}
+  stoneResource: {fileID: 7884421441954127986, guid: 88e8c76bee0ef0b4996aafd21405cedb, type: 3}
+  explosiumResource: {fileID: 7884421441954127986, guid: 3b289cc67c9730d46b88136af344dc57, type: 3}
+  defaultArrowResource: {fileID: 8996022978090475691, guid: 14d2b19d3478c1342b049523b30f080d, type: 3}
+  defaultStoneBulletResource: {fileID: 8996022978090475691, guid: c17ecb78c82c286429a8f924f9361a51, type: 3}
+  piercingArrowResource: {fileID: 8996022978090475691, guid: 30c35891fd1e0fe479f79c2d73e579be, type: 3}
+  piercingStoneBulletResource: {fileID: 8996022978090475691, guid: 8b8814b5577864c43bca4cac3bfb1603, type: 3}
+  corpseResource: {fileID: 7884421441954127986, guid: fdab1606b5c6983428cd10140171f665, type: 3}
+  ironResource: {fileID: 7884421441954127986, guid: 8712d99be7fad6149a134430a799ca35, type: 3}
+  baracksRoomPrefab: {fileID: 1863273048242744104, guid: 2888fb029e1e3f0478b1254f44419620, type: 3}
+  monsterExtractorRoomPrefab: {fileID: 1863273048242744104, guid: 2d435cf54aed74b44a47aa528b3e4e82, type: 3}
+  resourceStorageRoomPrefab: {fileID: 1863273048242744104, guid: 830221ffe26300f4f853f8596be9d211, type: 3}
+  workshopRoomPrefab: {fileID: 1863273048242744104, guid: fd1b8930ecc104b4e9c0c79060a25c75, type: 3}
+  farmRoomPrefab: {fileID: 1863273048242744104, guid: 43de652fc1cb3a343a84f483a574efab, type: 3}
+  warriorPortalRoomPrefab: {fileID: 1863273048242744104, guid: ba9a89ebfd7374941bac1f7aebd2f33d, type: 3}
+  workerPortalRoomPrefab: {fileID: 1863273048242744104, guid: e6ed2eae2c761304ea762eebba9ef142, type: 3}
+  woodcuttersHutRoomPrefab: {fileID: 1863273048242744104, guid: 4af4617840d4aa54ab8a7ab915640d12, type: 3}
+  minersHutRoomPrefab: {fileID: 1863273048242744104, guid: 82abd39e0d9fe744dbf8e6041b65415c, type: 3}
+  defaultArrow: {fileID: 8996022978090475691, guid: f3376b9c7dae5ff4c8890e10856d02e6, type: 3}
+  piercingArrow: {fileID: 8996022978090475691, guid: 88d5c5e1dae62f04fbd7a68b91234909, type: 3}
+  defaultMagicBullet: {fileID: 1979048356021752, guid: 80f929001823afc45b8e837c6cef2de7, type: 3}
   defaultStoneBullet: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
   piercingStoneBullet: {fileID: 100000, guid: f2b9fcf133b386e47847280cc0e6f672, type: 3}
-  blockedPathPrefab: {fileID: 17655283166544753, guid: e7313d6a709e5104f89d5f54984107b0,
-    type: 3}
+  blockedPathPrefab: {fileID: 17655283166544753, guid: e7313d6a709e5104f89d5f54984107b0, type: 3}
   bloodPrefabs:
   - {fileID: 2133039845883032750, guid: 0ebc00d3178a6c64ea0dd87d70146090, type: 3}
-  roomPlaceholder: {fileID: 4280654991731866680, guid: 1a29959830c0bdd4491339daab768489,
-    type: 3}
-  roomDeletePlaceholder: {fileID: 4280654991731866680, guid: 99089e46c2a3bd44cbfd174aa4a3dffb,
-    type: 3}
-  lineDefault: {fileID: 2726450229618318959, guid: f4f77837829ac904cbe98a80f213406a,
-    type: 3}
-  trapTriggerChild: {fileID: 9117282708778538655, guid: f99fc2817aaf5ef4f91ec4ece6f42f58,
-    type: 3}
-  trapTriggerCollider: {fileID: 9117282708778538655, guid: 20b6da2699994ca4a8be71ce969aefc0,
-    type: 3}
-  debugTextInfo: {fileID: 81143625794270730, guid: 500ef364e6d2d5a4595fd72080e1aa5a,
-    type: 3}
-  markKillIndicator: {fileID: 943708460506100485, guid: 725051301dff5de40aec2986fc56ed24,
-    type: 3}
-  moveToIndicator: {fileID: 943708460506100485, guid: 52b040f6ffb08d44caeaedb500650f9e,
-    type: 3}
-  waypointIndicator: {fileID: 943708460506100485, guid: d28d068b96deb844f950fd1dfa8c7b62,
-    type: 3}
-  buildableTileIndicator: {fileID: 17655283166544753, guid: c3805eb7777bcb4428983ce043a4f76c,
-    type: 3}
-  temporaryBuildableTileIndicator: {fileID: 17655283166544753, guid: 50fdb843bd656bb46be172574f169caa,
-    type: 3}
-  projectileHitEffect: {fileID: 4474788649252394028, guid: f74b3947f27a45d42a685e20bd171a33,
-    type: 3}
-  hitEffect: {fileID: 6414356965754425502, guid: a199a43ee3c04034c811de1389bee751,
-    type: 3}
+  roomPlaceholder: {fileID: 4280654991731866680, guid: 1a29959830c0bdd4491339daab768489, type: 3}
+  roomDeletePlaceholder: {fileID: 4280654991731866680, guid: 99089e46c2a3bd44cbfd174aa4a3dffb, type: 3}
+  lineDefault: {fileID: 2726450229618318959, guid: f4f77837829ac904cbe98a80f213406a, type: 3}
+  trapTriggerChild: {fileID: 9117282708778538655, guid: f99fc2817aaf5ef4f91ec4ece6f42f58, type: 3}
+  trapTriggerCollider: {fileID: 9117282708778538655, guid: 20b6da2699994ca4a8be71ce969aefc0, type: 3}
+  debugTextInfo: {fileID: 81143625794270730, guid: 500ef364e6d2d5a4595fd72080e1aa5a, type: 3}
+  markKillIndicator: {fileID: 943708460506100485, guid: 725051301dff5de40aec2986fc56ed24, type: 3}
+  moveToIndicator: {fileID: 943708460506100485, guid: 52b040f6ffb08d44caeaedb500650f9e, type: 3}
+  waypointIndicator: {fileID: 943708460506100485, guid: d28d068b96deb844f950fd1dfa8c7b62, type: 3}
+  buildableTileIndicator: {fileID: 17655283166544753, guid: c3805eb7777bcb4428983ce043a4f76c, type: 3}
+  temporaryBuildableTileIndicator: {fileID: 17655283166544753, guid: 50fdb843bd656bb46be172574f169caa, type: 3}
+  projectileHitEffect: {fileID: 4474788649252394028, guid: f74b3947f27a45d42a685e20bd171a33, type: 3}
+  hitEffect: {fileID: 6414356965754425502, guid: a199a43ee3c04034c811de1389bee751, type: 3}
   moveToSoundEffect: MoveToOrder
   genericOrderSoundEffect: GenericOrder
   uiClickSoundEffect: Click
@@ -464,48 +298,31 @@ MonoBehaviour:
   onSellZombieSoundEffect: SellZombie
   onBuyResourceSoundEffect: BuyResource
   grassTile: {fileID: 11400000, guid: b15a79b3fad0d924a8df423c1e9840e2, type: 2}
-  defaultRoomFloorTile: {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d,
-    type: 2}
+  defaultRoomFloorTile: {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d, type: 2}
   woodenFloorTile: {fileID: 11400000, guid: 44083d9fb3e49754bb320ea3f27c0079, type: 2}
   sandPathFloorTile: {fileID: 11400000, guid: 256850cdead6e7f48ad3e99517f5399d, type: 2}
   stonePathFloorTile: {fileID: 11400000, guid: e6b4aed365bc2ca4bb6ccef4f447f868, type: 2}
-  stoneBricksFloorTile: {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d,
-    type: 2}
+  stoneBricksFloorTile: {fileID: 11400000, guid: 42b1f14ece9afba4bb0ed1cbd478857d, type: 2}
   unwalkableTile: {fileID: 11400000, guid: e197ea0191d2d3e449dda34e08b75b98, type: 2}
-  passagePlaceholder: {fileID: 6612713358940660693, guid: 05950dd2f6347604290fbcae61d74f1b,
-    type: 3}
+  passagePlaceholder: {fileID: 6612713358940660693, guid: 05950dd2f6347604290fbcae61d74f1b, type: 3}
   selectedMaterial: {fileID: 2100000, guid: e5de27efc8f6cb74eacfde884d2962e3, type: 2}
   unbuildableMaterial: {fileID: 2100000, guid: 4f221e1e23b0e1340a00c36fc18e4ad5, type: 2}
-  hoverSelectedMaterial: {fileID: 2100000, guid: b1a16ebe0a0f9fe43b7f9fcd6db8da5d,
-    type: 2}
+  hoverSelectedMaterial: {fileID: 2100000, guid: b1a16ebe0a0f9fe43b7f9fcd6db8da5d, type: 2}
   deadMaterial: {fileID: 2100000, guid: d2494c1612b4eb34b80e1086de074302, type: 2}
   lineMaterial: {fileID: 2100000, guid: 5cc1a1f49e6989849be53ceedc811d16, type: 2}
   trapGreenUiMaterial: {fileID: 2100000, guid: 2e8754dddbb0b6b49b3af55f12b02dce, type: 2}
   trapBlueUiMaterial: {fileID: 2100000, guid: 28cf97ffb3ee00f43a37d527ffb64e24, type: 2}
-  unbuildableMenuItemMaterial: {fileID: 2100000, guid: 08901828b88a77946b93357febd40397,
-    type: 2}
-  unbuildableMenuItemBgMaterial: {fileID: 2100000, guid: 7191e441031f38d4e90f995dd3b81976,
-    type: 2}
-  highlightedMenuItemMaterial: {fileID: 2100000, guid: 4ba83abfb381e90418ce3ae7935678bb,
-    type: 2}
-  highlightedMenuItemBgMaterial: {fileID: 2100000, guid: 845a9254b6754e14e994c37d7123cbee,
-    type: 2}
-  entityDrainedSoulMaterial: {fileID: 2100000, guid: 00818d7cd90e522418d4684a8883e225,
-    type: 2}
-  actionButtonAMaterial: {fileID: 2100000, guid: 91e95ab7d6e5e9942a036c189bea4cdb,
-    type: 2}
-  actionButtonBMaterial: {fileID: 2100000, guid: 21f1a8712b3119b4d84626d3010fb61b,
-    type: 2}
-  actionButtonLockedMaterial: {fileID: 2100000, guid: 08519f546671eb3419c1c33c873bc700,
-    type: 2}
+  unbuildableMenuItemMaterial: {fileID: 2100000, guid: 08901828b88a77946b93357febd40397, type: 2}
+  unbuildableMenuItemBgMaterial: {fileID: 2100000, guid: 7191e441031f38d4e90f995dd3b81976, type: 2}
+  highlightedMenuItemMaterial: {fileID: 2100000, guid: 4ba83abfb381e90418ce3ae7935678bb, type: 2}
+  highlightedMenuItemBgMaterial: {fileID: 2100000, guid: 845a9254b6754e14e994c37d7123cbee, type: 2}
+  entityDrainedSoulMaterial: {fileID: 2100000, guid: 00818d7cd90e522418d4684a8883e225, type: 2}
+  actionButtonAMaterial: {fileID: 2100000, guid: 91e95ab7d6e5e9942a036c189bea4cdb, type: 2}
+  actionButtonBMaterial: {fileID: 2100000, guid: 21f1a8712b3119b4d84626d3010fb61b, type: 2}
+  actionButtonLockedMaterial: {fileID: 2100000, guid: 08519f546671eb3419c1c33c873bc700, type: 2}
   reloadIndicatorRed: {fileID: 21300000, guid: 9bca8b7d02c2bc9408a349babc0f0933, type: 3}
-  reloadIndicatorYellow: {fileID: 21300000, guid: 52f62df3e1d10a84da87eab52c9fb2e7,
-    type: 3}
-  reloadIndicatorGreen: {fileID: 21300000, guid: 7b784709715bda14aa7ff677b82479dd,
-    type: 3}
-  trapIndicatorDefault: {fileID: 21300000, guid: f40a418b3ecae6a4c97222bca10d78cf,
-    type: 3}
-  trapIndicatorUpgrade1: {fileID: 21300000, guid: b3d9aa62c75ff104eaac8e4dd6e26521,
-    type: 3}
-  trapIndicatorUpgrade2: {fileID: 21300000, guid: a173b4153b7bbad419282d1fe28cb564,
-    type: 3}
+  reloadIndicatorYellow: {fileID: 21300000, guid: 52f62df3e1d10a84da87eab52c9fb2e7, type: 3}
+  reloadIndicatorGreen: {fileID: 21300000, guid: 7b784709715bda14aa7ff677b82479dd, type: 3}
+  trapIndicatorDefault: {fileID: 21300000, guid: f40a418b3ecae6a4c97222bca10d78cf, type: 3}
+  trapIndicatorUpgrade1: {fileID: 21300000, guid: b3d9aa62c75ff104eaac8e4dd6e26521, type: 3}
+  trapIndicatorUpgrade2: {fileID: 21300000, guid: a173b4153b7bbad419282d1fe28cb564, type: 3}

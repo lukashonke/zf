@@ -1,9 +1,10 @@
 fileFormatVersion: 2
 guid: 537f9312ab33ad434a5484e558bbbca2
-timeCreated: 1442945130
-licenseType: Pro
 ShaderImporter:
+  externalObjects: {}
   defaultTextures: []
+  nonModifiableTextures: []
+  ignoreFastBuildMode: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

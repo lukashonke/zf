@@ -23,15 +23,13 @@ MonoBehaviour:
     SerializationNodes:
     - Name: effects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 1|_ProjectGama.Scripts.Data.Effects.BuffEffects.EffectivityBuffEffect,
-        Assembly-CSharp
+      Data: 1|_ProjectGama.Scripts.Data.Effects.BuffEffects.EffectivityBuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 1
@@ -70,6 +68,5 @@ MonoBehaviour:
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 0}
   minDistance: 3
-  boostLaserEffect: {fileID: 1962479828434100, guid: 4d806ccc5aa835747b27a9c5edc0f5e4,
-    type: 3}
+  boostLaserEffect: {fileID: 1962479828434100, guid: 4d806ccc5aa835747b27a9c5edc0f5e4, type: 3}
   targetFilter: 20

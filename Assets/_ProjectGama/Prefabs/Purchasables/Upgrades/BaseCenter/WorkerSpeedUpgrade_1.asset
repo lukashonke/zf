@@ -23,8 +23,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: filterTargetPrefabIds
       Entry: 7
-      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp]], System.Core
+      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]], System.Core
     - Name: 
       Entry: 12
       Data: 1
@@ -39,8 +38,7 @@ MonoBehaviour:
       Data: 
     - Name: upgradeEffects
       Entry: 7
-      Data: 1|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
-        Assembly-CSharp]], mscorlib
+      Data: 1|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 0
@@ -60,9 +58,8 @@ MonoBehaviour:
   disabledPurchases: []
   requiresBuiltBuildings: 
   canBuyOnlyOneGlobally: 1
+  requiresBuiltSoldier: 
   target: 1
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges:
   - field:
       _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker|moveSpeed

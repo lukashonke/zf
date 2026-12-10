@@ -20,16 +20,28 @@ MonoBehaviour:
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes: []
+    SerializationNodes:
+    - Name: upgradeEffects
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   name: 6 Arrows
   shortDescription: Shoots 6 arrows
   longDescription: 
+  icon: {fileID: 0}
   requiresUnlocked: 
   requiresPurchased:
   - {fileID: 11400000, guid: 84fd54071d3f70d4dab0529f8030f4f9, type: 2}
   disabledPurchases: []
-  icon: {fileID: 0}
-  behaviourTree: {fileID: 11400000, guid: db347d840efe00c45a338078a2a1dbdc, type: 2}
-  behaviourTreeRepeated: 0
+  requiresBuiltBuildings: 
   upgradeIndex: 1
   upgradeBranch: 0
+  statChanges: []

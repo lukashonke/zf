@@ -24,12 +24,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5759866341692808857}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-8967721461783375139
 MonoBehaviour:
@@ -56,14 +57,15 @@ MonoBehaviour:
   - waveName: continous weak zombies
     description: 
     spawnedGroups:
-    - spawnPosition: {fileID: 8967100633769959270}
+    - spawnPosition: 
       entitiesToSpawn:
-      - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
-          type: 3}
+      - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f, type: 3}
         minCount: 1
         maxCount: 1
+        increaseWithRepetition: 0
         radius: 1
         specialType: 0
+      percentKilledToMarkAsKilled: 95
       behaviourType: 0
       behaviour:
         behaviour: 0
@@ -74,11 +76,13 @@ MonoBehaviour:
         attackOnlyPlayer: 0
         targetToAttack: {fileID: 0}
         attackOnlyTarget: 0
+        chanceToMoveToBuilding: 0
       behaviourSteps: []
+    doTrigger: 0
     durationSinceStart: 20
     durationIsTimeSeconds: 1
+    isWaweTemplate: 0
     waveType: 1
     repeatIntervalMin: 20
     repeatIntervalMax: 25
     repeatCount: 10000
-    repeatedCount: 0

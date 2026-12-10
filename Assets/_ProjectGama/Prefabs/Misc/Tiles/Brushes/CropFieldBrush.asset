@@ -35,7 +35,11 @@ MonoBehaviour:
   m_Size: {x: 1, y: 1, z: 1}
   m_Pivot: {x: 0, y: 0, z: 0}
   m_CanChangeZPosition: 0
+  m_FloodFillContiguousOnly: 1
+  m_LastPickedLayout: 0
+  m_LastPickedCellSwizzle: 0
+  m_LastPickedCellSize: {x: 1, y: 1, z: 1}
+  m_LastPickedCellGap: {x: 0, y: 0, z: 0}
   m_Anchor: {x: 0.5, y: 0.5, z: 0.5}
-  m_Prefab: {fileID: 2306889248763664602, guid: 09f8e57fc910c634f9b4ea14c2137468,
-    type: 3}
+  m_Prefab: {fileID: 2306889248763664602, guid: 09f8e57fc910c634f9b4ea14c2137468, type: 3}
   m_ForceDelete: 0

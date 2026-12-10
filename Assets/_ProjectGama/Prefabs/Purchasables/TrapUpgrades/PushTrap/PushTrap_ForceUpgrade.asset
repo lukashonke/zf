@@ -23,8 +23,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: upgradeEffects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 0
@@ -35,8 +34,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Stronger Springs
-  shortDescription: Increases push force, damage and adds 10s stun on pushed enemies,
-    but increases reload duration by 50%.
+  shortDescription: Increases push force, damage and adds 10s stun on pushed enemies, but increases reload duration by 50%.
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 

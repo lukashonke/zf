@@ -24,8 +24,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: sections
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 2
@@ -103,10 +102,7 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: "<b>Your incredibly accurate genius senses tell you that when night comes,
-        \nyou will be also be attacked by <color=#D95E5B>werewolves.</color></b>\n\nYou
-        should prepare your defences accordingly! \n\nRead the <color=#5B92A2><b>codex</b></color>
-        to find out weaknesses about monsters."
+      Data: "<b>Your incredibly accurate genius senses tell you that when night comes, \nyou will be also be attacked by <color=#D95E5B>werewolves.</color></b>\n\nYou should prepare your defences accordingly! \n\nRead the <color=#5B92A2><b>codex</b></color> to find out weaknesses about monsters."
     - Name: 
       Entry: 8
       Data: 

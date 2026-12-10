@@ -45,15 +45,13 @@ MonoBehaviour:
       spawnedGroups:
       - spawnPosition: zombie1
         entitiesToSpawn:
-        - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
-            type: 3}
+        - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f, type: 3}
           minCount: 40
           maxCount: 40
           increaseWithRepetition: 0
           radius: 2
           specialType: 0
-        - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
-            type: 3}
+        - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a, type: 3}
           minCount: 2
           maxCount: 2
           increaseWithRepetition: 0
@@ -100,8 +98,7 @@ MonoBehaviour:
         simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
-        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
-          type: 3}
+        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91, type: 3}
         spawnPosition: {x: 39, y: -20, z: 0}
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
@@ -643,8 +640,7 @@ MonoBehaviour:
         simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
-        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
-          type: 3}
+        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91, type: 3}
         spawnPosition: {x: 39, y: -20, z: 0}
       lightingColorBlink: {r: 0, g: 0, b: 0, a: 0}
       lightingColorBlinkDuration: 3
@@ -1284,8 +1280,7 @@ MonoBehaviour:
         simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
-        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
-          type: 3}
+        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91, type: 3}
         spawnPosition: {x: 39, y: -20, z: 0}
       lightingColorBlink: {r: 0.43529412, g: 0.14901961, b: 0.14901961, a: 0.8509804}
       lightingColorBlinkDuration: 2
@@ -1520,15 +1515,13 @@ MonoBehaviour:
       spawnedGroups:
       - spawnPosition: zombie1
         entitiesToSpawn:
-        - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
-            type: 3}
+        - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}
           minCount: 60
           maxCount: 60
           increaseWithRepetition: 0
           radius: 2
           specialType: 0
-        - prefab: {fileID: 7315946960774672195, guid: f444e82a163ec47459c9b5221a37b75c,
-            type: 3}
+        - prefab: {fileID: 7315946960774672195, guid: f444e82a163ec47459c9b5221a37b75c, type: 3}
           minCount: 8
           maxCount: 8
           increaseWithRepetition: 0
@@ -1714,8 +1707,7 @@ MonoBehaviour:
         simulatedMonsterClass: 2
       pathVisualisers:
       - description: Zombies
-        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91,
-          type: 3}
+        prefab: {fileID: 2249540380647915504, guid: 39129990f6921b54d973b4e5f7347a91, type: 3}
         spawnPosition: {x: 39, y: -20, z: 0}
       lightingColorBlink: {r: 0.43529412, g: 0.14901961, b: 0.14901961, a: 0.8509804}
       lightingColorBlinkDuration: 2

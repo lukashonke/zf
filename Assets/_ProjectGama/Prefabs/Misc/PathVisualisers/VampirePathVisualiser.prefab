@@ -26,13 +26,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2249540380647915504}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 450533379663658584}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2249540380647915505
 MonoBehaviour:
@@ -87,8 +88,7 @@ MonoBehaviour:
       Data: 
     - Name: idleRotationTarget
       Entry: 7
-      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget,
-        Assembly-CSharp]], mscorlib
+      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 6
       Data: 
@@ -181,14 +181,12 @@ MonoBehaviour:
   simulatedMonsterClass: 6
   linePrefab: {fileID: 7280641818563126140}
   materialLine: {fileID: 2100000, guid: 5cc1a1f49e6989849be53ceedc811d16, type: 2}
-  materialLineWhenThroughWalls: {fileID: 2100000, guid: ce8d3648e8f934b438ce03fcb8c87473,
-    type: 2}
+  materialLineWhenThroughWalls: {fileID: 2100000, guid: ce8d3648e8f934b438ce03fcb8c87473, type: 2}
   colorTopPriority: {r: 0.29803923, g: 0.4392157, b: 0.8, a: 0.69803923}
   colorLowPriority: {r: 0.29803923, g: 0.4392157, b: 0.8, a: 0.2509804}
   colorTopPriorityWhenThroughWalls: {r: 0.8, g: 0.32285312, b: 0.29803926, a: 0.69803923}
   colorLowPriorityWhenThroughWalls: {r: 0.8, g: 0.32285312, b: 0.29803926, a: 0.2509804}
-  indicatorPrefab: {fileID: 2249540380647915504, guid: 6f6544401626dd545999bbb4de314428,
-    type: 3}
+  indicatorPrefab: {fileID: 2249540380647915504, guid: 6f6544401626dd545999bbb4de314428, type: 3}
   spawnedIndicators: []
   totalCountOfVisualisers: 4
 --- !u!114 &2249540380647915508
@@ -216,7 +214,7 @@ MonoBehaviour:
       m_Bits: 4294967295
     useGraphRaycasting: 0
   traversableTags: -65
-  tagPenalties: 00000000f8240100f8240100f8240100000000000000000000000000f8240100f049020000000000f0490200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  tagPenalties: 00000000f8240100f8240100f8240100000000000000000000000000f8240100f049020000000000f0490200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000i
   graphMask:
     value: -1
 --- !u!114 &2249540380647915511
@@ -266,15 +264,17 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7280641818563126140}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2249540380647915510}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!120 &8338675229341611320
 LineRenderer:
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -284,11 +284,17 @@ LineRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 0
+  m_StaticShadowCaster: 0
   m_MotionVectors: 0
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -310,9 +316,11 @@ LineRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 760021439
   m_SortingLayer: -5
   m_SortingOrder: 4
+  m_MaskInteraction: 0
   m_Positions:
   - {x: -20, y: 0, z: -1}
   - {x: -20, y: 1, z: -1}
@@ -361,13 +369,16 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
+      m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 8
     numCapVertices: 0
     alignment: 0
     textureMode: 1
+    textureScale: {x: 1, y: 1}
     shadowBias: 0
     generateLightingData: 0
   m_UseWorldSpace: 1
   m_Loop: 0
+  m_ApplyActiveColorSpace: 0

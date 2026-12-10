@@ -52,6 +52,9 @@ MonoBehaviour:
     - Name: fixedLength
       Entry: 5
       Data: false
+    - Name: displayMaxDistanceRing
+      Entry: 5
+      Data: false
     - Name: lineStyle
       Entry: 3
       Data: 0
@@ -75,7 +78,7 @@ MonoBehaviour:
       Data: 
     - Name: dashLineStyle
       Entry: 7
-      Data: 2|Shapes.DashStyle, ShapesRuntime
+      Data: 2|Shapes.DashStyle, Assembly-CSharp-firstpass
     - Name: type
       Entry: 3
       Data: 0
@@ -102,7 +105,7 @@ MonoBehaviour:
       Data: 
     - Name: dashRingStyle
       Entry: 7
-      Data: 3|Shapes.DashStyle, ShapesRuntime
+      Data: 3|Shapes.DashStyle, Assembly-CSharp-firstpass
     - Name: type
       Entry: 3
       Data: 0
@@ -163,8 +166,10 @@ MonoBehaviour:
   castDuration: 0.5
   defaultIcon: {fileID: 0}
   canMoveWhileCasting: 0
+  additionalSkillCalled: {fileID: 0}
   noiseEmited: 0
   shotSound: 
+  rotateTowardsTarget: 1
   projectilesShot: 1
   fireSpreadDegrees: 1
   shootingEffect: {fileID: 0}

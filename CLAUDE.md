@@ -78,6 +78,8 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 - Write `System.Linq.Enumerable.ToHashSet(x)`, not `x.ToHashSet()`: the extension is ambiguous between System.Linq and Sirenix.Utilities.
 - `Assets/Editor/OdinReferenceImportGuard.cs` re-imports assets whose Odin references were dropped during import. Keep it.
 - `Entity.attackers` is a `List` in the editor and a `HashSet` in players (`#if UNITY_EDITOR`).
+- A level must leave nothing behind when it unloads. Everything sits under the `System` root, so one `DontDestroyOnLoad(transform.root)` in a plugin keeps the whole level alive (the FPS counter's `keepAlive` did). Symptoms: "There are 2 event systems", two `AstarPath`s, exceptions every frame after a second level load.
+- A `Library` copied from another checkout can hold stale script imports for asmdef plugins (their components then act as missing scripts and silently do nothing). If behaviour differs between checkouts, reimport the plugin folder or rebuild `Library`.
 
 ## Hard rules
 
@@ -136,5 +138,4 @@ public class TrapTests : ArenaTest
 
 ## Known open issues
 
-- About 1650 assets are still in an old serialization format (Unity logs "re-save to upgrade").
 - The main menu flow is broken: only `Level1` is enabled in the build and `MenuHandler` loads build indices that no longer exist.

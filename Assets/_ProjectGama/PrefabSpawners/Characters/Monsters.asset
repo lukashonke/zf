@@ -22,8 +22,7 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   prefabs:
-  - prefab: {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -34,8 +33,7 @@ MonoBehaviour:
       - {fileID: 7315946960774672195, guid: 0a52960a07f5e1d439da78c8d507ad92, type: 3}
       - {fileID: 7315946960774672195, guid: 0015345e4ecaa274ba1fe6580fdb9111, type: 3}
       - {fileID: 7315946960774672195, guid: 9e8c00ea186a234428a12245e406f7b3, type: 3}
-  - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -46,8 +44,7 @@ MonoBehaviour:
       - {fileID: 7315946960774672195, guid: 0fa25ab208a255348a9b67bc4e69603f, type: 3}
       - {fileID: 7315946960774672195, guid: a2d38fb5658392744bcda76864783378, type: 3}
       - {fileID: 7315946960774672195, guid: 4e78e3d9e9f85e440a11717cd4384c66, type: 3}
-  - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 775e14450c236ef43b93accc320a429a, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -55,8 +52,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -67,8 +63,7 @@ MonoBehaviour:
       - {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}
       - {fileID: 7315946960774672195, guid: e8d67b15bf76774499ccf3339283ae18, type: 3}
       - {fileID: 7315946960774672195, guid: 1e2d86d23c0bf6645963db4ec42558ed, type: 3}
-  - prefab: {fileID: 7315946960774672195, guid: f444e82a163ec47459c9b5221a37b75c,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: f444e82a163ec47459c9b5221a37b75c, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -76,8 +71,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -88,8 +82,7 @@ MonoBehaviour:
       - {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1, type: 3}
       - {fileID: 7315946960774672195, guid: ec9ce6c466ba04b43b1dad3cde237449, type: 3}
       - {fileID: 7315946960774672195, guid: 33476571a96521a4b9c8f972b0bcae98, type: 3}
-  - prefab: {fileID: 7315946960774672195, guid: b526a4d1ef5890b49b695ee351bc84c1,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: b526a4d1ef5890b49b695ee351bc84c1, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -97,8 +90,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 128c738d10d3dd24aa67dfd969e00c6e,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 128c738d10d3dd24aa67dfd969e00c6e, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -106,8 +98,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 51c185a11258170498f45ad93b07e4ec,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 51c185a11258170498f45ad93b07e4ec, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -115,8 +106,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 71eda6f8d8415c94a8e7f43f75bfbafe,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 71eda6f8d8415c94a8e7f43f75bfbafe, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -124,8 +114,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 754dc1b08eb335e46b87de3bbbe51037,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 754dc1b08eb335e46b87de3bbbe51037, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -133,8 +122,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: a3d3c728c08145045b977566c4d6c598,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: a3d3c728c08145045b977566c4d6c598, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -142,8 +130,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 20ab17fa15b2396418dc3ede935258b2,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 20ab17fa15b2396418dc3ede935258b2, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -151,8 +138,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 3beb43bc0f7a7e74fbd7291a82e7850d, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -160,8 +146,7 @@ MonoBehaviour:
       rotationStep: 45
       customTitle: 
       variations: []
-  - prefab: {fileID: 7315946960774672195, guid: 30306725f8c03f04798312e96cc6ba12,
-      type: 3}
+  - prefab: {fileID: 7315946960774672195, guid: 30306725f8c03f04798312e96cc6ba12, type: 3}
     settings:
       snapToGrid: 0
       enableRotation: 0
@@ -170,36 +155,21 @@ MonoBehaviour:
       customTitle: 
       variations: []
   variants:
-  - variant: {fileID: 1466706999682367995, guid: e3fe4b2c84551fb4b83736e9841af70d,
-      type: 3}
-    description: This monster will SLOWLY move closer to player over time from the
-      beginning.
-  - variant: {fileID: 1466706999682367995, guid: 6cc9fc9992e5b19489398e6ac6a6d234,
-      type: 3}
-    description: This monster will SLOWLY move closer to player over time, twice
-      as fast as Aggressive version.
-  - variant: {fileID: 1652015628783207928, guid: 87517d75a06e25348b491d3a62d560ff,
-      type: 3}
+  - variant: {fileID: 1466706999682367995, guid: e3fe4b2c84551fb4b83736e9841af70d, type: 3}
+    description: This monster will SLOWLY move closer to player over time from the beginning.
+  - variant: {fileID: 1466706999682367995, guid: 6cc9fc9992e5b19489398e6ac6a6d234, type: 3}
+    description: This monster will SLOWLY move closer to player over time, twice as fast as Aggressive version.
+  - variant: {fileID: 1652015628783207928, guid: 87517d75a06e25348b491d3a62d560ff, type: 3}
     description: This variant has more HP and glows.
-  - variant: {fileID: 6034484321771803711, guid: d2cd88db65573f7428234f47f0ca84e7,
-      type: 3}
-    description: This variant stays Passive until it finds a nearby structure within
-      range 25, then moves slowly to it.
-  - variant: {fileID: 6034484321771803711, guid: 7c2332fecb276d34a86cdd28dc40a094,
-      type: 3}
-    description: This variant stays Passive until it finds a nearby structure within
-      range 30, then moves slowly to it.
-  - variant: {fileID: 6034484321771803711, guid: 63349f0e218496144ad006274d2a93df,
-      type: 3}
-    description: This variant stays Passive until it finds a nearby structure within
-      range 40, then moves slowly to it.
-  - variant: {fileID: 6034484321771803711, guid: 615e5fa278b550a4989a63cf3e6f185f,
-      type: 3}
-    description: This monster will stay on its place and will never move towards
-      player's base.
-  - variant: {fileID: 6034484321771803711, guid: 2c2d8876b642d1e41aeeadac10627b27,
-      type: 3}
+  - variant: {fileID: 6034484321771803711, guid: d2cd88db65573f7428234f47f0ca84e7, type: 3}
+    description: This variant stays Passive until it finds a nearby structure within range 25, then moves slowly to it.
+  - variant: {fileID: 6034484321771803711, guid: 7c2332fecb276d34a86cdd28dc40a094, type: 3}
+    description: This variant stays Passive until it finds a nearby structure within range 30, then moves slowly to it.
+  - variant: {fileID: 6034484321771803711, guid: 63349f0e218496144ad006274d2a93df, type: 3}
+    description: This variant stays Passive until it finds a nearby structure within range 40, then moves slowly to it.
+  - variant: {fileID: 6034484321771803711, guid: 615e5fa278b550a4989a63cf3e6f185f, type: 3}
+    description: This monster will stay on its place and will never move towards player's base.
+  - variant: {fileID: 6034484321771803711, guid: 2c2d8876b642d1e41aeeadac10627b27, type: 3}
     description: No special behaviour
-  - variant: {fileID: 6034484321771803711, guid: a5226eb620e02904db0677cfab154c48,
-      type: 3}
+  - variant: {fileID: 6034484321771803711, guid: a5226eb620e02904db0677cfab154c48, type: 3}
     description: 4% chance to become champion, otherwise passive

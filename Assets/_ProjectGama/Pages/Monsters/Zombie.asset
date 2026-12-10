@@ -28,8 +28,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: sections
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.IPageSection, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 8
@@ -107,12 +106,10 @@ MonoBehaviour:
       Data: 
     - Name: text
       Entry: 1
-      Data: 'Zombie is a basic monster with no particular strenghts or weaknesses.
-        They have low HP but relatively high HP pool.
+      Data: 'Zombie is a basic monster with no particular strenghts or weaknesses. They have low HP but relatively high HP pool.
 
 
-        Zombies usually attack
-        in large groups. '
+        Zombies usually attack in large groups. '
     - Name: 
       Entry: 8
       Data: 
@@ -166,8 +163,7 @@ MonoBehaviour:
       Data: 
     - Name: stats
       Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
-        Assembly-CSharp]], mscorlib
+      Data: 5|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 4
@@ -320,8 +316,7 @@ MonoBehaviour:
       Data: 
     - Name: stats
       Entry: 7
-      Data: 11|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem,
-        Assembly-CSharp]], mscorlib
+      Data: 11|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.StatsSectionItem, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 4
@@ -512,15 +507,11 @@ MonoBehaviour:
       Entry: 1
       Data: '- Use basic shooting traps such as <b>Arrow Trap </b>or <b>Gun Traps</b>
 
-        -
-        Maximize the path zombies have to walk while your traps bombard them
+        - Maximize the path zombies have to walk while your traps bombard them
 
-        -
-        Use <b>Solar Burner Trap</b> to eliminate corpses so they don''t clot up
-        your paths
+        - Use <b>Solar Burner Trap</b> to eliminate corpses so they don''t clot up your paths
 
-        - Make sure zombies have clear path otherwise they might
-        go mad and start destroying stuff you want to keep safe'
+        - Make sure zombies have clear path otherwise they might go mad and start destroying stuff you want to keep safe'
     - Name: 
       Entry: 8
       Data: 

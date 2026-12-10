@@ -32,12 +32,10 @@ MonoBehaviour:
     targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Effects\LightFlicker.cs
   - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Event Handling\LightEventListener.cs
     sourceGUID: d10005d7ce600784e93451bdcd95fa31
-    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Event
-      Handling\LightEventListener.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Event Handling\LightEventListener.cs
   - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\Event Handling\LightEventListenerCount.cs
     sourceGUID: 4e1f21c38b3d67344951f3f78529d5b2
-    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Event
-      Handling\LightEventListenerCount.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\Event Handling\LightEventListenerCount.cs
   - sourcePath: Assets\FunkyCode\SmartLighting2D\Components\GUI\LightEventListenerCountGUI.cs
     sourceGUID: e1e5cb0c4e01fb0448c37fd18d77e86e
     targetPath: Assets\Standard Assets\FunkyCode\SmartLighting2D\Components\GUI\LightEventListenerCountGUI.cs
@@ -617,46 +615,30 @@ MonoBehaviour:
   - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\PolygonTriangulator2D.cs
     sourceGUID: 67aa494eb2f2bc54fada714a1869d25b
     targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\PolygonTriangulator2D.cs
-  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\DelaunayTriangle.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\DelaunayTriangle.cs
     sourceGUID: 79edeebb5000a114b8414d3c9a489a72
-    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\DelaunayTriangle.cs
-  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\DTSweepUtility.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\DelaunayTriangle.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\DTSweepUtility.cs
     sourceGUID: 0efb0d32786079246a938efd3f8c5c36
-    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\DTSweepUtility.cs
-  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\PolygonUtility.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\DTSweepUtility.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\PolygonUtility.cs
     sourceGUID: a5450c5543ebff2439cafa9003d03a44
-    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\PolygonUtility.cs
-  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationAlgorithm.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\PolygonUtility.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationAlgorithm.cs
     sourceGUID: 4e9793974e1cce449a392bc58819edbb
-    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationAlgorithm.cs
-  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationAlgorithmUtility.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationAlgorithm.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationAlgorithmUtility.cs
     sourceGUID: 188eaf8b301faa34e97b5e581334fe4c
-    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationAlgorithmUtility.cs
-  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationSets.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationAlgorithmUtility.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationSets.cs
     sourceGUID: 5add8d2da2a67b048a1d188da6a23a4e
-    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationSets.cs
-  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationUtility.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationSets.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationUtility.cs
     sourceGUID: a46b23a7eac7f084ebd5d14e2d5f5118
-    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationUtility.cs
-  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationWrapper.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationUtility.cs
+  - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationWrapper.cs
     sourceGUID: 4fda7a8a180901941bb1b990154c01e5
-    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced
-      Triangulator\TriangulationWrapper.cs
+    targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\Advanced Triangulator\TriangulationWrapper.cs
   - sourcePath: Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\DefaultTriagulator\UnityDefaultTriangulator.cs
     sourceGUID: 264d75900628343479601276159e1536
     targetPath: Assets\Standard Assets\FunkyCode\SmartUtilities2D\Scripts\Triangulation\DefaultTriagulator\UnityDefaultTriangulator.cs

@@ -23,8 +23,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: upgradeEffects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 0
@@ -45,8 +44,6 @@ MonoBehaviour:
   requiresBuiltBuildings: 
   upgradeIndex: 0
   upgradeBranch: 0
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges:
   - field:
       _baseInfo: Assets._ProjectGama.Scripts.Mono.Entities.Traps.ArrowTrap|maxAmmo

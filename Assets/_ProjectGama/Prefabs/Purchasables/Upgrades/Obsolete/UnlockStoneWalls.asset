@@ -24,4 +24,9 @@ MonoBehaviour:
   name: Unlock Stone Walls
   shortDescription: Unlocks stone walls and doors
   longDescription: 
-  unlocks: 2500000054000000590000006a000000
+  icon: {fileID: 0}
+  requiresUnlocked: 
+  requiresPurchased: []
+  disabledPurchases: []
+  requiresBuiltBuildings: 
+  unlocks: 2500000054000000590000006a000000i

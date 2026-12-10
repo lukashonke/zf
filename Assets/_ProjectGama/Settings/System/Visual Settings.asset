@@ -112,21 +112,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: shadowPosition
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.ShadowType,
-        Assembly-CSharp],[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.ShadowType,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.ShadowType, Assembly-CSharp],[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
     - Name: 
       Entry: 12
       Data: 7
@@ -306,11 +292,7 @@ MonoBehaviour:
       Data: 
     - Name: shadowColor
       Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.ShadowType,
-        Assembly-CSharp],[UnityEngine.Color, UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 9
-      Data: 1
+      Data: 1|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.ShadowType, Assembly-CSharp],[UnityEngine.Color, UnityEngine.CoreModule]], mscorlib
     - Name: 
       Entry: 12
       Data: 7
@@ -511,15 +493,7 @@ MonoBehaviour:
       Data: 
     - Name: cropFieldSpritesByGrowStage
       Entry: 7
-      Data: 3|System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib],[UnityEngine.Sprite,
-        UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 4|System.Collections.Generic.GenericEqualityComparer`1[[System.Int32,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     - Name: 
       Entry: 12
       Data: 4
@@ -579,21 +553,7 @@ MonoBehaviour:
       Data: 
     - Name: fruitBushSprite
       Entry: 7
-      Data: 5|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.FruitBushType,
-        Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 6|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.FruitBushType,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 3|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.FruitBushType, Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     - Name: 
       Entry: 12
       Data: 2
@@ -629,21 +589,7 @@ MonoBehaviour:
       Data: 
     - Name: prefabIcons
       Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 8|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 4|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     - Name: 
       Entry: 12
       Data: 92
@@ -1759,22 +1705,7 @@ MonoBehaviour:
       Data: 
     - Name: damageOverlay
       Entry: 7
-      Data: 9|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.DamageOverlayType,
-        Assembly-CSharp],[System.Collections.Generic.List`1[[UnityEngine.Sprite,
-        UnityEngine.CoreModule]], mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 10|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Scriptable.DamageOverlayType,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 5|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Scriptable.DamageOverlayType, Assembly-CSharp],[System.Collections.Generic.List`1[[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -1786,8 +1717,7 @@ MonoBehaviour:
       Data: 1
     - Name: $v
       Entry: 7
-      Data: 11|System.Collections.Generic.List`1[[UnityEngine.Sprite, UnityEngine.CoreModule]],
-        mscorlib
+      Data: 6|System.Collections.Generic.List`1[[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
@@ -1817,22 +1747,7 @@ MonoBehaviour:
       Data: 
     - Name: prefabVisualSettings
       Entry: 7
-      Data: 12|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 13|System.Collections.Generic.EnumEqualityComparer`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 7|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -1844,18 +1759,10 @@ MonoBehaviour:
       Data: 132
     - Name: $v
       Entry: 7
-      Data: 14|Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings, Assembly-CSharp
+      Data: 8|Assets._ProjectGama.Scripts.Scriptable.PrefabVisualSettings, Assembly-CSharp
     - Name: visuals
       Entry: 7
-      Data: 15|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Sprite,
-        UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 16|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 9|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
@@ -1903,15 +1810,7 @@ MonoBehaviour:
       Data: 
     - Name: hideWeapon
       Entry: 7
-      Data: 17|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Boolean,
-        mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 18|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 10|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Boolean, mscorlib]], mscorlib
     - Name: 
       Entry: 12
       Data: 2
@@ -1959,22 +1858,7 @@ MonoBehaviour:
       Data: 
     - Name: environmentStateSettings
       Entry: 7
-      Data: 19|System.Collections.Generic.Dictionary`2[[_ProjectGama.Scripts.Common.EnvironmentState,
-        Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
-        Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 20|System.Collections.Generic.EnumEqualityComparer`1[[_ProjectGama.Scripts.Common.EnvironmentState,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 11|System.Collections.Generic.Dictionary`2[[_ProjectGama.Scripts.Common.EnvironmentState, Assembly-CSharp],[Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
@@ -1986,8 +1870,7 @@ MonoBehaviour:
       Data: 0
     - Name: $v
       Entry: 7
-      Data: 21|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
-        Assembly-CSharp
+      Data: 12|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings, Assembly-CSharp
     - Name: lightColor
       Entry: 7
       Data: UnityEngine.Color, UnityEngine.CoreModule
@@ -2020,8 +1903,7 @@ MonoBehaviour:
       Data: 1
     - Name: $v
       Entry: 7
-      Data: 22|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
-        Assembly-CSharp
+      Data: 13|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings, Assembly-CSharp
     - Name: lightColor
       Entry: 7
       Data: UnityEngine.Color, UnityEngine.CoreModule
@@ -2054,8 +1936,7 @@ MonoBehaviour:
       Data: 2
     - Name: $v
       Entry: 7
-      Data: 23|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings,
-        Assembly-CSharp
+      Data: 14|Assets._ProjectGama.Scripts.Scriptable.EnvironmentStateVisualSettings, Assembly-CSharp
     - Name: lightColor
       Entry: 7
       Data: UnityEngine.Color, UnityEngine.CoreModule

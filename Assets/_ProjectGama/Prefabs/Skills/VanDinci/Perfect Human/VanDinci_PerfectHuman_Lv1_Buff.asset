@@ -23,8 +23,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: effects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
@@ -51,8 +50,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 2|_ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeAttackSpeedBuffEffect,
-        Assembly-CSharp
+      Data: 2|_ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeAttackSpeedBuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 10
@@ -73,8 +71,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 3|_ProjectGama.Scripts.Data.Effects.BuffEffects.ReloadSpeedBuffEffect,
-        Assembly-CSharp
+      Data: 3|_ProjectGama.Scripts.Data.Effects.BuffEffects.ReloadSpeedBuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 10
@@ -109,8 +106,6 @@ MonoBehaviour:
   defaultIcon: {fileID: 21300000, guid: a85e399c9d0fad142bd213e6d41ab573, type: 3}
   canMoveWhileCasting: 0
   additionalSkillCalled: {fileID: 0}
-  onCastBehaviourTree: {fileID: 0}
-  onCastBehaviourTreeRepeated: 0
   areaType: 1
   hitEffectPrefab: {fileID: 0}
   hitEffectLifetime: 0
@@ -122,5 +117,6 @@ MonoBehaviour:
   requiresAiming: 0
   rotateTowardsTarget: 0
   canAffectSelf: 0
+  affectOnlyDirectLineOfSight: 1
   prefabToSpawnOnTargets: {fileID: 0}
   prefabToSpawnOnTargetsLifetime: 0

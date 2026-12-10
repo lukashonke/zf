@@ -23,8 +23,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: filterTargetPrefabIds
       Entry: 7
-      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Common.PrefabIds,
-        Assembly-CSharp]], System.Core
+      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Common.PrefabIds, Assembly-CSharp]], System.Core
     - Name: 
       Entry: 12
       Data: 0
@@ -36,19 +35,20 @@ MonoBehaviour:
       Data: 
     - Name: upgradeEffects
       Entry: 7
-      Data: 1|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
-        Assembly-CSharp]], mscorlib
+      Data: 1|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 2|Assets._ProjectGama.Scripts.Scriptable.Upgrade.AddSkillUpgradeEffect,
-        Assembly-CSharp
+      Data: 2|Assets._ProjectGama.Scripts.Scriptable.Upgrade.AddSkillUpgradeEffect, Assembly-CSharp
     - Name: skill
+      Entry: 6
+      Data: 
+    - Name: slot
       Entry: 3
       Data: 0
-    - Name: slot
+    - Name: hotkey
       Entry: 3
       Data: 0
     - Name: 
@@ -67,8 +67,9 @@ MonoBehaviour:
   requiresUnlocked: 
   requiresPurchased: []
   disabledPurchases: []
+  requiresBuiltBuildings: 
   canBuyOnlyOneGlobally: 0
+  requiresBuiltSoldier: 
   target: 0
-  behaviourTree: {fileID: 0}
-  behaviourTreeRepeated: 0
   statChanges: []
+  unlocks: 

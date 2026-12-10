@@ -24,19 +24,16 @@ MonoBehaviour:
     SerializationNodes:
     - Name: upgradeEffects
       Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect,
-        Assembly-CSharp]], mscorlib
+      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.UpgradeEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 1|Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect,
-        Assembly-CSharp
+      Data: 1|Assets._ProjectGama.Scripts.Scriptable.Upgrade.AmmoEffectUpgradeEffect, Assembly-CSharp
     - Name: ammoEffect
       Entry: 7
-      Data: 2|Assets._ProjectGama.Scripts.Data.AmmoEffects.MultipleCustomAmmoEffect,
-        Assembly-CSharp
+      Data: 2|Assets._ProjectGama.Scripts.Data.AmmoEffects.MultipleCustomAmmoEffect, Assembly-CSharp
     - Name: effectClass
       Entry: 3
       Data: 0
@@ -51,15 +48,13 @@ MonoBehaviour:
       Data: 0
     - Name: effects
       Entry: 7
-      Data: 3|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect,
-        Assembly-CSharp]], mscorlib
+      Data: 3|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Effect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 3
     - Name: 
       Entry: 7
-      Data: 4|_ProjectGama.Scripts.Data.Effects.BuffEffects.BoostKillRewardEffect,
-        Assembly-CSharp
+      Data: 4|_ProjectGama.Scripts.Data.Effects.BuffEffects.BoostKillRewardEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 0
@@ -83,8 +78,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 5|_ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect,
-        Assembly-CSharp
+      Data: 5|_ProjectGama.Scripts.Data.Effects.BuffEffects.MovementSpeedBuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 60
@@ -108,8 +102,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 6|_ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeDamageBuffEffect,
-        Assembly-CSharp
+      Data: 6|_ProjectGama.Scripts.Data.Effects.BuffEffects.MeleeDamageBuffEffect, Assembly-CSharp
     - Name: duration
       Entry: 4
       Data: 60
@@ -147,8 +140,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   name: Inject Essences
-  shortDescription: For every hit, gold and monster essence rewards from killing
-    a monster are increased by 10%, but also monster will temporarily be stronger.
+  shortDescription: For every hit, gold and monster essence rewards from killing a monster are increased by 10%, but also monster will temporarily be stronger.
   longDescription: 
   icon: {fileID: 0}
   requiresUnlocked: 
