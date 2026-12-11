@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
@@ -324,8 +325,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Sirenix.OdinInspector.ShowIf("@type != MessageType.ScreenMessage && type != MessageType.PopupPage")]
         public Sprite icon;
 
+        /// <summary>Id of the page in Content/pages shown by a PopupPage message.</summary>
         [ShowIf("type", MessageType.PopupPage)]
-        public Page popupPage;
+        public string popupPageId;
 
         [Sirenix.OdinInspector.ShowIf("@type == MessageType.Notification || type == MessageType.BottomNotification")]
         public bool closable;
@@ -362,7 +364,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                         closable);
                     break;
                 case MessageType.PopupPage:
-                    Gamesystem.Instance.MapEditor.OpenPopupPage(popupPage);
+                    Gamesystem.Instance.MapEditor.OpenPopupPage(ContentDatabase.GetPage(popupPageId));
                     break;
                 case MessageType.NotificationBuild:
                     if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(text)) return;

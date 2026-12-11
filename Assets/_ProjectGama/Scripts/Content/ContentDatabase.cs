@@ -69,6 +69,7 @@ namespace Assets._ProjectGama.Scripts.Content
             purchasableSettings = null;
             skills = null;
             buildMenuText = null;
+            pages = null;
             Load();
             Reloaded?.Invoke();
         }
@@ -90,6 +91,7 @@ namespace Assets._ProjectGama.Scripts.Content
                 if (!loaded.ContainsKey(offer.purchasable))
                     errors.Add($"{PurchasableSettingsFile}: refers to purchasable \"{offer.purchasable}\", which does not exist.");
             var loadedBuildMenu = LoadBuildMenu(errors);
+            var loadedPages = LoadPages(errors);
 
             var loadedSkills = LoadSkills(loaded, errors);
 
@@ -98,6 +100,7 @@ namespace Assets._ProjectGama.Scripts.Content
             purchasables = loaded;
             purchasableSettings = settings.GroupBy(s => s.prefabId).ToDictionary(g => g.Key, g => g.First());
             buildMenuText = loadedBuildMenu;
+            pages = loadedPages;
             skills = loadedSkills;
         }
 

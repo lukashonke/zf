@@ -1,0 +1,33 @@
+{
+  "header": "Incoming Attacks",
+  "sections": [
+    {
+      "$type": "TitleWithLeftImage",
+      "baseSize": 24,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "Warning!",
+      "imageDimensions": {
+        "x": 50,
+        "y": 50
+      },
+      "image": "_ProjectGama/Sprites/grafika1/electricity_03.png#electricity_03",
+      "layoutHeight": 150
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "<b>Your incredibly accurate genius senses tell you that when night comes, \nyou will be also be attacked by <color=#D95E5B>werewolves.</color></b>\n\nYou should prepare your defences accordingly! \n\nRead the <color=#5B92A2><b>codex</b></color> to find out weaknesses about monsters."
+    }
+  ]
+}

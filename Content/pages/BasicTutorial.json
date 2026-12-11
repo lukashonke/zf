@@ -1,0 +1,60 @@
+{
+  "header": "Intro",
+  "sections": [
+    {
+      "$type": "Title",
+      "baseSize": 24,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "Basic Tutorial"
+    },
+    {
+      "$type": "Title",
+      "baseSize": 20,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "<color=#D9965B><b>Attacks</b></color>"
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "There is day / night cycle. Monsters attack at night. At the end of each Night, there is a wawe of monsters, so be prepared. \n\nMonsters will focus on attacking your base center or soldiers, not your walls or traps. Take advantage of that. Work with the visual arrows to see what path will monsters take during attack. Eliminate monsters before they reach your base!\n\nUse Monster Baits to control what path will monsters take. You can force them to go into corridors filled with traps. Make sure those corridors are wide enough though - if they are not, monsters will become stuck and will go rampage and destroy nearby walls! \n\nClear out corpses with <b>Solar Burner Trap</b>. Piles of corpses create unwalkable passages. \n\nDo not create mazes - monsters don't have a lot of patience and when they sense they are lost, they will go rampage and destroy nearby walls. "
+    },
+    {
+      "$type": "Title",
+      "baseSize": 20,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "<color=#D9965B><b>First Steps</b></color>"
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "- gather Wood and build basic defenses to survive the first minutes of attacks\n- use your main Hero to clear out nearby monsters. As he levels up, he becomes much stronger!\n- when day starts, focus on exploring and expanding your base especially to mine new resources\n- save money for Research to unlock new powerful items\n- by exploring, you may find Treasure chests filled with resources or mini bosses that give lots of XP to your Hero\n\n- walls are cheap, but unless you put a trap on them, you can't shoot through them\n"
+    }
+  ]
+}

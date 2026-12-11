@@ -1,0 +1,55 @@
+{
+  "header": "Intro",
+  "sections": [
+    {
+      "$type": "Title",
+      "baseSize": 24,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "Mission 1"
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "<i>You are playing a very early version of a new strategy game, which is a mix between RTS, Tower Defense and little bit of offline DOTA. </i>\n\nThis is the first mission, which only has a few mechanics and buildings enabled. \n\nThere is only one activity you will do - survive attacks by building defenses.\n"
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "In this mission, you will be attacked by <color=#D95E5B><b>zombies</b>.\n\nRead the <color=#5B92A2><b>codex</b></color> to find out their weaknesses and resistances. \n\nGeneral advices:\n- Use <color=#D9965B><b>Baits</b></color> to control where your monsters will move and eliminate them there. \n- Use your Spearman to clear single zombies\n- Use gold to upgrade Traps"
+    },
+    {
+      "$type": "TitleWithLeftImage",
+      "baseSize": 24,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "Please do send feedback!",
+      "imageDimensions": {
+        "x": 100,
+        "y": 100
+      },
+      "image": "_ProjectGama/Sprites/grafika1/trap_09_preview.png#trap_09_preview",
+      "layoutHeight": 100
+    }
+  ]
+}

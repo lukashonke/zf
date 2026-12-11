@@ -1,0 +1,178 @@
+{
+  "sections": [
+    {
+      "$type": "TitleWithLeftImage",
+      "baseSize": 24,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "Zombie",
+      "imageDimensions": {
+        "x": 60,
+        "y": 60
+      },
+      "image": "_ProjectGama/Sprites/grafika1/characters/enemy_05_head.png#enemy_05_head",
+      "layoutHeight": 80
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "Zombie is a basic monster with no particular strenghts or weaknesses. They have low HP but relatively high HP pool.\n\nZombies usually attack in large groups. "
+    },
+    {
+      "$type": "Title",
+      "baseSize": 20,
+      "color": {
+        "r": 0.850980461,
+        "g": 0.5882353,
+        "b": 0.356862754,
+        "a": 1
+      },
+      "text": "Stats:"
+    },
+    {
+      "$type": "StatsSection",
+      "columns": 2,
+      "cellSize": {
+        "x": 300,
+        "y": 50
+      },
+      "stats": [
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_153.png#icon_game_153",
+          "text": "<color=#A25B5C>Weakness:</color> <b>none</b>",
+          "textColor": {
+            "r": 0.76,
+            "g": 0.76,
+            "b": 0.76,
+            "a": 1
+          }
+        },
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
+          "text": "<color=#5ba27c>Resistance:</color> <b>poison</b>",
+          "textColor": {
+            "r": 0.76,
+            "g": 0.76,
+            "b": 0.76,
+            "a": 1
+          }
+        },
+        {
+          "textColor": {
+            "r": 0.76,
+            "g": 0.76,
+            "b": 0.76,
+            "a": 1
+          }
+        },
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
+          "text": "<color=#5ba27c>Resistance:</color> <b>stun</b>",
+          "textColor": {
+            "r": 0.76,
+            "g": 0.76,
+            "b": 0.76,
+            "a": 1
+          }
+        }
+      ]
+    },
+    {
+      "$type": "StatsSection",
+      "columns": 2,
+      "cellSize": {
+        "x": 300,
+        "y": 50
+      },
+      "stats": [
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_16.png#icon_game_16",
+          "text": "<color=#A25B5C>HP:</color> <b>200-240</b>",
+          "textColor": {
+            "r": 0.76,
+            "g": 0.76,
+            "b": 0.76,
+            "a": 1
+          }
+        },
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
+          "text": "<color=#5ba27c>Melee damage:</color> <b>15</b>",
+          "textColor": {
+            "r": 0.76,
+            "g": 0.76,
+            "b": 0.76,
+            "a": 1
+          }
+        },
+        {
+          "text": "TODO",
+          "textColor": {
+            "r": 0.76,
+            "g": 0.76,
+            "b": 0.76,
+            "a": 1
+          }
+        },
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
+          "text": "TODO",
+          "textColor": {
+            "r": 0.76,
+            "g": 0.76,
+            "b": 0.76,
+            "a": 1
+          }
+        }
+      ]
+    },
+    {
+      "$type": "Title",
+      "baseSize": 20,
+      "color": {
+        "r": 0.356862754,
+        "g": 0.572549045,
+        "b": 0.635294139,
+        "a": 1
+      },
+      "text": "Advices:"
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 0.764151,
+        "g": 0.764151,
+        "b": 0.764151,
+        "a": 1
+      },
+      "text": "- Use basic shooting traps such as <b>Arrow Trap </b>or <b>Gun Traps</b>\n- Maximize the path zombies have to walk while your traps bombard them\n- Use <b>Solar Burner Trap</b> to eliminate corpses so they don't clot up your paths\n- Make sure zombies have clear path otherwise they might go mad and start destroying stuff you want to keep safe"
+    },
+    {
+      "$type": "TitleWithLeftImage",
+      "baseSize": 24,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "imageDimensions": {
+        "x": 149,
+        "y": 121
+      },
+      "image": "_ProjectGama/Sprites/grafika1/characters/enemy_08_preview.png#enemy_08_preview",
+      "layoutHeight": 200
+    }
+  ]
+}

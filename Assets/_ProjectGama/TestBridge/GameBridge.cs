@@ -151,6 +151,9 @@ namespace Zf.TestBridge
         /// returns the spawned entity's id.
         /// </summary>
         long BuildFromMenu(string category, string label, Vector3 position);
+
+        /// <summary>Opens a page of Content/pages as a popup (MapEditor.OpenPopupPage), closes it again and returns its visible texts, header first.</summary>
+        IReadOnlyList<string> ShowPopupPage(string pageId);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.

@@ -1,0 +1,55 @@
+{
+  "header": "Intro",
+  "sections": [
+    {
+      "$type": "Title",
+      "baseSize": 24,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "Mission 4"
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "<i>You are playing a very early version of a new strategy game, which is a mix between RTS, Tower Defense and little bit of offline DOTA. </i>\n\nThere are three main activities you will be doing:\n- gathering resources and building army\n- building defenses\n- exploring dangerous areas to find potential rewards and fight mini bosses"
+    },
+    {
+      "$type": "PageTextSection",
+      "baseSize": 16,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "In this mission, you will be attacked by <color=#D95E5B><b>zombies</b>, <b>skeletons</b> and <b>werewolves</b></color>. \n\nRead the <color=#5B92A2><b>codex</b></color> to find out their weaknesses and resistances. \n\nGeneral advices:\n- Use <color=#D9965B><b>Baits</b></color> to control where your monsters will move and eliminate them there. \n- Use and level up your hero and his powerful skills\n- Take advantage of <color=#D9965B><b>day / night</b></color> cycle to explore and expand your base when it is safe\n- Build soldiers to eliminate monsters where your defenses are short"
+    },
+    {
+      "$type": "TitleWithLeftImage",
+      "baseSize": 24,
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "text": "Please do send feedback!",
+      "imageDimensions": {
+        "x": 100,
+        "y": 100
+      },
+      "image": "_ProjectGama/Sprites/grafika1/trap_09_preview.png#trap_09_preview",
+      "layoutHeight": 100
+    }
+  ]
+}

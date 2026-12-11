@@ -26,7 +26,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
-        popupPage: {fileID: 0}
+        popupPageId: 
         closable: 0
       notifyAboutAttackInAdvance: 1
       messageInAdvance:
@@ -39,7 +39,7 @@ MonoBehaviour:
         bgColor: {r: 0.2627451, g: 0.08235294, b: 0.09803922, a: 0.9019608}
         notificationHeight: 96
         icon: {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
-        popupPage: {fileID: 0}
+        popupPageId: 
         closable: 0
       preAttackNotifySeconds: 40
       spawnedGroups:
@@ -1496,7 +1496,7 @@ MonoBehaviour:
         bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
         notificationHeight: 64
         icon: {fileID: 0}
-        popupPage: {fileID: 0}
+        popupPageId: 
         closable: 0
       notifyAboutAttackInAdvance: 1
       messageInAdvance:
@@ -1509,7 +1509,7 @@ MonoBehaviour:
         bgColor: {r: 0.2627451, g: 0.08235294, b: 0.09803922, a: 0.9019608}
         notificationHeight: 96
         icon: {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
-        popupPage: {fileID: 0}
+        popupPageId: 
         closable: 0
       preAttackNotifySeconds: 60
       spawnedGroups:
@@ -1563,7 +1563,7 @@ MonoBehaviour:
       bgColor: {r: 0.1415094, g: 0.1415094, b: 0.1415094, a: 1}
       notificationHeight: 64
       icon: {fileID: 0}
-      popupPage: {fileID: 11400000, guid: eb81dd63d0d52b24eb0db5afc0160a72, type: 2}
+      popupPageId: IntroLevel1
       closable: 0
 --- !u!114 &8709628455170018135
 MonoBehaviour:

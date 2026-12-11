@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -12,8 +13,10 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
 using Pathfinding;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
 using Zf.TestBridge;
@@ -375,6 +378,22 @@ namespace Assets._ProjectGama.Scripts.Testing
 
             var go = Gamesystem.Instance.MapEditor.SpawnObject(position, spawn.prefab, Quaternion.identity, spawn.OnSpawned, item);
             return go.GetEntity().GetEntityId();
+        }
+
+        public IReadOnlyList<string> ShowPopupPage(string pageId)
+        {
+            var mapEditor = Gamesystem.Instance.MapEditor;
+            mapEditor.OpenPopupPage(ContentDatabase.GetPage(pageId));
+            try
+            {
+                var header = mapEditor.popupPage.GetChildByNameRecursively("PopupPageHeadlineText").GetComponent<TextMeshProUGUI>().text;
+                var content = mapEditor.popupPage.GetChildByNameRecursively("PopupPageContentPanel");
+                return new[] { header }.Concat(content.GetComponentsInChildren<TextMeshProUGUI>(false).Select(t => t.text)).ToList();
+            }
+            finally
+            {
+                mapEditor.ClosePopupPage();
+            }
         }
 
         private static Entity Find(long id)

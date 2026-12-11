@@ -1,15 +1,22 @@
-﻿using System.Collections.Generic;
-using Sirenix.OdinInspector;
+using System;
+using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Scriptable;
 using TMPro;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
-namespace Assets._ProjectGama.Scripts.Scriptable
+namespace Assets._ProjectGama.Scripts.Content
 {
-    [CreateAssetMenu(fileName = "Page", menuName = "Gama/Pages/Page")]
-    public class Page : SerializedScriptableObject
+    /// <summary>A page of the encyclopedia or a popup page (mission intro, win, lose). Stored in Content/pages/&lt;id&gt;.json.</summary>
+    [Serializable]
+    public class PageDef
     {
+        /// <summary>The file name without .json; not written into the file.</summary>
+        [NonSerialized] public string id;
+
         public string header;
 
+        /// <summary>Rendered top to bottom, each into a copy of the content panel's child named "Template_" + its TemplateName.</summary>
         public List<IPageSection> sections = new List<IPageSection>();
 
         public void Render(TextMeshProUGUI header, GameObject content)
@@ -36,21 +43,21 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
             foreach (Transform child in children)
             {
-                DestroyImmediate(child.gameObject);
+                Object.DestroyImmediate(child.gameObject);
             }
 
             foreach (var section in sections)
             {
                 var template = templates[section.TemplateName];
-                var instantiated = Instantiate(template, Vector3.zero, Quaternion.identity, content.transform);
+                var instantiated = Object.Instantiate(template, Vector3.zero, Quaternion.identity, content.transform);
                 instantiated.name = "item";
 
                 instantiated.SetActive(true);
-                
+
                 section.Render(instantiated);
             }
-            
-            
         }
+
+        public override string ToString() => id;
     }
 }

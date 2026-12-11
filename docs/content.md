@@ -12,9 +12,12 @@ Content/
   purchasable-settings.json   what each prefab offers to buy: purchasable id, action grid slot, cost, duration
   skills/<Id>.json            one skill per file; the file name is its id
   build-menu.json             the build menu: categories in bar order, each with its items (what they build, price, placement rules)
+  pages/<Id>.json             one encyclopedia or popup page per file (header and sections); the file name is its id
 ```
 
 Price Settings (`Settings/Gameplay/Price Settings.asset`) overrides the price, sell value and build duration of every build menu item whose prefab it lists, which is most of them; the prices in `build-menu.json` only count for the others.
+
+Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup page message in a scene or timeline a `popupPageId`.
 
 `Content/` is outside `Assets/`, so Unity does not import it and creates no `.meta` files. The editor and the play mode tests read it from the project root. A player build gets a copy in `StreamingAssets/Content` from a build step.
 
@@ -43,5 +46,6 @@ Content comes out of Odin-serialized ScriptableObjects one kind at a time. For e
 |---|---|
 | Purchasables (upgrades, research, build orders, unlocks) and what each prefab offers | done; 11 unused purchasables from `Obsolete` folders were dropped |
 | Build menu | done; the source was the code generator `BuildingSettings.InitDefault`, which overwrote the Build Settings asset every level start; its spawn lambdas became the `soldierType` and `horde*` fields of `SpawnBuildEntity` |
+| Encyclopedia and popup pages | done; all 10 Page assets, including the 2 unused mission notices |
 | Skills | done; all 14 skill assets exported, including the unused `TestProjectile` and `VanDinciSupervise_Lv1` |
-| Scenario settings, encyclopedia pages, settings dictionaries | not started |
+| Scenario settings, settings dictionaries | not started |

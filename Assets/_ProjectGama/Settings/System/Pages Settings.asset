@@ -29,11 +29,11 @@ MonoBehaviour:
     - icon: {fileID: 21300000, guid: ab46278f043262b4cbe4e452f85bba7e, type: 3}
       title: Mission Overview
       buttonColor: {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
-      page: {fileID: 11400000, guid: 17e19ce673deaf0468bf972f6d9b82c5, type: 2}
+      pageId: IntroLevel4
     - icon: {fileID: 21300000, guid: fb4fb043590da694f93ffd19936a0497, type: 3}
       title: Basic Tutorial
       buttonColor: {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
-      page: {fileID: 11400000, guid: e02354183c751c14fa2d29d63fba1f08, type: 2}
+      pageId: BasicTutorial
   - icon: {fileID: 21300000, guid: 41298dacdcb159741ad4ec028c92dcec, type: 3}
     title: Monsters
     buttonColor: {r: 0.2, g: 0.11372549, b: 0.1254902, a: 1}
@@ -41,24 +41,24 @@ MonoBehaviour:
     - icon: {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
       title: Zombies
       buttonColor: {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
-      page: {fileID: 11400000, guid: bbc10954e361c0f4bad4237674e5f323, type: 2}
+      pageId: Zombie
     - icon: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
       title: Skeletons
       buttonColor: {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
-      page: {fileID: 11400000, guid: 7f190c4b7d285524ebaa6dc7ab837a9c, type: 2}
+      pageId: Skeleton
     - icon: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
       title: Werewolves
       buttonColor: {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
-      page: {fileID: 11400000, guid: 057b8c972314d12409759dd5d4bba824, type: 2}
+      pageId: Werewolf
     - icon: {fileID: 21300000, guid: 8bc31ad43f37a7b4793922df0b26b8d2, type: 3}
       title: Wood Demons (TODO)
       buttonColor: {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
-      page: {fileID: 11400000, guid: bbc10954e361c0f4bad4237674e5f323, type: 2}
+      pageId: Zombie
     - icon: {fileID: 21300000, guid: 467e14275db6fdf4fae5bf4ffb6c26b5, type: 3}
       title: Vampires (TODO)
       buttonColor: {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
-      page: {fileID: 11400000, guid: bbc10954e361c0f4bad4237674e5f323, type: 2}
+      pageId: Zombie
     - icon: {fileID: 21300000, guid: 41e546dc527081b4eb4fa8a09569c71f, type: 3}
       title: Demons (TODO)
       buttonColor: {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
-      page: {fileID: 11400000, guid: bbc10954e361c0f4bad4237674e5f323, type: 2}
+      pageId: Zombie

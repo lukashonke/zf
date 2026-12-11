@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -3063,7 +3064,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             codexWindow.SetActive(false);
         }
 
-        public void OpenPopupPage(Page page)
+        public void OpenPopupPage(PageDef page)
         {
             StopTime(true);
 
