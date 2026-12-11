@@ -1,0 +1,12 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Stun Trap",
+  "shortDescription": "Unlocks Stun Trap to slow down enemies",
+  "longDescription": "Stun Trap stuns enemies with stone projectiles, making them much slower for a short time.",
+  "icon": "_ProjectGama/Sprites/grafika1/trap_12_preview_1.png#trap_12_preview_1",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "unlocks": [
+    "StunTrap"
+  ]
+}

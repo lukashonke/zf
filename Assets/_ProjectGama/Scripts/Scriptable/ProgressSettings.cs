@@ -104,7 +104,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [Serializable]
     public class UpgradeUnlock
     {
-        public ScriptableEntityUpgrade upgrade;
+        /// <summary>Id of the entity upgrade in Content/purchasables.</summary>
+        public string upgradeId;
         
         [TableColumnWidth(100, Resizable = false)]
         public int levelRequired;

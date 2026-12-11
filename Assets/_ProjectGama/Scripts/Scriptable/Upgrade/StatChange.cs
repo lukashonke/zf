@@ -141,4 +141,12 @@ namespace Assets._ProjectGama.Scripts.Common
             }
         }
     }
+
+    /// <summary>How a stat change combines its value with the current one.</summary>
+    public enum SetType
+    {
+        Set,
+        Add,
+        Multiply
+    }
 }

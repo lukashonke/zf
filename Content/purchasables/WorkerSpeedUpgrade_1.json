@@ -1,0 +1,21 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Proper Boots",
+  "shortDescription": "Increases worker's movement speed by 10%.",
+  "icon": "_ProjectGama/Sprites/grafika1/characters/worker_01_torso.png#worker_01_torso",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "Worker"
+  ],
+  "statChanges": [
+    {
+      "field": "Worker.moveSpeed",
+      "setType": "Multiply",
+      "value": "1.1"
+    }
+  ]
+}

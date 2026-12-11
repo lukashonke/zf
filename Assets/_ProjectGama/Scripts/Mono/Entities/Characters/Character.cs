@@ -9,6 +9,7 @@ using _ProjectGama.Scripts.Common.Aiming;
 using _ProjectGama.Scripts.Data.DamageModifiers;
 using _ProjectGama.Scripts.Data.Effects.BuffEffects;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
@@ -294,7 +295,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public float projectileCollideWithDeadBodyAlterMul = 0.8f;
 
         [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")] 
-        public HashSet<Purchasable> upgrades = new HashSet<Purchasable>();
+        public HashSet<string> upgrades = new HashSet<string>();
 
         [JsonProperty][FoldoutGroup("Movement")][Tooltip("BlockedPath is a special object spawned in positions with multiple dead bodies. This is the entityId of the BlockedPath object which contains this dead body. Can be 0.")][Sirenix.OdinInspector.ReadOnly] 
         public long linkedPathBlockId;
@@ -434,7 +435,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             if (upgrades == null)
             {
-                upgrades = new HashSet<Purchasable>();
+                upgrades = new HashSet<string>();
             }
 
 #if GAMA_DEBUG_STATE
@@ -1966,18 +1967,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         /// Upgrades are applied by cloning their 'template' instances and calling their Apply method.
         /// Returns false if player has not enought resources to purchase the upgrade.
         /// </summary>
-        public override bool BuyAndApplyUpgrade(PurchasableWrapper upgrade, bool payCost=true)
+        public override bool BuyAndApplyUpgrade(PurchasableOfferDef upgrade, bool payCost=true)
         {
             if (base.BuyAndApplyUpgrade(upgrade, payCost))
             {
-                if (upgrade.purchasable is ScriptableUpgrade scriptableUpgrade)
+                if (upgrade.Purchasable is UpgradeDef scriptableUpgrade)
                 {
                     if (!scriptableUpgrade.canBuyOnlyOneGlobally)
                     {
                         upgrades.Add(upgrade.purchasable);
                     }
                 }
-                else if (upgrade.purchasable is ScriptableEntityUpgrade scriptableEntityUpgrade)
+                else if (upgrade.Purchasable is EntityUpgradeDef)
                 { 
                     upgrades.Add(upgrade.purchasable);
                 }
@@ -2381,7 +2382,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
 
-        public override HashSet<Purchasable> GetUpgrades()
+        public override HashSet<string> GetUpgrades()
         {
             return upgrades;
         }

@@ -54,18 +54,18 @@ MonoBehaviour:
       hotkey: 114
       slot: 11
     upgradeUnlocks:
-    - upgrade: {fileID: 11400000, guid: 7198f78fdd4d4a24197f7dfe0e60c1bc, type: 2}
+    - upgradeId: VanDinci_Level3
       levelRequired: 3
-    - upgrade: {fileID: 11400000, guid: 14244916f086b5941a24d893aafb6650, type: 2}
+    - upgradeId: VanDinci_Level5
       levelRequired: 5
-    - upgrade: {fileID: 11400000, guid: 637be9880b2d23545a8992b5befc0bca, type: 2}
+    - upgradeId: VanDinci_Level7
       levelRequired: 7
-    - upgrade: {fileID: 11400000, guid: b1937f330bdf89846b4cc1ba12a4c642, type: 2}
+    - upgradeId: VanDinci_Level9
       levelRequired: 9
-    - upgrade: {fileID: 11400000, guid: d9c76e833e276b14991a40786a5a5d1d, type: 2}
+    - upgradeId: VanDinci_Level10
       levelRequired: 10
-    - upgrade: {fileID: 11400000, guid: 51b07f4fd96eb3247b14897b3b836475, type: 2}
+    - upgradeId: VanDinci_Level11
       levelRequired: 11
-    - upgrade: {fileID: 11400000, guid: 9821558f1447d6741baaf79da933e188, type: 2}
+    - upgradeId: VanDinci_Level13
       levelRequired: 13
   levelUpExperienceRequired: 000000000000000032000000c8000000f4010000e8030000d0070000b80b0000a00f000088130000581b000010270000b0360000384a0000a86100003075000000ca9a3bi

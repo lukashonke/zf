@@ -1,0 +1,24 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Establish Town",
+  "shortDescription": "TODO",
+  "longDescription": "NOT FINISHED YET",
+  "icon": "_ProjectGama/Sprites/grafika1/buildings/building_advanced_storage_01_preview.png#building_advanced_storage_01_preview",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony"
+  ],
+  "requiresBuiltBuildings": [
+    "Forge",
+    "CentralStorage",
+    "Tavern"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "statChanges": [
+    {
+      "field": "UpgradableConstants.age",
+      "setType": "Set",
+      "value": "2"
+    }
+  ]
+}

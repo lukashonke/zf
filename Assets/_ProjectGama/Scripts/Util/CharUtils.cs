@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -36,66 +37,52 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <summary>
         /// return list of upgrades that are available for purchase for the entity at THIS moment
         /// </summary>
-        public static List<PurchasableWrapper> GetAvailableUpgrades(Entity entity, List<PurchasableWrapper> availableUpgrades)
+        public static List<PurchasableOfferDef> GetAvailableUpgrades(Entity entity, List<PurchasableOfferDef> availableUpgrades)
         {
             var character = entity as Character;
             if (character == null || availableUpgrades == null) return availableUpgrades;
 
-            var retValue = new List<PurchasableWrapper>();
+            var retValue = new List<PurchasableOfferDef>();
 
-            foreach (PurchasableWrapper upgrade in availableUpgrades)
+            foreach (PurchasableOfferDef upgrade in availableUpgrades)
             {
                 bool canAdd = true;
+                var purchasable = upgrade.Purchasable;
 
-                var conditionList = upgrade.purchasable.requiresPurchased;
-                if (conditionList != null)
+                foreach (var condId in purchasable.requiresPurchased)
                 {
-                    foreach (var cond in conditionList)
+                    if (ContentDatabase.GetPurchasable(condId) is UpgradeDef sc)
                     {
-                        if (cond is ScriptableUpgrade sc)
+                        if (sc.canBuyOnlyOneGlobally)
                         {
-                            if (sc.canBuyOnlyOneGlobally)
-                            {
-                                if (!Gamestatus.Instance.HasAppliedUpgradeId(sc))
-                                {
-                                    canAdd = false;
-                                    break;
-                                }
-                            }
-                            else
-                            {
-                                //TODO support?
-                            }
-                        }
-                        else
-                        {
-                            if (!character.upgrades.Contains(cond))
+                            if (!Gamestatus.Instance.HasAppliedUpgradeId(condId))
                             {
                                 canAdd = false;
                                 break;
                             }
-                            /*if (!cond.Any(cu => character.upgrades.All(u => u.Key != cu)))
-                            {
-                                anyCanAdd = true;
-                            }*/
+                        }
+                        else
+                        {
+                            //TODO support?
+                        }
+                    }
+                    else
+                    {
+                        if (!character.upgrades.Contains(condId))
+                        {
+                            canAdd = false;
+                            break;
                         }
                     }
                 }
 
-                var disjunctive = upgrade.purchasable.disabledPurchases;
-                if (disjunctive != null)
+                if (purchasable.disabledPurchases.Any(character.upgrades.Contains))
                 {
-                    foreach (var disj in disjunctive)
-                    {
-                        if (character.upgrades.Any(u => u == disj))
-                        {
-                            canAdd = false;
-                        }
-                    }
+                    canAdd = false;
                 }
 
                 // uz ma tenhle upgrade
-                if (character.upgrades.Any(u => u == upgrade.purchasable))
+                if (character.upgrades.Contains(upgrade.purchasable))
                 {
                     canAdd = false;
                 }

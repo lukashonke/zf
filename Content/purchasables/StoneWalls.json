@@ -1,0 +1,17 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Stone Walls",
+  "shortDescription": "Unlocks Stone Walls",
+  "longDescription": "Stone Walls are much harder to break through and enemies will avoid them more.",
+  "icon": "_ProjectGama/Sprites/grafika1/stone_wall_01.png#stone_wall_01",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "unlocks": [
+    "StoneWall",
+    "StoneDoor",
+    "StoneThinWall"
+  ]
+}

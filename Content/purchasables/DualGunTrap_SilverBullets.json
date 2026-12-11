@@ -1,0 +1,26 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Silver Bullets",
+  "shortDescription": "Drastically increases damage against Werewolves, Vampires and Undead Demons. ",
+  "disabledPurchases": [
+    "DualGunTrap_4Projectiles"
+  ],
+  "upgradeIndex": 0,
+  "upgradeBranch": "Branch2",
+  "upgradeEffects": [
+    {
+      "$type": "AmmoEffectUpgradeEffect",
+      "ammoEffect": {
+        "$type": "CustomAmmoEffect",
+        "effectClass": "Default",
+        "ammoName": "Silver Bullet",
+        "ammoDescription": "Target is poisoned for 20 seconds.",
+        "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/SilverBullet/DefaultSilverBullet.prefab"
+      }
+    },
+    {
+      "$type": "SetAttackType",
+      "attackType": "SilverBullet"
+    }
+  ]
+}

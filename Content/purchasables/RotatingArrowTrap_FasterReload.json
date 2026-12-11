@@ -1,0 +1,17 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Faster Reloading",
+  "shortDescription": "Trap reloads 40% faster.",
+  "disabledPurchases": [
+    "RotatingArrowTrap_BoostMonsters"
+  ],
+  "upgradeIndex": 0,
+  "upgradeBranch": "Branch1",
+  "statChanges": [
+    {
+      "field": "RotatingArrowTrap.reloadTrapSpeed",
+      "setType": "Multiply",
+      "value": "0.6"
+    }
+  ]
+}

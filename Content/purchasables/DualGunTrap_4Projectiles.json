@@ -1,0 +1,22 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "4 Barrels",
+  "shortDescription": "Adds two more barrels to the gun, so it has double damage output.",
+  "disabledPurchases": [
+    "DualGunTrap_SilverBullets"
+  ],
+  "upgradeIndex": 0,
+  "upgradeBranch": "Branch1",
+  "statChanges": [
+    {
+      "field": "RotatingGunTrap.projectilesShot",
+      "setType": "Set",
+      "value": "4"
+    },
+    {
+      "field": "RotatingGunTrap.maxAmmo",
+      "setType": "Set",
+      "value": "4"
+    }
+  ]
+}

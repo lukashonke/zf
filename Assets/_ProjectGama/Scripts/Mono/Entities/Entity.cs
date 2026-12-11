@@ -5,6 +5,7 @@ using System.Linq;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Common.Aiming;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.AmmoEffects;
@@ -1276,9 +1277,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                         panelGo.SetActive(true);
                         buildingInfoGo.SetActive(false);
                         
-                        foreach (PurchasableWrapper upgrade in allUpgrades)
+                        foreach (PurchasableOfferDef upgrade in allUpgrades)
                         {
-                            if (upgrade.purchasable is ScriptableEntityUpgrade scriptableUpgrade && scriptableUpgrade.upgradeIndex >= 0)
+                            if (upgrade.Purchasable is EntityUpgradeDef scriptableUpgrade && scriptableUpgrade.upgradeIndex >= 0)
                             {
                                 string itemName = $"Action_{scriptableUpgrade.upgradeBranch.ToString()}_{scriptableUpgrade.upgradeIndex}";
 
@@ -1322,7 +1323,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                                 entry.callback.AddListener((data) =>
                                 {
                                     tooltip.SetActive(true);
-                                    scriptableUpgrade.OnHoverEnter(this);
                                 });
                                 eventTrigger.triggers.Add(entry);
 
@@ -1331,7 +1331,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                                 entry.callback.AddListener((data) =>
                                 {
                                     tooltip.SetActive(false);
-                                    scriptableUpgrade.OnHoverEnd(this);
                                 });
                                 eventTrigger.triggers.Add(entry);
 
@@ -1518,7 +1517,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             Gamesystem.Instance.ContextMenuManager.tooltipNeedsRebuild = true;
         }
         
-        public virtual bool BuyAndApplyUpgrade(PurchasableWrapper upgrade, bool payCost=true)
+        public virtual bool BuyAndApplyUpgrade(PurchasableOfferDef upgrade, bool payCost=true)
         {
             if (payCost && !Gamesystem.Instance.MapEditor.noCostMode)
             {
@@ -1536,7 +1535,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 }
             }
 
-            upgrade.purchasable.Apply(this);
+            upgrade.Purchasable.Apply(this);
             return true;
         }
 
@@ -1663,17 +1662,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// Include even upgrades are already applied or do not meet conditions.
         /// To get a list of upgrades that can be applied NOW, see <see cref="CharUtils.GetAvailableUpgrades"/>
         /// </summary>
-        public virtual List<PurchasableWrapper> GetAvailableUpgrades()
+        public virtual List<PurchasableOfferDef> GetAvailableUpgrades()
         {
-            var settings = Gamesystem.Instance.purchasableSettings.GetSettings(this.prefabId);
-            if (settings != null)
+            if (ContentDatabase.PurchasableSettings.TryGetValue(this.prefabId, out var settings))
             {
                 return settings.purchasables.ToList();
             }
             return null;
         }
 
-        public virtual HashSet<Purchasable> GetUpgrades()
+        /// <summary>Ids of the purchasables this entity owns.</summary>
+        public virtual HashSet<string> GetUpgrades()
         {
             return null;
         }

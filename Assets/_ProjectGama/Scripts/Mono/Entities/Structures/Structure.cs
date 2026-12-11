@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -107,7 +108,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public Vector3? spawnUnitWaypoint;
         
         [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")][ReadOnly] 
-        public HashSet<Purchasable> upgrades = new HashSet<Purchasable>();
+        public HashSet<string> upgrades = new HashSet<string>();
 
         [FoldoutGroup("Structure")]
         public float buildDurationMul = 1.0f;
@@ -138,7 +139,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             
             if (upgrades == null)
             {
-                upgrades = new HashSet<Purchasable>();
+                upgrades = new HashSet<string>();
             }
         }
 
@@ -930,7 +931,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         {
             if (item.entity is UpgradeBuildEntity upgradeItem)
             {
-                if (upgrades.Contains(upgradeItem.upgrade))
+                if (upgrades.Contains(upgradeItem.upgrade.id))
                 {
                     return false;
                 }
@@ -1025,11 +1026,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             spawnUnitWaypoint = waypoint;
         }
         
-        public override bool BuyAndApplyUpgrade(PurchasableWrapper upgrade, bool payCost=true)
+        public override bool BuyAndApplyUpgrade(PurchasableOfferDef upgrade, bool payCost=true)
         {
             if (base.BuyAndApplyUpgrade(upgrade, payCost))
             {
-                if (upgrade.purchasable is ScriptableUpgrade scriptableUpgrade)
+                if (upgrade.Purchasable is UpgradeDef scriptableUpgrade)
                 {
                     if (!scriptableUpgrade.canBuyOnlyOneGlobally)
                     {
@@ -1043,7 +1044,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return false;
         }
         
-        public override HashSet<Purchasable> GetUpgrades()
+        public override HashSet<string> GetUpgrades()
         {
             return upgrades;
         }

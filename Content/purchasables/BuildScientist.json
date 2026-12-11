@@ -1,0 +1,6 @@
+{
+  "$type": "BuildOrderDef",
+  "name": "Scientist",
+  "shortDescription": "Train a scientist",
+  "prefab": "Scientist"
+}

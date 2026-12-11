@@ -1,0 +1,137 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Content
+{
+    /// <summary>Thrown when content files do not load; the message lists every bad file with the JSON path of the bad value.</summary>
+    public class ContentException : Exception
+    {
+        public ContentException(string message) : base(message) { }
+    }
+
+    /// <summary>
+    /// The game's content definitions, loaded from Content/ on first use (see docs/content.md).
+    /// Reload() reads the files again; entities keep the definitions they already hold.
+    /// </summary>
+    public static class ContentDatabase
+    {
+        public const string PurchasablesFolder = "purchasables";
+        public const string PurchasableSettingsFile = "purchasable-settings.json";
+
+        private static Dictionary<string, PurchasableDef> purchasables;
+        private static Dictionary<Common.PrefabIds, PrefabPurchasablesDef> purchasableSettings;
+
+        public static event Action Reloaded;
+
+        /// <summary>Content/ in the project root in the editor, StreamingAssets/Content in a player build.</summary>
+        public static string Root =>
+            Application.isEditor
+                ? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Content"))
+                : Path.Combine(Application.streamingAssetsPath, "Content");
+
+        public static IReadOnlyDictionary<string, PurchasableDef> Purchasables
+        {
+            get
+            {
+                if (purchasables == null) Load();
+                return purchasables;
+            }
+        }
+
+        /// <summary>What each prefab offers to buy, by prefab; a prefab that offers nothing is absent.</summary>
+        public static IReadOnlyDictionary<Common.PrefabIds, PrefabPurchasablesDef> PurchasableSettings
+        {
+            get
+            {
+                if (purchasableSettings == null) Load();
+                return purchasableSettings;
+            }
+        }
+
+        public static PurchasableDef GetPurchasable(string id) => Get<PurchasableDef>(id);
+
+        public static T Get<T>(string id) where T : PurchasableDef
+        {
+            if (!Purchasables.TryGetValue(id, out var def))
+                throw new KeyNotFoundException($"No purchasable \"{id}\" in {Path.Combine(Root, PurchasablesFolder)}.");
+            if (!(def is T typed))
+                throw new InvalidCastException($"Purchasable \"{id}\" is a {def.GetType().Name}, not a {typeof(T).Name}.");
+            return typed;
+        }
+
+        public static void Reload()
+        {
+            purchasables = null;
+            purchasableSettings = null;
+            Load();
+            Reloaded?.Invoke();
+        }
+
+        private static void Load()
+        {
+            var errors = new List<string>();
+            var loaded = LoadFolder<PurchasableDef>(PurchasablesFolder, errors);
+            foreach (var def in loaded.Values)
+            {
+                foreach (var id in def.requiresPurchased.Concat(def.disabledPurchases))
+                    if (!loaded.ContainsKey(id))
+                        errors.Add($"{PurchasablesFolder}/{def.id}.json: refers to purchasable \"{id}\", which does not exist.");
+            }
+            var settings = LoadFile<List<PrefabPurchasablesDef>>(PurchasableSettingsFile, errors) ?? new List<PrefabPurchasablesDef>();
+            foreach (var group in settings.GroupBy(s => s.prefabId).Where(g => g.Count() > 1))
+                errors.Add($"{PurchasableSettingsFile}: prefab {group.Key} is listed {group.Count()} times.");
+            foreach (var offer in settings.SelectMany(s => s.purchasables))
+                if (!loaded.ContainsKey(offer.purchasable))
+                    errors.Add($"{PurchasableSettingsFile}: refers to purchasable \"{offer.purchasable}\", which does not exist.");
+
+            if (errors.Count > 0)
+                throw new ContentException($"Content in {Root} has {errors.Count} error(s):\n" + string.Join("\n", errors));
+            purchasables = loaded;
+            purchasableSettings = settings.GroupBy(s => s.prefabId).ToDictionary(g => g.Key, g => g.First());
+        }
+
+        private static T LoadFile<T>(string file, List<string> errors) where T : class
+        {
+            var path = Path.Combine(Root, file);
+            try
+            {
+                return ContentJson.Deserialize<T>(File.ReadAllText(path)) ?? throw new ContentException("the file is empty.");
+            }
+            catch (Exception e)
+            {
+                errors.Add($"{file}: {e.Message}");
+                return null;
+            }
+        }
+
+        private static Dictionary<string, T> LoadFolder<T>(string folder, List<string> errors) where T : PurchasableDef
+        {
+            var result = new Dictionary<string, T>();
+            var dir = Path.Combine(Root, folder);
+            if (!Directory.Exists(dir))
+            {
+                errors.Add($"Folder {dir} does not exist.");
+                return result;
+            }
+            foreach (var file in Directory.GetFiles(dir, "*.json").OrderBy(f => f, StringComparer.Ordinal))
+            {
+                var id = Path.GetFileNameWithoutExtension(file);
+                try
+                {
+                    var def = ContentJson.Deserialize<T>(File.ReadAllText(file));
+                    if (def == null) throw new ContentException("the file is empty.");
+                    def.id = id;
+                    result.Add(id, def);
+                }
+                catch (Exception e)
+                {
+                    errors.Add($"{folder}/{id}.json: {e.Message}");
+                }
+            }
+            return result;
+        }
+    }
+}

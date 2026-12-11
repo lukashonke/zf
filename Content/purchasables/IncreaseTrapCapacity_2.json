@@ -1,0 +1,18 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Increase Traps Limit II",
+  "shortDescription": "Add 30 more capacity tokens to trap limit. ",
+  "icon": "_ProjectGama/Sprites/grafika1/trap_14_preview_opened.png#trap_14_preview_opened",
+  "requiresPurchased": [
+    "IncreaseTrapCapacity_1"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "EntityWhoBoughtUpgrade",
+  "statChanges": [
+    {
+      "field": "UpgradableConstants.buildCapacityTokens",
+      "setType": "Add",
+      "value": "30"
+    }
+  ]
+}

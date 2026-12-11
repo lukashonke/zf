@@ -1,0 +1,24 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Crowd Control",
+  "shortDescription": "Unlocks Monster Baits to control where monsters go. ",
+  "longDescription": "Obtain way to control where certain types of monsters go. You will be able to build specializad sections and lure and eliminate certain kinds of monsters. ",
+  "icon": "_ProjectGama/Sprites/grafika1/trap_04.png#trap_04",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "unlocks": [
+    "VampireBait",
+    "WerewolfBait",
+    "SkeletonBait",
+    "WoodDemonBait",
+    "ZombieBait",
+    "ZombieRepulsor",
+    "VampireRepulsor",
+    "WerewolfRepulsor",
+    "SkeletonRepulsor",
+    "WoodDemonRepulsor"
+  ]
+}

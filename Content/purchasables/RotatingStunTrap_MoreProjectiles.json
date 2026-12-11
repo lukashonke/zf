@@ -1,0 +1,27 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "More Projectiles",
+  "shortDescription": "Shoots 4 spreaded projectiles to stun more enemies in one shot.",
+  "disabledPurchases": [
+    "RotatingStunTrap_LongerStun"
+  ],
+  "upgradeIndex": 0,
+  "upgradeBranch": "Branch1",
+  "statChanges": [
+    {
+      "field": "RotatingStunTrap.projectilesShot",
+      "setType": "Set",
+      "value": "4"
+    },
+    {
+      "field": "RotatingStunTrap.maxAmmo",
+      "setType": "Set",
+      "value": "4"
+    },
+    {
+      "field": "RotatingStunTrap.fireSpreadDegrees",
+      "setType": "Set",
+      "value": "8"
+    }
+  ]
+}

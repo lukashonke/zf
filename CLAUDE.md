@@ -15,7 +15,8 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 
 - `Mono/`: MonoBehaviours. Managers at the top level, `Entities/` (the class hierarchy below), `Rooms/`, `Scenarios/` (per-level settings and attack waves), `MapEditors/` + `Building/` (player build/upgrade tools), `Actions/` (context-menu orders), `UI/`.
 - `Data/`: plain serialized classes: `Ai/` (modules, activities, worker orchestrators), `AmmoEffects/`, `Effects/` (buffs, debuffs, damage over time), `Skills/`, `DamageModifiers/`.
-- `Scriptable/`: settings ScriptableObjects and `Upgrade/` (purchasables).
+- `Scriptable/`: settings ScriptableObjects; `Upgrade/` keeps the stat changes and upgrade effects purchasables use.
+- `Content/`: loading of the JSON game content in `<project>/Content` (`ContentDatabase`) and its definition classes.
 - `Common/`: enums and constants (`PrefabIds`, `Pools`, `Team`, `SoldierType`, ...). `Util/`, `Extensions/`: helpers (`Utils` is the 1700-line grab bag).
 - `Timeline/`: custom Timeline tracks (attack waves, messages, environment state, game events).
 - `Editor/`: Odin editor windows under the `Gama/` menu (Game Settings, Prefab Settings, Scene Settings, Prefab Spawner).
@@ -45,7 +46,7 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 - Combat behaviour is a plain `CharacterCombat` object (`Entities/Characters/Combat`): `ShootingSoldierCombat`, `GenericMeleeCombat`, `KnightCombat`, `SpearmanCombat`, `HybridCharacterCombat` (switches between several).
 - `BaseAmmoEffect` subclasses (`Data/AmmoEffects`) hook damage calculation, projectile hit and melee hit; soldiers, shooting traps, projectiles, skills and upgrade effects hold one as an Odin-serialized field.
 - Skills are `Skill` ScriptableObjects (`Data/Skills`, created via `Gama/Skills/...`), instantiated per entity through `SkillSystem.CreateEntitySkill`.
-- Upgrades and research are `Purchasable` assets (`Scriptable/Upgrade`: `ScriptableUpgrade`, `ScriptableEntityUpgrade`, `UnlockUpgrade`, `PurchasableBuild`) stored in `Prefabs/Purchasables`. `PurchasableSettings` maps each `PrefabIds` to its purchasables. `StatChange` modifies fields marked `[Upgradable]` by reflection, so renaming such a field silently breaks existing upgrade assets.
+- Upgrades, research, build orders and unlocks are JSON files in `Content/purchasables` (see `docs/content.md`) loaded as `PurchasableDef` subclasses (`Scripts/Content/Purchasables.cs`); `Content/purchasable-settings.json` lists what each `PrefabIds` offers. Entities and `Gamestatus` keep owned upgrades as ids (the file name). `StatChange` modifies fields marked `[Upgradable]` by reflection and names them as `"Class.field"` in the JSON, so renaming such a field breaks loading of the content that uses it.
 - Prices, build menu, damage and XP live in `PriceSettings`, `BuildingSettings`, `DamageSettings`, `ProgressSettings`, all keyed by `PrefabIds`.
 
 ## Map generation
@@ -57,7 +58,7 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 1. Add a value to `PrefabIds` with an explicit new number. Never renumber or reuse values: prefabs and save files store them.
 2. Create the prefab (via an editor script, see Hard rules) with the matching `Entity` subclass and `prefabId`. For new behaviour subclass the nearest existing class (`ShootingTrap`, `Soldier` + a `SoldierType` and `CharacterCombat`, `Zombie`).
 3. Add a field to `References` and add it to the `allPrefabs` array in `Gamesystem.OnEnable`; without it `GetPrefabById` (save/load, map gen) cannot find the prefab.
-4. Register price, build menu entry and purchasables in the settings assets above; add a `PrefabSpawners` entry if it should be placeable in the editor.
+4. Register price and build menu entry in the settings assets above and its purchasables in `Content/purchasable-settings.json`; add a `PrefabSpawners` entry if it should be placeable in the editor.
 
 ## Scenes
 

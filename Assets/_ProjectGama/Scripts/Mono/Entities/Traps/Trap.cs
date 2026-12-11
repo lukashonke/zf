@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -741,11 +742,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return true;
         }
 
-        public override bool BuyAndApplyUpgrade(PurchasableWrapper upgrade, bool payCost = true)
+        public override bool BuyAndApplyUpgrade(PurchasableOfferDef upgrade, bool payCost = true)
         {
             var retValue = base.BuyAndApplyUpgrade(upgrade, payCost);
 
-            if (upgrade.purchasable is ScriptableEntityUpgrade trapUpgrade)
+            if (upgrade.Purchasable is EntityUpgradeDef trapUpgrade)
             {
                 switch (trapUpgrade.upgradeBranch)
                 {

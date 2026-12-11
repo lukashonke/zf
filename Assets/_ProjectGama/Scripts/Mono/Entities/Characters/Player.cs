@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
@@ -336,7 +337,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                     if (upgradeUnlock.levelRequired == this.level)
                     {
                         //TODO save this somewhere?
-                        upgradeUnlock.upgrade.Apply(this);
+                        ContentDatabase.Get<EntityUpgradeDef>(upgradeUnlock.upgradeId).Apply(this);
                     }
                 }
             }

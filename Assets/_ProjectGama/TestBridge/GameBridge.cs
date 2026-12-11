@@ -123,6 +123,18 @@ namespace Zf.TestBridge
 
         /// <summary>A human-readable summary of the level (units per prefab, spawn points), for failure messages.</summary>
         string DescribeLevel();
+
+        /// <summary>
+        /// Buys a purchasable (an id from Content/purchasables) that the entity offers, without paying, through
+        /// Entity.BuyAndApplyUpgrade. Returns false when the entity does not offer it or refuses it.
+        /// </summary>
+        bool BuyUpgrade(long entityId, string purchasableId);
+
+        /// <summary>Ids of the purchasables the entity can buy right now (CharUtils.GetAvailableUpgrades).</summary>
+        IReadOnlyList<string> AvailableUpgrades(long entityId);
+
+        /// <summary>A public field of the entity, formatted with the invariant culture, to assert on stats.</summary>
+        string ReadField(long entityId, string fieldName);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.

@@ -1,0 +1,23 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Burning Ray",
+  "shortDescription": "Trap burns corpses twice as fast.",
+  "disabledPurchases": [
+    "SolarBurnerTrap_MoreDamage"
+  ],
+  "upgradeIndex": 0,
+  "upgradeBranch": "Branch2",
+  "statChanges": [
+    {
+      "field": "SolarBurnerTrap.burnSpeed",
+      "setType": "Set",
+      "value": "2"
+    }
+  ],
+  "upgradeEffects": [
+    {
+      "$type": "ChangeRayEffect",
+      "rayEffect": "_ProjectGama/Prefabs/Effects/Beam/Laser beam 10 EXTRACTION.prefab"
+    }
+  ]
+}

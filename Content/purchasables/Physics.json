@@ -1,0 +1,17 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Physics",
+  "shortDescription": "Unlocks Rotate Chain Trap, Push Trap and Bear Trap",
+  "longDescription": "Unlocks various supporting trap, some of them are highly effective against fragile monsters such as skeletons. ",
+  "icon": "_ProjectGama/Sprites/grafika1/trap_06_preview.png#trap_06_preview",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "unlocks": [
+    "PushTrap",
+    "RotateChainTrap",
+    "BearTrap"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Soul Harvesting",
+  "shortDescription": "Unlocks Soul Extractor trap to extract Monster Essence.",
+  "longDescription": "Unlocks tool for extracting souls from monsters and converting them into Monster Essence. ",
+  "icon": "_ProjectGama/Sprites/grafika1/trap_19_preview.png#trap_19_preview",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "unlocks": [
+    "SoulExtractorTrap"
+  ]
+}

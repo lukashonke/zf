@@ -1,0 +1,207 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
+using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Serialization;
+using UnityEngine;
+
+namespace Assets._ProjectGama.Scripts.Content
+{
+    /// <summary>
+    /// The JSON dialect of the files in Content/ (see docs/content.md). It reads and writes the same fields Unity's
+    /// serializer would, so a plain [Serializable] class means the same thing in an asset and in a content file.
+    /// </summary>
+    public static class ContentJson
+    {
+        public static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
+        {
+            ContractResolver = new UnityFieldsContractResolver(),
+            TypeNameHandling = TypeNameHandling.Auto,
+            SerializationBinder = new ShortTypeNameBinder(),
+            MetadataPropertyHandling = MetadataPropertyHandling.ReadAhead,
+            MissingMemberHandling = MissingMemberHandling.Error,
+            NullValueHandling = NullValueHandling.Ignore,
+            ReferenceLoopHandling = ReferenceLoopHandling.Error,
+            Formatting = Formatting.Indented,
+            Converters =
+            {
+                new StringEnumConverter { AllowIntegerValues = false },
+                new FloatConverter(),
+                new UnityAssetConverter(),
+                new StatFieldConverter(),
+            },
+        };
+
+        public static string Serialize<T>(T value) => JsonConvert.SerializeObject(value, typeof(T), Settings);
+
+        public static T Deserialize<T>(string json) => JsonConvert.DeserializeObject<T>(json, Settings);
+    }
+
+    /// <summary>
+    /// Unity's rules: public fields and [SerializeField] fields, never properties or [NonSerialized] fields.
+    /// Empty strings and collections are left out when writing, and come back empty (not null) when reading.
+    /// </summary>
+    public class UnityFieldsContractResolver : DefaultContractResolver
+    {
+        protected override List<MemberInfo> GetSerializableMembers(Type objectType)
+        {
+            // Walk up to object, but stop at engine and plugin base classes of assets (ScriptableObject, Odin's
+            // SerializedScriptableObject): their fields are bookkeeping, not content.
+            var levels = new List<List<MemberInfo>>();
+            for (var t = objectType; t != null && t != typeof(object); t = t.BaseType)
+            {
+                if (typeof(UnityEngine.Object).IsAssignableFrom(t) && t.Assembly != GameAssembly) break;
+                levels.Add(t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+                    .Where(f => !f.IsNotSerialized && !f.IsInitOnly && (f.IsPublic || f.GetCustomAttribute<SerializeField>() != null))
+                    .Cast<MemberInfo>().ToList());
+            }
+            // Base class fields first, the order Unity's inspector uses.
+            levels.Reverse();
+            return levels.SelectMany(l => l).ToList();
+        }
+
+        protected override JsonProperty CreateProperty(MemberInfo member, MemberSerialization memberSerialization)
+        {
+            var property = base.CreateProperty(member, memberSerialization);
+            property.Readable = true;
+            property.Writable = true;
+            var field = (FieldInfo) member;
+            if (field.FieldType == typeof(string))
+                property.ShouldSerialize = o => !string.IsNullOrEmpty((string) field.GetValue(o));
+            else if (typeof(ICollection).IsAssignableFrom(field.FieldType) || IsGenericCollection(field.FieldType))
+                property.ShouldSerialize = o => field.GetValue(o) is IEnumerable e && e.Cast<object>().Any();
+            return property;
+        }
+
+        protected override JsonObjectContract CreateObjectContract(Type objectType)
+        {
+            var contract = base.CreateObjectContract(objectType);
+            var fields = GetSerializableMembers(objectType).Cast<FieldInfo>().ToList();
+            contract.OnDeserializedCallbacks.Add((o, _) => FillNulls(o, fields));
+            return contract;
+        }
+
+        private static bool IsGenericCollection(Type t) =>
+            t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ICollection<>));
+
+        /// <summary>Unity never leaves a string, list or [Serializable] class field null; code written against assets relies on that.</summary>
+        private static void FillNulls(object o, List<FieldInfo> fields)
+        {
+            foreach (var f in fields)
+            {
+                if (f.GetValue(o) != null) continue;
+                var t = f.FieldType;
+                if (t == typeof(string)) f.SetValue(o, "");
+                else if (t.IsArray) f.SetValue(o, Array.CreateInstance(t.GetElementType(), 0));
+                else if (t.IsGenericType && (t.GetGenericTypeDefinition() == typeof(List<>) || t.GetGenericTypeDefinition() == typeof(HashSet<>) || t.GetGenericTypeDefinition() == typeof(Dictionary<,>)))
+                    f.SetValue(o, Activator.CreateInstance(t));
+            }
+        }
+
+        private static readonly Assembly GameAssembly = typeof(ContentJson).Assembly;
+    }
+
+    /// <summary>
+    /// "$type" holds the bare class name. Only non-Unity classes of the game assembly can be named, and Newtonsoft
+    /// also checks the class fits the declared field type.
+    /// </summary>
+    public class ShortTypeNameBinder : ISerializationBinder
+    {
+        private static readonly Lazy<Dictionary<string, Type>> TypesByName = new Lazy<Dictionary<string, Type>>(() =>
+            typeof(ContentJson).Assembly.GetTypes()
+                .Where(t => t.IsClass && !t.IsAbstract && !t.IsGenericTypeDefinition && !typeof(UnityEngine.Object).IsAssignableFrom(t))
+                .GroupBy(t => t.Name)
+                .ToDictionary(g => g.Key, g => g.Count() == 1 ? g.First() : null));
+
+        public Type BindToType(string assemblyName, string typeName)
+        {
+            if (!TypesByName.Value.TryGetValue(typeName, out var type))
+                throw new JsonSerializationException($"Unknown \"$type\": \"{typeName}\".");
+            if (type == null)
+                throw new JsonSerializationException($"\"$type\": \"{typeName}\" is ambiguous: several classes have that name.");
+            return type;
+        }
+
+        public void BindToName(Type serializedType, out string assemblyName, out string typeName)
+        {
+            if (TypesByName.Value.TryGetValue(serializedType.Name, out var type) && type == serializedType)
+            {
+                assemblyName = null;
+                typeName = serializedType.Name;
+                return;
+            }
+            throw new JsonSerializationException($"Class {serializedType.FullName} cannot be written as \"$type\": its name is not unique in the game assembly.");
+        }
+    }
+
+    /// <summary>Writes floats as their shortest round-trip form (0.1, not 0.100000001490116).</summary>
+    public class FloatConverter : JsonConverter<float>
+    {
+        public override void WriteJson(JsonWriter writer, float value, JsonSerializer serializer) =>
+            writer.WriteRawValue(value.ToString("R", CultureInfo.InvariantCulture));
+
+        public override float ReadJson(JsonReader reader, Type objectType, float existingValue, bool hasExistingValue, JsonSerializer serializer) =>
+            Convert.ToSingle(reader.Value, CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>A Unity asset is written as its path under Assets/, with "#name" for a sub-asset such as a sprite in a sheet.</summary>
+    public class UnityAssetConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType) => typeof(UnityEngine.Object).IsAssignableFrom(objectType);
+
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+        {
+            // A reference to a deleted asset reads as a destroyed object; the game treated it as no asset.
+            if ((UnityEngine.Object) value == null)
+            {
+                writer.WriteNull();
+                return;
+            }
+            var path = ContentAssets.GetPath((UnityEngine.Object) value);
+            if (path == null)
+                throw new JsonSerializationException($"{value} is not an asset; only assets can be referenced from content.");
+            writer.WriteValue(path);
+        }
+
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            if (reader.TokenType != JsonToken.String)
+                throw new JsonSerializationException($"Expected an asset path string for a {objectType.Name}.");
+            return ContentAssets.Load((string) reader.Value, objectType);
+        }
+    }
+
+    /// <summary>A stat change target is written as "Class.field", for example "Soldier.attackRange"; the field must be [Upgradable].</summary>
+    public class StatFieldConverter : JsonConverter<CustomSerializedFieldInfo>
+    {
+        public override void WriteJson(JsonWriter writer, CustomSerializedFieldInfo value, JsonSerializer serializer)
+        {
+            var field = (FieldInfo) value;
+            if (field == null) throw new JsonSerializationException("A stat change has no field.");
+            writer.WriteValue($"{field.ReflectedType.Name}.{field.Name}");
+        }
+
+        public override CustomSerializedFieldInfo ReadJson(JsonReader reader, Type objectType, CustomSerializedFieldInfo existingValue, bool hasExistingValue, JsonSerializer serializer)
+        {
+            var text = (string) reader.Value;
+            var dot = text?.LastIndexOf('.') ?? -1;
+            if (dot <= 0) throw new JsonSerializationException($"Stat field \"{text}\" must be written as \"Class.field\".");
+            var typeName = text.Substring(0, dot);
+            var fieldName = text.Substring(dot + 1);
+            var type = typeof(ContentJson).Assembly.GetTypes().SingleOrDefault(t => t.Name == typeName);
+            if (type == null) throw new JsonSerializationException($"Stat field \"{text}\": no class {typeName}.");
+            var field = type.GetField(fieldName, BindingFlags.Public | BindingFlags.Instance);
+            if (field == null || field.GetCustomAttribute<UpgradableAttribute>() == null)
+                throw new JsonSerializationException($"Stat field \"{text}\": {typeName} has no public [Upgradable] field {fieldName}.");
+            return new CustomSerializedFieldInfo(field);
+        }
+    }
+}

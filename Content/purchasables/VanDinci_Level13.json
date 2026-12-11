@@ -1,0 +1,29 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Van Dinci Level 2",
+  "shortDescription": "Van Dinci Level 2",
+  "upgradeIndex": 0,
+  "upgradeBranch": "Branch1",
+  "statChanges": [
+    {
+      "field": "Soldier.shootDamage",
+      "setType": "Add",
+      "value": "20"
+    },
+    {
+      "field": "Soldier.reloadDuration",
+      "setType": "Add",
+      "value": "-0.1"
+    },
+    {
+      "field": "Soldier.meleeDamage",
+      "setType": "Add",
+      "value": "10"
+    }
+  ],
+  "upgradeEffects": [
+    {
+      "$type": "HealFullyEffect"
+    }
+  ]
+}

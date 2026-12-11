@@ -1,0 +1,20 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Optimise Build Plans",
+  "shortDescription": "Increases speed of building walls and traps by 50%. ",
+  "icon": "_ProjectGama/Sprites/grafika1/storagebox_main_02.png#storagebox_main_02",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "statChanges": [
+    {
+      "field": "UpgradableConstants.wallBuildSpeedMul",
+      "setType": "Multiply",
+      "value": "0.5"
+    },
+    {
+      "field": "UpgradableConstants.trapBuildSpeedMul",
+      "setType": "Multiply",
+      "value": "0.5"
+    }
+  ]
+}

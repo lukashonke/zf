@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -75,8 +76,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         public ProgressSettings progressSettings;
         [Required]
         public PriceSettings priceSettings;
-        [Required]
-        public PurchasableSettings purchasableSettings;
         [Required]
         public MapGenSettings mapgenSettings;
         [Required]
@@ -404,7 +403,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                 
                 damageSettings.Initialize();
                 priceSettings.Initialize();
-                purchasableSettings.Initialize();
+                // Read Content/ fresh each session: statics survive play mode when domain reload is off.
+                ContentDatabase.Reload();
                 tileSettings.Initialize();
                 
                 SkillSystem.Initialize();

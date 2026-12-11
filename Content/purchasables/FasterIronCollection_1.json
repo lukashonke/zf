@@ -1,0 +1,18 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Train Iron Miners",
+  "shortDescription": "Increases speed of iron mining by 25%.",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_iron.png#ico_iron",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "Worker"
+  ],
+  "statChanges": [
+    {
+      "field": "Worker.ironHarvestHitInterval",
+      "setType": "Add",
+      "value": "-0.3"
+    }
+  ]
+}

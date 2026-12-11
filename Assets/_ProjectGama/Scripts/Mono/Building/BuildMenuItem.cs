@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using UnityEngine;
@@ -16,7 +17,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public PrefabIds id;
 
-        public Purchasable purchasable;
+        /// <summary>The purchasable this item buys, set at runtime from content.</summary>
+        [NonSerialized] public PurchasableDef purchasable;
 
         /// <summary>
         /// UI label

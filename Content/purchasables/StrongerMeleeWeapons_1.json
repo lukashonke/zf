@@ -1,0 +1,19 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Refined Weapons",
+  "shortDescription": "Increases Spearman's and Knight's melee damage by 25%.",
+  "icon": "_ProjectGama/Sprites/grafika1/characters/worker_01_weapon_1.png#worker_01_weapon_1",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "Knight",
+    "Spearman"
+  ],
+  "statChanges": [
+    {
+      "field": "Soldier.meleeDamage",
+      "setType": "Multiply",
+      "value": "1.25"
+    }
+  ]
+}

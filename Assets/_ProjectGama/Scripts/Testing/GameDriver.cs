@@ -320,6 +320,28 @@ namespace Assets._ProjectGama.Scripts.Testing
 
         public int ActiveProjectiles => PoolManager.Pools[Pools.Projectiles].Count;
 
+        public bool BuyUpgrade(long entityId, string purchasableId)
+        {
+            var entity = Require(entityId);
+            var offer = entity.GetAvailableUpgrades()?.FirstOrDefault(o => o.purchasable == purchasableId);
+            return offer != null && entity.BuyAndApplyUpgrade(offer, payCost: false);
+        }
+
+        public IReadOnlyList<string> AvailableUpgrades(long entityId)
+        {
+            var entity = Require(entityId);
+            return Assets._ProjectGama.Scripts.Util.CharUtils.GetAvailableUpgrades(entity, entity.GetAvailableUpgrades())
+                ?.Select(o => o.purchasable).ToList() ?? new List<string>();
+        }
+
+        public string ReadField(long entityId, string fieldName)
+        {
+            var entity = Require(entityId);
+            var field = entity.GetType().GetField(fieldName, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)
+                        ?? throw new ArgumentException($"{entity.GetType().Name} has no public field {fieldName}.");
+            return Convert.ToString(field.GetValue(entity), System.Globalization.CultureInfo.InvariantCulture);
+        }
+
         private static Entity Find(long id)
         {
             var holder = GameobjectHolder.Instance;

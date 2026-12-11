@@ -1,0 +1,17 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Basic Guns",
+  "shortDescription": "Unlocks Gunpowder units and traps",
+  "longDescription": "Unlocks Gunman, Rotating Gun Trap and Dual Gun Trap which are especially effective against enemies stronger than basic zombies.",
+  "icon": "_ProjectGama/Sprites/grafika1/trap_07_big_preview.png#trap_07_big_preview",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "unlocks": [
+    "Gunman",
+    "GunTrap",
+    "RotatingGunTrap"
+  ]
+}

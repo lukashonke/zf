@@ -1,0 +1,6 @@
+{
+  "$type": "BuildOrderDef",
+  "name": "Worker",
+  "shortDescription": "Train a worker",
+  "prefab": "Worker"
+}

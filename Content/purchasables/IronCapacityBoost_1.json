@@ -1,0 +1,15 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Iron  Storage Capacity",
+  "shortDescription": "Increases Iron Capacity by 1000.",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_iron.png#ico_iron",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "statChanges": [
+    {
+      "field": "UpgradableConstants.ironCapacityAdd",
+      "setType": "Add",
+      "value": "1000"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
@@ -153,7 +154,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             BuildActionPanel(typeof(Structure), Structure.GetActions());
             BuildActionPanel(typeof(Trap), Trap.GetActions());
 
-            foreach (PrefabSettings prefabSettings in Gamesystem.Instance.purchasableSettings.settingsData)
+            foreach (var prefabSettings in ContentDatabase.PurchasableSettings.Values)
             {
                 if (prefabSettings.purchasables.Any())
                 {

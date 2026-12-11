@@ -1,0 +1,22 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Establish Colony",
+  "shortDescription": "Unlocks new buildings and upgrades.",
+  "longDescription": "After establishing basic resource mining, you are now ready to progress and upgrade your defence and combat capabilities. ",
+  "icon": "_ProjectGama/Sprites/grafika1/buildings/building_basic_storage_01_preview.png#building_basic_storage_01_preview",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "statChanges": [
+    {
+      "field": "UpgradableConstants.age",
+      "setType": "Set",
+      "value": "1"
+    }
+  ],
+  "unlocks": [
+    "Forge",
+    "CentralStorage",
+    "Tavern",
+    "ResourceCollectorAdvanced"
+  ]
+}

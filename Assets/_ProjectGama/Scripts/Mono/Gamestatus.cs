@@ -5,6 +5,7 @@ using System.Linq;
 using _ProjectGama.Scripts.Common;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -36,7 +37,8 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public static Gamestatus Instance;
 
-        public List<ScriptableUpgrade> globalUpgrades = new List<ScriptableUpgrade>();
+        /// <summary>Ids of researched upgrades (Content/purchasables) that apply to many entities.</summary>
+        public List<string> globalUpgrades = new List<string>();
 
         public int activityPointsIncludingKilling;
         public int activityPointsNoKilling = 0;
@@ -798,12 +800,12 @@ namespace Assets._ProjectGama.Scripts.Mono
             return populationLimit - playerPopulation - populationInBuildQueue;
         }
 
-        public void AddGlobalUpgrade(ScriptableUpgrade upgrade, bool apply=true, Entity noApply=null)
+        public void AddGlobalUpgrade(UpgradeDef upgrade, bool apply=true, Entity noApply=null)
         {
-            globalUpgrades.Add(upgrade);
+            globalUpgrades.Add(upgrade.id);
 
             if (apply 
-                && (upgrade.target == ScriptableUpgradeTarget.AllCurrentEntities || upgrade.target == ScriptableUpgradeTarget.AllCurrentAndFutureEntities) && upgrade.filterTargetPrefabIds.Any())
+                && (upgrade.target == UpgradeTarget.AllCurrentEntities || upgrade.target == UpgradeTarget.AllCurrentAndFutureEntities) && upgrade.filterTargetPrefabIds.Any())
             {
                 foreach (Entity entity in GameobjectHolder.Instance.references.Values)
                 {
@@ -817,23 +819,23 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public bool CanAddGlobalUpgrade(ScriptableUpgrade upgrade)
+        public bool CanAddGlobalUpgrade(UpgradeDef upgrade)
         {
-            return !globalUpgrades.Contains(upgrade);
+            return !globalUpgrades.Contains(upgrade.id);
         }
 
-        public bool IsGlobalUpgradeResearched(ScriptableUpgrade upgrade)
+        public bool IsGlobalUpgradeResearched(UpgradeDef upgrade)
         {
-            return globalUpgrades.Contains(upgrade);
+            return globalUpgrades.Contains(upgrade.id);
         }
 
         public void OnSpawn(Entity e)
         {
             if (e == null || !e.CanReceiveGlobalUpgrade()) return;
             
-            foreach (ScriptableUpgrade upgrade in globalUpgrades)
+            foreach (var upgrade in globalUpgrades.Select(ContentDatabase.Get<UpgradeDef>))
             {
-                if (upgrade.target == ScriptableUpgradeTarget.AllCurrentAndFutureEntities)
+                if (upgrade.target == UpgradeTarget.AllCurrentAndFutureEntities)
                 {
                     if (upgrade.filterTargetPrefabIds.Contains(e.prefabId))
                     {
@@ -843,7 +845,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void ApplyGlobalUpgrade(Entity e, ScriptableUpgrade upgrade)
+        public void ApplyGlobalUpgrade(Entity e, UpgradeDef upgrade)
         {
             upgrade.Apply(e);
         }
@@ -878,13 +880,13 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        private HashSet<Purchasable> appliedUpgradeIds = new HashSet<Purchasable>();
-        public void ApplyUpgradeId(Purchasable purchasable)
+        private HashSet<string> appliedUpgradeIds = new HashSet<string>();
+        public void ApplyUpgradeId(PurchasableDef purchasable)
         {
-            appliedUpgradeIds.Add(purchasable);
+            appliedUpgradeIds.Add(purchasable.id);
         }
 
-        public bool HasAppliedUpgradeId(Purchasable id)
+        public bool HasAppliedUpgradeId(string id)
         {
             return appliedUpgradeIds.Contains(id);
         }

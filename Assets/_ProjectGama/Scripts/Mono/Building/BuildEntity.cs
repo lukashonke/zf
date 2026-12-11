@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
@@ -96,7 +97,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
     public class UpgradeBuildEntity : BuildEntity
     {
-        public ScriptableUpgrade upgrade;
+        [NonSerialized] public UpgradeDef upgrade;
     }
 
     public class UnlockBuildEntity : BuildEntity

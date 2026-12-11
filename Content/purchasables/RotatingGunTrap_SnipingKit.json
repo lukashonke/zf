@@ -1,0 +1,33 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Sniping Kit",
+  "shortDescription": "+50% range, +100% damage, -50% shooting speed. ",
+  "disabledPurchases": [
+    "RotatingGunTrap_ReloadSpeed"
+  ],
+  "upgradeIndex": 0,
+  "upgradeBranch": "Branch1",
+  "statChanges": [
+    {
+      "field": "RotatingGunTrap.projectileDamage",
+      "setType": "Multiply",
+      "value": "2"
+    },
+    {
+      "field": "RotatingGunTrap.reloadTrapSpeed",
+      "setType": "Multiply",
+      "value": "1.5"
+    },
+    {
+      "field": "RotatingGunTrap.maxTriggerDistanceFromTrap",
+      "setType": "Set",
+      "value": "11"
+    }
+  ],
+  "upgradeEffects": [
+    {
+      "$type": "BoostFieldOfView",
+      "valueToAdd": 4
+    }
+  ]
+}
