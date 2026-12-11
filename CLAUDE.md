@@ -61,7 +61,7 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 
 ## Scenes
 
-`ProjectSettings/EditorBuildSettings.asset` lists `Level4` (disabled) and `Level1` (enabled). `Menu`, `PoC2`, `PoC2_DEF`, `PoC2_current_backup` and `GraphicsAndAnimationsShowcase` are older prototypes and showcases outside the build; `MenuHandler` loads build indices 1 and 2, which no longer match.
+`Level4` (called `PoC2_current` until January 2022) is the full level and the one most development happened on; `Level1` is a cut-down first mission made from it. Both keep mountains and trees as marker tiles in the `MapGen` tilemap and turn them into objects at start (`MapgenSceneSettings.processOnStart` on `System/Level`). `ProjectSettings/EditorBuildSettings.asset` lists `Level4` (disabled) and `Level1` (enabled). `Menu`, `PoC2`, `PoC2_DEF`, `PoC2_current_backup` and `GraphicsAndAnimationsShowcase` are older prototypes and showcases outside the build; `MenuHandler` loads build indices 1 and 2, which no longer match.
 
 ## Assemblies and vendor code
 
@@ -79,6 +79,7 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 - `Assets/Editor/OdinReferenceImportGuard.cs` re-imports assets whose Odin references were dropped during import. Keep it.
 - `Entity.attackers` is a `List` in the editor and a `HashSet` in players (`#if UNITY_EDITOR`).
 - A level must leave nothing behind when it unloads. Everything sits under the `System` root, so one `DontDestroyOnLoad(transform.root)` in a plugin keeps the whole level alive (the FPS counter's `keepAlive` did). Symptoms: "There are 2 event systems", two `AstarPath`s, exceptions every frame after a second level load.
+- When code destroys a component, clear every field and flag that points at it in the same place (`Character` death does this for `gamaPath` / `hasGamaPath`). The Unity 6 editor turns a reference to a destroyed object into a real null when it serializes the owner (always on leaving play mode), so a later `flag && component.Method()` throws instead of quietly doing nothing.
 - A `Library` copied from another checkout can hold stale script imports for asmdef plugins (their components then act as missing scripts and silently do nothing). If behaviour differs between checkouts, reimport the plugin folder or rebuild `Library`.
 
 ## Hard rules
@@ -102,7 +103,7 @@ Batch mode cannot open the project while a GUI editor has it open, and `unity te
 
 - `unity status`: the editor must be listed as `ready`.
 - `unity recompile .`: prints one row per compile error; an empty table means a clean compile.
-- `unity command test run --mode playmode --async-tests true`, then poll `unity command test status` until `status: completed` and read its `summary` and `results`.
+- `unity command test run --mode playmode --async-tests true`, then poll `unity command test status` until `status: completed` and read its `summary` and `results`. A scene left modified (any earlier play mode run does that) makes the run stop at a "Scene(s) Have Been Modified" dialog that only a human can answer: reopen the scene first, or run `tools/test.sh` on an APFS clone of the project instead.
 - Start and stop an editor yourself: `unity open . --until-ready`, `unity close .` (close discards unsaved scene changes; play mode alone marks the scene dirty). Close it before `tools/test.sh`.
 - See the game: `unity command scene open --path _ProjectGama/Scenes/Level1`, `unity command editor.playmode start`, wait about 20 s, `unity command capture game_view --output-path <png outside the repo>`, read the PNG, `unity command editor.playmode stop`. The level starts under a mission intro window; close it by invoking the active `CloseButton`'s `onClick`.
 - Read or change live state with `unity command script eval --file <.cs outside Assets/>`; `Zf.TestBridge.GameBridge.Driver` is available there in play mode. The `unity-pipeline` skill covers the rest of `unity command`.
@@ -142,4 +143,5 @@ public class TrapTests : ArenaTest
 
 ## Known open issues
 
+- `PoC2`, `PoC2_DEF` and `PoC2_current_backup` no longer open cleanly: `Gamesystem.Awake` throws and gizmos then log `MissingReferenceException` for a destroyed `Tilemap` on every repaint.
 - The main menu flow is broken: only `Level1` is enabled in the build and `MenuHandler` loads build indices that no longer exist.
