@@ -76,6 +76,7 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 - `Entity` and `Room` define their own `long GetEntityId()` (the game's entity id), declared `new` because it hides Unity 6's `Object.GetEntityId()`. On any other `UnityEngine.Object` the same call returns Unity's `EntityId`.
 - Query 2D physics into a buffer with `Physics2D.OverlapCircle/Linecast/BoxCast(..., Utils.LegacyContactFilter(layerMask), buffer)`; the `*NonAlloc` variants are deprecated.
 - Write `System.Linq.Enumerable.ToHashSet(x)`, not `x.ToHashSet()`: the extension is ambiguous between System.Linq and Sirenix.Utilities.
+- Newtonsoft.Json comes from the `com.unity.nuget.newtonsoft-json` package, whose AOT build works under IL2CPP. Do not add a Newtonsoft DLL to `Assets/`: it overrides the package in players, and the full .NET build fails every deserialization there with "Operation is not supported on this platform", while the editor and tests still pass.
 - `Assets/Editor/OdinReferenceImportGuard.cs` re-imports assets whose Odin references were dropped during import. Keep it.
 - `Entity.attackers` is a `List` in the editor and a `HashSet` in players (`#if UNITY_EDITOR`).
 - A level must leave nothing behind when it unloads. Everything sits under the `System` root, so one `DontDestroyOnLoad(transform.root)` in a plugin keeps the whole level alive (the FPS counter's `keepAlive` did). Symptoms: "There are 2 event systems", two `AstarPath`s, exceptions every frame after a second level load.
