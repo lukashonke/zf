@@ -11,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Content
     /// <summary>
     /// Turns the asset paths written in content files ("_ProjectGama/Sprites/x.png#x_3") into assets and back.
     /// The editor resolves them through the AssetDatabase; a player build resolves them through the
-    /// ContentAssetRegistry that the build step fills with every path the content uses.
+    /// ContentAssetRegistry that ContentBuildStep fills with every path the content uses.
     /// </summary>
     public static class ContentAssets
     {
@@ -19,10 +19,11 @@ namespace Assets._ProjectGama.Scripts.Content
 
         public static UnityEngine.Object Load(string path, Type type)
         {
-            var hash = path.IndexOf('#');
-            var file = hash < 0 ? path : path.Substring(0, hash);
-            var subName = hash < 0 ? null : path.Substring(hash + 1);
-            var asset = LoadAsset(file, subName, type);
+#if UNITY_EDITOR
+            var asset = Candidates(path).FirstOrDefault(type.IsInstanceOfType);
+#else
+            var asset = ContentAssetRegistry.Find(path, type);
+#endif
             if (asset == null)
                 throw new Newtonsoft.Json.JsonSerializationException($"No {type.Name} at asset path \"{path}\" (relative to Assets/).");
             return asset;
@@ -40,21 +41,24 @@ namespace Assets._ProjectGama.Scripts.Content
 #endif
         }
 
-        private static UnityEngine.Object LoadAsset(string file, string subName, Type type)
-        {
 #if UNITY_EDITOR
-            var all = AssetDatabase.LoadAllAssetsAtPath(AssetsPrefix + file);
-            if (subName == null)
+        /// <summary>
+        /// Every asset a content path can mean, in the order Load tries them; Load takes the first of the asked type.
+        /// ContentBuildStep stores the same list in the ContentAssetRegistry, so a player resolves paths alike.
+        /// </summary>
+        public static IEnumerable<UnityEngine.Object> Candidates(string path)
+        {
+            var hash = path.IndexOf('#');
+            var file = AssetsPrefix + (hash < 0 ? path : path.Substring(0, hash));
+            var all = AssetDatabase.LoadAllAssetsAtPath(file);
+            if (hash >= 0)
             {
-                var main = AssetDatabase.LoadMainAssetAtPath(AssetsPrefix + file);
-                if (main != null && type.IsInstanceOfType(main)) return main;
-                // A texture imported as a single sprite: the sprite is a sub-asset with the texture's name.
-                return all.FirstOrDefault(type.IsInstanceOfType);
+                var subName = path.Substring(hash + 1);
+                return all.Where(a => a != null && a.name == subName);
             }
-            return all.FirstOrDefault(a => a.name == subName && type.IsInstanceOfType(a));
-#else
-            return ContentAssetRegistry.Find(subName == null ? file : $"{file}#{subName}", type);
-#endif
+            // The main asset first; then sub-assets, for a texture imported as a single sprite (the sprite is a sub-asset with the texture's name).
+            return new[] { AssetDatabase.LoadMainAssetAtPath(file) }.Concat(all).Where(a => a != null).Distinct();
         }
+#endif
     }
 }
