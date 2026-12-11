@@ -13,10 +13,13 @@ Content/
   skills/<Id>.json            one skill per file; the file name is its id
   build-menu.json             the build menu: categories in bar order, each with its items (what they build, placement rules)
   prices.json                 what building each prefab costs: price, sell value, build duration, whether research must unlock it
+  damage.json                 damage multiplier by armor type, then attack type; armor strength constant; collision damage
   pages/<Id>.json             one encyclopedia or popup page per file (header and sections); the file name is its id
 ```
 
 `prices.json` holds the only price of a prefab: every build menu item that builds it and every construction of it uses that entry, so items of the same prefab share it (the Vampire and Wood Demon attack baits build a `SkeletonBait` and cost what it costs). A prefab without an entry is free, builds at once from the menu and is never locked.
+
+`damage.json` gives a multiplier for each pair of the target's armor type and the attack type, as `"multipliers": { "<ArmorType>": { "<AttackType>": 0.25 } }`; a pair that is not listed is 1.
 
 Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup page message in a scene or timeline a `popupPageId`.
 
@@ -52,6 +55,7 @@ Content comes out of Odin-serialized ScriptableObjects one kind at a time. For e
 | Build menu | done; the source was the code generator `BuildingSettings.InitDefault`, which overwrote the Build Settings asset every level start; its spawn lambdas became the `soldierType` and `horde*` fields of `SpawnBuildEntity` |
 | Encyclopedia and popup pages | done; all 10 Page assets, including the 2 unused mission notices |
 | Skills | done; all 14 skill assets exported, including the unused `TestProjectile` and `VanDinciSupervise_Lv1` |
+| Damage | done; the 180 listed armor type and attack type pairs of Damage Settings became `damage.json`, which lists only the 84 that are not 1; all 240 pairs and both constants read back equal, in the exporter and in a before/after dump in Level1 and Level4 |
 | Prices | done; Price Settings overrode the build menu's own prices for the 63 items whose prefab it listed (39 of them differed) and won at runtime, so its 62 entries became `prices.json` and the menu's prices were dropped; a before/after dump of every menu item, every prefab's lock and build duration and every build order in Level1 and Level4 is identical |
 | Scenario settings (`ScenarioSettings` on each level's `Level` object) | done, but kept in Unity, not JSON: its monster spawn points are references to scene objects, which only the scene can hold. It is now a plain `MonoBehaviour`; spawn points are a list of named transforms, and victory conditions are Unity-serialized. |
 | Settings dictionaries | not started |

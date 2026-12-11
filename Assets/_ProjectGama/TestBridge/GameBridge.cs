@@ -85,6 +85,12 @@ namespace Zf.TestBridge
         /// <summary>Applies raw damage through Entity.ReceiveDamage (armor applies, damage modifiers do not).</summary>
         void Damage(long targetId, int amount, long dealerId = 0);
 
+        /// <summary>
+        /// Deals damage of an attack type (an AttackType name) the way attacks do, through Entity.ReceiveCalculateDamage:
+        /// the target's damage modifiers, the attack type against its armor type (Content/damage.json) and its armor strength apply.
+        /// </summary>
+        void DamageAs(long targetId, int amount, string attackType);
+
         /// <summary>Removes an entity the way the game does (Entity.DeleteMe).</summary>
         void Remove(long id);
 

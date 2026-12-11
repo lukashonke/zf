@@ -214,6 +214,12 @@ namespace Assets._ProjectGama.Scripts.Testing
             target.ReceiveDamage(amount, dealer, false, target.GetPosition(), AttackType.Default);
         }
 
+        public void DamageAs(long targetId, int amount, string attackType)
+        {
+            var target = Require(targetId);
+            target.ReceiveCalculateDamage(amount, null, false, target.GetPosition(), ParseEnum<AttackType>(attackType));
+        }
+
         public void Remove(long id)
         {
             Require(id).DeleteMe();

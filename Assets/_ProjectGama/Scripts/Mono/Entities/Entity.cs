@@ -533,7 +533,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 else
                 {
                     var damageMultiplierType =
-                        Gamesystem.Instance.damageSettings.GetDamageMultiplierType(attackType, this.armorType);
+                        ContentDatabase.Damage.GetDamageMultiplierType(attackType, this.armorType);
 
                     switch (damageMultiplierType)
                     {
@@ -1966,7 +1966,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual int GetCollisionDamage(Entity collidedWith, float collisionVelocity)
         {
-            return (int) (collisionVelocity * Gamesystem.Instance.damageSettings.collisionDamageMultiplier);
+            return (int) (collisionVelocity * ContentDatabase.Damage.collisionDamageMultiplier);
         }
 
         public virtual bool CollisionDamageHasReuse()

@@ -71,6 +71,7 @@ namespace Assets._ProjectGama.Scripts.Content
             buildMenuText = null;
             pages = null;
             pricesText = null;
+            damage = null;
             Load();
             Reloaded?.Invoke();
         }
@@ -94,6 +95,7 @@ namespace Assets._ProjectGama.Scripts.Content
             var loadedBuildMenu = LoadBuildMenu(errors);
             var loadedPages = LoadPages(errors);
             var loadedPrices = LoadPrices(errors);
+            var loadedDamage = LoadFile<DamageDef>(DamageFile, errors);
 
             var loadedSkills = LoadSkills(loaded, errors);
 
@@ -104,6 +106,7 @@ namespace Assets._ProjectGama.Scripts.Content
             buildMenuText = loadedBuildMenu;
             pages = loadedPages;
             pricesText = loadedPrices;
+            damage = loadedDamage;
             skills = loadedSkills;
         }
 

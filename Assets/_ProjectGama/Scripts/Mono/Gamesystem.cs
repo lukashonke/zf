@@ -71,8 +71,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required]
         public References references;
         [Required]
-        public DamageSettings damageSettings;
-        [Required]
         public ProgressSettings progressSettings;
         [Required]
         public MapGenSettings mapgenSettings;
@@ -399,7 +397,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 StartCoroutine(RunMediumPriorityChecks());
                 StartCoroutine(RunHighPriorityChecks());
                 
-                damageSettings.Initialize();
                 // Read Content/ fresh each session: statics survive play mode when domain reload is off.
                 ContentDatabase.Reload();
                 tileSettings.Initialize();
