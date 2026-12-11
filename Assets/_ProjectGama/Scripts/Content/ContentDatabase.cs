@@ -29,9 +29,13 @@ namespace Assets._ProjectGama.Scripts.Content
 
         /// <summary>Content/ in the project root in the editor, StreamingAssets/Content in a player build.</summary>
         public static string Root =>
-            Application.isEditor
+            RootOverride ??
+            (Application.isEditor
                 ? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Content"))
-                : Path.Combine(Application.streamingAssetsPath, "Content");
+                : Path.Combine(Application.streamingAssetsPath, "Content"));
+
+        /// <summary>For tests only: load from this folder instead of <see cref="Root"/>'s default.</summary>
+        internal static string RootOverride { get; set; }
 
         public static IReadOnlyDictionary<string, PurchasableDef> Purchasables
         {
@@ -63,7 +67,15 @@ namespace Assets._ProjectGama.Scripts.Content
             return typed;
         }
 
+        /// <summary>Reads the files again. On a ContentException the content loaded before stays in use.</summary>
         public static void Reload()
+        {
+            Load();
+            Reloaded?.Invoke();
+        }
+
+        /// <summary>Forgets the loaded content; the next access loads it again.</summary>
+        internal static void Unload()
         {
             purchasables = null;
             purchasableSettings = null;
@@ -73,8 +85,6 @@ namespace Assets._ProjectGama.Scripts.Content
             pricesText = null;
             damage = null;
             progress = null;
-            Load();
-            Reloaded?.Invoke();
         }
 
         private static void Load()
