@@ -8,7 +8,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
-using Sirenix.Utilities;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures

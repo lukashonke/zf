@@ -7,7 +7,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Data;
 using Newtonsoft.Json;
-using Sirenix.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

@@ -9,7 +9,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -20,7 +19,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public int zombieTakeCapacity = 100;
 
         [JsonProperty]
-        [FoldoutGroup("Storage")]
         public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
 
         public CorpseStorageBox()

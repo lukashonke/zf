@@ -94,3 +94,7 @@ test-*.scene
 
 # Chromium crash log some tools drop into the project root
 /debug.log
+
+# Temporary registry of content assets, exists only during a player build (ContentBuildStep)
+/[Aa]ssets/ContentBuild/
+/[Aa]ssets/ContentBuild.meta

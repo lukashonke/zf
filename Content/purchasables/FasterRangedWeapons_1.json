@@ -1,0 +1,19 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Reloading Training",
+  "shortDescription": "Increases Archer's and Gunman's reload speed by 25%",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_arrow.png#ico_arrow",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "Bowman",
+    "Gunman"
+  ],
+  "statChanges": [
+    {
+      "field": "Soldier.reloadDuration",
+      "setType": "Multiply",
+      "value": "0.75"
+    }
+  ]
+}

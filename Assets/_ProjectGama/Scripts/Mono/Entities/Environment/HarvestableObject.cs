@@ -12,7 +12,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = System.Random;
 
@@ -26,13 +25,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         private Color originalColor;
         private Color transparentColor;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public int droppedWhenKilled = 1;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public int droppedPerHit = 1;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public int droppedEveryHpLoss = 60;
 
         protected int resourcesToDrop;

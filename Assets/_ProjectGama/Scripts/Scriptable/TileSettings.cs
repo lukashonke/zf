@@ -10,32 +10,29 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "Tile Settings", menuName = "Gama/Configuration/Tile Settings")]
-    public class TileSettings : SerializedScriptableObject
+    public class TileSettings : ScriptableObject
     {
-        [ListDrawerSettings(NumberOfItemsPerPage = 50)]
         public string[] baseCenterBuildableTileMatrix;
 
-        [ListDrawerSettings(NumberOfItemsPerPage = 50)]
         public string[] obeliskBuildableTileMatrix;
         
-        [ReadOnly]
         public Vector3Int[] baseCenterTiles;
         
-        [ReadOnly]
         public Vector3Int[] obeliskTiles;
 
-        public Dictionary<TileBase, TileSettingsItem> tiles;
+        [FormerlySerializedAs("tilesNative")]
+        public SerializableDictionary<TileBase, TileSettingsItem> tiles = new SerializableDictionary<TileBase, TileSettingsItem>();
 
-        [Button]
+        [ContextMenu("Initialize")]
         public void Initialize()
         {
             obeliskTiles = MapToTileArray(obeliskBuildableTileMatrix);

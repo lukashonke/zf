@@ -3,7 +3,6 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -14,13 +13,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class ReloadingTrap : Trap
     {
-        [FoldoutGroup("References")][HideInInspector]
+        [HideInInspector]
         public StatusbarData reloadBar;
 
-        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
+        [SoundGroup] [Tooltip("TODO")]
         public string reloadStartSound;
 
-        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
+        [SoundGroup] [Tooltip("TODO")]
         public string reloadEndSound;
 
         //public abstract bool CanReload();

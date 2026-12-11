@@ -1,0 +1,18 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "4 Arrows",
+  "shortDescription": "Trap shoots 4 arrows instead of 2.",
+  "disabledPurchases": [
+    "DualArrowTrap_PoisonArrows"
+  ],
+  "statChanges": [
+    {
+      "field": "ArrowTrap.maxAmmo",
+      "value": "4"
+    },
+    {
+      "field": "ArrowTrap.projectilesShot",
+      "value": "4"
+    }
+  ]
+}

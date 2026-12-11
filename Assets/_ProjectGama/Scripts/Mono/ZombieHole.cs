@@ -9,8 +9,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
-using Sirenix.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

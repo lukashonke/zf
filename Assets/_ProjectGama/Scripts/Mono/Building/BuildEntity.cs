@@ -1,12 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
+using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
+using Assets._ProjectGama.Scripts.Util;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Building
 {
@@ -21,9 +28,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public bool snapToTileCenter;
 
         // list is list of selected entities; null if building from MapEditor
-        public Func<List<Entity>, bool> canBuildFunc = null;
+        [NonSerialized] public Func<List<Entity>, bool> canBuildFunc = null;
         
-        public Func<List<Entity>, bool> isVisibleFunc = null;
+        [NonSerialized] public Func<List<Entity>, bool> isVisibleFunc = null;
     }
 
     /// <summary>
@@ -48,6 +55,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public Tile tile;
         public TileType tileType;
 
+        [JsonConverter(typeof(BuildMenuItemIdConverter))]
         public BuildMenuItem encloseWith;
     }
 
@@ -73,6 +81,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public GameObject deletePlaceholder;
 
+        [JsonConverter(typeof(BuildMenuItemIdConverter))]
         public BuildMenuItem encloseWith;
     }
 
@@ -91,12 +100,58 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
     public class SpawnBuildEntity : BuildEntity
     {
         public GameObject prefab;
-        public Action<GameObject> onSpawnAction;
+
+        /// <summary>
+        /// soldiers: the type the spawned soldier gets; Unknown keeps the prefab's
+        /// </summary>
+        public SoldierType soldierType;
+
+        /// <summary>
+        /// admin hordes: how many more enemies spawn around the first one
+        /// </summary>
+        public int hordeSize;
+
+        /// <summary>
+        /// the prefabs each horde member is picked from at random; empty means the item's prefab
+        /// </summary>
+        public List<GameObject> hordePrefabs = new List<GameObject>();
+
+        /// <summary>
+        /// the first enemy and its horde walk to the player's base
+        /// </summary>
+        public bool hordeMovesToPlayer;
+
+        public void OnSpawned(GameObject go)
+        {
+            if (soldierType != SoldierType.Unknown)
+            {
+                go.GetComponent<Soldier>().SetSoldierType(soldierType);
+            }
+
+            if (hordeMovesToPlayer)
+            {
+                MoveToPlayer(go);
+            }
+
+            var prefabs = hordePrefabs.Count > 0 ? hordePrefabs : new List<GameObject> { prefab };
+            for (int i = 0; i < hordeSize; i++)
+            {
+                var pos = Utils.GenerateRandomPositionAround(go.transform.position, 1f, 0.1f);
+                var member = Gamesystem.CreateObject(prefabs[Random.Range(0, prefabs.Count)], pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                if (hordeMovesToPlayer)
+                {
+                    MoveToPlayer(member);
+                }
+            }
+        }
+
+        private static void MoveToPlayer(GameObject go) =>
+            go.GetZombie().SetScriptedBehaviour(new AttackWaveGroupBehaviourStep { behaviour = AttackWaveGroupBehaviour.MoveToPlayer });
     }
 
     public class UpgradeBuildEntity : BuildEntity
     {
-        public ScriptableUpgrade upgrade;
+        [NonSerialized] public UpgradeDef upgrade;
     }
 
     public class UnlockBuildEntity : BuildEntity

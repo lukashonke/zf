@@ -11,7 +11,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Android;
 using Object = UnityEngine.Object;

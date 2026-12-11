@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Actions;
@@ -15,7 +16,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
-using Sirenix.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -145,7 +145,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             //actionPlaceholders.Reverse();
             
-            Gamesystem.Instance.buildingSettings.InitDefault();
+            Gamesystem.Instance.buildingSettings.LoadMenu();
 
             BuildActionPanel(typeof(Player), Player.GetActions());
             BuildActionPanel(typeof(Soldier), Soldier.GetActions());
@@ -153,7 +153,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             BuildActionPanel(typeof(Structure), Structure.GetActions());
             BuildActionPanel(typeof(Trap), Trap.GetActions());
 
-            foreach (PrefabSettings prefabSettings in Gamesystem.Instance.purchasableSettings.settingsData)
+            foreach (var prefabSettings in ContentDatabase.PurchasableSettings.Values)
             {
                 if (prefabSettings.purchasables.Any())
                 {
@@ -549,7 +549,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// </summary>
         public void ClearSelected()
         {
-            GameobjectHolder.Instance.players.ForEach(x => x.IsSelectedByPlayer = false);
+            foreach (var x in GameobjectHolder.Instance.players) x.IsSelectedByPlayer = false;
 
             if (singleSelectedEntity != null)
             {

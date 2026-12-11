@@ -6,12 +6,13 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
 {
     public class TreasureChest : Structure
     {
-        public Dictionary<GameResource, int> resourcesReceivedWhenKilled = new Dictionary<GameResource, int>();
+        [FormerlySerializedAs("resourcesReceivedWhenKilledNative")] public SerializableDictionary<GameResource, int> resourcesReceivedWhenKilled = new SerializableDictionary<GameResource, int>();
 
         public Sprite spriteChangeToOnDie;
 

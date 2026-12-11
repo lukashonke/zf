@@ -8,7 +8,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Scriptable;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -17,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     [JsonObject(MemberSerialization.OptIn)]
     public class FruitBush : NaturalObject
     {
-        [SoundGroup][FoldoutGroup("Sounds")] [Tooltip("TODO")] public string bushMeleeHitEffect;
+        [SoundGroup][Tooltip("TODO")] public string bushMeleeHitEffect;
 
         /// <summary>
         /// how much noise emited when someone cuts this tree to harvest it

@@ -1,0 +1,14 @@
+{
+  "$type": "SelfEffectSkillDef",
+  "skillName": "Quick Modification Speed Buff",
+  "description": "Quick Modification Speed Buff",
+  "effects": [
+    {
+      "$type": "MovementSpeedBuffEffect",
+      "duration": 10,
+      "onlyOneEffectOfThisTypeOnEntity": true,
+      "refreshWhenEffectAdded": true,
+      "multiply": 1.5
+    }
+  ]
+}

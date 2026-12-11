@@ -1,0 +1,14 @@
+{
+  "header": "Mission Failure!",
+  "sections": [
+    {
+      "$type": "Title",
+      "text": "You have lost!"
+    },
+    {
+      "$type": "TitleWithLeftImage",
+      "text": "Please do send feedback!",
+      "image": "_ProjectGama/Sprites/grafika1/characters/enemy_12_head.png#enemy_12_head"
+    }
+  ]
+}

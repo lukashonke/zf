@@ -1,0 +1,29 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Poison Arrows",
+  "shortDescription": "Applies poison to hit targets. Poison is effective against living enemies, but not against undeads.",
+  "disabledPurchases": [
+    "DualArrowTrap_2ArrowsPerShot"
+  ],
+  "upgradeBranch": "Branch2",
+  "upgradeEffects": [
+    {
+      "$type": "AmmoEffectUpgradeEffect",
+      "ammoEffect": {
+        "$type": "CustomAmmoEffect",
+        "ammoName": "Poison Effect",
+        "ammoDescription": "Target is poisoned for 20 seconds.",
+        "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/Arrow/PoisonArrow.prefab",
+        "effect": {
+          "$type": "DamageOverTimeDebuffEffect",
+          "duration": 20,
+          "refreshWhenEffectAdded": true,
+          "damageIntervalDuration": 2,
+          "damagePerInterval": 20,
+          "damageIntervals": 10,
+          "damageAttackType": "Poison"
+        }
+      }
+    }
+  ]
+}

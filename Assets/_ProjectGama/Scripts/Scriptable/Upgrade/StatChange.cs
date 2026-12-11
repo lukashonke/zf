@@ -12,7 +12,6 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Plugins.Gama.Tools;
-using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
 
@@ -21,38 +20,13 @@ namespace Assets._ProjectGama.Scripts.Common
     [Serializable]
     public class StatChange
     {
-        [ValueDropdown("GetUpgradableFields")]
         public CustomSerializedFieldInfo field;
 
-        [TableColumnWidth(70, false)][HideLabel]
         public SetType setType;
 
-        [TableColumnWidth(150, false)]
         public string value;
 
         private FieldInfo targetField => field;
-
-        private IEnumerable GetUpgradableFields()
-        {
-            var values = new List<ValueDropdownItem>();
-
-            var flags = BindingFlags.Public | BindingFlags.Instance;
-
-            var types = typeof(Entity).Assembly.GetTypes()
-                //.Where(x => !x.IsAbstract)
-                .Where(x => !x.IsGenericTypeDefinition)
-                .Where(x => typeof(Entity).IsAssignableFrom(x) || x == typeof(UpgradableConstants));
-
-            foreach (var type in types)
-            {
-                foreach (var field in type.GetFields(flags).Where(field => field.GetCustomAttribute<UpgradableAttribute>() != null))
-                {
-                    values.Add(new ValueDropdownItem($"{type.Name}/{field.FriendlyName()}", new CustomSerializedFieldInfo(field)));
-                }
-            }
-
-            return values;
-        }
 
         public void Apply(Entity entity)
         {
@@ -140,5 +114,13 @@ namespace Assets._ProjectGama.Scripts.Common
                 }
             }
         }
+    }
+
+    /// <summary>How a stat change combines its value with the current one.</summary>
+    public enum SetType
+    {
+        Set,
+        Add,
+        Multiply
     }
 }

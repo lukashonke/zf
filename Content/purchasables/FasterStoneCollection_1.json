@@ -1,0 +1,18 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Train Stone Miners",
+  "shortDescription": "Increases speed of stone mining by 25%.",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_stone.png#ico_stone",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "Worker"
+  ],
+  "statChanges": [
+    {
+      "field": "Worker.stoneHarvestHitInterval",
+      "setType": "Add",
+      "value": "-0.3"
+    }
+  ]
+}

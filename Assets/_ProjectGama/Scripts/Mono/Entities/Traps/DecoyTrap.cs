@@ -12,7 +12,6 @@ using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using EZCameraShake;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -21,29 +20,23 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     public class DecoyTrap : Trap
     {
         [JsonProperty]
-        [FoldoutGroup("Trap")]
         [Tooltip("How much aggression is given to the enemies.")]
         public int aggroGenerated = 10;
         [JsonProperty]
-        [FoldoutGroup("Trap")]
         [Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
         [JsonProperty]
-        [FoldoutGroup("Trap")]
         [Tooltip("Random number added or substracted to the send interval.")]
         public float baitSendIntervalRandom = 1f;
         [JsonProperty]
-        [FoldoutGroup("Trap")]
         [Tooltip("How far enemies are affected by this zombie bait.")]
         public float range = 15;
 
         [JsonProperty]
-        [FoldoutGroup("Combat")]
         [Tooltip("How many zombies can attack this trap. If more zombies are attacking this trap, other zombies will ignore him.")]
         public int maxAttackers = 10;
 
         [JsonProperty]
-        [FoldoutGroup("Trap")]
         [Tooltip("If false, this trap is disabled and not generating hate.")]
         public bool generateHate = true;
 
@@ -51,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public float sedationExplosionRange = 5f;
         public float sedationDuration = 10f;
 
-        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")]
+        [SoundGroup] [Tooltip("TODO")]
         public string sedationExplosionSound;
 
         public override void Start()

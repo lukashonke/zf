@@ -4,15 +4,19 @@ using System.Linq;
 using System.Text;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
 using Pathfinding;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
 using Zf.TestBridge;
@@ -58,16 +62,38 @@ namespace Assets._ProjectGama.Scripts.Testing
                 }
             }
 
-            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawns;
+            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawnPoints;
             if (spawns != null)
             {
-                sb.AppendLine("monster spawns: " + string.Join(", ", spawns.Select(s => $"{s.Key} {(s.Value != null ? s.Value.position.ToString("F1") : "null")}")));
+                sb.AppendLine("monster spawns: " + string.Join(", ", spawns.Select(s => $"{s.name} {(s.spawn != null ? s.spawn.position.ToString("F1") : "null")}")));
             }
 
             var bases = holder.structures.SelectMany(s => s.Value).Where(s => s is BaseCenter).ToList();
             sb.AppendLine("base centers: " + string.Join(", ", bases.Select(b => b.GetPosition().ToString("F1"))));
             sb.AppendLine("camera holder: " + (Gamesystem.Instance.CameraHolder != null ? Gamesystem.Instance.CameraHolder.transform.position.ToString("F1") : "null"));
             return sb.ToString();
+        }
+
+        public string ReloadContent(string folder = null)
+        {
+            ContentDatabase.RootOverride = folder;
+            try
+            {
+                ContentDatabase.Reload();
+                return null;
+            }
+            catch (ContentException e)
+            {
+                return e.Message;
+            }
+            finally
+            {
+                if (folder != null)
+                {
+                    ContentDatabase.RootOverride = null;
+                    ContentDatabase.Unload();
+                }
+            }
         }
 
         public bool IsLevelReady =>
@@ -136,7 +162,7 @@ namespace Assets._ProjectGama.Scripts.Testing
         private Vector3 FindArenaCenter()
         {
             var baseCenter = GameobjectHolder.Instance.structures.Values.SelectMany(s => s).OfType<BaseCenter>().FirstOrDefault();
-            var spawn = Gamesystem.Instance.scenarioSettings.monsterSpawns?.Values.FirstOrDefault(t => t != null);
+            var spawn = Gamesystem.Instance.scenarioSettings.monsterSpawnPoints?.Select(s => s.spawn).FirstOrDefault(t => t != null);
             if (baseCenter == null || spawn == null)
             {
                 throw new InvalidOperationException("The level needs a BaseCenter and a monster spawn point to place the test arena.");
@@ -210,6 +236,12 @@ namespace Assets._ProjectGama.Scripts.Testing
             target.ReceiveDamage(amount, dealer, false, target.GetPosition(), AttackType.Default);
         }
 
+        public void DamageAs(long targetId, int amount, string attackType)
+        {
+            var target = Require(targetId);
+            target.ReceiveCalculateDamage(amount, null, false, target.GetPosition(), ParseEnum<AttackType>(attackType));
+        }
+
         public void Remove(long id)
         {
             Require(id).DeleteMe();
@@ -278,7 +310,7 @@ namespace Assets._ProjectGama.Scripts.Testing
 
         public double SecondsSinceLevelStart => Gamesystem.Instance.timeManager.GetSecondsSinceStart();
 
-        public void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart)
+        public void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart, string spawnName = null)
         {
             var prefab = Gamesystem.Instance.GetPrefabById((int) ParseEnum<PrefabIds>(enemyPrefabId));
             if (prefab == null || prefab.GetZombie() == null)
@@ -286,10 +318,10 @@ namespace Assets._ProjectGama.Scripts.Testing
                 throw new ArgumentException($"{enemyPrefabId} is not an enemy prefab in Gamesystem's prefab list.");
             }
 
-            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawns;
+            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawnPoints;
             if (spawns == null || spawns.Count == 0)
             {
-                throw new InvalidOperationException("The level has no monster spawn points (ScenarioSettings.monsterSpawns).");
+                throw new InvalidOperationException("The level has no monster spawn points (ScenarioSettings.monsterSpawnPoints).");
             }
 
             var settings = Gamesystem.Instance.AttackSettings;
@@ -304,7 +336,7 @@ namespace Assets._ProjectGama.Scripts.Testing
                 {
                     new AttackWaveGroup
                     {
-                        spawnPosition = spawns.Keys.First(),
+                        spawnPosition = spawnName ?? spawns[0].name,
                         // Scene-authored groups always carry a behaviour step; zombies read it every background check.
                         behaviour = new AttackWaveGroupBehaviourStep { behaviour = AttackWaveGroupBehaviour.Idle },
                         entitiesToSpawn = new List<AttackWaveGroupEntity>
@@ -318,7 +350,115 @@ namespace Assets._ProjectGama.Scripts.Testing
             settings.ApplyOnStart();
         }
 
+        public IReadOnlyDictionary<string, Vector3> MonsterSpawnPoints =>
+            Gamesystem.Instance.scenarioSettings.monsterSpawnPoints.ToDictionary(s => s.name, s => s.spawn.position);
+
         public int ActiveProjectiles => PoolManager.Pools[Pools.Projectiles].Count;
+
+        public bool BuyUpgrade(long entityId, string purchasableId)
+        {
+            var entity = Require(entityId);
+            var offer = entity.GetAvailableUpgrades()?.FirstOrDefault(o => o.purchasable == purchasableId);
+            return offer != null && entity.BuyAndApplyUpgrade(offer, payCost: false);
+        }
+
+        public IReadOnlyList<string> AvailableUpgrades(long entityId)
+        {
+            var entity = Require(entityId);
+            return Assets._ProjectGama.Scripts.Util.CharUtils.GetAvailableUpgrades(entity, entity.GetAvailableUpgrades())
+                ?.Select(o => o.purchasable).ToList() ?? new List<string>();
+        }
+
+        public string ReadField(long entityId, string fieldName)
+        {
+            var entity = Require(entityId);
+            var field = entity.GetType().GetField(fieldName, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)
+                        ?? throw new ArgumentException($"{entity.GetType().Name} has no public field {fieldName}.");
+            var value = field.GetValue(entity);
+            if (value is System.Collections.IEnumerable items && !(value is string))
+                return string.Join(", ", items.Cast<object>().Select(i => Convert.ToString(i, System.Globalization.CultureInfo.InvariantCulture)));
+            return Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        public string SaveEntityJson(long entityId) => Gamesystem.Instance.Gamesaver.ToJson(Require(entityId));
+
+        public void LoadEntityJson(long entityId, string json) => Gamesystem.Instance.Gamesaver.FromJson(json, Require(entityId));
+
+        public bool UseSkill(long entityId, string skillId)
+        {
+            if (!(Require(entityId) is Player player))
+                throw new ArgumentException($"Entity {entityId} is not a player unit; only player units have skills.");
+            var skill = player.GetEntitySkill(Assets._ProjectGama.Scripts.Content.ContentDatabase.GetSkill(skillId));
+            if (skill == null)
+            {
+                skill = Gamesystem.Instance.SkillSystem.CreateEntitySkill(player, skillId, null, default(Hotkeys));
+                player.AddSkill(skill);
+            }
+            var trigger = new Assets._ProjectGama.Scripts.Data.SkillTriggerData();
+            if (!skill.CanUse(player, trigger)) return false;
+            skill.OnTrigger(player, Assets._ProjectGama.Scripts.Data.TriggerType.ClickOnSkill, trigger);
+            return true;
+        }
+
+        public void AddExperience(long entityId, int xp)
+        {
+            if (!(Require(entityId) is Character character))
+                throw new ArgumentException($"Entity {entityId} is not a character; only characters gain experience.");
+            character.AddXp(xp);
+        }
+
+        public IReadOnlyList<string> SkillIds(long entityId) =>
+            Require(entityId) is Player player
+                ? player.skillData.Keys.ToList()
+                : throw new ArgumentException($"Entity {entityId} is not a player unit; only player units have skills.");
+
+        public IReadOnlyList<string> ActiveEffects(long entityId) =>
+            Require(entityId).GetEffects()?.effects?.Select(e => e.effect.GetType().Name).ToList() ?? new List<string>();
+
+        public long BuildFromMenu(string category, string label, Vector3 position)
+        {
+            var item = FindMenuItem(category, label);
+            if (!(item.entity is SpawnBuildEntity spawn))
+            {
+                throw new ArgumentException($"Build menu item \"{label}\" builds a {item.entity?.GetType().Name ?? "nothing"}, not a spawned entity.");
+            }
+
+            var go = Gamesystem.Instance.MapEditor.SpawnObject(position, spawn.prefab, Quaternion.identity, spawn.OnSpawned, item);
+            return go.GetEntity().GetEntityId();
+        }
+
+        public bool PayForMenuItem(string category, string label)
+        {
+            var item = FindMenuItem(category, label);
+            var mapEditor = Gamesystem.Instance.MapEditor;
+            if (!mapEditor.CanBuy(item)) return false;
+            mapEditor.Buy(item);
+            return true;
+        }
+
+        private static BuildMenuItem FindMenuItem(string category, string label)
+        {
+            var menu = Gamesystem.Instance.buildingSettings.Items;
+            return menu.FirstOrDefault(c => c.label == category)?.items.FirstOrDefault(i => i.label == label)
+                   ?? throw new ArgumentException($"No build menu item \"{label}\" in category \"{category}\". Categories: " +
+                                                  string.Join("; ", menu.Select(c => $"{c.label}: {string.Join(", ", c.items.Select(i => i.label))}")));
+        }
+
+        public IReadOnlyList<string> ShowPopupPage(string pageId)
+        {
+            var mapEditor = Gamesystem.Instance.MapEditor;
+            mapEditor.OpenPopupPage(ContentDatabase.GetPage(pageId));
+            try
+            {
+                var header = mapEditor.popupPage.GetChildByNameRecursively("PopupPageHeadlineText").GetComponent<TextMeshProUGUI>().text;
+                var content = mapEditor.popupPage.GetChildByNameRecursively("PopupPageContentPanel");
+                return new[] { header }.Concat(content.GetComponentsInChildren<TextMeshProUGUI>(false).Select(t => t.text)).ToList();
+            }
+            finally
+            {
+                mapEditor.ClosePopupPage();
+            }
+        }
 
         private static Entity Find(long id)
         {

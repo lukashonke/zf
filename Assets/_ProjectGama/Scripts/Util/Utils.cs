@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -1552,13 +1553,13 @@ namespace Assets._ProjectGama.Scripts.Util
         
         public static float GetDefDamageMultiplier(int def)
         {
-            return 1 - (Gamesystem.Instance.damageSettings.defStrengthConstant * def) /
-                (1 + Gamesystem.Instance.damageSettings.defStrengthConstant * Math.Abs(def));
+            var k = ContentDatabase.Damage.defStrengthConstant;
+            return 1 - (k * def) / (1 + k * Math.Abs(def));
         }
         
         public static float GetAttackToArmorDamageMultiplier(AttackType attackType, ArmorType armorType)
         {
-            return Gamesystem.Instance.damageSettings.GetDamageMultiplier(attackType, armorType);
+            return ContentDatabase.Damage.GetDamageMultiplier(attackType, armorType);
         }
 
         public static float GetCollisionAngle(Collision2D collision)

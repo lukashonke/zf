@@ -11,15 +11,13 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "Pathfinding Settings", menuName = "Gama/Configuration/Pathfinding Settings")]
-    public class PathfindingSettings : SerializedScriptableObject
+    public class PathfindingSettings : ScriptableObject
     {
         public static uint penaltyPerClaimedNodeStatic;
         public static uint penaltyPerClaimedNodePathVisualiserStatic;
@@ -42,17 +40,14 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         
         //TODO overit ze se volaji jen static promenny vsude
         
-        [Title("The higher value")]
         public uint penaltyPerClaimedNode = 100;
         
         public uint penaltyPerClaimedNodePathVisualiser;
         
-        [Title("The higher the value, the more will monsters avoid tiles with dead bodies")]
         public uint penaltyPerDeadBody = 400;
         
         public uint defaultTilePenalty = 4000;
         
-        [Title("How many corpses must be on one tile before it becomes unwallkable.")]
         public int corpsesCountBeforeUnwalkable = 10;
         
         public float maxDistanceToClaimNode2 = 6 * 6f;

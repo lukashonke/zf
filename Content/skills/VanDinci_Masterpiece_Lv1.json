@@ -1,0 +1,16 @@
+{
+  "$type": "GenerateResourcesActiveSkillDef",
+  "skillName": "Masterpiece Lv1",
+  "description": "Van Dinci begins working on one of his masterpiece paintings. When painting is finished, gold will be received. Painting can be interrupted and resumed later.",
+  "reuseDelay": 1,
+  "castDuration": 60,
+  "defaultIcon": "Fantasy RPG Icons/Aeromancer Skills Icon Pack/PNG/43.png#43",
+  "canAbortByMoving": true,
+  "continueProgressOnAbort": true,
+  "restartWhenFinished": true,
+  "messageWhenDone": "Painting done & sold!",
+  "visualSettingsName": "painting",
+  "resourcesGained": {
+    "Money": 300
+  }
+}

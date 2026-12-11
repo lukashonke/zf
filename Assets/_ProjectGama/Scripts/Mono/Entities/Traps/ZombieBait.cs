@@ -13,8 +13,6 @@ using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
 using Shapes;
-using Sirenix.OdinInspector;
-using Sirenix.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -30,22 +28,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public List<MonsterClass> monsterClasses = new List<MonsterClass>();
         [NonSerialized] private HashSet<MonsterClass> monsterClassHashset;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
+        [JsonProperty][Tooltip("How often this bait sends pulses to enemies around to attract them to attack this bait.")]
         public float baitSendInterval = 5f;
 
         public float wanderToTrapDistancePerSecond = 0.064f;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Random number added or substracted to the send interval.")]
+        [JsonProperty][Tooltip("Random number added or substracted to the send interval.")]
         public float baitSendIntervalRandom = 1f;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much aggression is given to the enemies.")]
+        [JsonProperty][Tooltip("How much aggression is given to the enemies.")]
         public int aggroGenerated = 10;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will have aggression towards this bait.")]
+        [JsonProperty][Tooltip("Enemies within this range will have aggression towards this bait.")]
         public float innerRange = 15;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Enemies within this range will slowly move towards this bait. 0 to disable.")]
+        [JsonProperty][Tooltip("Enemies within this range will slowly move towards this bait. 0 to disable.")]
         public float outerRange = 50;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("If false, this trap is disabled and not generating hate.")]
+        [JsonProperty][Tooltip("If false, this trap is disabled and not generating hate.")]
         public bool generateHate = true;
 
         public override void Awake()

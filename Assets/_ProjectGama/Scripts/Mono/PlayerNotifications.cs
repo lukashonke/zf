@@ -9,12 +9,11 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
-    public class PlayerNotifications : SerializedMonoBehaviour
+    public class PlayerNotifications : MonoBehaviour
     {
         public bool notifyAboutStorage = true;
         public bool notifyAboutMorgue = true;

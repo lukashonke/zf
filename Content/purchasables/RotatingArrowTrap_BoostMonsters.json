@@ -1,0 +1,39 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Inject Essences",
+  "shortDescription": "For every hit, gold and monster essence rewards from killing a monster are increased by 10%, but also monster will temporarily be stronger.",
+  "disabledPurchases": [
+    "RotatingArrowTrap_FasterReload"
+  ],
+  "upgradeBranch": "Branch2",
+  "upgradeEffects": [
+    {
+      "$type": "AmmoEffectUpgradeEffect",
+      "ammoEffect": {
+        "$type": "MultipleCustomAmmoEffect",
+        "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/Arrow/BoostingArrow.prefab",
+        "effects": [
+          {
+            "$type": "BoostKillRewardEffect",
+            "goldRewardPercentAdd": 10,
+            "monsterEssenceRewardPercentAdd": 10
+          },
+          {
+            "$type": "MovementSpeedBuffEffect",
+            "duration": 60,
+            "onlyOneEffectOfThisTypeOnEntity": true,
+            "refreshWhenEffectAdded": true,
+            "multiply": 0.05
+          },
+          {
+            "$type": "MeleeDamageBuffEffect",
+            "duration": 60,
+            "onlyOneEffectOfThisTypeOnEntity": true,
+            "refreshWhenEffectAdded": true,
+            "multiply": 0.05
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -5,10 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
@@ -19,7 +18,7 @@ using Object = UnityEngine.Object;
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "Pages Settings", menuName = "Gama/Configuration/Pages Settings")]
-    public class PagesSettings : SerializedScriptableObject
+    public class PagesSettings : ScriptableObject
     {
         public List<CodexSection> sections = new List<CodexSection>();
 
@@ -84,13 +83,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 btn.onClick.AddListener(() =>
                 {
                     section.Render(leftMenu, pagePanel);
-                    section.subSections.First().page.Render(null, pagePanel);
+                    section.subSections.First().Page.Render(null, pagePanel);
                 });
             }
             
             sections.First().Render(leftMenu, pagePanel);
 
-            sections.First().subSections.First().page.Render(null, pagePanel);
+            sections.First().subSections.First().Page.Render(null, pagePanel);
         }
     }
 
@@ -155,7 +154,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
                 btn.onClick.AddListener(() =>
                 {
                     //TODO set subsection as selected
-                    section.page.Render(null, pagePanel);
+                    section.Page.Render(null, pagePanel);
                 });
             }
         }
@@ -169,7 +168,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         
         public Color buttonColor;
 
-        public Page page;
+        /// <summary>Id of the page in Content/pages.</summary>
+        public string pageId;
+
+        public PageDef Page => ContentDatabase.GetPage(pageId);
     }
     
     [Serializable]

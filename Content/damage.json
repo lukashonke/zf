@@ -1,0 +1,106 @@
+{
+  "multipliers": {
+    "Light": {
+      "MeleeSmashing": 0.8,
+      "MeleePiercing": 0.8,
+      "Arrow": 0.8,
+      "StoneBullet": 0.8,
+      "IronBullet": 0.8,
+      "MonsterEssenceBlaster": 0.8,
+      "PhysicalExplosion": 0.8,
+      "PhysicalForce": 0.8,
+      "SilverBullet": 0.8
+    },
+    "Medium": {
+      "MeleeSmashing": 0.5,
+      "MeleePiercing": 0.5,
+      "Arrow": 0.5,
+      "SiegePiercing": 0.8,
+      "StoneBullet": 0.5,
+      "IronBullet": 0.5,
+      "MonsterEssenceBlaster": 0.5,
+      "SiegeCrushing": 0.8,
+      "Magic": 0.8,
+      "PhysicalExplosion": 0.8,
+      "PhysicalForce": 0.8,
+      "SilverBullet": 0.5
+    },
+    "Heavy": {
+      "MeleeSmashing": 0.2,
+      "MeleePiercing": 0.2,
+      "Arrow": 0.2,
+      "SiegePiercing": 0.4,
+      "StoneBullet": 0.2,
+      "IronBullet": 0.2,
+      "MonsterEssenceBlaster": 0.2,
+      "SiegeCrushing": 0.4,
+      "Magic": 0.4,
+      "PhysicalExplosion": 0.4,
+      "PhysicalForce": 0.4,
+      "Stun": 0.25,
+      "SilverBullet": 0.2
+    },
+    "WoodenSkin": {
+      "MeleePiercing": 0.1,
+      "Arrow": 0.1,
+      "SiegePiercing": 0.5,
+      "StoneBullet": 0.3,
+      "IronBullet": 0.3,
+      "MonsterEssenceBlaster": 0.3,
+      "SiegeCrushing": 0.5,
+      "PhysicalExplosion": 0.5,
+      "PhysicalForce": 0.5,
+      "Heat": 2,
+      "Cold": 0.5,
+      "Stun": 0,
+      "SilverBullet": 0.3
+    },
+    "VampireSkin": {
+      "Default": 0.05,
+      "MeleeSmashing": 0.05,
+      "MeleePiercing": 0.05,
+      "Arrow": 0.05,
+      "SiegePiercing": 0.05,
+      "StoneBullet": 0.05,
+      "IronBullet": 0.05,
+      "MonsterEssenceBlaster": 0.05,
+      "SiegeCrushing": 0.05,
+      "Magic": 0.05,
+      "PhysicalExplosion": 0.05,
+      "PhysicalForce": 0.05,
+      "Bleed": 1.5,
+      "Heat": 0.05,
+      "Cold": 0.05,
+      "Stun": 0.25,
+      "Poison": 0.1
+    },
+    "Skeleton": {
+      "MeleeSmashing": 2,
+      "MeleePiercing": 0.25,
+      "Arrow": 0.25,
+      "StoneBullet": 0.4,
+      "IronBullet": 0.4,
+      "MonsterEssenceBlaster": 0.4,
+      "SiegeCrushing": 2,
+      "PhysicalExplosion": 3,
+      "PhysicalForce": 3,
+      "Bleed": 0,
+      "Heat": 0.25,
+      "Stun": 0.25,
+      "Poison": 0,
+      "SilverBullet": 0.4
+    },
+    "Zombie": {
+      "Stun": 0.25,
+      "Poison": 0
+    },
+    "DemonSkin": {
+      "SilverBullet": 3
+    },
+    "WerewolfSkin": {
+      "Heat": 2,
+      "Poison": 3,
+      "SilverBullet": 3
+    }
+  }
+}

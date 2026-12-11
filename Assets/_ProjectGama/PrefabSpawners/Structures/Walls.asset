@@ -12,15 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c11342cdc24f43f694994dd4f5cc71d5, type: 3}
   m_Name: Walls
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
   prefabs:
   - prefab: {fileID: 3494488319911573077, guid: 426acd5077dc472498f3b1f75e05f3e3, type: 3}
     settings:

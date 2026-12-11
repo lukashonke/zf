@@ -1,0 +1,16 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Machineguns",
+  "shortDescription": "Unlocks Machinegun units.",
+  "longDescription": "Unlocks Machinegunman (and later, this will unlock Machinegun Trap as well). ",
+  "icon": "_ProjectGama/Sprites/grafika1/trap_18_preview.png#trap_18_preview",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony",
+    "BasicGuns"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "unlocks": [
+    "Machinegunman"
+  ]
+}

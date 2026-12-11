@@ -1,0 +1,29 @@
+{
+  "$type": "AreaEffectSkillDef",
+  "skillName": "Perfect Human Helper Skill",
+  "description": "Perfect Human",
+  "reuseDelay": -1,
+  "castDuration": 0.8,
+  "defaultIcon": "_ProjectGama/Sprites/grafika1/characters/animal_01_tail.png#animal_01_tail",
+  "areaType": "Circle",
+  "effects": [
+    {
+      "$type": "AimSpeedBuffEffect",
+      "duration": 10,
+      "multiply": -0.5
+    },
+    {
+      "$type": "MeleeAttackSpeedBuffEffect",
+      "duration": 10,
+      "multiply": -0.5
+    },
+    {
+      "$type": "ReloadSpeedBuffEffect",
+      "duration": 10,
+      "multiply": -0.5
+    }
+  ],
+  "circleRadius": 3,
+  "targetFilter": "Soldiers, Workers",
+  "rotateTowardsTarget": false
+}

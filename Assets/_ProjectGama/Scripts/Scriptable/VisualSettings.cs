@@ -11,38 +11,46 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "Visual Settings", menuName = "Gama/Configuration/Visual Settings")]
-    public class VisualSettings : SerializedScriptableObject
+    public class VisualSettings : ScriptableObject
     {
-        public Dictionary<ShadowType, Vector3> shadowPosition = new Dictionary<ShadowType, Vector3>();
+        [FormerlySerializedAs("shadowPositionNative")]
+        public SerializableDictionary<ShadowType, Vector3> shadowPosition = new SerializableDictionary<ShadowType, Vector3>();
 
-        public Dictionary<ShadowType, Color> shadowColor = new Dictionary<ShadowType, Color>();
+        [FormerlySerializedAs("shadowColorNative")]
+        public SerializableDictionary<ShadowType, Color> shadowColor = new SerializableDictionary<ShadowType, Color>();
 
-        public Dictionary<int, Sprite> cropFieldSpritesByGrowStage = new Dictionary<int, Sprite>();
+        [FormerlySerializedAs("cropFieldSpritesByGrowStageNative")]
+        public SerializableDictionary<int, Sprite> cropFieldSpritesByGrowStage = new SerializableDictionary<int, Sprite>();
 
-        public Dictionary<FruitBushType, Sprite> fruitBushSprite = new Dictionary<FruitBushType, Sprite>();
+        [FormerlySerializedAs("fruitBushSpriteNative")]
+        public SerializableDictionary<FruitBushType, Sprite> fruitBushSprite = new SerializableDictionary<FruitBushType, Sprite>();
 
-        public Dictionary<PrefabIds, Sprite> prefabIcons = new Dictionary<PrefabIds, Sprite>();
+        [FormerlySerializedAs("prefabIconsNative")]
+        public SerializableDictionary<PrefabIds, Sprite> prefabIcons = new SerializableDictionary<PrefabIds, Sprite>();
 
-        public Dictionary<DamageOverlayType, List<Sprite>> damageOverlay = new Dictionary<DamageOverlayType, List<Sprite>>();
+        [FormerlySerializedAs("damageOverlayNative")]
+        public SerializableDictionary<DamageOverlayType, List<Sprite>> damageOverlay = new SerializableDictionary<DamageOverlayType, List<Sprite>>();
 
-        public Dictionary<PrefabIds, PrefabVisualSettings> prefabVisualSettings = new Dictionary<PrefabIds, PrefabVisualSettings>();
+        [FormerlySerializedAs("prefabVisualSettingsNative")]
+        public SerializableDictionary<PrefabIds, PrefabVisualSettings> prefabVisualSettings = new SerializableDictionary<PrefabIds, PrefabVisualSettings>();
         
-        public Dictionary<EnvironmentState, EnvironmentStateVisualSettings> environmentStateSettings = new Dictionary<EnvironmentState, EnvironmentStateVisualSettings>();
+        [FormerlySerializedAs("environmentStateSettingsNative")]
+        public SerializableDictionary<EnvironmentState, EnvironmentStateVisualSettings> environmentStateSettings = new SerializableDictionary<EnvironmentState, EnvironmentStateVisualSettings>();
 
-        [FoldoutGroup("ResearchPanel")] public Color researchPurchasedColor;
-        [FoldoutGroup("ResearchPanel")] public Color researchLockedColor;
-        [FoldoutGroup("ResearchPanel")] public Color researchInProgressColor;
-        [FoldoutGroup("ResearchPanel")] public Sprite researchLockIcon;
+        public Color researchPurchasedColor;
+        public Color researchLockedColor;
+        public Color researchInProgressColor;
+        public Sprite researchLockIcon;
         
-        [Button("Recalculate shadows")]
+        [ContextMenu("Recalculate shadows")]
         public void UpdateShadows()
         {
             var obj = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
@@ -94,18 +102,19 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         SquareWall
     }
 
+    [Serializable]
     public class PrefabVisualSettings
     {
-        [OdinSerialize]
-        public Dictionary<string, Sprite> visuals = new Dictionary<string, Sprite>();
+        [FormerlySerializedAs("visualsNative")]
+        public SerializableDictionary<string, Sprite> visuals = new SerializableDictionary<string, Sprite>();
 
-        [OdinSerialize]
-        public Dictionary<string, bool> hideWeapon = new Dictionary<string, bool>();
+        [FormerlySerializedAs("hideWeaponNative")]
+        public SerializableDictionary<string, bool> hideWeapon = new SerializableDictionary<string, bool>();
         
         //TODO animation controller, propably
     }
 
-    
+    [Serializable]
     public class EnvironmentStateVisualSettings
     {
         public Color lightColor;

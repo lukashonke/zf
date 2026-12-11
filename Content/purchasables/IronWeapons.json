@@ -1,0 +1,16 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Iron Weapons",
+  "shortDescription": "Unlocks Spearman and Knight.",
+  "longDescription": "Unlocks Spearman who is strong against single enemies and Knight who is good against hordes.",
+  "icon": "_ProjectGama/Sprites/grafika1/soldier_01_preview.png#soldier_01_preview",
+  "requiresPurchased": [
+    "AgeProgress_EstablishColony"
+  ],
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "unlocks": [
+    "Knight",
+    "Spearman"
+  ]
+}

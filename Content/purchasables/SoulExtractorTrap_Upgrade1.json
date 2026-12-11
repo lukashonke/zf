@@ -1,0 +1,8 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "TODO",
+  "shortDescription": "This upgrade has no effects yet.",
+  "disabledPurchases": [
+    "SoulExtractorTrap_Upgrade2"
+  ]
+}

@@ -117,7 +117,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                                 }
                             }
 
-                            var go = MapEditor.SpawnObject(spawnAtPos, spawnEntity.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, spawnEntity.onSpawnAction, activeBuildingItem);
+                            var go = MapEditor.SpawnObject(spawnAtPos, spawnEntity.prefab, MapEditor.placeholder?.transform.rotation ?? Quaternion.identity, spawnEntity.OnSpawned, activeBuildingItem);
 
                             if (!go?.GetEntity()?.PlayOnPlacedByPlayerSound() ?? false)
                             {

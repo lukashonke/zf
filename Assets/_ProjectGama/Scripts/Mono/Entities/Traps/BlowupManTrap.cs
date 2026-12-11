@@ -8,7 +8,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using CartoonFX;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
@@ -29,24 +28,19 @@ using Random = UnityEngine.Random;
 public class BlowupManTrap : DecoyTrap
 {
     [JsonProperty]
-    [FoldoutGroup("Trap")]
     public float timeToKaboom = 10f;
 
     [JsonProperty]
-    [FoldoutGroup("Trap")]
     public float kabooomRange = 2;
 
     [JsonProperty]
-    [FoldoutGroup("Trap")]
     public int kaboomDamage = 100;
 
     [SoundGroup]
-    [FoldoutGroup("Sounds")]
     [Tooltip("TODO")]
     public string kaboomSound;
 
     [JsonProperty]
-    [FoldoutGroup("Trap")]
     public float lowestHealtToKaboom = 50;
 
     public int projectilesShotOnExplosion = 0;
@@ -60,7 +54,7 @@ public class BlowupManTrap : DecoyTrap
     
     public AttackType projectileAttackType;
 
-    [FoldoutGroup("References")] [Tooltip("Prefab of projectile for shooting.")]
+    [Tooltip("Prefab of projectile for shooting.")]
     public GameObject projectile;
 
     private int nextHpToShotOutProjectiles = 0;

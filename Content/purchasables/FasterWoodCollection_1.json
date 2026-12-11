@@ -1,0 +1,18 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Train Lumberjacks",
+  "shortDescription": "Increases speed of wood cutting by 25%.",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_wood.png#ico_wood",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "Worker"
+  ],
+  "statChanges": [
+    {
+      "field": "Worker.woodHarvestHitInterval",
+      "setType": "Add",
+      "value": "-0.3"
+    }
+  ]
+}

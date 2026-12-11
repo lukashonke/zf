@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
@@ -15,15 +14,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class ContinousAttackSettings
     {
-        [InfoBox("Control how much enemies will spawn")]
-        [TableList]
         public List<ContinousAttackSettingsType> settings = new List<ContinousAttackSettingsType>();
 
-        [InfoBox("Control where they will spawn")]
-        [SceneObjectsOnly]
         public List<Transform> spawns = new List<Transform>();
 
-        [InfoBox("If true, each spawned enemy will spawn on all these spawns. If false, one spawn will be chosen randomly.")]
         public bool spawnOnAllSpawns;
 
         public void OnStart()
@@ -118,28 +112,21 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class ContinousAttackSettingsType
     {
-        [TableColumnWidth(200, resizable: false)]
         public ContinousAttacksEnemyClass monsterClass;
 
-        [TableColumnWidth(200, resizable: false)]
         public float countPerMinute;
 
         public float wanderTowardsPlayerTilesPerSecond = 0.016f;
 
-        [HideLabel]
         public AttackWaveGroupBehaviourStep ai;
 
-        [HorizontalGroup("Update Curve")][HideLabel]
         public bool hasUpdateCurve = false;
         
-        [HorizontalGroup("Update Curve")]
-        [ShowIf("hasUpdateCurve")][HideLabel]
-        [InfoBox("Define curve of countPerMinute (axis y) and time in seconds (axis x).")]
         public AnimationCurve curve;
 
-        [HideInInspector][ReadOnly][NonSerialized] public float nextSpawnTime;
+        [HideInInspector][NonSerialized] public float nextSpawnTime;
         [HideInInspector][NonSerialized] public bool countPerMinuteFixed = false;
-        [HideInInspector][ReadOnly][NonSerialized] public float lastSpawnTime = 0;
+        [HideInInspector][NonSerialized] public float lastSpawnTime = 0;
 
         public void Recalculate()
         {

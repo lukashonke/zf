@@ -1,0 +1,21 @@
+{
+  "$type": "AreaEffectSkillDef",
+  "skillName": "Perfect Human Lv1",
+  "description": "Van Dinci becomes so perfect that nearby enemies will begin to flee for 5 seconds and nearby soldiers will temporarily receive buffs.",
+  "reuseDelay": 45,
+  "castDuration": 0.8,
+  "defaultIcon": "Fantasy RPG Icons/Buff Skills Icon Pack/PNG/35.png#35",
+  "additionalSkillCalled": "VanDinci_PerfectHuman_Lv1_Buff",
+  "areaType": "Circle",
+  "hitEffectPrefab": "_ProjectGama/Prefabs/Effects/Skill/Rays.prefab",
+  "hitEffectLifetime": 5,
+  "effects": [
+    {
+      "$type": "FearEffect",
+      "duration": 5
+    }
+  ],
+  "circleRadius": 3,
+  "targetFilter": "Enemies",
+  "rotateTowardsTarget": false
+}

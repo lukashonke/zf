@@ -5,23 +5,17 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.PrefabVariants;
 using Assets._ProjectGama.Scripts.Util;
 using InsaneScatterbrain.ScriptGraph;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
-    public class MapgenSceneSettings : SerializedMonoBehaviour
+    public class MapgenSceneSettings : MonoBehaviour
     {
-        [BoxGroup("Generate Map")]
         public ScriptGraphRunner mapGenGraphRunner;
 
-        [BoxGroup("Generate Map")][Sirenix.OdinInspector.ShowIf("mapGenGraphRunner")]
         public bool generateOnStart;
         
-        [BoxGroup("Generate Map")]
-        [Button(ButtonSizes.Gigantic), GUIColor(0.2f, 0.3f, 0.9f)]
-        [Sirenix.OdinInspector.ShowIf("mapGenGraphRunner")]
         public void GenerateMapGenTilemap()
         {
             if (mapGenGraphRunner != null)
@@ -30,10 +24,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
         }
         
-        [BoxGroup("Process Map")]
         public bool processOnStart = false;
         
-        [BoxGroup("Process Map")]
         public bool hideTilemapOnStart = false;
         
         private List<GameObject> spawnedObjects = new List<GameObject>();
@@ -59,32 +51,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             Gamesystem.Instance.MapGenTilemap.enabled = false;
         }
 
-        [BoxGroup("Process Map")]
-        [Button(ButtonSizes.Gigantic), GUIColor(0.2f, 0.9f, 0.3f)]
         public void ProcessMapGenTilemap()
         {
             spawnedObjects = MapGenUtils.ProcessTilemap(Gamesystem.Instance.MapGenTilemap);
         }
         
-        [BoxGroup("Process Map")]
-        [ButtonGroup("Process Map/Process Map Buttons")]
-        [Button("$ToggleMapGenTilemapLabel", ButtonSizes.Large)]
         public void ToggleMapGenTilemap()
         {
             Gamesystem.Instance.MapGenTilemap.gameObject.GetComponent<TilemapRenderer>().enabled =
                 !Gamesystem.Instance.MapGenTilemap.gameObject.GetComponent<TilemapRenderer>().enabled;
         }
 
-        private string ToggleMapGenTilemapLabel()
-        {
-            if (Gamesystem.Instance.MapGenTilemap.gameObject.GetComponent<TilemapRenderer>().enabled)
-                return "Hide MapGen Tilemap";
-            return "Show MapGen Tilemap";
-        }
-
-        [BoxGroup("Process Map")]
-        [ButtonGroup("Process Map/Process Map Buttons")]
-        [Button(ButtonSizes.Large)]
         public void ClearGeneratedGameobjects()
         {
             if (spawnedObjects == null) return;
@@ -104,17 +81,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
         }
         
-        [BoxGroup("Process Map")]
-        [ButtonGroup("Process Map/Process Map Buttons")]
-        [Button(ButtonSizes.Large), GUIColor(1, 0, 0)]
         public void ClearMapGenTilemap()
         {
             Gamesystem.Instance.MapGenTilemap.ClearAllTiles();
         }
 
-        [BoxGroup("Utilities")]
-        [ButtonGroup("Utilities/Buttons")]
-        [Button(ButtonSizes.Large)]
         public void ToggleMonsters()
         {
             foreach (Transform child in Gamesystem.Instance.World.transform)
@@ -126,9 +97,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
         }
         
-        [BoxGroup("Utilities")]
-        [ButtonGroup("Utilities/Buttons")]
-        [Button(ButtonSizes.Large)]
         public void RandomRotateObjects()
         {
             if (spawnedObjects == null) return;

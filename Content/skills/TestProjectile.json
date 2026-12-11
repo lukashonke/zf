@@ -1,0 +1,21 @@
+{
+  "$type": "ProjectileSkillDef",
+  "skillName": "Test Projectile",
+  "description": "Test",
+  "reuseDelay": 3,
+  "castDuration": 0.5,
+  "ammoEffect": {
+    "$type": "NoAmmoEffect",
+    "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/HugeArrow/DefaultHugeArrow.prefab"
+  },
+  "aiming": {
+    "$type": "LineAiming",
+    "maxLength": 5,
+    "displayMaxDistanceRing": false,
+    "dashLineStyle": {},
+    "dashRingStyle": {},
+    "lineThickness": 0.05
+  },
+  "attackType": "Arrow",
+  "projectileDamage": 100
+}

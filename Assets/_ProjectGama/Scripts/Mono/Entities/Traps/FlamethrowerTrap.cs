@@ -11,7 +11,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Utils = Assets._ProjectGama.Scripts.Util.Utils;
@@ -100,10 +99,10 @@ public class FlamethrowerTrap : ShootingTrap
         isFiring = false;
     }
 
-    [FormerlySerializedAs("DamagePerTime")] [JsonProperty][FoldoutGroup("Trap")]
+    [FormerlySerializedAs("DamagePerTime")] [JsonProperty]
     public int BurningDamagePerTime = 4;
 
-    [JsonProperty] [FoldoutGroup("Trap")] public float BurningDuration = 15f;
+    [JsonProperty] public float BurningDuration = 15f;
     
     private void StartBurning(Entity target)
     {

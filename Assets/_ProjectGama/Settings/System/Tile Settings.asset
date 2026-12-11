@@ -12,46 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3567442e245431fba26722f34817f71, type: 3}
   m_Name: Tile Settings
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 11400000, guid: d7e105e9cfd84d04f8bc6a9eea84352e, type: 2}
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: tiles
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[UnityEngine.Tilemaps.TileBase, UnityEngine.TilemapModule],[Assets._ProjectGama.Scripts.Scriptable.TileSettingsItem, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 10
-      Data: 0
-    - Name: $v
-      Entry: 7
-      Data: 1|Assets._ProjectGama.Scripts.Scriptable.TileSettingsItem, Assembly-CSharp
-    - Name: canBuildOn
-      Entry: 5
-      Data: false
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
   baseCenterBuildableTileMatrix:
   - 1111111111111111111111
   - 1111111111111111111111
@@ -813,3 +773,8 @@ MonoBehaviour:
   - {x: 2, y: -9, z: 0}
   - {x: 3, y: -9, z: 0}
   - {x: 4, y: -9, z: 0}
+  tiles:
+    entries:
+    - key: {fileID: 11400000, guid: d7e105e9cfd84d04f8bc6a9eea84352e, type: 2}
+      value:
+        canBuildOn: 0

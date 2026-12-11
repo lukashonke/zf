@@ -6,7 +6,6 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Newtonsoft.Json;
 using Pathfinding;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -14,10 +13,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class MudTrap : StationaryTrap, ITileNotified
     {
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How much are entities slowed down when walking over this trap. 0.25 represents slow down by 25%.")]
+        [JsonProperty][Tooltip("How much are entities slowed down when walking over this trap. 0.25 represents slow down by 25%.")]
         public float slowDownMul = 0.25f;
 
-        [FoldoutGroup("Trap")][Tooltip("List of entities affected by this trap.")]
+        [Tooltip("List of entities affected by this trap.")]
         public List<Entity> affectedList = new List<Entity>();
 
         public override void Start()

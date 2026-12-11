@@ -374,250 +374,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93c80aec2ac50314fa2e2110d41c866a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: healthBar
-      Entry: 6
-      Data: 
-    - Name: markedCarriedById
-      Entry: 7
-      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: drawnById
-      Entry: 7
-      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: rotationTarget
-      Entry: 7
-      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: idleRotationTarget
-      Entry: 7
-      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: aimingState
-      Entry: 7
-      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
-    - Name: abort
-      Entry: 5
-      Data: false
-    - Name: id
-      Entry: 6
-      Data: 
-    - Name: confirmed
-      Entry: 5
-      Data: false
-    - Name: position
-      Entry: 7
-      Data: UnityEngine.Vector3, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: callback
-      Entry: 6
-      Data: 
-    - Name: polygonPositions
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Ai
-      Entry: 6
-      Data: 
-    - Name: castBar
-      Entry: 6
-      Data: 
-    - Name: animationReferences
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AnimationClip, UnityEngine.AnimationModule]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: animator
-      Entry: 6
-      Data: 
-    - Name: meleeAttackBar
-      Entry: 6
-      Data: 
-    - Name: AggressionPoints
-      Entry: 7
-      Data: 1|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Mono.Entities.Entity, Assembly-CSharp],[System.Int32, mscorlib]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: AggressionPointsSave
-      Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Int32, mscorlib]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: lastHeardSound
-      Entry: 7
-      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: randomWanderTarget
-      Entry: 7
-      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: movementSpeedMultipliers
-      Entry: 7
-      Data: 3|System.Collections.Generic.Dictionary`2[[System.Int64, mscorlib],[System.Single, mscorlib]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: combat
-      Entry: 6
-      Data: 
-    - Name: upgrades
-      Entry: 6
-      Data: 
-    - Name: damageModifiers
-      Entry: 7
-      Data: 4|System.Collections.Generic.Dictionary`2[[System.Type, mscorlib],[_ProjectGama.Scripts.Data.DamageModifiers.DamageModifier, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: selectedAmmoEffect
-      Entry: 7
-      Data: 5|Assets._ProjectGama.Scripts.Data.AmmoEffects.NoAmmoEffect, Assembly-CSharp
-    - Name: effectClass
-      Entry: 3
-      Data: 0
-    - Name: ammoName
-      Entry: 1
-      Data: None
-    - Name: ammoDescription
-      Entry: 1
-      Data: No special effect
-    - Name: projectilePrefab
-      Entry: 10
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: currentPath
-      Entry: 6
-      Data: 
-    - Name: stressBar
-      Entry: 6
-      Data: 
-    - Name: meleeBar
-      Entry: 6
-      Data: 
-    - Name: activities
-      Entry: 7
-      Data: 6|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Data.Ai.Activities.Activity, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: skillActions
-      Entry: 6
-      Data: 
-    - Name: skillData
-      Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Data.Skill, Assembly-CSharp],[Assets._ProjectGama.Scripts.Data.EntitySkill, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: aimBar
-      Entry: 6
-      Data: 
-    - Name: reloadBar
-      Entry: 6
-      Data: 
-    - Name: loadedAmmoEffect
-      Entry: 6
-      Data: 
   hp: 200
   armor: 0
   maxHp: 200
@@ -670,6 +426,8 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 5806249603855602820}
+  animationReferences:
+    entries: []
   gamaPath: {fileID: 0}
   hasGamaPath: 0
   seeker: {fileID: 0}
@@ -762,6 +520,8 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 0
   meleeAttackSchedulesEnd: 0
+  selectedAmmoEffect:
+    rid: 3302075579096367134
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
@@ -928,6 +688,16 @@ MonoBehaviour:
   canFullAutoFire: 0
   canBurstFire: 0
   isAiming: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 3302075579096367134
+      type: {class: NoAmmoEffect, ns: Assets._ProjectGama.Scripts.Data.AmmoEffects, asm: Assembly-CSharp}
+      data:
+        effectClass: 0
+        ammoName: None
+        ammoDescription: No special effect
+        projectilePrefab: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
 --- !u!114 &7742578782498104350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1157,10 +927,6 @@ PrefabInstance:
       value: SelectedIndicator
       objectReference: {fileID: 0}
     - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73, type: 3}
-      propertyPath: m_RootOrder
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4584901457209666170, guid: b2ac6741ae3076d4795fce3aabd1ac73, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.015
       objectReference: {fileID: 0}
@@ -1221,10 +987,6 @@ PrefabInstance:
     - target: {fileID: 3287184016863385137, guid: 895326e48689ead4b9bc4421b2856019, type: 3}
       propertyPath: m_Name
       value: MeleeBar
-      objectReference: {fileID: 0}
-    - target: {fileID: 3287184016863385141, guid: 895326e48689ead4b9bc4421b2856019, type: 3}
-      propertyPath: m_RootOrder
-      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3287184016863385141, guid: 895326e48689ead4b9bc4421b2856019, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1301,10 +1063,6 @@ PrefabInstance:
       value: SpawnEffect
       objectReference: {fileID: 0}
     - target: {fileID: 5153843272332188227, guid: d0ec964dfe1747744b7f4416797e0453, type: 3}
-      propertyPath: m_RootOrder
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 5153843272332188227, guid: d0ec964dfe1747744b7f4416797e0453, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -1362,10 +1120,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7742578782498104338}
     m_Modifications:
-    - target: {fileID: 6031768551048784778, guid: 1b0a09966cd57694b820200488997ea0, type: 3}
-      propertyPath: m_RootOrder
-      value: 6
-      objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 1b0a09966cd57694b820200488997ea0, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.25
@@ -1428,10 +1182,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7742578782498104338}
     m_Modifications:
-    - target: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b, type: 3}
-      propertyPath: m_RootOrder
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2147349491090910160, guid: 648fadc303a338e4d98709034318503b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.1
@@ -1501,10 +1251,6 @@ PrefabInstance:
       value: Muzzle
       objectReference: {fileID: 0}
     - target: {fileID: 4096043224924891649, guid: 648fadc303a338e4d98709034318503b, type: 3}
-      propertyPath: m_RootOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4096043224924891649, guid: 648fadc303a338e4d98709034318503b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.88
       objectReference: {fileID: 0}
@@ -1545,10 +1291,6 @@ PrefabInstance:
     - target: {fileID: 4553287630450876385, guid: 75cb5336dd57c6140bf8ea9b352a9fa2, type: 3}
       propertyPath: m_Name
       value: Blood
-      objectReference: {fileID: 0}
-    - target: {fileID: 4553287630450876396, guid: 75cb5336dd57c6140bf8ea9b352a9fa2, type: 3}
-      propertyPath: m_RootOrder
-      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4553287630450876396, guid: 75cb5336dd57c6140bf8ea9b352a9fa2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1614,10 +1356,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 7742578782498104338}
     m_Modifications:
     - target: {fileID: 6031768551048784778, guid: 883d278259581564a839d426a9d7313b, type: 3}
-      propertyPath: m_RootOrder
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 883d278259581564a839d426a9d7313b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.25
       objectReference: {fileID: 0}
@@ -1682,10 +1420,6 @@ PrefabInstance:
     - target: {fileID: 4553287630450876385, guid: c334acc8dae8842459b0df14daf333e6, type: 3}
       propertyPath: m_Name
       value: Blood_Critical
-      objectReference: {fileID: 0}
-    - target: {fileID: 4553287630450876396, guid: c334acc8dae8842459b0df14daf333e6, type: 3}
-      propertyPath: m_RootOrder
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4553287630450876396, guid: c334acc8dae8842459b0df14daf333e6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1755,10 +1489,6 @@ PrefabInstance:
       value: CastBar
       objectReference: {fileID: 0}
     - target: {fileID: 3287184016863385141, guid: 895326e48689ead4b9bc4421b2856019, type: 3}
-      propertyPath: m_RootOrder
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 3287184016863385141, guid: 895326e48689ead4b9bc4421b2856019, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.25
       objectReference: {fileID: 0}
@@ -1819,10 +1549,6 @@ PrefabInstance:
     - target: {fileID: 6031768551048784777, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
       propertyPath: m_SortingOrder
       value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
-      propertyPath: m_RootOrder
-      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1894,10 +1620,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7742578782498104338}
     m_Modifications:
-    - target: {fileID: 6031768551048784778, guid: b1e10a3364ae7d441a988ab102bcc1f9, type: 3}
-      propertyPath: m_RootOrder
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: b1e10a3364ae7d441a988ab102bcc1f9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.25

@@ -12,7 +12,6 @@ using Assets._ProjectGama.Scripts.Interfaces;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -22,22 +21,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     {
         public List<GameObject> chains;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty]
         public int damage = 5;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty]
         public int motorSpeed = 1000;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty]
         public int motorSpeedLimit = 10000;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty]
         public float rotateDuration = 10f;
 
-        [JsonProperty][FoldoutGroup("Trap")]
+        [JsonProperty]
         public float damageDealInterval = 2f;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
+        [JsonProperty][Tooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
         public bool fired = false;
 
         public float velocityPushForce = 50f;

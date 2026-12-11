@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Mono.Entities.Structures.Buildings;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
@@ -1907,7 +1908,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     var spawnEntity = menuItem.entity as SpawnBuildEntity;
 
-                    var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnAtPos.Value, spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
+                    var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnAtPos.Value, spawnEntity.prefab, Quaternion.identity, spawnEntity.OnSpawned, menuItem);
 
                     var character = go.GetCharacter();
 
@@ -2261,7 +2262,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.requiredRooms != null && !activeBuildingItem.builtWithoutPosition)
+                if (activeBuildingItem.requiredRooms.Count > 0 && !activeBuildingItem.builtWithoutPosition)
                 {
                     if (!CheckIsBuildableArea(pos))
                     {
@@ -2385,7 +2386,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.requiredStructures != null && !activeBuildingItem.builtWithoutPosition)
+                if (activeBuildingItem.requiredStructures.Count > 0 && !activeBuildingItem.builtWithoutPosition)
                 {
                     if (!CheckIsBuildableArea(pos))
                     {
@@ -2685,7 +2686,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 additionalDescription = data.additionalDescriptionFunc();
             }
-            else if (data.additionalDescription != null)
+            else if (data.additionalDescription.Count > 0)
             {
                 additionalDescription = data.additionalDescription.ToList();
             }
@@ -3063,7 +3064,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             codexWindow.SetActive(false);
         }
 
-        public void OpenPopupPage(Page page)
+        public void OpenPopupPage(PageDef page)
         {
             StopTime(true);
 

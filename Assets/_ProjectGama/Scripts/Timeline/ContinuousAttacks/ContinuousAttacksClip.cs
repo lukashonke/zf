@@ -1,6 +1,5 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
-using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -10,7 +9,6 @@ namespace _ProjectGama.Scripts.Timeline.ContinuousAttacks
     [Serializable]
     public class ContinuousAttacksClip : PlayableAsset, ITimelineClipAsset
     {
-        [OdinSerialize]
         public ContinuousAttacksBehaviour template;
         
         [NonSerialized]public TimelineClip clipPassthrough = null;

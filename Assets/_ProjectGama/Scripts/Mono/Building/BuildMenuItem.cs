@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,7 +18,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public PrefabIds id;
 
-        public Purchasable purchasable;
+        /// <summary>The purchasable this item buys, set at runtime from content.</summary>
+        [NonSerialized] public PurchasableDef purchasable;
 
         /// <summary>
         /// UI label
@@ -29,14 +32,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public BuildEntity entity;
 
         /// <summary>
-        /// how much it costs
+        /// how much it costs; set from Content/prices.json by BuildingSettings.LoadMenu
         /// </summary>
-        public ItemCost[] priceItems;
+        [NonSerialized] public ItemCost[] priceItems;
 
         /// <summary>
-        /// how much is received back when this item is built.. and then sold.
+        /// how much is received back when this item is built.. and then sold; set from Content/prices.json
         /// </summary>
-        public ItemCost[] sellItems;
+        [NonSerialized] public ItemCost[] sellItems;
 
         /// <summary>
         /// how much this costs daily
@@ -61,6 +64,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
         public bool ignoreNearbyMonstersChecks;
 
+        /// <summary>
+        /// the wall built first when this item is placed where there is no wall; written in content as the wall item's prefab id
+        /// </summary>
+        [JsonConverter(typeof(BuildMenuItemIdConverter))]
         public BuildMenuItem placeWallBelowItem;
 
         /// <summary>
@@ -81,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// <summary>
         /// func to retrieve UI description dynamically
         /// </summary>
-        [HideInInspector]public Func<string> descriptionFunc;
+        [NonSerialized] public Func<string> descriptionFunc;
 
         /// <summary>
         /// additional UI description
@@ -98,7 +105,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// <summary>
         /// func to retrieve additional UI description dynamically
         /// </summary>
-        [HideInInspector]public Func<List<string>> additionalDescriptionFunc;
+        [NonSerialized] public Func<List<string>> additionalDescriptionFunc;
 
         /// <summary>
         /// can only be built in one of these room types
@@ -119,7 +126,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public List<Type> requiredStructures;
 
-        public float buildDuration;
+        /// <summary>Set from Content/prices.json by BuildingSettings.LoadMenu; 0 builds at once.</summary>
+        [NonSerialized] public float buildDuration;
 
         public bool builtWithoutPosition;
 
@@ -131,8 +139,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public List<PrefabIds> upgrades;
 
         public int maxPerRoom;
-
-        public bool hiddenInPriceSettings;
 
         /// <summary>
         /// can only be built as attached to wall side (next to a wall)

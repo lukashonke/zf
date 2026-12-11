@@ -3,7 +3,6 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Scriptable;
 using InsaneScatterbrain.Extensions;
-using Sirenix.Utilities;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Tilemaps;

@@ -1,0 +1,15 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Reload Upgrade",
+  "shortDescription": "Increases reload speed of this trap.",
+  "disabledPurchases": [
+    "PushTrap_ForceUpgrade"
+  ],
+  "statChanges": [
+    {
+      "field": "PushTrap.reloadTrapSpeed",
+      "setType": "Multiply",
+      "value": "0.6"
+    }
+  ]
+}

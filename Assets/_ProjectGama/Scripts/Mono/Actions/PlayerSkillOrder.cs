@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Data;
-using Assets._ProjectGama.Scripts.Data.Skills;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;

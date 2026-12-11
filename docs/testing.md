@@ -38,7 +38,7 @@ Waiting: `Simulate(seconds)` and `SimulateUntil(condition, maxSimulatedSeconds, 
 - **Fixed traps** (`GunTrap`, `ArrowTrap`, `MachinegunTrap`) fire only when an enemy steps on trap triggers the player paints in front of them; the driver cannot place triggers yet, so tests use the rotating variants.
 - **Dead bodies stay.** A killed character remains in the world (registered, `IsAlive == false`) until a worker carries it away or it disappears; `AliveIds` filters them out.
 - **Workers come back.** Buildings recruit workers again after `PrepareArena`; follow the ids your test spawned instead of counting a whole side.
-- **Easy Save tracks assembly names** in `Assets/Plugins/Easy Save 3/Resources/ES3/ES3Defaults.asset`. Adding, removing or renaming an asmdef makes the next run rewrite that file; commit it with the asmdef change. Any other tracked file a run modifies is a side effect: `tools/test.sh` warns, restore it with `git checkout`.
+- **Easy Save tracks assembly names** in `Assets/Plugins/Easy Save 3/Resources/ES3/ES3Defaults.asset`. The list is kept sorted and written only when it changes (a local patch in `ES3Postprocessor`), so only adding, removing or renaming an asmdef makes the next run rewrite that file; commit it with the asmdef change. Any other tracked file a run modifies is a side effect: `tools/test.sh` warns, restore it with `git checkout`.
 - **Stale script imports in a fresh worktree.** If `The referenced script on this Behaviour (Game Object 'Quantum Console') is missing!` appears and every frame throws in `MapEditor.Update` / `MoveSelectedToMouse.Update`, the worktree's `Library` has stale script imports. Force a reimport of `Assets/Plugins/QFSW` once (`AssetDatabase.ImportAsset(path, ImportRecursive | ForceUpdate)` from a throwaway `-executeMethod` editor script).
 
 ## Adding a test
@@ -62,6 +62,19 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `EconomyTests.Money_is_added_and_spent_only_when_affordable` | `AddResource` and `Pay`, including a refused payment. |
 | `EconomyTests.Resources_are_capped_by_storage_capacity` | Wood never exceeds storage capacity. |
 | `TimeAndWaveTests.Game_clock_advances_with_simulated_time` | 144 game seconds per simulated second. |
+| `SkillTests.Area_skill_from_content_frightens_enemies_and_its_additional_skill_buffs_soldiers` | A skill loaded from `Content/skills` casts through the game's skill path: its effects reach enemies, its `additionalSkillCalled` buffs allies, its reuse delay blocks a second cast. |
+| `SaveTests.Entity_with_upgrades_survives_a_save_and_load` | An entity's upgrades survive Gamesaver's JSON round trip, and sets keep the `{"$type", "$values"}` form existing save files have. |
+| `SaveTests.Soldier_survives_a_save_and_load` | A soldier saves (its `Vector3 guardTarget` as `{"x","y","z"}`) and a saved vector loads back. |
+| `ContentTests.All_content_loads` | Every file in `Content/` loads through `ContentDatabase` without an error. |
+| `ContentTests.Broken_content_is_rejected(...)` | A file with an unknown field, `$type`, enum name, asset path or id, or a syntax error, fails to load with a message naming the file and the bad value. |
 | `TimeAndWaveTests.Attack_wave_spawns_its_enemies_when_its_time_comes` | `TimeManager` triggers a scheduled `AttackWave` on time, not before, with the exact enemy count. |
+| `BuildMenuTests.Soldier_from_the_menu_gets_the_type_its_item_names` | A soldier placed from the build menu gets the `soldierType` its item in `Content/build-menu.json` names. |
+| `BuildMenuTests.Horde_item_spawns_its_horde_around_the_first_enemy` | An admin horde item spawns its first enemy and `hordeSize` more. |
+| `DamageTests.Attack_type_multiplier_scales_damage_against_the_armor_type` | Damage of an attack type is scaled by the multiplier `Content/damage.json` gives it against the target's armor type, and an unlisted pair is 1. |
+| `ProgressTests.Experience_levels_a_unit_up_and_unlocks_its_skills_and_upgrades` | Experience levels Van Dinci up at the thresholds in `Content/progress.json`, and each level hands out the skill and the upgrade listed for it. |
+| `PriceTests.Menu_item_charges_the_price_of_its_prefab` | Paying for a build menu item spends the price `Content/prices.json` gives its prefab. |
+| `PriceTests.Items_of_the_same_prefab_share_its_price` | A menu item that builds another item's prefab (Attack Bait (Vampire) builds a `SkeletonBait`) costs that prefab's price. |
+| `PageTests.Popup_page_renders_its_header_and_sections` | A page from `Content/pages` opens as a popup with its header and every section's text. |
+| `TimeAndWaveTests.Attack_wave_spawns_at_its_named_monster_spawn_point` | Level1 keeps its three named spawn points, and a wave group spawns at the one it names. |
 
-Not covered yet: save and load (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), building and upgrades through the build menu, worker jobs, fixed traps with trap triggers.
+Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), placing and paying for build menu items through the map editor's tools, worker jobs, fixed traps with trap triggers.

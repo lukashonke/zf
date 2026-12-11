@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -12,28 +11,22 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class AttackWaveGroupEntity
     {
-        [BoxGroup("Entity to spawn")][Required] [Tooltip("Prefab to spawn")][AssetsOnly]
+        [Tooltip("Prefab to spawn")]
         public GameObject prefab;
 
-        [BoxGroup("Entity to spawn")][Tooltip("Minimum count of prefabs to spawn")]
-        [HorizontalGroup("Entity to spawn/GroupCounts")]
+        [Tooltip("Minimum count of prefabs to spawn")]
         public int minCount;
 
-        [BoxGroup("Entity to spawn")]
         [Tooltip("Maximum count of prefabs to spawn")]
-        [HorizontalGroup("Entity to spawn/GroupCounts")]
         public int maxCount;
 
-        [BoxGroup("Entity to spawn")]
         [Tooltip("How many more spawned when wawe is repeated.")]
         [HideInInspector]
         public int increaseWithRepetition;
 
-        [BoxGroup("Entity to spawn")]
         [Tooltip("Radius distance around spawn point where enemy can be spawned. Higher value = higher spread.")]
         public float radius = 1f;
 
-        [BoxGroup("Entity to spawn")]
         [Tooltip("Whether this spawned entity will have some special settings")]
         [HideInInspector]
         public SpecialType specialType = SpecialType.Normal;

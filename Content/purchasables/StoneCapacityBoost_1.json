@@ -1,0 +1,15 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Stone Storage Capacity",
+  "shortDescription": "Increases Stone Capacity by 1000.",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_stone.png#ico_stone",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "statChanges": [
+    {
+      "field": "UpgradableConstants.stoneCapacityAdd",
+      "setType": "Add",
+      "value": "1000"
+    }
+  ]
+}

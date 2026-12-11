@@ -5,7 +5,6 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Util;
 using Shapes;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _ProjectGama.Scripts.Common.Aiming
@@ -33,7 +32,6 @@ namespace _ProjectGama.Scripts.Common.Aiming
 
         public bool showTargetRing = true;
         
-        [Sirenix.OdinInspector.ShowIf("showTargetRing")]
         public float targetRingRadius = 0.3f;
 
         public float lineThickness = 0.1f;

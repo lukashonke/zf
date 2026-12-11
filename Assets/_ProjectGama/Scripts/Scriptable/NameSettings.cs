@@ -6,19 +6,14 @@ using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "Name Settings", menuName = "Gama/Configuration/Name Settings")]
-    public class NameSettings : SerializedScriptableObject
+    public class NameSettings : ScriptableObject
     {
-        [Title("UI texts")]
-        [InlineButton("Refresh", "Refresh")]
-        [TableList(IsReadOnly = true)]
         public List<ItemNames> nameData = new List<ItemNames>();
         
         [HideInInspector]private Dictionary<PrefabIds, ItemNames> names = new Dictionary<PrefabIds, ItemNames>();
@@ -36,6 +31,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             return null;
         }
 
+        [ContextMenu("Refresh")]
         private void Refresh()
         {
             foreach (PrefabIds id in Enum.GetValues(typeof(PrefabIds)))
@@ -59,18 +55,10 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [Serializable]
     public class ItemNames
     {
-        [PreviewField(ObjectFieldAlignment.Left)]
-        [TableColumnWidth(80, Resizable = false)]
-        [ReadOnly]
         public Sprite preview;
         
-        [ReadOnly]
-        [TableColumnWidth(180, Resizable = false)]
-        [VerticalGroup("Prefab")]
         public PrefabIds prefabId;
 
-        [TableColumnWidth(180, Resizable = false)]
-        [VerticalGroup("Prefab")]
         public string name;
 
         [FormerlySerializedAs("description")] 

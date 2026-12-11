@@ -8,6 +8,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class HealingWell : Structure
 {
@@ -18,7 +19,7 @@ public class HealingWell : Structure
     // only for debug, harm fi.rst. set testWithHarming to true
     public bool testWithHarming = false;
 
-    public BuffEffect buffEffect;
+    [FormerlySerializedAs("buffEffectNative")][SerializeReference] public BuffEffect buffEffect;
 
     void Start()
     {

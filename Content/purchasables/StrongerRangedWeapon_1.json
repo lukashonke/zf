@@ -1,0 +1,19 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Refined Projectiles",
+  "shortDescription": "Increases Archer's and Gunman's damage by 25%.",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_stone_bullet.png#ico_stone_bullet",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "Bowman",
+    "Gunman"
+  ],
+  "statChanges": [
+    {
+      "field": "Soldier.shootDamage",
+      "setType": "Multiply",
+      "value": "1.25"
+    }
+  ]
+}

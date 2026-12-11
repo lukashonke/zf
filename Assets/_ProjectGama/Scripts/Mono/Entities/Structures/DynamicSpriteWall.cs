@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Util;
 using FunkyCode;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -15,9 +16,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class DynamicSpriteWall : Wall
     {
-        public Dictionary<StructureSpriteType, Sprite> sprite = new Dictionary<StructureSpriteType, Sprite>();
+        [FormerlySerializedAs("spriteNative")] public SerializableDictionary<StructureSpriteType, Sprite> sprite = new SerializableDictionary<StructureSpriteType, Sprite>();
 
-        public Dictionary<StructureSpriteType, Sprite> shadowSprite = new Dictionary<StructureSpriteType, Sprite>();
+        [FormerlySerializedAs("shadowSpriteNative")] public SerializableDictionary<StructureSpriteType, Sprite> shadowSprite = new SerializableDictionary<StructureSpriteType, Sprite>();
 
         public Vector3 originalPosition;
         [NonSerialized] private bool originalPositionSet;

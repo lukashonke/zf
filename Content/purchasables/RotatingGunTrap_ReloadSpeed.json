@@ -1,0 +1,16 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Reloading Upgrade",
+  "shortDescription": "Reload speed +40%.",
+  "disabledPurchases": [
+    "RotatingGunTrap_SnipingKit"
+  ],
+  "upgradeBranch": "Branch2",
+  "statChanges": [
+    {
+      "field": "RotatingGunTrap.reloadTrapSpeed",
+      "setType": "Multiply",
+      "value": "0.6"
+    }
+  ]
+}

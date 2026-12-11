@@ -1,0 +1,20 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Van Dinci Level 2",
+  "shortDescription": "Van Dinci Level 2",
+  "statChanges": [
+    {
+      "field": "Soldier.meleeAttackDuration",
+      "value": "0.25"
+    }
+  ],
+  "upgradeEffects": [
+    {
+      "$type": "HealFullyEffect"
+    },
+    {
+      "$type": "BoostFieldOfView",
+      "valueToAdd": 0.5
+    }
+  ]
+}

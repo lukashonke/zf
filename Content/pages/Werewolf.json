@@ -1,0 +1,96 @@
+{
+  "sections": [
+    {
+      "$type": "TitleWithLeftImage",
+      "text": "Skeleton",
+      "imageDimensions": {
+        "x": 60,
+        "y": 60
+      },
+      "image": "_ProjectGama/Sprites/grafika1/characters/enemy_01_head.png#enemy_01_head",
+      "layoutHeight": 80
+    },
+    {
+      "$type": "PageTextSection",
+      "text": "Werewolves and wolves are fast and dangerous especially to your soldiers. Not many soldiers would surive a direct confrontation with one of them. Particularly dangerous are the infamous Lycan Spreaders, who are capable of turning any human being into one of their own. "
+    },
+    {
+      "$type": "Title",
+      "baseSize": 20,
+      "color": {
+        "r": 0.850980461,
+        "g": 0.5882353,
+        "b": 0.356862754,
+        "a": 1
+      },
+      "text": "Stats:"
+    },
+    {
+      "$type": "StatsSection",
+      "stats": [
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_153.png#icon_game_153",
+          "text": "<color=#A25B5C>Weakness:</color> <b>heat and fire</b>"
+        },
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
+          "text": "<color=#5ba27c>Resistance:</color> <b>none</b>"
+        },
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_153.png#icon_game_153",
+          "text": "<color=#A25B5C>Weakness:</color> <b>poison</b>"
+        }
+      ]
+    },
+    {
+      "$type": "StatsSection",
+      "stats": [
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_16.png#icon_game_16",
+          "text": "<color=#A25B5C>HP:</color> <b>TODO</b>"
+        },
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
+          "text": "<color=#5ba27c>Melee damage:</color> <b>TODO</b>"
+        },
+        {
+          "text": "TODO"
+        },
+        {
+          "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
+          "text": "TODO"
+        }
+      ]
+    },
+    {
+      "$type": "Title",
+      "baseSize": 20,
+      "color": {
+        "r": 0.356862754,
+        "g": 0.572549045,
+        "b": 0.635294139,
+        "a": 1
+      },
+      "text": "Advices:"
+    },
+    {
+      "$type": "PageTextSection",
+      "color": {
+        "r": 0.764151,
+        "g": 0.764151,
+        "b": 0.764151,
+        "a": 1
+      },
+      "text": "- Hit them with everything you have - they have no great resistances\n- Utilize their weakness to fire - spray them with lots of <b>Solar Burner Traps</b> to burn them down\n- Keep your soldiers at distance - they have strong attack\n- Upgrade shooting traps such as <b>Arrow Trap</b> with poison to kill them much faster\n- Use <b>Solar Burner Trap</b> to eliminate corpses so they don't clot up your paths"
+    },
+    {
+      "$type": "TitleWithLeftImage",
+      "imageDimensions": {
+        "x": 140,
+        "y": 140
+      },
+      "image": "_ProjectGama/Sprites/grafika1/characters/enemy_01_preview.png#enemy_01_preview",
+      "layoutHeight": 200
+    }
+  ]
+}

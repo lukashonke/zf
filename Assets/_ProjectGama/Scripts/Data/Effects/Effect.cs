@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data
 {
+    [System.Serializable]
     public abstract class Effect
     {
         public float duration;

@@ -1,5 +1,5 @@
-﻿using System.Collections.Generic;
-using Sirenix.OdinInspector;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Building
@@ -12,20 +12,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public string label;
 
         /// <summary>
-        /// reference to the gameobject with button to open this categor
+        /// reference to the gameobject with button to open this category, found in the scene
         /// </summary>
-        public GameObject mainButton;
+        [NonSerialized] public GameObject mainButton;
 
         /// <summary>
         /// items available to be built in this category
         /// </summary>
-        [Searchable][ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "label")]
         public List<BuildMenuItem> items;
 
         /// <summary>
-        /// reference to the UI panel that contains items of this category
+        /// reference to the UI panel that contains items of this category, created by the map editor
         /// </summary>
-        public GameObject buildPanel;
+        [NonSerialized] public GameObject buildPanel;
 
         public bool setsWarriorWaypointOnRightClick;
         public bool setsWorkerWaypointOnRightClick;

@@ -23,7 +23,6 @@ using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
@@ -37,20 +36,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public GameObject laserEffect;
         
         [JsonProperty]
-        [FoldoutGroup("Storage")]
         public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
 
         public int currentDeadBodies = 0;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [Upgradable]
         public int deadBodiesCapacity = 50;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [Upgradable]
         public bool teleportCorpsesToMainStorage = false;
 
         public long? markedToBeEmptiedBy = null;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [Upgradable]
         public float drainSpeed = 1f;
 
         public CorpsePullTrap()

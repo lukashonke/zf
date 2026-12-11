@@ -1,0 +1,14 @@
+{
+  "header": "Mission Victory",
+  "sections": [
+    {
+      "$type": "Title",
+      "text": "You have finished the mission!"
+    },
+    {
+      "$type": "TitleWithLeftImage",
+      "text": "Thank you, here's a gift for you. ",
+      "image": "_ProjectGama/Sprites/grafika1/trap_04_preview.png#trap_04_preview"
+    }
+  ]
+}

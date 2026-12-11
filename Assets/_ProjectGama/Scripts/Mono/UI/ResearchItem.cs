@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -15,35 +15,37 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 {
     public class ResearchItem : MonoBehaviour
     {
-        public ScriptableUpgrade item;
+        /// <summary>Id of the researched upgrade in Content/purchasables.</summary>
+        public string itemId;
+
+        private UpgradeDef Item => ContentDatabase.Get<UpgradeDef>(itemId);
         
         public List<ItemCost> buyCosts;
 
         public float researchDuration;
 
-        [OnValueChanged("UpdateOriginalColor")]
         public Color originalColor;
 
-        [Button("Update Visual")]
+        [ContextMenu("Update Visual")]
         public void UpdateVisual()
         {
             foreach (Transform child in this.transform)
             {
                 if (child.name == "Title")
                 {
-                    child.gameObject.GetComponent<TextMeshProUGUI>().text = item.name;
+                    child.gameObject.GetComponent<TextMeshProUGUI>().text = Item.name;
                 }
                 else if (child.name == "ShortDescription")
                 {
-                    child.gameObject.GetComponent<TextMeshProUGUI>().text = item.shortDescription;
+                    child.gameObject.GetComponent<TextMeshProUGUI>().text = Item.shortDescription;
                 }
                 else if (child.name == "Icon")
                 {
-                    child.gameObject.GetComponent<Image>().sprite = item.icon;
+                    child.gameObject.GetComponent<Image>().sprite = Item.icon;
                 }
                 else if (child.name == "Tooltip")
                 {
-                    child.gameObject.transform.Find("TooltipDescription").GetComponent<TextMeshProUGUI>().text = item.longDescription;
+                    child.gameObject.transform.Find("TooltipDescription").GetComponent<TextMeshProUGUI>().text = Item.longDescription;
                 }
             }
         }
@@ -141,7 +143,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         public void UpdateVisuals()
         {
-            if (Gamestatus.Instance.IsGlobalUpgradeResearched(item))
+            if (Gamestatus.Instance.IsGlobalUpgradeResearched(Item))
             {
                 SetFinished();
             }
@@ -149,25 +151,25 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             {
                 bool canBePurchased = true;
                 
-                if (item.requiresPurchased != null && item.requiresPurchased.Any())
+                if (Item.requiresPurchased != null && Item.requiresPurchased.Any())
                 {
-                    if (item.requiresPurchased.Any(u => !Gamestatus.Instance.HasAppliedUpgradeId(u)))
+                    if (Item.requiresPurchased.Any(u => !Gamestatus.Instance.HasAppliedUpgradeId(u)))
                     {
                         canBePurchased = false;
                     }
                 }
                             
-                if (item.requiresUnlocked != null && item.requiresUnlocked.Any())
+                if (Item.requiresUnlocked != null && Item.requiresUnlocked.Any())
                 {
-                    if (item.requiresUnlocked.Any(u => Gamestatus.Instance.IsLocked(u)))
+                    if (Item.requiresUnlocked.Any(u => Gamestatus.Instance.IsLocked(u)))
                     {
                         canBePurchased = false;
                     }
                 }
                 
-                if (item.requiresBuiltBuildings != null && item.requiresBuiltBuildings.Any())
+                if (Item.requiresBuiltBuildings != null && Item.requiresBuiltBuildings.Any())
                 {
-                    foreach (PrefabIds prefabIds in item.requiresBuiltBuildings)
+                    foreach (PrefabIds prefabIds in Item.requiresBuiltBuildings)
                     {
                         var entities = GameobjectHolder.Instance.GetEntitiesByPrefabId(prefabIds);
                         if (entities == null || !entities.Any() || entities.All(e => e == null || !e.isAlive))
@@ -254,7 +256,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         private bool CanBuy()
         {
-            if (Gamestatus.Instance.IsGlobalUpgradeResearched(item)) return false;
+            if (Gamestatus.Instance.IsGlobalUpgradeResearched(Item)) return false;
             
             if (researchProgress > 0) return true;
 
@@ -282,24 +284,24 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         {
             Gamesystem.Instance.MapEditor.researchManager.FinishResearch(this);
             
-            if (item.canBuyOnlyOneGlobally)
+            if (Item.canBuyOnlyOneGlobally)
             {
-                if (!Gamestatus.Instance.CanAddGlobalUpgrade(item))
+                if (!Gamestatus.Instance.CanAddGlobalUpgrade(Item))
                 {
                     // weird
                     return;
                 }
                     
-                Gamestatus.Instance.AddGlobalUpgrade(item, true, null);
+                Gamestatus.Instance.AddGlobalUpgrade(Item, true, null);
             }
                 
-            Gamestatus.Instance.ApplyUpgradeId(item);
+            Gamestatus.Instance.ApplyUpgradeId(Item);
 
-            item.Apply(null);
+            Item.Apply(null);
             
             Gamesystem.Instance.NotificationSystem.AddNotification(NotificationSystem.MessageType.Info,
-                Guid.NewGuid().ToString().GetHashCode(), $"Research complete!", $"{item.name} has been researched.",
-                60f, item.icon, closable: true);
+                Guid.NewGuid().ToString().GetHashCode(), $"Research complete!", $"{Item.name} has been researched.",
+                60f, Item.icon, closable: true);
             
             Gamesystem.Instance.MapEditor.researchManager.UpdateAllVisuals();
             

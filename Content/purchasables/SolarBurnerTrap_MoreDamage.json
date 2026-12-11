@@ -1,0 +1,21 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Concentrated Ray",
+  "shortDescription": "Doubles trap damage to alive monsters.",
+  "disabledPurchases": [
+    "SolarBurnerTrap_FasterCorpseBurn"
+  ],
+  "statChanges": [
+    {
+      "field": "SolarBurnerTrap.damagePerInterval",
+      "setType": "Multiply",
+      "value": "2"
+    }
+  ],
+  "upgradeEffects": [
+    {
+      "$type": "ChangeRayEffect",
+      "rayEffect": "_ProjectGama/Prefabs/Effects/Beam/Laser beam 10 DAMAGE.prefab"
+    }
+  ]
+}

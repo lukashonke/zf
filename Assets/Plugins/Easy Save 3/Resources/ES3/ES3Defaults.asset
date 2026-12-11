@@ -31,33 +31,32 @@ MonoBehaviour:
     assemblyNames:
     - Assembly-CSharp
     - Assembly-CSharp-firstpass
-    - InsaneScatterbrain.ScriptGraph
-    - CodeStage.AFPSCounter.Runtime
-    - InsaneScatterbrain.MapGraph
-    - QFSW.QC
-    - AstarPathfindingProjectEditor
-    - InsaneScatterbrain.Common
-    - QFSW.QC.Extras
+    - AstarPackageToolsEditor
     - AstarPathfindingProject
+    - AstarPathfindingProjectEditor
+    - CodeStage.AFPSCounter.Editor
+    - CodeStage.AFPSCounter.Runtime
+    - Drawing
+    - DrawingEditor
+    - DrawingPackageToolsEditor
+    - InsaneScatterbrain.Common
+    - InsaneScatterbrain.Common.Editor
+    - InsaneScatterbrain.MapGraph
+    - InsaneScatterbrain.MapGraph.Editor
+    - InsaneScatterbrain.ScriptGraph
     - InsaneScatterbrain.ScriptGraph.Editor
+    - PackageTools
+    - QFSW.QC
+    - QFSW.QC.Editor
+    - QFSW.QC.Editor.Tools
+    - QFSW.QC.Extras
     - QFSW.QC.Grammar
     - QFSW.QC.Parsers
-    - InsaneScatterbrain.MapGraph.Editor
-    - AstarPackageToolsEditor
-    - Drawing
     - QFSW.QC.QGUI
-    - CodeStage.AFPSCounter.Editor
-    - QFSW.QC.Editor.Tools
-    - DrawingPackageToolsEditor
-    - PackageTools
-    - QFSW.QC.UI
-    - InsaneScatterbrain.Common.Editor
-    - DrawingEditor
-    - Zf.PlayModeTests
     - QFSW.QC.Serializers
-    - QFSW.QC.Editor
+    - QFSW.QC.UI
+    - Zf.PlayModeTests
     - Zf.TestBridge
-    - Sirenix.OdinInspector.Modules.UnityMathematics
     showAdvancedSettings: 0
   addMgrToSceneAutomatically: 0
   autoUpdateReferences: 1

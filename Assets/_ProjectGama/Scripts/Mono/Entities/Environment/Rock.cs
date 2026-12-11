@@ -10,7 +10,6 @@ using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -21,7 +20,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
     {
         protected SpriteRenderer sr;
 
-        [SoundGroup][FoldoutGroup("Sounds")] [Tooltip("TODO")] public string stoneMeleeHitEffect;
+        [SoundGroup][Tooltip("TODO")] public string stoneMeleeHitEffect;
 
         /// <summary>
         /// how much noise emited when someone cuts this tree to harvest it
@@ -29,13 +28,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
         [JsonProperty][Tooltip("How much sound is emited when worker hits this tree.")]
         public int harvestSoundEmited = 90;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public int droppedWhenKilled = 1;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public int droppedPerHit = 1;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public int droppedEveryHpLoss = 60;
 
         private int resourcesToDrop;

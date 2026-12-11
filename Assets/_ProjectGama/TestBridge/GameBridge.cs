@@ -85,6 +85,12 @@ namespace Zf.TestBridge
         /// <summary>Applies raw damage through Entity.ReceiveDamage (armor applies, damage modifiers do not).</summary>
         void Damage(long targetId, int amount, long dealerId = 0);
 
+        /// <summary>
+        /// Deals damage of an attack type (an AttackType name) the way attacks do, through Entity.ReceiveCalculateDamage:
+        /// the target's damage modifiers, the attack type against its armor type (Content/damage.json) and its armor strength apply.
+        /// </summary>
+        void DamageAs(long targetId, int amount, string attackType);
+
         /// <summary>Removes an entity the way the game does (Entity.DeleteMe).</summary>
         void Remove(long id);
 
@@ -113,16 +119,81 @@ namespace Zf.TestBridge
         double SecondsSinceLevelStart { get; }
 
         /// <summary>
-        /// Adds a one-time attack wave to the level's AttackSettings that spawns the enemies at the level's first
-        /// monster spawn point once <see cref="SecondsSinceLevelStart"/> reaches the given value.
+        /// Adds a one-time attack wave to the level's AttackSettings that spawns the enemies at the named monster spawn
+        /// point (the level's first one when null) once <see cref="SecondsSinceLevelStart"/> reaches the given value.
         /// </summary>
-        void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart);
+        void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart, string spawnName = null);
+
+        /// <summary>The level's named monster spawn points (ScenarioSettings.monsterSpawnPoints) and their positions.</summary>
+        IReadOnlyDictionary<string, Vector3> MonsterSpawnPoints { get; }
 
         /// <summary>Number of projectiles currently spawned from the projectile pool.</summary>
         int ActiveProjectiles { get; }
 
+        /// <summary>
+        /// Loads every content file again through ContentDatabase.Reload and returns null on success or the error text.
+        /// With a folder, loads that folder instead of Content/ and leaves the content unloaded afterwards, so the next use
+        /// reads Content/ again. Needs no level.
+        /// </summary>
+        string ReloadContent(string folder = null);
+
         /// <summary>A human-readable summary of the level (units per prefab, spawn points), for failure messages.</summary>
         string DescribeLevel();
+
+        /// <summary>
+        /// Buys a purchasable (an id from Content/purchasables) that the entity offers, without paying, through
+        /// Entity.BuyAndApplyUpgrade. Returns false when the entity does not offer it or refuses it.
+        /// </summary>
+        bool BuyUpgrade(long entityId, string purchasableId);
+
+        /// <summary>Ids of the purchasables the entity can buy right now (CharUtils.GetAvailableUpgrades).</summary>
+        IReadOnlyList<string> AvailableUpgrades(long entityId);
+
+        /// <summary>
+        /// A public field of the entity, formatted with the invariant culture, to assert on stats. A collection is
+        /// written as its elements joined by ", ".
+        /// </summary>
+        string ReadField(long entityId, string fieldName);
+
+        /// <summary>The JSON Gamesaver.Save writes for the entity (Gamesaver.ToJson). Writes no file.</summary>
+        string SaveEntityJson(long entityId);
+
+        /// <summary>Fills the entity from JSON of <see cref="SaveEntityJson"/> the way Gamesaver.Load does (Gamesaver.FromJson).</summary>
+        void LoadEntityJson(long entityId, string json);
+
+        /// <summary>
+        /// Gives a player unit the skill (an id from Content/skills) if it lacks it, then triggers it the way its
+        /// skill button does. Returns false when the skill cannot be used now (cooldown, already casting).
+        /// </summary>
+        bool UseSkill(long entityId, string skillId);
+
+        /// <summary>
+        /// Gives a player unit experience through Character.AddXp, which levels it up by Content/progress.json and
+        /// hands out the skills and upgrades listed for its new levels. Units that cannot level up ignore it.
+        /// </summary>
+        void AddExperience(long entityId, int xp);
+
+        /// <summary>Ids (from Content/skills) of the skills a player unit has.</summary>
+        IReadOnlyList<string> SkillIds(long entityId);
+
+        /// <summary>Class names of the effects (buffs, debuffs) active on the entity, such as "FearEffect".</summary>
+        IReadOnlyList<string> ActiveEffects(long entityId);
+
+        /// <summary>
+        /// Places an item of the level's build menu (Content/build-menu.json), found by category and item label, the way
+        /// the map editor does (MapEditor.SpawnObject with the item's spawn action). Only items that spawn an entity;
+        /// returns the spawned entity's id.
+        /// </summary>
+        long BuildFromMenu(string category, string label, Vector3 position);
+
+        /// <summary>
+        /// Pays for an item of the level's build menu the way the map editor does when the player places it
+        /// (MapEditor.CanBuy, then MapEditor.Buy). Returns false, and pays nothing, when the player cannot afford it.
+        /// </summary>
+        bool PayForMenuItem(string category, string label);
+
+        /// <summary>Opens a page of Content/pages as a popup (MapEditor.OpenPopupPage), closes it again and returns its visible texts, header first.</summary>
+        IReadOnlyList<string> ShowPopupPage(string pageId);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.

@@ -1,0 +1,33 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Reloading Mechanisms",
+  "shortDescription": "Increases reload speed of all traps by 15%. ",
+  "icon": "_ProjectGama/Sprites/grafika1/trap_06_element_1.png#trap_06_element_1",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "ArrowTrap",
+    "RotatingArrowTrap",
+    "RotatingGunTrap",
+    "RotatingStunTrap",
+    "RotateChainTrap",
+    "PushTrap",
+    "BallistaTrap",
+    "FlamethrowerTrap",
+    "GunTrap",
+    "SolarBurner",
+    "ShipCannonTrap",
+    "BlowupManTrap",
+    "DecoyTrap",
+    "SoulExtractorTrap",
+    "MachinegunTrap",
+    "ShotgunTrap"
+  ],
+  "statChanges": [
+    {
+      "field": "Trap.reloadTrapSpeed",
+      "setType": "Multiply",
+      "value": "0.85"
+    }
+  ]
+}

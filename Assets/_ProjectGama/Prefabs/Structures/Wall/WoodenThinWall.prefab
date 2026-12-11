@@ -388,433 +388,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 055d378061c76ac45b177c3ae5790c98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 21300000, guid: d61f51ffde43775478953a5bbacc2db1, type: 3}
-    - {fileID: 21300000, guid: 5442f85da7a4e884e8553e03a1bc3654, type: 3}
-    - {fileID: 21300000, guid: 482b96aff38cf614093cf3d512a9cd5a, type: 3}
-    - {fileID: 21300000, guid: 7d4ac63b8b244034a8981bf8424bca18, type: 3}
-    - {fileID: 21300000, guid: 4128989d0306fa64abb49ce773e362d3, type: 3}
-    - {fileID: 21300000, guid: e8696a01fb1837545acb56f04ddc0316, type: 3}
-    - {fileID: 21300000, guid: d690a9d00b277f042b0a2c51b64d13ce, type: 3}
-    - {fileID: 21300000, guid: ef2a6aad1a437cf4c884e89535ecebd9, type: 3}
-    - {fileID: 21300000, guid: 2cd13554a0a283b47989f53a4c738f6d, type: 3}
-    - {fileID: 21300000, guid: 882d42d5887b2ec47a472284e2e89441, type: 3}
-    - {fileID: 21300000, guid: e955e61e691fab34982500ab8ef245af, type: 3}
-    - {fileID: 21300000, guid: 7a3b9c9a4ac701b4e8d72216954ceb1b, type: 3}
-    - {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: healthBar
-      Entry: 6
-      Data: 
-    - Name: markedCarriedById
-      Entry: 7
-      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: drawnById
-      Entry: 7
-      Data: System.Nullable`1[[System.Int64, mscorlib]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: rotationTarget
-      Entry: 7
-      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: idleRotationTarget
-      Entry: 7
-      Data: System.Nullable`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.IdleRotationTarget, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: aimingState
-      Entry: 7
-      Data: _ProjectGama.Scripts.Common.Aiming.PlayerAimingState, Assembly-CSharp
-    - Name: abort
-      Entry: 5
-      Data: false
-    - Name: id
-      Entry: 6
-      Data: 
-    - Name: confirmed
-      Entry: 5
-      Data: false
-    - Name: position
-      Entry: 7
-      Data: UnityEngine.Vector3, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: callback
-      Entry: 6
-      Data: 
-    - Name: polygonPositions
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: spawnUnitWaypoint
-      Entry: 7
-      Data: System.Nullable`1[[UnityEngine.Vector3, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: upgrades
-      Entry: 6
-      Data: 
-    - Name: scheduledBuilds
-      Entry: 6
-      Data: 
-    - Name: inProgressBuilds
-      Entry: 6
-      Data: 
-    - Name: sprite
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.StructureSpriteType, Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 12
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 1
-    - Name: $v
-      Entry: 10
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 2
-    - Name: $v
-      Entry: 10
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 3
-    - Name: $v
-      Entry: 10
-      Data: 2
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 0
-    - Name: $v
-      Entry: 10
-      Data: 3
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 4
-    - Name: $v
-      Entry: 10
-      Data: 4
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 5
-    - Name: $v
-      Entry: 10
-      Data: 5
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 6
-    - Name: $v
-      Entry: 10
-      Data: 6
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 7
-    - Name: $v
-      Entry: 10
-      Data: 7
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 8
-    - Name: $v
-      Entry: 10
-      Data: 8
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 9
-    - Name: $v
-      Entry: 10
-      Data: 9
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 10
-    - Name: $v
-      Entry: 10
-      Data: 10
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 11
-    - Name: $v
-      Entry: 10
-      Data: 11
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: shadowSprite
-      Entry: 7
-      Data: 1|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Common.StructureSpriteType, Assembly-CSharp],[UnityEngine.Sprite, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 12
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 0
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 1
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 2
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 3
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 4
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 5
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 6
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 7
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 8
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 9
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 10
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 3
-      Data: 11
-    - Name: $v
-      Entry: 10
-      Data: 12
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
   hp: 2400
   armor: 0
   maxHp: 2400
@@ -893,6 +466,58 @@ MonoBehaviour:
   pathfindingTagWhenAnyChildObject: 2
   wallType: 0
   neighbourWalls: []
+  sprite:
+    entries:
+    - key: 1
+      value: {fileID: 21300000, guid: d61f51ffde43775478953a5bbacc2db1, type: 3}
+    - key: 2
+      value: {fileID: 21300000, guid: 5442f85da7a4e884e8553e03a1bc3654, type: 3}
+    - key: 3
+      value: {fileID: 21300000, guid: 482b96aff38cf614093cf3d512a9cd5a, type: 3}
+    - key: 0
+      value: {fileID: 21300000, guid: 7d4ac63b8b244034a8981bf8424bca18, type: 3}
+    - key: 4
+      value: {fileID: 21300000, guid: 4128989d0306fa64abb49ce773e362d3, type: 3}
+    - key: 5
+      value: {fileID: 21300000, guid: e8696a01fb1837545acb56f04ddc0316, type: 3}
+    - key: 6
+      value: {fileID: 21300000, guid: d690a9d00b277f042b0a2c51b64d13ce, type: 3}
+    - key: 7
+      value: {fileID: 21300000, guid: ef2a6aad1a437cf4c884e89535ecebd9, type: 3}
+    - key: 8
+      value: {fileID: 21300000, guid: 2cd13554a0a283b47989f53a4c738f6d, type: 3}
+    - key: 9
+      value: {fileID: 21300000, guid: 882d42d5887b2ec47a472284e2e89441, type: 3}
+    - key: 10
+      value: {fileID: 21300000, guid: e955e61e691fab34982500ab8ef245af, type: 3}
+    - key: 11
+      value: {fileID: 21300000, guid: 7a3b9c9a4ac701b4e8d72216954ceb1b, type: 3}
+  shadowSprite:
+    entries:
+    - key: 0
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 1
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 2
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 3
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 4
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 5
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 6
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 7
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 8
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 9
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 10
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
+    - key: 11
+      value: {fileID: 21300000, guid: d6bd594d781d00b4894c1e42014cc323, type: 3}
   originalPosition: {x: 0, y: 0, z: 0}
 --- !u!61 &5951466577213967966
 BoxCollider2D:
@@ -1025,10 +650,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5226784082527332321}
     m_Modifications:
-    - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
-      propertyPath: m_RootOrder
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6031768551048784778, guid: 7a17c69f5366f1641b5da4d59c1b50f5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.2689991

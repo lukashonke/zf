@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
@@ -9,32 +8,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class AttackWaveGroup
     {
-        [Required]
-        [VerticalGroup("Group")]
-        [LabelText("Pos")]
-        [LabelWidth(40)]
-        [TableColumnWidth(260, false)]
         public string spawnPosition;
 
-        [VerticalGroup("Monsters")]
         public List<AttackWaveGroupEntity> entitiesToSpawn = new List<AttackWaveGroupEntity>();
 
         [Range(0, 100)]
-        [VerticalGroup("Monsters")]
         public int percentKilledToMarkAsKilled = 95;
 
-        [VerticalGroup("Group")]
-        [LabelText("Behaviour")]
-        [LabelWidth(100)]
         [Tooltip("Simple = only one step, Complex = list of chained steps to do.")]
         public BehaviourType behaviourType;
 
-        [VerticalGroup("Group")]
-        [ShowIf("behaviourType", BehaviourType.Simple)]
         public AttackWaveGroupBehaviourStep behaviour;
 
-        [VerticalGroup("Group")]
-        [ShowIf("behaviourType", BehaviourType.Complex)]
         public List<AttackWaveGroupBehaviourStep> behaviourSteps;
 
         [NonSerialized]private ScenarioAttackWave attackWave;
@@ -53,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             
             foreach (AttackWaveGroupEntity entity in entitiesToSpawn)
             {
-                var spawned = entity.SpawnEntity(Gamesystem.Instance.scenarioSettings.monsterSpawns[spawnPosition].transform.position, this, waweRepeatCount);
+                var spawned = entity.SpawnEntity(Gamesystem.Instance.scenarioSettings.GetMonsterSpawn(spawnPosition).position, this, waweRepeatCount);
                 spawnedMonsters.AddRange(spawned);
                 spawnedMonstersOriginalCount += spawned.Count;
             }

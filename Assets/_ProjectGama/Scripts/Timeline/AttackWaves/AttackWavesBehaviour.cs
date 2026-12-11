@@ -5,7 +5,6 @@ using _ProjectGama.Scripts.Timeline.Messages;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
-using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -15,7 +14,6 @@ namespace _ProjectGama.Scripts.Timeline.AttackWaves
     [Serializable]
     public class AttackWavesBehaviour : PlayableBehaviour
     {
-        [OdinSerialize]
         public ScenarioAttackWave settings;
 
         [NonSerialized] private bool wasTriggered = false;

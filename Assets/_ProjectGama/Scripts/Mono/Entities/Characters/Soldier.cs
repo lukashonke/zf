@@ -8,6 +8,7 @@ using System.Text;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -27,7 +28,6 @@ using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Object = System.Object;
@@ -41,157 +41,156 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Soldier : Player, ICanAutoFire
     {
-        [FoldoutGroup("References")][Tooltip("Child object where projectiles are spawned.")]
+        [Tooltip("Child object where projectiles are spawned.")]
         public GameObject muzzle;
-        [FoldoutGroup("References")]
-        [FoldoutGroup("References")][Tooltip("VFX effect when soldier shoots.")]
+        [Tooltip("VFX effect when soldier shoots.")]
         public ParticleSystem shootEffect;
-        [FoldoutGroup("References")][Tooltip("Weapon soldier holds if separated from soldiers animations.")]
+        [Tooltip("Weapon soldier holds if separated from soldiers animations.")]
         public GameObject weapon;
 
-        [SoundGroup][FoldoutGroup("Sounds")][Tooltip("TODO")] public string shotSound;
-        [SoundGroup][FoldoutGroup("Sounds")] public string reloadSound;
-        [SoundGroup][FoldoutGroup("Sounds")] public string reloadFinishSound;
+        [SoundGroup][Tooltip("TODO")] public string shotSound;
+        [SoundGroup]public string reloadSound;
+        [SoundGroup]public string reloadFinishSound;
 
-        [HideInInspector][FoldoutGroup("References")][Tooltip("Shows progress of aiming.")]
+        [HideInInspector][Tooltip("Shows progress of aiming.")]
         public StatusbarData aimBar;
-        [HideInInspector][FoldoutGroup("References")][Tooltip("Shows progress of reloading.")]
+        [HideInInspector][Tooltip("Shows progress of reloading.")]
         public StatusbarData reloadBar;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Tooltip("List of skills this unit has")]
+        [Tooltip("List of skills this unit has")]
         public List<SkillSlot> skills;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
+        [JsonProperty][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
+        [JsonProperty][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max distance in which other entities can be seen.")]
+        [JsonProperty][Upgradable][Tooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 7f;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
+        [JsonProperty][Tooltip("Specifies if soldier is automatically rotated towards its attack target when it fires.")]
         public bool instantRotateTowardsTargetBeforeFiring = false;
 
-        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)] [Upgradable] [Tooltip("Revive time for hero.")]
+        [JsonProperty] [Upgradable] [Tooltip("Revive time for hero.")]
         public bool reviveOnDie = false;
         
-        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)] [Upgradable] [Tooltip("Revive time for hero.")][ShowIf("reviveOnDie")]
+        [JsonProperty] [Upgradable] [Tooltip("Revive time for hero.")]
         public float reviveTime = 60f;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("Critical change of melee attack. Max is 1000.")][ShowIf("hasMeleeAttack")]
+        [JsonProperty][Upgradable][Tooltip("Critical change of melee attack. Max is 1000.")]
         public int meleeCriticalHitChance = 0;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Melee")][Tooltip("If melee critical hit, damage is multiplied by this value.")][ShowIf("hasMeleeAttack")]
+        [JsonProperty][Upgradable][Tooltip("If melee critical hit, damage is multiplied by this value.")]
         public float meleeCriticalDamageMultiplier = 4;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("If ranged critical hit, damage is multiplied by this value.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable][Tooltip("If ranged critical hit, damage is multiplied by this value.")]
         public float rangedCriticalDamageMultiplier = 4;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Movement speed is decreased by this value when soldier is aiming at attack target.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("Movement speed is decreased by this value when soldier is aiming at attack target.")]
         public float aimingMovementSpeedPenalty = 1f;
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("Soldier's order to guard or patrol.")]
+        [JsonProperty][Tooltip("Soldier's order to guard or patrol.")]
         public SoldierFocus soldierGuardingFocus;
 
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("If true, soldier will attempt to stay in 'guard target' location. He can run away from enemies tho if needed, but then he will return.")]
+        [JsonProperty][Tooltip("If true, soldier will attempt to stay in 'guard target' location. He can run away from enemies tho if needed, but then he will return.")]
         public bool hasGuardTarget = false;
-        [JsonProperty][FoldoutGroup("Combat")][Tooltip("The position to be guarded")]
+        [JsonProperty][Tooltip("The position to be guarded")]
         public Vector3 guardTarget;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("True if this soldier has ranged attack.")]
+        [JsonProperty][Tooltip("True if this soldier has ranged attack.")]
         public bool hasRangedAttack = true;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("When automatic fire (machine gun) is opened, how often will it fire. 0.2 means 5 rounds/sec.")][ShowIf("hasRangedAttack")][ShowIf("canFullAutoFire")]
+        [JsonProperty][Upgradable][Tooltip("When automatic fire (machine gun) is opened, how often will it fire. 0.2 means 5 rounds/sec.")]
         public float fullAutoShootInterval = 0.2f;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")][Tooltip("How long it takes to reload gun (restore magazine to its max capacity).")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable] [Tooltip("How long it takes to reload gun (restore magazine to its max capacity).")]
         public float reloadDuration = 5f;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")][Tooltip("TODO")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable] [Tooltip("TODO")]
         public float reloadDurationMul = 1f;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")][Tooltip("TODO")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable] [Tooltip("TODO")]
         public float aimDurationMul = 1f;
 
-        [FoldoutGroup("Combat")] [Tooltip("TODO")][ShowIf("hasRangedAttack")]
+        [Tooltip("TODO")]
         public bool canReloadWhileMoving = true;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")][Tooltip("How many rounds can be in magazine.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable] [Tooltip("How many rounds can be in magazine.")]
         public int magazineCapacity = 10;
-        [JsonProperty][FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")][Tooltip("How many rounds are currently in magazine.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("How many rounds are currently in magazine.")]
         public int magazineAmmo = 10;
 
-        [FoldoutGroup("Combat")] [Tooltip("TODO")][Sirenix.OdinInspector.ReadOnly]
+        [Tooltip("TODO")]
         public BaseAmmoEffect loadedAmmoEffect;
 
-        [FoldoutGroup("Combat")] [Tooltip("TODO")][ShowIf("hasRangedAttack")]
+        [Tooltip("TODO")]
         public bool usesAmmo = true;
 
-        [FoldoutGroup("Combat")][HideInInspector][Tooltip("If true, the soldier is currently reloading and cannot fire.")][ShowIf("hasRangedAttack")][Sirenix.OdinInspector.ReadOnly]
+        [HideInInspector][Tooltip("If true, the soldier is currently reloading and cannot fire.")]
         public bool isReloading = false;
 
-        [JsonProperty] [FoldoutGroup("Combat")] [BoxGroup("Combat/Ranged")] [Tooltip("When received attack order, what range to keep from the target, if distance is higher, soldier moves closer")] [ShowIf("hasRangedAttack")]
+        [JsonProperty] [Tooltip("When received attack order, what range to keep from the target, if distance is higher, soldier moves closer")] 
         public float maxShootDistanceReductionInAttackOrder = 0.5f;
         
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("Base damage done by projectiles fired by this soldier.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable][Tooltip("Base damage done by projectiles fired by this soldier.")]
         public int shootDamage = 10;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("Random add or subtract from damage.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable][Tooltip("Random add or subtract from damage.")]
         public int shootDamageRandomAdd = 0;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("How far can the soldier shoot.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable][Tooltip("How far can the soldier shoot.")]
         public float maxShootDistance = 10f;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Soldier can shoot only if he's rotated toward its attack target. This is the maximum angle difference between soldier and its attack target. Lower value means the soldier takes more time to shoot as he needs to rotate more precisely.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("Soldier can shoot only if he's rotated toward its attack target. This is the maximum angle difference between soldier and its attack target. Lower value means the soldier takes more time to shoot as he needs to rotate more precisely.")]
         public float maxAngleToShoot = 8f;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("The soldier is ordered to hold fire and not shoot.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("The soldier is ordered to hold fire and not shoot.")]
         public bool isHoldingFire = false;
 
-        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")] [Tooltip("How many enemies can the projectile pierce.")][ShowIf("hasRangedAttack")]
+        [JsonProperty] [Upgradable] [Tooltip("How many enemies can the projectile pierce.")]
         public int projectilePierceCount = 1;
 
-        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")] [Tooltip("Chance that projectile pierces more than one enemy.")][ShowIf("hasRangedAttack")]
+        [JsonProperty] [Upgradable] [Tooltip("Chance that projectile pierces more than one enemy.")]
         public int projectilePierceChance = 0;
 
-        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [BoxGroup("BALANCE/Ranged")] [Tooltip("How much the chance decreases to pierce another enemy if an enemy was already pierced.")][ShowIf("hasRangedAttack")]
+        [JsonProperty] [Upgradable] [Tooltip("How much the chance decreases to pierce another enemy if an enemy was already pierced.")]
         public int pierceChanceDecreaseWhenPenetrated = 0;
 
-        [FormerlySerializedAs("currentWeapon")] [JsonProperty][FoldoutGroup("Combat")][Tooltip("Weapon of the soldier.")]
+        [FormerlySerializedAs("currentWeapon")] [JsonProperty][Tooltip("Weapon of the soldier.")]
         public SoldierType soldierType;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][BoxGroup("BALANCE/Ranged")][Tooltip("How much noise is emited by this soldier when it shoots. The stronger is the noise, the further it travels.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Upgradable][Tooltip("How much noise is emited by this soldier when it shoots. The stronger is the noise, the further it travels.")]
         public int shootEmitNoiseIntensity = 150;
 
-        [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Curve which sais how long it takes to aim based on distance to attack target.")][ShowIf("hasRangedAttack")]
+        [Tooltip("Curve which sais how long it takes to aim based on distance to attack target.")]
         public AnimationCurve aimingDurationCurve;
-        [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Curve which sais how much accuracy is decreased based on distance to attack target.")][ShowIf("hasRangedAttack")]
+        [Tooltip("Curve which sais how much accuracy is decreased based on distance to attack target.")]
         public AnimationCurve aimEffectivityReductionPerRange;
-        [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Curve which sais how much critical chance is decreased based on distance to attack target.")][ShowIf("hasRangedAttack")]
+        [Tooltip("Curve which sais how much critical chance is decreased based on distance to attack target.")]
         public AnimationCurve critRateEffectivityReductionPerRange;
-        [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Only when fully automatic fire. Curve which sais how much accuracy is decreased based on distance to attack target.")][ShowIf("hasRangedAttack")][ShowIf("canFullAutoFire")]
+        [Tooltip("Only when fully automatic fire. Curve which sais how much accuracy is decreased based on distance to attack target.")]
         public AnimationCurve fullAutoAimEffectivityReductionPerRange;
-        [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Only when fully automatic fire. Curve which sais how much critical chance is decreased based on distance to attack target.")][ShowIf("hasRangedAttack")][ShowIf("canFullAutoFire")]
+        [Tooltip("Only when fully automatic fire. Curve which sais how much critical chance is decreased based on distance to attack target.")]
         public AnimationCurve fullAutoCritRateEffectivityReductionPerRange;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][MaxValue(1000)][Tooltip("Minimum accuracy of every projectile. Max value is 1000 (100% hit chance always).")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("Minimum accuracy of every projectile. Max value is 1000 (100% hit chance always).")]
         public int minRangedAccuracy = 1000;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][MaxValue(1000)][Tooltip("Minimum critical chance of every projectile. Max value is 1000 (100% hit chance always).")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("Minimum critical chance of every projectile. Max value is 1000 (100% hit chance always).")]
         public int minRangedCritRate = 0;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("When shooting-aiming (no automatic fire), this is the minimum duration the soldier needs to aim before it can shoot.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("When shooting-aiming (no automatic fire), this is the minimum duration the soldier needs to aim before it can shoot.")]
         public float minAimingDuration = 0.1f;
         
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Player orders to soldier's fire mode. Default value is 'AI' - AI manages its shooting mode.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("Player orders to soldier's fire mode. Default value is 'AI' - AI manages its shooting mode.")]
         public FireMode forcedFireMode = FireMode.AI;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("Current soldier's fire mode.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("Current soldier's fire mode.")]
         public FireMode currentFireMode;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If semiauto (burst) fire is selected, how many shots are fired.")][ShowIf("hasRangedAttack")][ShowIf("canBurstFire")]
+        [JsonProperty][Tooltip("If semiauto (burst) fire is selected, how many shots are fired.")]
         public int semiautoFireRounds = 3;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("How much is each consecutive burst fire round's hit and critical chance reduced. First round shot is not affected by this. Second round is affected by this once value once. Third round is affectd two times. Etc.")][ShowIf("hasRangedAttack")][ShowIf("canBurstFire")]
+        [JsonProperty][Tooltip("How much is each consecutive burst fire round's hit and critical chance reduced. First round shot is not affected by this. Second round is affected by this once value once. Third round is affectd two times. Etc.")]
         public int burstFireReduceChancePerNextShot = 100;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If the distance between soldier and attack target is lower than this value, soldier will swap to burst fire.")][ShowIf("hasRangedAttack")][ShowIf("canBurstFire")]
+        [JsonProperty][Tooltip("If the distance between soldier and attack target is lower than this value, soldier will swap to burst fire.")]
         public float distanceToSwapBurstFire = -1;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If the distance between soldier and attack target is lower than this value, soldier will swap to fully automatic fire.")][ShowIf("hasRangedAttack")][ShowIf("canFullAutoFire")]
+        [JsonProperty][Tooltip("If the distance between soldier and attack target is lower than this value, soldier will swap to fully automatic fire.")]
         public float distanceToSwapFullAuto = -1;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If true, soldier can swap to automatic fire.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("If true, soldier can swap to automatic fire.")]
         public bool canFullAutoFire;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If true, soldier can swap to semiauto (burst) fire.")][ShowIf("hasRangedAttack")]
+        [JsonProperty][Tooltip("If true, soldier can swap to semiauto (burst) fire.")]
         public bool canBurstFire;
 
-        [FoldoutGroup("Combat")][BoxGroup("Combat/Ranged")][Tooltip("If true, soldier is currently aiming.")][ShowIf("hasRangedAttack")][Sirenix.OdinInspector.ReadOnly]
+        [Tooltip("If true, soldier is currently aiming.")]
         public bool isAiming;
 
         public Soldier()
@@ -253,7 +252,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             {
                 foreach (SkillSlot skill in skills)
                 {
-                    AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skill.skill, skill.isVisibleInGrid ? skill.actionGridSlot : (int?)null, skill.hotkey));
+                    AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skill.skillId, skill.isVisibleInGrid ? skill.actionGridSlot : (int?)null, skill.hotkey));
                 }
             }
 
@@ -651,7 +650,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if(armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
             
             sb.AppendLine($"Level: {level}");
-            sb.AppendLine($"XP: {experience} / {Gamesystem.Instance.progressSettings.levelUpExperienceRequired[level+1]}");
+            sb.AppendLine($"XP: {experience} / {ContentDatabase.Progress.levelUpExperienceRequired[level+1]}");
 
             sb.AppendLine($"Attack type: {attackType.ToString()}");
             sb.AppendLine($"Armor type: {armorType.ToString()}");

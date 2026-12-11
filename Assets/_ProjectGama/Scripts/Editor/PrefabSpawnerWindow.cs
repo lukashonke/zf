@@ -1,19 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.PrefabVariants;
 using Assets._ProjectGama.Scripts.Scriptable.PrefabSpawners;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
-using Sirenix.OdinInspector.Editor;
-using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
 namespace _ProjectGama.Scripts.Editor
 {
-    public class PrefabSpawnerWindow : OdinMenuEditorWindow
+    /// <summary>Places and deletes prefabs from the PrefabSpawner groups in Assets/_ProjectGama/PrefabSpawners by clicking in the Scene view.</summary>
+    public class PrefabSpawnerWindow : EditorWindow
     {
         public static PrefabSpawnerWindow Current;
 
@@ -23,16 +22,18 @@ namespace _ProjectGama.Scripts.Editor
             public Quaternion rotation = Quaternion.identity;
         }
 
-        [SceneObjectsOnly]
         public GameObject worldObject;
-        [Range(0.1f, 4f)]
         public float deleteRadius = 1f;
+
+        private PrefabSpawner[] groups;
+        private int groupIndex;
+        private Vector2 scroll;
 
         private Spawner spawner = new Spawner();
         private EditorAction action = EditorAction.None;
         private Vector3 normal2d = new Vector3(0, 0, 1);
-        [HideInInspector] public PrefabSpawnerItem item;
-        [HideInInspector] public PrefabVariantItem variant;
+        [NonSerialized] public PrefabSpawnerItem item;
+        [NonSerialized] public PrefabVariantItem variant;
         
         private int editorHash;
         private readonly string undoAction = "Instantiate Prefab";
@@ -57,19 +58,6 @@ namespace _ProjectGama.Scripts.Editor
         public void Initialize()
         {
             worldObject = GameObject.Find("World");
-        }
-
-        protected override OdinMenuTree BuildMenuTree()
-        {
-            var tree = new OdinMenuTree();
-            //tree.Config.DrawSearchToolbar = true;
-            tree.Selection.SupportsMultiSelect = false;
-            
-            tree.AddAllAssetsAtPathSorted(null, "Assets/_ProjectGama/PrefabSpawners/", typeof(ScriptableObject), true, false);
-            
-            tree.Add("Settings", this);
-            
-            return tree;
         }
 
         public void SelectPrefabVariant(PrefabVariantItem item)
@@ -496,24 +484,44 @@ namespace _ProjectGama.Scripts.Editor
             
         }
         
-        protected override void OnImGUI()
+        private void OnGUI()
         {
+            action = (EditorAction) GUILayout.Toolbar((int) action, new[] { "None", "[S] Spawn", "[D] Delete" });
+            worldObject = (GameObject) EditorGUILayout.ObjectField("World", worldObject, typeof(GameObject), true);
+            deleteRadius = EditorGUILayout.Slider("Delete radius", deleteRadius, 0.1f, 4f);
 
-            SirenixEditorGUI.BeginHorizontalToolbar();
-
-            if (SirenixEditorGUI.ToolbarTab(action == EditorAction.Spawn, "[S] Spawn"))
+            if (groups == null || groups.Any(g => g == null))
             {
-                action = EditorAction.Spawn;
+                groups = AssetDatabase.FindAssets("t:" + nameof(PrefabSpawner), new[] { "Assets/_ProjectGama/PrefabSpawners" })
+                    .Select(AssetDatabase.GUIDToAssetPath).OrderBy(p => p)
+                    .Select(AssetDatabase.LoadAssetAtPath<PrefabSpawner>).ToArray();
             }
+            if (groups.Length == 0) return;
+            groupIndex = Mathf.Clamp(EditorGUILayout.Popup("Group", groupIndex, groups.Select(g => g.name).ToArray()), 0, groups.Length - 1);
+            var group = groups[groupIndex];
 
-            if (SirenixEditorGUI.ToolbarTab(action == EditorAction.Delete, "[D] Delete"))
+            scroll = EditorGUILayout.BeginScrollView(scroll);
+            foreach (var prefabItem in group.prefabs)
             {
-                action = EditorAction.Delete;
+                if (ItemButton(prefabItem.prefab, prefabItem.PrefabName, prefabItem == item)) SelectPrefab(prefabItem);
             }
-            
-            SirenixEditorGUI.EndHorizontalToolbar();
-            
-            base.OnImGUI();
+            if (group.variants.Count > 0) EditorGUILayout.LabelField("Special variants", EditorStyles.boldLabel);
+            foreach (var variantItem in group.variants)
+            {
+                if (variantItem.variant == null) continue;
+                if (ItemButton(variantItem.variant.gameObject, variantItem.variant.name + "  " + variantItem.description, variantItem == variant)) SelectPrefabVariant(variantItem);
+            }
+            EditorGUILayout.EndScrollView();
+        }
+
+        private static bool ItemButton(GameObject prefab, string label, bool selected)
+        {
+            var color = GUI.backgroundColor;
+            if (selected) GUI.backgroundColor = Color.green;
+            var content = new GUIContent(label, prefab != null ? AssetPreview.GetAssetPreview(prefab) ?? AssetPreview.GetMiniThumbnail(prefab) : null);
+            var clicked = GUILayout.Button(content, GUILayout.Height(48));
+            GUI.backgroundColor = color;
+            return clicked;
         }
     }
 

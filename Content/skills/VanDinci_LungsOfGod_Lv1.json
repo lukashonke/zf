@@ -1,0 +1,51 @@
+{
+  "$type": "AreaEffectSkillDef",
+  "skillName": "Lungs of God Lv1",
+  "description": "For 10 seconds, enemies will be stunned and will have -50% attack accuracy and low movement speed.",
+  "reuseDelay": 30,
+  "castDuration": 0.5,
+  "defaultIcon": "Fantasy RPG Icons/Barbarian Skills Icon Pack/PNG/36.png#36",
+  "hitEffectPrefab": "_ProjectGama/Prefabs/Effects/Smoke/Smoke_180_1.prefab",
+  "hitEffectLifetime": 5,
+  "effects": [
+    {
+      "$type": "AccuracyDebuffEffect",
+      "duration": 10,
+      "onlyOneEffectOfThisTypeOnEntity": true,
+      "multiply": -0.5
+    },
+    {
+      "$type": "StunEffect",
+      "duration": 10,
+      "refreshWhenEffectAdded": true
+    }
+  ],
+  "aimingHelperPrefab": "_ProjectGama/Prefabs/Skills/VanDinci/Lungs of God/MightyLungsAimHelper_Lv1.prefab",
+  "targetFilter": "Enemies",
+  "requiresAiming": true,
+  "aiming": {
+    "$type": "PolygonAiming",
+    "aimColor": {
+      "r": 0.5471698,
+      "g": 0.5471698,
+      "b": 0.5471698,
+      "a": 0.368627459
+    },
+    "polylineJoins": "Bevel",
+    "lineThickness": 0.05,
+    "fillPolygonWithColor": true,
+    "polygonColorStart": {
+      "r": 0.4528302,
+      "g": 0.4528302,
+      "b": 0.4528302
+    },
+    "polygonColorEnd": {
+      "r": 0.3207547,
+      "g": 0.08624065,
+      "b": 0.1053492,
+      "a": 0.490196079
+    }
+  },
+  "prefabToSpawnOnTargets": "_ProjectGama/Prefabs/Effects/DamageCustomEffects/Dazed.prefab",
+  "prefabToSpawnOnTargetsLifetime": 10
+}

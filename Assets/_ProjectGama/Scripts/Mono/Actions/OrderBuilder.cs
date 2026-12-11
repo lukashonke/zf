@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Upgrades.WarriorPortal;
 using Assets._ProjectGama.Scripts.Extensions;
@@ -17,13 +18,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
     {
         public static List<PlayerOrder> BuildOrders(PrefabIds prefab)
         {
-            var settings = Gamesystem.Instance.purchasableSettings.GetSettings(prefab);
+            var settings = ContentDatabase.PurchasableSettings[prefab];
             return settings.purchasables.Select(OrderBuilder.CreateOrder).Where(su => su != null).ToList();
         }
         
-        private static PlayerOrder CreateOrder(PurchasableWrapper purchasable)
+        private static PlayerOrder CreateOrder(PurchasableOfferDef purchasable)
         {
-            if (purchasable.purchasable is PurchasableBuild purchasableBuild)
+            if (purchasable.Purchasable is BuildOrderDef purchasableBuild)
             {
                 var id = purchasableBuild.prefab;
                 var buildItem = Gamesystem.Instance.buildingSettings.ItemsLookup[id].First();
@@ -38,15 +39,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                     icon = Gamesystem.Instance.visualSettings.prefabIcons[id]
                 };
             }
-            else if (purchasable.purchasable is UnlockUpgrade unlockBuild)
+            else if (purchasable.Purchasable is UnlockDef unlockBuild)
             {
                 return CreateUnlockOrder(purchasable.slot, unlockBuild.name, unlockBuild.shortDescription, null, unlockBuild, unlockBuild.unlocks, purchasable.buyCosts, purchasable.buyDuration, unlockBuild.requiresPurchased, unlockBuild.requiresUnlocked, unlockBuild.icon, unlockBuild.requiresBuiltBuildings);
             }
-            else if (purchasable.purchasable is ScriptableUpgrade scriptableUpgrade)
+            else if (purchasable.Purchasable is UpgradeDef scriptableUpgrade)
             {
                 return CreateBuyUpgradeOrder(purchasable.slot, scriptableUpgrade.name, scriptableUpgrade.shortDescription, scriptableUpgrade.icon, null, scriptableUpgrade, purchasable.buyDuration, purchasable.buyCosts, scriptableUpgrade.requiresPurchased, scriptableUpgrade.requiresUnlocked, null, scriptableUpgrade.requiresBuiltBuildings);
             }
-            else if (purchasable.purchasable is ScriptableEntityUpgrade scriptableEntityUpgrade)
+            else if (purchasable.Purchasable is EntityUpgradeDef)
             {
                 // handled differently
                 return null;
@@ -58,8 +59,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         }
         
         private static PlayerBuyOrder CreateUnlockOrder(int slot, string label, string description,
-            List<string> additionalDescription, Purchasable purchasable, List<PrefabIds> unlock, List<ItemCost> cost,
-            float buyDuration, List<Purchasable> requiredUpgrades, List<PrefabIds> requiredUnlocks, Sprite sprite,
+            List<string> additionalDescription, PurchasableDef purchasable, List<PrefabIds> unlock, List<ItemCost> cost,
+            float buyDuration, List<string> requiredUpgrades, List<PrefabIds> requiredUnlocks, Sprite sprite,
             List<PrefabIds> requiresBuiltBuildings)
         {
             return new PlayerBuyOrder()
@@ -117,8 +118,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         }
 
         public static PlayerBuyOrder CreateBuyUpgradeOrder(int slot, string label, string description, Sprite icon,
-            List<string> additionalDescription, ScriptableUpgrade upgrade, float buildDuration, List<ItemCost> cost,
-            List<Purchasable> requiredUpgrades = null, List<PrefabIds> requiredUnlocks = null,
+            List<string> additionalDescription, UpgradeDef upgrade, float buildDuration, List<ItemCost> cost,
+            List<string> requiredUpgrades = null, List<PrefabIds> requiredUnlocks = null,
             List<PrefabIds> unlocks = null, List<PrefabIds> requiresBuiltBuildings = null)
         {
             return new PlayerBuyOrder()

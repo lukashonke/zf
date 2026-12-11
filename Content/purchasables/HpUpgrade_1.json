@@ -1,0 +1,24 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Vital Nutrition",
+  "shortDescription": "Increases HP of all soldiers by 50. ",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_food.png#ico_food",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "filterTargetPrefabIds": [
+    "Bowman",
+    "Machinegunman",
+    "Gunman",
+    "Knight",
+    "Spearman",
+    "VanDinci",
+    "Scientist"
+  ],
+  "statChanges": [
+    {
+      "field": "Soldier.maxHp",
+      "setType": "Add",
+      "value": "50"
+    }
+  ]
+}

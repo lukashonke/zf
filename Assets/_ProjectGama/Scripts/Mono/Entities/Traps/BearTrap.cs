@@ -12,14 +12,12 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
-using Sirenix.OdinInspector;
-using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 public class BearTrap : ReloadingTrap
 {
-    [SerializeField][FoldoutGroup("Trap")]
+    [SerializeField]
     public float immobilizeDuration = 10f;
 
     /*[SerializeField] [FoldoutGroup("Trap")]
@@ -34,7 +32,7 @@ public class BearTrap : ReloadingTrap
     private Animator animator;
     private bool isLoaded = true;
 
-    public List<Effect> effects = new List<Effect>();
+    [FormerlySerializedAs("effectsNative")][SerializeReference] public List<Effect> bleedEffects = new List<Effect>();
 
     public override void Awake()
     {
@@ -78,9 +76,9 @@ public class BearTrap : ReloadingTrap
         {
             if (!this.IsFriendly(entity))
             {
-                if (effects.Any())
+                if (bleedEffects.Any())
                 {
-                    foreach (var effect in effects)
+                    foreach (var effect in bleedEffects)
                     {
                         entity.GetEffects().AddEffect(entity, effect, effect.CreateStackId(this.GetEntityId()), this);
                     }

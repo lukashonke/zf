@@ -12,64 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12e841e31f177e94c9373d66c9ce7315, type: 3}
   m_Name: References
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 1955173974842222, guid: 51443795af7b46845b043b32f0258938, type: 3}
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: dynamicReference
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 3
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: solarburner_lvl1_laser
-    - Name: $v
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: solarburner_lvl2_laser
-    - Name: $v
-      Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: solarburner_lvl3_laser
-    - Name: $v
-      Entry: 10
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
   genericIcon: {fileID: 21300000, guid: a392cb367369c234fab00dc51a757a7d, type: 3}
   rotateLeftIcon: {fileID: 21300000, guid: 882743254c9c6d947aeabf959a609422, type: 3}
   rotateRightIcon: {fileID: 21300000, guid: d63ac8eda6978864eadc2555d71e4ef9, type: 3}
@@ -326,3 +268,11 @@ MonoBehaviour:
   trapIndicatorDefault: {fileID: 21300000, guid: f40a418b3ecae6a4c97222bca10d78cf, type: 3}
   trapIndicatorUpgrade1: {fileID: 21300000, guid: b3d9aa62c75ff104eaac8e4dd6e26521, type: 3}
   trapIndicatorUpgrade2: {fileID: 21300000, guid: a173b4153b7bbad419282d1fe28cb564, type: 3}
+  dynamicReference:
+    entries:
+    - key: solarburner_lvl1_laser
+      value: {fileID: 0}
+    - key: solarburner_lvl2_laser
+      value: {fileID: 0}
+    - key: solarburner_lvl3_laser
+      value: {fileID: 1955173974842222, guid: 51443795af7b46845b043b32f0258938, type: 3}

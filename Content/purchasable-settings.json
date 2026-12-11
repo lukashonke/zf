@@ -1,0 +1,291 @@
+[
+  {
+    "prefabId": "ArrowTrap",
+    "purchasables": [
+      {
+        "purchasable": "DualArrowTrap_2ArrowsPerShot",
+        "buyCosts": { "Money": 300 }
+      },
+      {
+        "purchasable": "DualArrowTrap_PoisonArrows",
+        "buyCosts": { "Money": 300 }
+      }
+    ]
+  },
+  {
+    "prefabId": "PushTrap",
+    "purchasables": [
+      {
+        "purchasable": "PushTrap_ReloadUpgrade",
+        "buyCosts": { "Money": 200 }
+      },
+      {
+        "purchasable": "PushTrap_ForceUpgrade",
+        "buyCosts": { "Money": 200 }
+      }
+    ]
+  },
+  {
+    "prefabId": "RotateChainTrap",
+    "purchasables": [
+      {
+        "purchasable": "RotateChainTrap_Upgrade1"
+      },
+      {
+        "purchasable": "RotateChainTrap_Upgrade2"
+      }
+    ]
+  },
+  {
+    "prefabId": "Barracks",
+    "purchasables": [
+      {
+        "purchasable": "BuildBowman"
+      },
+      {
+        "purchasable": "BuildSpearman",
+        "slot": 1
+      },
+      {
+        "purchasable": "BuildKnight",
+        "slot": 2
+      },
+      {
+        "purchasable": "BuildBlunderbussman",
+        "slot": 3
+      },
+      {
+        "purchasable": "BuildMachinegunman",
+        "slot": 4
+      },
+      {
+        "purchasable": "BuildScientist",
+        "slot": 5
+      }
+    ]
+  },
+  {
+    "prefabId": "GunTrap",
+    "purchasables": [
+      {
+        "purchasable": "DualGunTrap_4Projectiles",
+        "buyCosts": { "Money": 450 }
+      },
+      {
+        "purchasable": "DualGunTrap_SilverBullets",
+        "buyCosts": { "Money": 450 }
+      }
+    ]
+  },
+  {
+    "prefabId": "SoulExtractorTrap",
+    "purchasables": [
+      {
+        "purchasable": "SoulExtractorTrap_Upgrade1"
+      },
+      {
+        "purchasable": "SoulExtractorTrap_Upgrade2"
+      }
+    ]
+  },
+  {
+    "prefabId": "BearTrap",
+    "purchasables": [
+      {
+        "purchasable": "BearTrap_Upgrade1"
+      },
+      {
+        "purchasable": "BearTrap_Upgrade2"
+      }
+    ]
+  },
+  {
+    "prefabId": "RotatingArrowTrap",
+    "purchasables": [
+      {
+        "purchasable": "RotatingArrowTrap_FasterReload",
+        "buyCosts": { "Money": 150 }
+      },
+      {
+        "purchasable": "RotatingArrowTrap_BoostMonsters",
+        "buyCosts": { "Money": 150 }
+      }
+    ]
+  },
+  {
+    "prefabId": "RotatingGunTrap",
+    "purchasables": [
+      {
+        "purchasable": "RotatingGunTrap_SnipingKit",
+        "buyCosts": { "Money": 300 }
+      },
+      {
+        "purchasable": "RotatingGunTrap_ReloadSpeed",
+        "buyCosts": { "Money": 300 }
+      }
+    ]
+  },
+  {
+    "prefabId": "RotatingStunTrap",
+    "purchasables": [
+      {
+        "purchasable": "RotatingStunTrap_LongerStun",
+        "buyCosts": { "Money": 200 }
+      },
+      {
+        "purchasable": "RotatingStunTrap_MoreProjectiles",
+        "buyCosts": { "Money": 200 }
+      }
+    ]
+  },
+  {
+    "prefabId": "BaseCenter",
+    "purchasables": [
+      {
+        "purchasable": "IncreaseTrapCapacity_1",
+        "slot": 4,
+        "buyCosts": { "Money": 200, "Wood": 100 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "IncreaseTrapCapacity_2",
+        "slot": 4,
+        "buyCosts": { "Money": 400, "Wood": 200, "Stone": 200 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "IncreaseTrapCapacity_3",
+        "slot": 4,
+        "buyCosts": { "Money": 600, "Wood": 300, "Stone": 300 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "IncreaseTrapCapacity_4",
+        "slot": 4,
+        "buyCosts": { "Money": 800, "Wood": 400, "Stone": 400 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "WorkerSpeedUpgrade_1",
+        "slot": 8,
+        "buyCosts": { "Money": 200 },
+        "buyDuration": 30
+      }
+    ]
+  },
+  {
+    "prefabId": "CentralStorage",
+    "purchasables": [
+      {
+        "purchasable": "WoodCapacityBoost_1",
+        "buyCosts": { "Money": 400, "Wood": 50 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "StoneCapacityBoost_1",
+        "slot": 1,
+        "buyCosts": { "Money": 400, "Stone": 50 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "ExplosiumCapacityBoost_1",
+        "slot": 2,
+        "buyCosts": { "Money": 400, "Explosium": 50 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "IronCapacityBoost_1",
+        "slot": 3,
+        "buyCosts": { "Money": 400, "Iron": 50 },
+        "buyDuration": 30
+      }
+    ]
+  },
+  {
+    "prefabId": "Forge",
+    "purchasables": [
+      {
+        "purchasable": "HpUpgrade_1",
+        "buyCosts": { "Money": 400, "Iron": 100 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "StrongerMeleeWeapons_1",
+        "slot": 1,
+        "buyCosts": { "Money": 400, "Stone": 200, "Iron": 150 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "StrongerRangedWeapon_1",
+        "slot": 2,
+        "buyCosts": { "Money": 400, "Stone": 200, "Iron": 150 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "FasterRangedWeapons_1",
+        "slot": 3,
+        "buyCosts": { "Money": 400, "Iron": 150, "Explosium": 150 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "TrapReloadBoost_1",
+        "slot": 4,
+        "buyCosts": { "Money": 400, "Iron": 200 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "TrapWallBuildBoost_1",
+        "slot": 5,
+        "buyCosts": { "Money": 400 },
+        "buyDuration": 30
+      }
+    ]
+  },
+  {
+    "prefabId": "ResourceCollectorBasic",
+    "purchasables": [
+      {
+        "purchasable": "FasterWoodCollection_1",
+        "slot": 4,
+        "buyCosts": { "Money": 400, "Wood": 50 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "FasterStoneCollection_1",
+        "slot": 5,
+        "buyCosts": { "Money": 400, "Stone": 50 },
+        "buyDuration": 30
+      }
+    ]
+  },
+  {
+    "prefabId": "ResourceCollectorAdvanced",
+    "purchasables": [
+      {
+        "purchasable": "FasterExplosiumCollection_1",
+        "slot": 4,
+        "buyCosts": { "Money": 400, "Explosium": 50 },
+        "buyDuration": 30
+      },
+      {
+        "purchasable": "FasterIronCollection_1",
+        "slot": 5,
+        "buyCosts": { "Money": 400, "Iron": 50 },
+        "buyDuration": 30
+      }
+    ]
+  },
+  {
+    "prefabId": "SolarBurner",
+    "purchasables": [
+      {
+        "purchasable": "SolarBurnerTrap_MoreDamage",
+        "buyCosts": { "Money": 200 }
+      },
+      {
+        "purchasable": "SolarBurnerTrap_FasterCorpseBurn",
+        "buyCosts": { "Money": 200 }
+      }
+    ]
+  }
+]

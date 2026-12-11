@@ -1,0 +1,31 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Stronger Projectile",
+  "shortDescription": "Monsters will be stunned 3 times longer, also deals 100% more raw damage.",
+  "disabledPurchases": [
+    "RotatingStunTrap_MoreProjectiles"
+  ],
+  "upgradeBranch": "Branch2",
+  "statChanges": [
+    {
+      "field": "RotatingStunTrap.projectileDamage",
+      "setType": "Multiply",
+      "value": "2"
+    }
+  ],
+  "upgradeEffects": [
+    {
+      "$type": "AmmoEffectUpgradeEffect",
+      "ammoEffect": {
+        "$type": "StunAmmoEffect",
+        "ammoDescription": "Stuns enemy",
+        "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/StunBullet/StrongStunBullet.prefab",
+        "effect": {
+          "duration": 12,
+          "onlyOneEffectOfThisTypeOnEntity": true,
+          "refreshWhenEffectAdded": true
+        }
+      }
+    }
+  ]
+}

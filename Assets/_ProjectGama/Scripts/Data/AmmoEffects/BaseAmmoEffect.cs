@@ -10,7 +10,6 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
@@ -23,10 +22,8 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     {
         public BaseAmmoEffectClass effectClass;
 
-        [Required]
         public string ammoName;
 
-        [Required]
         public string ammoDescription;
 
         public GameObject projectilePrefab;

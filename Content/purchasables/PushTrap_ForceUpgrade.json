@@ -1,0 +1,30 @@
+{
+  "$type": "EntityUpgradeDef",
+  "name": "Stronger Springs",
+  "shortDescription": "Increases push force, damage and adds 10s stun on pushed enemies, but increases reload duration by 50%.",
+  "disabledPurchases": [
+    "PushTrap_ReloadUpgrade"
+  ],
+  "upgradeBranch": "Branch2",
+  "statChanges": [
+    {
+      "field": "PushTrap.enableStunEffect",
+      "value": "true"
+    },
+    {
+      "field": "PushTrap.shootSpeed",
+      "setType": "Add",
+      "value": "10"
+    },
+    {
+      "field": "PushTrap.dealDamageOnContact",
+      "setType": "Add",
+      "value": "15"
+    },
+    {
+      "field": "PushTrap.reloadTrapSpeed",
+      "setType": "Multiply",
+      "value": "1.5"
+    }
+  ]
+}

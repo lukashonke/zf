@@ -1,0 +1,15 @@
+{
+  "$type": "UpgradeDef",
+  "name": "Explosium Storage Capacity",
+  "shortDescription": "Increases Explosium Capacity by 1000.",
+  "icon": "_ProjectGama/Sprites/grafika1/ico_sulfur.png#ico_sulfur",
+  "canBuyOnlyOneGlobally": true,
+  "target": "AllCurrentAndFutureEntities",
+  "statChanges": [
+    {
+      "field": "UpgradableConstants.explosiumCapacityAdd",
+      "setType": "Add",
+      "value": "1000"
+    }
+  ]
+}

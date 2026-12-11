@@ -1,0 +1,1329 @@
+[
+  {
+    "label": "Walls",
+    "items": [
+      {
+        "id": "ThinWoodenWall",
+        "label": "Wooden Wall",
+        "entity": {
+          "$type": "TiledBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Wall/WoodenThinWall.prefab"
+        },
+        "action": "Buy",
+        "tool": "Line",
+        "description": "Basic wall to protect against monsters.",
+        "buildOnGround": true
+      },
+      {
+        "id": "WoodenDoor",
+        "label": "Wooden Gate",
+        "entity": {
+          "$type": "TiledBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Door/WoodenDoor.prefab"
+        },
+        "action": "Buy",
+        "description": "Basic gate to guard against monsters.",
+        "buildOnGround": true,
+        "upgrades": [
+          "ThinWoodenWall",
+          "WoodenWall",
+          "StoneThinWall",
+          "StoneWall"
+        ]
+      },
+      {
+        "id": "WoodenBarricade",
+        "label": "Wooden Barricade",
+        "entity": {
+          "$type": "TiledBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Wall/WoodenBarricade_ShootThrough.prefab"
+        },
+        "action": "Buy",
+        "tool": "Line",
+        "description": "Basic barricade to slow down monsters. Soldiers and monsters can see and shoot through.",
+        "buildOnGround": true
+      },
+      {
+        "id": "StoneThinWall",
+        "label": "Stone Wall",
+        "entity": {
+          "$type": "TiledBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Wall/StoneThinWall.prefab"
+        },
+        "action": "Buy",
+        "tool": "Line",
+        "description": "More durable wall which also makes monsters less likely to decide to claw their way through it.",
+        "buildOnGround": true,
+        "upgrades": [
+          "ThinWoodenWall"
+        ]
+      },
+      {
+        "id": "StoneDoor",
+        "label": "Stone Gate",
+        "entity": {
+          "$type": "TiledBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Door/StoneDoor.prefab"
+        },
+        "action": "Buy",
+        "description": "Strong gate to guard against monsters.",
+        "buildOnGround": true,
+        "upgrades": [
+          "WoodenDoor",
+          "ThinWoodenWall",
+          "WoodenWall",
+          "StoneThinWall",
+          "StoneWall"
+        ]
+      },
+      {
+        "id": "StoneBunker",
+        "label": "Outpost",
+        "entity": {
+          "$type": "TiledBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Tower/WoodenTowerAndStairs.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Soldiers can get into this building and fire through walls.",
+        "additionalDescription": [
+          ""
+        ],
+        "buildOnGround": true
+      },
+      {
+        "label": "Destroy",
+        "entity": {
+          "$type": "TiledBuildEntity"
+        },
+        "action": "DeleteStructure",
+        "tool": "Rect",
+        "cursorType": "Delete"
+      }
+    ]
+  },
+  {
+    "label": "Rooms"
+  },
+  {
+    "label": "Baits",
+    "items": [
+      {
+        "id": "ZombiePathBait",
+        "label": "Path Bait (Zombie)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/ZombiePathBait.prefab"
+        },
+        "action": "Buy",
+        "tool": "Line",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "WerewolfPathBait",
+        "label": "Path Bait (Werewolf)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/WerewolfPathBait.prefab"
+        },
+        "action": "Buy",
+        "tool": "Line",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "SkeletonPathBait",
+        "label": "Path Bait (Skeleton)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/SkeletonPathBait.prefab"
+        },
+        "action": "Buy",
+        "tool": "Line",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "VampirePathBait",
+        "label": "Path Bait (Vampire)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/VampirePathBait.prefab"
+        },
+        "action": "Buy",
+        "tool": "Line",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "WoodDemonPathBait",
+        "label": "Path Bait (Wood Demon)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/WoodDemonPathBait.prefab"
+        },
+        "action": "Buy",
+        "tool": "Line",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "ZombieBait",
+        "label": "Attack Bait (Zombie)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/ZombieAttackBait.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Zombies will attack this bait. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "WerewolfBait",
+        "label": "Attack Bait (Werewolf)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/WerewolfAttackBait.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Werewolves will attack this bait. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "SkeletonBait",
+        "label": "Attack Bait (Skeleton)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/SkeletonAttackBait.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Skeletons will attack this bait. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "SkeletonBait",
+        "label": "Attack Bait (Vampire)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/VampireAttackBait.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Vampires will attack this bait. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "SkeletonBait",
+        "label": "Attack Bait (Wood Demon)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/WoodenDemonAttackBait.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Wooden Demons will attack this bait. Use this to control their movement.",
+        "buildOnGround": true
+      },
+      {
+        "id": "ZombieRepulsor",
+        "label": "Repulsor (Zombie)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/ZombieRepulsor.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Zombies will do their best to not step on this object",
+        "buildOnGround": true
+      },
+      {
+        "id": "WerewolfRepulsor",
+        "label": "Repulsor (Werewolf)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/WerewolfRepulsor.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Werewolves will do their best to not step on this object",
+        "buildOnGround": true
+      },
+      {
+        "id": "SkeletonRepulsor",
+        "label": "Repulsor (Skeleton)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/SkeletonRepulsor.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Skeletons will do their best to not step on this object",
+        "buildOnGround": true
+      },
+      {
+        "id": "VampireRepulsor",
+        "label": "Repulsor (Vampire)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/VampireRepulsor.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Vampires will do their best to not step on this object",
+        "buildOnGround": true
+      },
+      {
+        "id": "WoodDemonRepulsor",
+        "label": "Repulsor (Wood Demon)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/WoodDemonRepulsor.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Wood Demons will do their best to not step on this object",
+        "buildOnGround": true
+      }
+    ]
+  },
+  {
+    "label": "Buildings",
+    "items": [
+      {
+        "id": "ResourceCollectorBasic",
+        "label": "Resource Collector",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorBasic.prefab"
+        },
+        "action": "Buy",
+        "description": "Required for harvesting Wood and Stone.",
+        "additionalDescription": [
+          "first one is free"
+        ],
+        "freeUnits": 1,
+        "buildOnGround": true
+      },
+      {
+        "id": "SmallObelisk",
+        "label": "Obelisk",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/BaseCenter/SmallObelisk.prefab"
+        },
+        "action": "Buy",
+        "description": "Extends Build Area.",
+        "buildOnGround": true
+      },
+      {
+        "id": "Cottage",
+        "label": "House",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Cottage/Cottage.prefab"
+        },
+        "action": "Buy",
+        "description": "Extends population limit",
+        "buildOnGround": true
+      },
+      {
+        "id": "Barracks",
+        "label": "Barracks",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Barracks/Barracks.prefab"
+        },
+        "action": "Buy",
+        "description": "Allows you to hire soldiers.",
+        "additionalDescription": [
+          ""
+        ],
+        "buildOnGround": true
+      },
+      {
+        "id": "ResourceCollectorAdvanced",
+        "label": "Resource Collector II",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorAdvanced.prefab"
+        },
+        "action": "Buy",
+        "description": "Required for harvesting Iron, Explosium and Monster Essence.",
+        "additionalDescription": [
+          ""
+        ],
+        "buildOnGround": true
+      },
+      {
+        "id": "Forge",
+        "label": "Forge",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Forge/Forge.prefab"
+        },
+        "action": "Buy",
+        "description": "Required for purchasing offensive upgrades.",
+        "additionalDescription": [
+          ""
+        ],
+        "buildOnGround": true
+      },
+      {
+        "id": "CentralStorage",
+        "label": "Central Storage",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/CentralStorage/CentralStorage.prefab"
+        },
+        "action": "Buy",
+        "description": "Required for purchasing economical upgrades.",
+        "additionalDescription": [
+          ""
+        ],
+        "buildOnGround": true
+      },
+      {
+        "id": "Tavern",
+        "label": "Tavern",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/Tavern/Tavern.prefab"
+        },
+        "action": "Buy",
+        "description": "DOES NOT DO ANYTHING YET! Required for purchasing and upgrading Heroes.",
+        "additionalDescription": [
+          ""
+        ],
+        "buildOnGround": true
+      },
+      {
+        "id": "WoodenFloor",
+        "label": "Wooden floor",
+        "entity": {
+          "$type": "TileBuildEntity",
+          "placeholder": "_ProjectGama/Prefabs/_Obsolete/Rooms/RoomPlaceholder.prefab",
+          "tile": "_ProjectGama/Prefabs/Misc/Tiles/Floor/WoodenFloorTile.asset"
+        },
+        "action": "Buy",
+        "tool": "Rect",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Decorative flooring."
+      }
+    ]
+  },
+  {
+    "label": "Traps",
+    "items": [
+      {
+        "id": "SolarBurner",
+        "label": "Solar Burner Trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/SolarBurnerTrap/SolarBurnerTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "RotatingArrowTrap",
+        "label": "Rotating Crossbow trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/ArrowTrap/RotatingArrowTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "can rotate in wide angle",
+          "must be built on wall"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "ArrowTrap",
+        "label": "Dual Crossbow trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/ArrowTrap/ArrowTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "RotatingStunTrap",
+        "label": "Rotating Stun trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/StunTrap/RotatingStunTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "can rotate in wide angle",
+          "must be built on wall"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "MudTrap",
+        "label": "Mud trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/MudTrap/MudTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "additionalDescription": [
+          "must be built on ground"
+        ],
+        "buildOnGround": true
+      },
+      {
+        "id": "WallSpikesTrap",
+        "label": "Wall Spike trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/WallSpikesTrap/WallSpikes.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "additionalDescription": [
+          "must be built on wall side"
+        ],
+        "buildOnWallSide": true
+      },
+      {
+        "id": "SoulExtractorTrap",
+        "label": "Soul Extractor Trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/SoulExtractorTrap/SoulExtractorTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "RotatingGunTrap",
+        "label": "Rotating Gun trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/GunTrap/RotatingGunTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "can rotate in wide angle",
+          "must be built on wall",
+          "noisy - attracts monsters"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "GunTrap",
+        "label": "Dual Gun trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/GunTrap/GunTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall",
+          "noisy - attracts monsters"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "PushTrap",
+        "label": "Push trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/PushTrap/PushTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "additionalDescription": [
+          "must be built on wall"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "BearTrap",
+        "label": "Bear trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/BearTrap/BearTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "buildOnGround": true
+      },
+      {
+        "id": "RotateChainTrap",
+        "label": "Rotating Chain trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/RotateChainTrap/RotateChainTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Deals damage to nearby enemies.",
+        "buildOnGround": true
+      },
+      {
+        "id": "BallistaTrap",
+        "label": "Ballista",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/BallistaTrap/BallistaTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "DecoyTrap",
+        "label": "Decoy Trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/DecoyTrap/DecoyTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "additionalDescription": [
+          "you get one for free!",
+          "disappears when destroyed"
+        ],
+        "buildOnGround": true
+      },
+      {
+        "id": "ShipCannonTrap",
+        "label": "Cannon trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/ShipCannonTrap/ShipCannon.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall",
+          "very loud"
+        ]
+      },
+      {
+        "id": "FlamethrowerTrap",
+        "label": "Flamethrower Trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/FlamethrowerTrap/FlamethrowerTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "BlowupManTrap",
+        "label": "Kaboom trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/BlowManTrap/BlowupManTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "additionalDescription": [
+          "explodes when destroyed"
+        ],
+        "buildOnGround": true
+      },
+      {
+        "id": "MachinegunTrap",
+        "label": "Machinegun trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/MachinegunTrap/MachinegunTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall",
+          "noisy - attracts monsters"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "ShotgunTrap",
+        "label": "Shotgun trap",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Traps/ShotgunTrap/ShotgunTrap.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "placeWallBelowItem": "ThinWoodenWall",
+        "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
+        "additionalDescription": [
+          "must be built on wall",
+          "noisy - attracts monsters"
+        ],
+        "requiredStructures": [
+          "Wall",
+          "DynamicSpriteWall"
+        ]
+      },
+      {
+        "id": "HealingWell",
+        "label": "Healing Well",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "snapToTileCenter": true,
+          "prefab": "_ProjectGama/Prefabs/Structures/HealingWell/HealingWell.prefab"
+        },
+        "action": "Buy",
+        "description": "Heals nearby soldiers.",
+        "additionalDescription": [
+          ""
+        ],
+        "buildOnGround": true
+      }
+    ]
+  },
+  {
+    "label": "Soldiers",
+    "items": [
+      {
+        "id": "Bowman",
+        "label": "Bowman",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Bowman.prefab",
+          "soldierType": "Bowman"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Soldier wielding a bow and light armor.",
+        "additionalDescription": [
+          "strong versus single monsters",
+          "fast and silent"
+        ],
+        "spawnAtWarriorPortal": true,
+        "consumesPopulationLimit": true,
+        "builtWithoutPosition": true,
+        "buildOnGround": true
+      },
+      {
+        "id": "Spearman",
+        "label": "Spearman",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Spearman.prefab",
+          "soldierType": "Spearman"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Soldier wielding a spear and light armor.",
+        "additionalDescription": [
+          "strong against weak enemies",
+          "easily overwhelmed"
+        ],
+        "spawnAtWarriorPortal": true,
+        "consumesPopulationLimit": true,
+        "builtWithoutPosition": true,
+        "buildOnGround": true
+      },
+      {
+        "id": "Knight",
+        "label": "Knight",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Knight.prefab",
+          "soldierType": "Knight"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Heavily armored soldier with a hammer.",
+        "additionalDescription": [
+          "tanky versus multiple enemies",
+          "very slow"
+        ],
+        "spawnAtWarriorPortal": true,
+        "consumesPopulationLimit": true,
+        "builtWithoutPosition": true,
+        "buildOnGround": true
+      },
+      {
+        "id": "Gunman",
+        "label": "Gunman",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Gunman.prefab",
+          "soldierType": "Gunman"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Soldier wielding blunderbuss and light armor.",
+        "additionalDescription": [
+          "strong ranged damage",
+          "noisy - attracts monsters"
+        ],
+        "spawnAtWarriorPortal": true,
+        "consumesPopulationLimit": true,
+        "builtWithoutPosition": true,
+        "buildOnGround": true
+      },
+      {
+        "id": "Machinegunman",
+        "label": "Machinegunman",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Machinegun.prefab",
+          "soldierType": "Machinegunman"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Soldier wielding a machinegun and light armor.",
+        "additionalDescription": [
+          "strong ranged damage",
+          "noisy - attracts monsters"
+        ],
+        "spawnAtWarriorPortal": true,
+        "consumesPopulationLimit": true,
+        "builtWithoutPosition": true,
+        "buildOnGround": true
+      },
+      {
+        "id": "Scientist",
+        "label": "Scientist",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Scientist.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Soldier wielding a special blaster gun shooting Monster Essence projectiles.",
+        "additionalDescription": [
+          "TODO"
+        ],
+        "limitUnits": 1,
+        "spawnAtWarriorPortal": true,
+        "builtWithoutPosition": true,
+        "buildOnGround": true
+      },
+      {
+        "id": "Worker",
+        "label": "Worker",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Worker/Worker.prefab"
+        },
+        "action": "Buy",
+        "ignoreNearbyMonstersChecks": true,
+        "description": "Worker is required for obtaining resources.",
+        "additionalDescription": [
+          "weak melee attack"
+        ],
+        "spawnAtWorkerPortal": true,
+        "consumesPopulationLimit": true,
+        "builtWithoutPosition": true,
+        "buildOnGround": true
+      }
+    ],
+    "setsWarriorWaypointOnRightClick": true,
+    "setsWorkerWaypointOnRightClick": true
+  },
+  {
+    "label": "Admin",
+    "items": [
+      {
+        "id": "ZombieCrippled",
+        "label": "Crippled Zombie",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Crippled/ZombieCrippled.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Extremely slow zombie. More like annoyance for player than challenge."
+      },
+      {
+        "id": "Zombie",
+        "label": "Weak Zombie",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieWeak.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Slow zombie."
+      },
+      {
+        "id": "Zombie",
+        "label": "Zombie",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/Zombie.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Regular zombie."
+      },
+      {
+        "id": "Zombie",
+        "label": "Enhanced Zombie",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieEnhanced.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Demon-essence-enhanced zombie."
+      },
+      {
+        "id": "ZombieBloaterWeak",
+        "label": "Weak Zombie Bloater",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieBloaterWeak.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "TODO"
+      },
+      {
+        "id": "ZombieBloater",
+        "label": "Zombie Bloater",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieBloater.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "TODO"
+      },
+      {
+        "id": "BloaterZombieEnhanced",
+        "label": "Enhanced Zombie Bloater",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieBloaterEnhanced.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "TODO"
+      },
+      {
+        "id": "Zombie",
+        "label": "Zombie Corpse",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/ZombieCorpse.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "A corpse."
+      },
+      {
+        "id": "Skeleton",
+        "label": "Skeleton",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Skeletons/Skeleton.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "TODO"
+      },
+      {
+        "id": "ArmoredSkeleton",
+        "label": "Armored Skeleton",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Skeletons/ArmoredSkeleton.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "TODO"
+      },
+      {
+        "id": "Wolf",
+        "label": "Wolf",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/Wolf.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "TODO"
+      },
+      {
+        "id": "Werewolf",
+        "label": "Werewolf",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/Werewolf.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "TODO"
+      },
+      {
+        "id": "LycanSpreader",
+        "label": "Lycan Spreader",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/LycanSpreader.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "TODO"
+      },
+      {
+        "id": "Dryad",
+        "label": "Dryad",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/Dryad.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "A wood demon"
+      },
+      {
+        "id": "Leshy",
+        "label": "Leshy",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/Leshy.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "A wood demon"
+      },
+      {
+        "id": "DemonicLeshy",
+        "label": "Demonic Leshy",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/DemonicLeshy.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "A wood demon"
+      },
+      {
+        "id": "Vampire",
+        "label": "Vampire",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Vampires/Vampire.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "A vampire"
+      },
+      {
+        "id": "Vodyanoy",
+        "label": "Vodyanoy (TODO)",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Demons/Vodyanoy.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "A demon"
+      },
+      {
+        "id": "Zombie",
+        "label": "Dummy",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/ShootingTarget.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true
+      },
+      {
+        "label": "Delete",
+        "action": "DeleteLiving",
+        "cursorType": "Delete"
+      }
+    ]
+  },
+  {
+    "label": "AdminHordes",
+    "items": [
+      {
+        "id": "Zombie",
+        "label": "100 Zombies",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Crippled/ZombieCrippled.prefab",
+          "hordeSize": 100
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true
+      },
+      {
+        "id": "Zombie",
+        "label": "10 Aggressive Zombies",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieSkinny.prefab",
+          "hordeSize": 10,
+          "hordeMovesToPlayer": true
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true
+      },
+      {
+        "id": "Zombie",
+        "label": "Crippled Zombies",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Crippled/ZombieCrippled.prefab",
+          "hordeSize": 10
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true
+      },
+      {
+        "id": "Zombie",
+        "label": "Weak Zombies",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieWeak.prefab",
+          "hordeSize": 10
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true
+      },
+      {
+        "id": "Zombie",
+        "label": "Zombies",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/Zombie.prefab",
+          "hordeSize": 10,
+          "hordePrefabs": [
+            "_ProjectGama/Prefabs/Enemies/Zombies/Regular/Zombie.prefab",
+            "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieFat.prefab",
+            "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieSkinny.prefab"
+          ]
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true
+      },
+      {
+        "id": "Zombie",
+        "label": "Demonic Zombies",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieEnhanced.prefab",
+          "hordeSize": 10
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true
+      },
+      {
+        "id": "AdminPlaceholder",
+        "label": "Spearman",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Spearman.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Admin spawn soldier"
+      },
+      {
+        "id": "AdminPlaceholder",
+        "label": "Bowman",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Bowman.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Admin spawn soldier"
+      },
+      {
+        "id": "AdminPlaceholder",
+        "label": "Knight",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Knight.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Admin spawn soldier"
+      },
+      {
+        "id": "AdminPlaceholder",
+        "label": "Gunman",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Gunman.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Admin spawn soldier"
+      },
+      {
+        "id": "AdminPlaceholder",
+        "label": "Machinegunman",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Machinegun.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Admin spawn soldier"
+      },
+      {
+        "id": "AdminPlaceholder",
+        "label": "Scientist",
+        "entity": {
+          "$type": "SpawnBuildEntity",
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Scientist.prefab"
+        },
+        "action": "Buy",
+        "ignoreBuildChecks": true,
+        "description": "Admin spawn soldier"
+      },
+      {
+        "label": "Delete",
+        "action": "DeleteLiving",
+        "cursorType": "Delete"
+      }
+    ]
+  }
+]

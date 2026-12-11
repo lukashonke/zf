@@ -7,7 +7,6 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
@@ -17,12 +16,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     {
         public Character trap;
 
-        [Button]
         public void Init()
         {
             if (trap == null) return;
 
-            upgrades = trap.GetAvailableUpgrades().Select(u => u.purchasable.name).ToList();
+            upgrades = trap.GetAvailableUpgrades().Select(u => u.Purchasable.name).ToList();
         }
 
         [JsonProperty]
