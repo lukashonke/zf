@@ -1,0 +1,61 @@
+{
+  "$type": "ProjectileSkillDef",
+  "skillName": "Test Projectile",
+  "description": "Test",
+  "reuseDelay": 3,
+  "castDuration": 0.5,
+  "canMoveWhileCasting": false,
+  "ammoEffect": {
+    "$type": "NoAmmoEffect",
+    "effectClass": "Default",
+    "ammoName": "None",
+    "ammoDescription": "No special effect",
+    "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/HugeArrow/DefaultHugeArrow.prefab"
+  },
+  "aiming": {
+    "$type": "LineAiming",
+    "abortOnRightClick": true,
+    "maxLength": 5,
+    "fixedLength": false,
+    "displayMaxDistanceRing": false,
+    "lineStyle": "Solid",
+    "aimColor": {
+      "r": 0.5,
+      "g": 0.5,
+      "b": 0.5,
+      "a": 1
+    },
+    "dashLineStyle": {
+      "type": "Basic",
+      "space": "Relative",
+      "snap": "Off",
+      "size": 1,
+      "offset": 0,
+      "spacing": 1,
+      "shapeModifier": 1
+    },
+    "dashRingStyle": {
+      "type": "Basic",
+      "space": "Relative",
+      "snap": "Off",
+      "size": 1,
+      "offset": 0,
+      "spacing": 1,
+      "shapeModifier": 1
+    },
+    "showTargetRing": true,
+    "targetRingRadius": 0.3,
+    "lineThickness": 0.05
+  },
+  "noiseEmited": 0,
+  "rotateTowardsTarget": true,
+  "projectilesShot": 1,
+  "fireSpreadDegrees": 1,
+  "attackType": "Arrow",
+  "projectileDamage": 100,
+  "projectileCriticalRate": 0,
+  "projectilePierceChance": 0,
+  "projectilePierceMaxCount": 1,
+  "projectilePierceChanceDecreaseWhenPenetrated": 0,
+  "projectileVelocityAdd": 0
+}

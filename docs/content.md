@@ -10,6 +10,7 @@ Why JSON and not ScriptableObjects or C#: a content change needs no recompile an
 Content/
   purchasables/<Id>.json      one upgrade, research item, build order or unlock per file; the file name is its id
   purchasable-settings.json   what each prefab offers to buy: purchasable id, action grid slot, cost, duration
+  skills/<Id>.json            one skill per file; the file name is its id
 ```
 
 `Content/` is outside `Assets/`, so Unity does not import it and creates no `.meta` files. The editor and the play mode tests read it from the project root. A player build gets a copy in `StreamingAssets/Content` from a build step.
@@ -18,11 +19,11 @@ Content/
 
 - One JSON object per file. Comments (`//`, `/* */`) are allowed.
 - Enums are written by name (`"Gunman"`, `"Multiply"`), never by number.
-- An object whose class differs from the field's declared type (an upgrade effect, an ammo effect) names its class in `"$type"`: `{ "$type": "HealEffect", "hpToAdd": 20 }`. The class name alone, no namespace. Only subclasses of the field's declared type are accepted. A purchasable file starts with its `"$type"`: `UpgradeDef`, `EntityUpgradeDef`, `BuildOrderDef` or `UnlockDef`.
+- An object whose class differs from the field's declared type (an upgrade effect, an ammo effect) names its class in `"$type"`: `{ "$type": "HealEffect", "hpToAdd": 20 }`. The class name alone, no namespace. Only subclasses of the field's declared type are accepted. A purchasable file starts with its `"$type"`: `UpgradeDef`, `EntityUpgradeDef`, `BuildOrderDef` or `UnlockDef`. A skill file starts with its skill class: `AreaEffectSkillDef`, `SelfEffectSkillDef`, `ConstantBuffTargetSkillDef`, `ProjectileSkillDef`, `GenerateResourcesActiveSkillDef` or `SwitchCombatSkillDef` (in `Scripts/Content/Skills`, which also holds each skill's behaviour).
 - Fields follow Unity's rules: public fields and `[SerializeField]` fields of the class. Empty strings and lists are left out of the files and read back as empty.
-- A reference to another content item is its id (file name without `.json`).
+- A reference to another content item is its id (file name without `.json`): `requiresPurchased` in a purchasable, `additionalSkillCalled` in a skill, `skill` in an `AddSkillUpgradeEffect`. Unity assets that name a skill (`Progress Settings` skill unlocks, a soldier prefab's `skills` list) hold its id in `skillId`.
 - A reference to an entity prefab is its `PrefabIds` name.
-- A reference to any other Unity asset (an icon, an effect prefab, a skill asset) is its path under `Assets/`: `"_ProjectGama/Prefabs/Effects/Ray.prefab"`. A sprite adds `#<sprite name>`, also when the texture holds one sprite: `"_ProjectGama/Sprites/grafika1/trap_18_preview.png#trap_18_preview"`.
+- A reference to any other Unity asset (an icon, an effect prefab) is its path under `Assets/`: `"_ProjectGama/Prefabs/Effects/Ray.prefab"`. A sprite adds `#<sprite name>`, also when the texture holds one sprite: `"_ProjectGama/Sprites/grafika1/trap_18_preview.png#trap_18_preview"`.
 - A stat change names the field as `<Type>.<field>`, for example `"Soldier.attackRange"`; the field must carry `[Upgradable]`.
 
 ## Loading and checking
@@ -36,5 +37,5 @@ Content comes out of Odin-serialized ScriptableObjects one kind at a time. For e
 | Content | Status |
 |---|---|
 | Purchasables (upgrades, research, build orders, unlocks) and what each prefab offers | done; 11 unused purchasables from `Obsolete` folders were dropped |
-| Skills | not started |
+| Skills | done; all 14 skill assets exported, including the unused `TestProjectile` and `VanDinciSupervise_Lv1` |
 | Scenario settings, encyclopedia pages, settings dictionaries | not started |

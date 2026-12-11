@@ -342,6 +342,25 @@ namespace Assets._ProjectGama.Scripts.Testing
             return Convert.ToString(field.GetValue(entity), System.Globalization.CultureInfo.InvariantCulture);
         }
 
+        public bool UseSkill(long entityId, string skillId)
+        {
+            if (!(Require(entityId) is Player player))
+                throw new ArgumentException($"Entity {entityId} is not a player unit; only player units have skills.");
+            var skill = player.GetEntitySkill(Assets._ProjectGama.Scripts.Content.ContentDatabase.GetSkill(skillId));
+            if (skill == null)
+            {
+                skill = Gamesystem.Instance.SkillSystem.CreateEntitySkill(player, skillId, null, default(Hotkeys));
+                player.AddSkill(skill);
+            }
+            var trigger = new Assets._ProjectGama.Scripts.Data.SkillTriggerData();
+            if (!skill.CanUse(player, trigger)) return false;
+            skill.OnTrigger(player, Assets._ProjectGama.Scripts.Data.TriggerType.ClickOnSkill, trigger);
+            return true;
+        }
+
+        public IReadOnlyList<string> ActiveEffects(long entityId) =>
+            Require(entityId).GetEffects()?.effects?.Select(e => e.effect.GetType().Name).ToList() ?? new List<string>();
+
         private static Entity Find(long id)
         {
             var holder = GameobjectHolder.Instance;

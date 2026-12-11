@@ -1,0 +1,78 @@
+{
+  "$type": "AreaEffectSkillDef",
+  "skillName": "Lungs of God Lv2",
+  "description": "For 15 seconds, enemies will be stunned and will have -50% attack accuracy and low movement speed. Applies damage over time. ",
+  "reuseDelay": 45,
+  "castDuration": 0.5,
+  "defaultIcon": "Fantasy RPG Icons/Barbarian Skills Icon Pack/PNG/36.png#36",
+  "canMoveWhileCasting": false,
+  "areaType": "Polygon",
+  "hitEffectPrefab": "_ProjectGama/Prefabs/Effects/Smoke/Smoke_180_1.prefab",
+  "hitEffectLifetime": 5,
+  "castEffectLifetime": 0,
+  "effects": [
+    {
+      "$type": "DamageOverTimeDebuffEffect",
+      "duration": 15,
+      "onlyOneEffectOfThisTypeOnEntity": false,
+      "refreshWhenEffectAdded": false,
+      "chance": 1000,
+      "firstIntervalIsImmediate": true,
+      "damageIntervalDuration": 1,
+      "damagePerInterval": 10,
+      "damageIntervals": 15,
+      "damageAttackType": "Default"
+    },
+    {
+      "$type": "AccuracyDebuffEffect",
+      "duration": 15,
+      "onlyOneEffectOfThisTypeOnEntity": false,
+      "refreshWhenEffectAdded": false,
+      "chance": 1000,
+      "multiply": -0.5,
+      "add": 0
+    },
+    {
+      "$type": "StunEffect",
+      "duration": 15,
+      "onlyOneEffectOfThisTypeOnEntity": false,
+      "refreshWhenEffectAdded": true,
+      "chance": 1000
+    }
+  ],
+  "aimingHelperPrefab": "_ProjectGama/Prefabs/Skills/VanDinci/Lungs of God/MightyLungsAimHelper_Lv1.prefab",
+  "circleRadius": 0,
+  "targetFilter": "Enemies",
+  "requiresAiming": true,
+  "rotateTowardsTarget": true,
+  "canAffectSelf": false,
+  "affectOnlyDirectLineOfSight": true,
+  "aiming": {
+    "$type": "PolygonAiming",
+    "abortOnRightClick": true,
+    "aimColor": {
+      "r": 0.5471698,
+      "g": 0.5471698,
+      "b": 0.5471698,
+      "a": 0.368627459
+    },
+    "polylineJoins": "Bevel",
+    "lineThickness": 0.05,
+    "fillPolygonWithColor": true,
+    "polygonColorStart": {
+      "r": 0.4528302,
+      "g": 0.4528302,
+      "b": 0.4528302,
+      "a": 0
+    },
+    "polygonColorEnd": {
+      "r": 0.3207547,
+      "g": 0.08624065,
+      "b": 0.1053492,
+      "a": 0.490196079
+    },
+    "polygonTransientRange": 2
+  },
+  "prefabToSpawnOnTargets": "_ProjectGama/Prefabs/Effects/DamageCustomEffects/Dazed.prefab",
+  "prefabToSpawnOnTargetsLifetime": 15
+}

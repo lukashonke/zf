@@ -100,7 +100,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable.Upgrade
     [Serializable]
     public class AddSkillUpgradeEffect : UpgradeEffect
     {
-        public Skill skill;
+        /// <summary>Id of the skill in Content/skills.</summary>
+        public string skill;
 
         [Tooltip("Index (position) in the player grid where this skill will be.")]
         [ValueDropdown("actionGridValue")]

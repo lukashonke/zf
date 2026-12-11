@@ -25,31 +25,31 @@ MonoBehaviour:
   - preview: {fileID: 21300000, guid: fb4fb043590da694f93ffd19936a0497, type: 3}
     prefabId: 132
     skillUnlocks:
-    - skill: {fileID: 11400000, guid: d796a7135d185274794f8e20bdc3e055, type: 2}
+    - skillId: VanDinci_QuickModification_Lv1
       levelRequired: 2
       hotkey: 119
       slot: 9
-    - skill: {fileID: 11400000, guid: 3dc8659f5c2d56d46a9635edf68ab633, type: 2}
+    - skillId: VanDinci_PerfectHuman_Lv1
       levelRequired: 4
       hotkey: 101
       slot: 10
-    - skill: {fileID: 11400000, guid: f42b9dcfc99f10449b1cc92802837ae1, type: 2}
+    - skillId: VanDinci_Masterpiece_Lv1
       levelRequired: 6
       hotkey: 114
       slot: 11
-    - skill: {fileID: 11400000, guid: da864f16b99181a4b9c8ad9a6b521a97, type: 2}
+    - skillId: VanDinci_LungsOfGod_Lv2
       levelRequired: 8
       hotkey: 113
       slot: 8
-    - skill: {fileID: 11400000, guid: 6abb59f64689c3447b663fc5efb9fc17, type: 2}
+    - skillId: VanDinci_QuickModification_Lv2
       levelRequired: 10
       hotkey: 119
       slot: 9
-    - skill: {fileID: 11400000, guid: 299a3f4c9ce58a547810c972f632c8e7, type: 2}
+    - skillId: VanDinci_PerfectHuman_Lv2
       levelRequired: 12
       hotkey: 101
       slot: 10
-    - skill: {fileID: 11400000, guid: 264dea77653a208488a0766a9b16125f, type: 2}
+    - skillId: VanDinci_Masterpiece_Lv2
       levelRequired: 14
       hotkey: 114
       slot: 11

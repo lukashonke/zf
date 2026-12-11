@@ -62,6 +62,7 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `EconomyTests.Money_is_added_and_spent_only_when_affordable` | `AddResource` and `Pay`, including a refused payment. |
 | `EconomyTests.Resources_are_capped_by_storage_capacity` | Wood never exceeds storage capacity. |
 | `TimeAndWaveTests.Game_clock_advances_with_simulated_time` | 144 game seconds per simulated second. |
+| `SkillTests.Area_skill_from_content_frightens_enemies_and_its_additional_skill_buffs_soldiers` | A skill loaded from `Content/skills` casts through the game's skill path: its effects reach enemies, its `additionalSkillCalled` buffs allies, its reuse delay blocks a second cast. |
 | `TimeAndWaveTests.Attack_wave_spawns_its_enemies_when_its_time_comes` | `TimeManager` triggers a scheduled `AttackWave` on time, not before, with the exact enemy count. |
 
 Not covered yet: save and load (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), building and upgrades through the build menu, worker jobs, fixed traps with trap triggers.

@@ -135,6 +135,15 @@ namespace Zf.TestBridge
 
         /// <summary>A public field of the entity, formatted with the invariant culture, to assert on stats.</summary>
         string ReadField(long entityId, string fieldName);
+
+        /// <summary>
+        /// Gives a player unit the skill (an id from Content/skills) if it lacks it, then triggers it the way its
+        /// skill button does. Returns false when the skill cannot be used now (cooldown, already casting).
+        /// </summary>
+        bool UseSkill(long entityId, string skillId);
+
+        /// <summary>Class names of the effects (buffs, debuffs) active on the entity, such as "FearEffect".</summary>
+        IReadOnlyList<string> ActiveEffects(long entityId);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.

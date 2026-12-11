@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Content.Skills;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Content
@@ -66,6 +67,7 @@ namespace Assets._ProjectGama.Scripts.Content
         {
             purchasables = null;
             purchasableSettings = null;
+            skills = null;
             Load();
             Reloaded?.Invoke();
         }
@@ -73,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Content
         private static void Load()
         {
             var errors = new List<string>();
-            var loaded = LoadFolder<PurchasableDef>(PurchasablesFolder, errors);
+            var loaded = LoadFolder<PurchasableDef>(PurchasablesFolder, errors, (d, id) => d.id = id);
             foreach (var def in loaded.Values)
             {
                 foreach (var id in def.requiresPurchased.Concat(def.disabledPurchases))
@@ -87,10 +89,52 @@ namespace Assets._ProjectGama.Scripts.Content
                 if (!loaded.ContainsKey(offer.purchasable))
                     errors.Add($"{PurchasableSettingsFile}: refers to purchasable \"{offer.purchasable}\", which does not exist.");
 
+            var loadedSkills = LoadSkills(loaded, errors);
+
             if (errors.Count > 0)
                 throw new ContentException($"Content in {Root} has {errors.Count} error(s):\n" + string.Join("\n", errors));
             purchasables = loaded;
             purchasableSettings = settings.GroupBy(s => s.prefabId).ToDictionary(g => g.Key, g => g.First());
+            skills = loadedSkills;
+        }
+
+        // ---- Skills: Content/skills/<id>.json ----
+
+        public const string SkillsFolder = "skills";
+
+        private static Dictionary<string, SkillDef> skills;
+
+        public static IReadOnlyDictionary<string, SkillDef> Skills
+        {
+            get
+            {
+                if (skills == null) Load();
+                return skills;
+            }
+        }
+
+        public static SkillDef GetSkill(string id)
+        {
+            if (!Skills.TryGetValue(id ?? "", out var def))
+                throw new KeyNotFoundException($"No skill \"{id}\" in {Path.Combine(Root, SkillsFolder)}.");
+            return def;
+        }
+
+        /// <summary>Loads the skills and checks every skill id in them and in the purchasables.</summary>
+        private static Dictionary<string, SkillDef> LoadSkills(Dictionary<string, PurchasableDef> purchasables, List<string> errors)
+        {
+            var loaded = LoadFolder<SkillDef>(SkillsFolder, errors, (d, id) => d.id = id);
+            foreach (var def in loaded.Values)
+                if (!string.IsNullOrEmpty(def.additionalSkillCalled) && !loaded.ContainsKey(def.additionalSkillCalled))
+                    errors.Add($"{SkillsFolder}/{def.id}.json: additionalSkillCalled refers to skill \"{def.additionalSkillCalled}\", which does not exist.");
+            foreach (var def in purchasables.Values)
+            {
+                var effects = def is UpgradeDef u ? u.upgradeEffects : def is EntityUpgradeDef e ? e.upgradeEffects : null;
+                for (var i = 0; effects != null && i < effects.Count; i++)
+                    if (effects[i] is Scriptable.Upgrade.AddSkillUpgradeEffect add && !loaded.ContainsKey(add.skill ?? ""))
+                        errors.Add($"{PurchasablesFolder}/{def.id}.json: upgradeEffects[{i}].skill refers to skill \"{add.skill}\", which does not exist.");
+            }
+            return loaded;
         }
 
         private static T LoadFile<T>(string file, List<string> errors) where T : class
@@ -107,7 +151,7 @@ namespace Assets._ProjectGama.Scripts.Content
             }
         }
 
-        private static Dictionary<string, T> LoadFolder<T>(string folder, List<string> errors) where T : PurchasableDef
+        private static Dictionary<string, T> LoadFolder<T>(string folder, List<string> errors, Action<T, string> setId) where T : class
         {
             var result = new Dictionary<string, T>();
             var dir = Path.Combine(Root, folder);
@@ -123,7 +167,7 @@ namespace Assets._ProjectGama.Scripts.Content
                 {
                     var def = ContentJson.Deserialize<T>(File.ReadAllText(file));
                     if (def == null) throw new ContentException("the file is empty.");
-                    def.id = id;
+                    setId(def, id);
                     result.Add(id, def);
                 }
                 catch (Exception e)

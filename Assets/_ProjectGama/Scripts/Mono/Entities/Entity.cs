@@ -2468,7 +2468,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             return true;
         }
         
-        public virtual bool CanCastActiveSkill(Skill skill)
+        public virtual bool CanCastActiveSkill(Content.Skills.SkillDef skill)
         {
             return false;
         }

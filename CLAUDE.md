@@ -14,7 +14,7 @@ Top-down 2D base-defense game in Unity. The player builds walls, doors, traps an
 All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets/` is vendor content.
 
 - `Mono/`: MonoBehaviours. Managers at the top level, `Entities/` (the class hierarchy below), `Rooms/`, `Scenarios/` (per-level settings and attack waves), `MapEditors/` + `Building/` (player build/upgrade tools), `Actions/` (context-menu orders), `UI/`.
-- `Data/`: plain serialized classes: `Ai/` (modules, activities, worker orchestrators), `AmmoEffects/`, `Effects/` (buffs, debuffs, damage over time), `Skills/`, `DamageModifiers/`.
+- `Data/`: plain serialized classes: `Ai/` (modules, activities, worker orchestrators), `AmmoEffects/`, `Effects/` (buffs, debuffs, damage over time), `DamageModifiers/`.
 - `Scriptable/`: settings ScriptableObjects; `Upgrade/` keeps the stat changes and upgrade effects purchasables use.
 - `Content/`: loading of the JSON game content in `<project>/Content` (`ContentDatabase`) and its definition classes.
 - `Common/`: enums and constants (`PrefabIds`, `Pools`, `Team`, `SoldierType`, ...). `Util/`, `Extensions/`: helpers (`Utils` is the 1700-line grab bag).
@@ -45,7 +45,7 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 
 - Combat behaviour is a plain `CharacterCombat` object (`Entities/Characters/Combat`): `ShootingSoldierCombat`, `GenericMeleeCombat`, `KnightCombat`, `SpearmanCombat`, `HybridCharacterCombat` (switches between several).
 - `BaseAmmoEffect` subclasses (`Data/AmmoEffects`) hook damage calculation, projectile hit and melee hit; soldiers, shooting traps, projectiles, skills and upgrade effects hold one as an Odin-serialized field.
-- Skills are `Skill` ScriptableObjects (`Data/Skills`, created via `Gama/Skills/...`), instantiated per entity through `SkillSystem.CreateEntitySkill`.
+- Skills are JSON files in `Content/skills` (see `docs/content.md`) loaded as `SkillDef` subclasses (`Scripts/Content/Skills`, data and behaviour); each unit gets its own `EntitySkill` through `SkillSystem.CreateEntitySkill(entity, skillId, ...)`.
 - Upgrades, research, build orders and unlocks are JSON files in `Content/purchasables` (see `docs/content.md`) loaded as `PurchasableDef` subclasses (`Scripts/Content/Purchasables.cs`); `Content/purchasable-settings.json` lists what each `PrefabIds` offers. Entities and `Gamestatus` keep owned upgrades as ids (the file name). `StatChange` modifies fields marked `[Upgradable]` by reflection and names them as `"Class.field"` in the JSON, so renaming such a field breaks loading of the content that uses it.
 - Prices, build menu, damage and XP live in `PriceSettings`, `BuildingSettings`, `DamageSettings`, `ProgressSettings`, all keyed by `PrefabIds`.
 

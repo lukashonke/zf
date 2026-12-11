@@ -10,6 +10,7 @@ using _ProjectGama.Scripts.Data.DamageModifiers;
 using _ProjectGama.Scripts.Data.Effects.BuffEffects;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Content;
+using Assets._ProjectGama.Scripts.Content.Skills;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
@@ -379,7 +380,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public Color defaultSpriteColor;
         
         private bool isCastingSkill;
-        private Skill currentCastingSkill;
+        private SkillDef currentCastingSkill;
         #endregion
 
         public Character()
@@ -2567,7 +2568,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public override bool CanCastActiveSkill(Skill skill)
+        public override bool CanCastActiveSkill(SkillDef skill)
         {
             if (IsCastingSkill()) return false;
 
@@ -2576,7 +2577,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             return true;
         }
         
-        public virtual void SetIsCastingSkill(bool b, Skill skill=null, float? castDuration=null, float? castStartAt=null)
+        public virtual void SetIsCastingSkill(bool b, SkillDef skill=null, float? castDuration=null, float? castStartAt=null)
         {
             isCastingSkill = b;
             currentCastingSkill = skill;
@@ -2596,7 +2597,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         public virtual bool IsCastingSkill() => isCastingSkill;
 
-        public virtual Skill GetCurrentCastingSkill() => currentCastingSkill;
+        public virtual SkillDef GetCurrentCastingSkill() => currentCastingSkill;
 
         public void StartCastProgressBar(float duration, float? castStartAt)
         {

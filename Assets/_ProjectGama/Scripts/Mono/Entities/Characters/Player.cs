@@ -5,6 +5,7 @@ using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Content;
+using Assets._ProjectGama.Scripts.Content.Skills;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
@@ -103,8 +104,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
         public int maxAttackers = 10;
         
-        [FoldoutGroup("Main")][Tooltip("Skill instances with their data")]
-        public Dictionary<Skill, EntitySkill> skillData = new Dictionary<Skill, EntitySkill>();
+        /// <summary>The unit's skills by skill id; runtime state, never saved.</summary>
+        [NonSerialized][ShowInInspector][FoldoutGroup("Main")][Tooltip("Skill instances with their data")]
+        public Dictionary<string, EntitySkill> skillData = new Dictionary<string, EntitySkill>();
         
         [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Upon hitting in melee attack, players movement will be blocked for this duration.")][ShowIf("hasMeleeAttack")]
         public float blockMovementOnMeleeAttackHitDuration;
@@ -224,7 +226,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         
         public void AddSkill(EntitySkill skill, bool rebuildSkills=false)
         {
-            if (skillData.ContainsKey(skill.skill))
+            if (skillData.ContainsKey(skill.skill.id))
             {
                 // already has it 
                 return;
@@ -239,14 +241,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                         existingSkill.OnCancel(this, CancelType.Force);
                     }
                     
-                    skillData.Remove(existingSkill.skill);
+                    skillData.Remove(existingSkill.skill.id);
                     break;
                 }
             }
             
             skill.Initialize(this);
             
-            skillData.Add(skill.skill, skill);
+            skillData.Add(skill.skill.id, skill);
             
             if (rebuildSkills)
             {
@@ -276,9 +278,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             }
         }
 
-        public EntitySkill GetEntitySkill(Skill skill)
+        public EntitySkill GetEntitySkill(SkillDef skill)
         {
-            if (skillData.TryGetValue(skill, out var entitySkill))
+            if (skillData.TryGetValue(skill.id, out var entitySkill))
             {
                 return entitySkill;
             }
@@ -327,7 +329,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (skillUnlock.levelRequired == this.level)
                     {
-                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skillUnlock.skill, skillUnlock.slot, skillUnlock.hotkey));
+                        AddSkill(Gamesystem.Instance.SkillSystem.CreateEntitySkill(this, skillUnlock.skillId, skillUnlock.slot, skillUnlock.hotkey));
                         anySkillAdded = true;
                     }
                 }

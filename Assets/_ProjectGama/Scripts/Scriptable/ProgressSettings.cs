@@ -70,7 +70,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
     [Serializable]
     public class SkillInfoUnlock
     {
-        public Skill skill;
+        /// <summary>Id of the skill in Content/skills.</summary>
+        public string skillId;
         
         [TableColumnWidth(100, Resizable = false)]
         public int levelRequired;

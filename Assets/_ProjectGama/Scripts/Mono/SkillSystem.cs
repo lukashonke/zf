@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Data;
-using Assets._ProjectGama.Scripts.Data.Skills;
+using Assets._ProjectGama.Scripts.Content;
+using Assets._ProjectGama.Scripts.Content.Skills;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -15,10 +16,10 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
         }
 
-        public EntitySkill CreateEntitySkill(Entity entity, Skill skill, int? actionGridIndex, Hotkeys hotkey)
+        /// <summary>Gives the entity its own instance of the skill with this id in Content/skills.</summary>
+        public EntitySkill CreateEntitySkill(Entity entity, string skillId, int? actionGridIndex, Hotkeys hotkey)
         {
-            if (skill == null) return null;
-
+            var skill = ContentDatabase.GetSkill(skillId);
             var entitySkill = skill.CreateEntitySkill(entity);
 
             entitySkill.skill = skill;

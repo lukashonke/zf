@@ -896,24 +896,12 @@ MonoBehaviour:
     - Name: skillActions
       Entry: 6
       Data: 
-    - Name: skillData
-      Entry: 7
-      Data: 7|System.Collections.Generic.Dictionary`2[[Assets._ProjectGama.Scripts.Data.Skill, Assembly-CSharp],[Assets._ProjectGama.Scripts.Data.EntitySkill, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: workBar
       Entry: 6
       Data: 
     - Name: orchestratorData
       Entry: 7
-      Data: 8|Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData, Assembly-CSharp
+      Data: 7|Assets._ProjectGama.Scripts.Data.Ai.Orchestrator.OrchestratorData, Assembly-CSharp
     - Name: nextOrchestrationTime
       Entry: 4
       Data: 0
@@ -937,7 +925,7 @@ MonoBehaviour:
       Data: 
     - Name: carryingInfo
       Entry: 7
-      Data: 9|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo, Assembly-CSharp]], mscorlib
+      Data: 8|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.Entities.Characters.Worker+CarryingInfo, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 0

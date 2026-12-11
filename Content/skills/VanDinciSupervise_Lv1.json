@@ -1,0 +1,24 @@
+{
+  "$type": "ConstantBuffTargetSkillDef",
+  "skillName": "Dohled Mistra",
+  "description": "Pravym tlacitkem buffuje budovu nebo past.",
+  "reuseDelay": 0,
+  "castDuration": 0,
+  "defaultIcon": "Fantasy RPG Icons/Crossbowman Skills Icon Pack/PNG/47.png#47",
+  "canMoveWhileCasting": false,
+  "minDistance": 3,
+  "effects": [
+    {
+      "$type": "EffectivityBuffEffect",
+      "duration": 1,
+      "onlyOneEffectOfThisTypeOnEntity": false,
+      "refreshWhenEffectAdded": true,
+      "chance": 1000,
+      "reloadTrapMul": -0.5,
+      "reloadTrapAdd": 0,
+      "buildingBoost": -0.5
+    }
+  ],
+  "boostLaserEffect": "_ProjectGama/Prefabs/Effects/Beam/Laser beam 1 SUPPORT.prefab",
+  "targetFilter": "Traps, Structures"
+}
