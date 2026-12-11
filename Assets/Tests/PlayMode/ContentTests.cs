@@ -1,0 +1,43 @@
+using System.IO;
+using NUnit.Framework;
+using Zf.TestBridge;
+
+// Content/ is loaded through the game's own ContentDatabase; no level is needed.
+public class ContentTests
+{
+    static IGameDriver Game => GameBridge.RequireDriver();
+
+    [Test]
+    public void All_content_loads()
+    {
+        var error = Game.ReloadContent();
+        Assert.That(error, Is.Null, error);
+    }
+
+    [TestCase("{ \"$type\": \"UpgradeDef\", \"nmae\": \"Typo\" }", "nmae", TestName = "Broken_content_is_rejected(unknown field)")]
+    [TestCase("{ \"$type\": \"NoSuchDef\" }", "NoSuchDef", TestName = "Broken_content_is_rejected(unknown type)")]
+    [TestCase("{ \"$type\": \"UpgradeDef\", \"requiresUnlocked\": [\"NoSuchPrefab\"] }", "NoSuchPrefab", TestName = "Broken_content_is_rejected(unknown enum name)")]
+    [TestCase("{ \"$type\": \"UpgradeDef\", \"icon\": \"_ProjectGama/NoSuch.png#x\" }", "_ProjectGama/NoSuch.png#x", TestName = "Broken_content_is_rejected(missing asset)")]
+    [TestCase("{ \"$type\": \"UpgradeDef\", \"requiresPurchased\": [\"NoSuchItem\"] }", "NoSuchItem", TestName = "Broken_content_is_rejected(dangling id)")]
+    [TestCase("{ \"$type\": \"UpgradeDef\", ", "Broken.json", TestName = "Broken_content_is_rejected(syntax error)")]
+    public void Broken_content_is_rejected(string json, string expectedInMessage)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "zf-content-test-" + Path.GetRandomFileName());
+        Directory.CreateDirectory(Path.Combine(folder, "purchasables"));
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, "purchasable-settings.json"), "[]");
+            File.WriteAllText(Path.Combine(folder, "purchasables", "Broken.json"), json);
+
+            var error = Game.ReloadContent(folder);
+
+            Assert.That(error, Is.Not.Null, "Broken content loaded without an error.");
+            Assert.That(error, Does.Contain("purchasables/Broken.json").And.Contain(expectedInMessage));
+            Assert.That(Game.ReloadContent(), Is.Null, "Content/ no longer loads after loading a broken folder.");
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+}

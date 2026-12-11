@@ -130,6 +130,13 @@ namespace Zf.TestBridge
         /// <summary>Number of projectiles currently spawned from the projectile pool.</summary>
         int ActiveProjectiles { get; }
 
+        /// <summary>
+        /// Loads every content file again through ContentDatabase.Reload and returns null on success or the error text.
+        /// With a folder, loads that folder instead of Content/ and leaves the content unloaded afterwards, so the next use
+        /// reads Content/ again. Needs no level.
+        /// </summary>
+        string ReloadContent(string folder = null);
+
         /// <summary>A human-readable summary of the level (units per prefab, spawn points), for failure messages.</summary>
         string DescribeLevel();
 

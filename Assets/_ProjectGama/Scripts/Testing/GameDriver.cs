@@ -74,6 +74,28 @@ namespace Assets._ProjectGama.Scripts.Testing
             return sb.ToString();
         }
 
+        public string ReloadContent(string folder = null)
+        {
+            ContentDatabase.RootOverride = folder;
+            try
+            {
+                ContentDatabase.Reload();
+                return null;
+            }
+            catch (ContentException e)
+            {
+                return e.Message;
+            }
+            finally
+            {
+                if (folder != null)
+                {
+                    ContentDatabase.RootOverride = null;
+                    ContentDatabase.Unload();
+                }
+            }
+        }
+
         public bool IsLevelReady =>
             Gamesystem.Instance != null
             && Gamestatus.Instance != null
