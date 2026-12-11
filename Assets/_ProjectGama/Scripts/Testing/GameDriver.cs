@@ -370,10 +370,7 @@ namespace Assets._ProjectGama.Scripts.Testing
 
         public long BuildFromMenu(string category, string label, Vector3 position)
         {
-            var menu = Gamesystem.Instance.buildingSettings.Items;
-            var item = menu.FirstOrDefault(c => c.label == category)?.items.FirstOrDefault(i => i.label == label)
-                       ?? throw new ArgumentException($"No build menu item \"{label}\" in category \"{category}\". Categories: " +
-                                                      string.Join("; ", menu.Select(c => $"{c.label}: {string.Join(", ", c.items.Select(i => i.label))}")));
+            var item = FindMenuItem(category, label);
             if (!(item.entity is SpawnBuildEntity spawn))
             {
                 throw new ArgumentException($"Build menu item \"{label}\" builds a {item.entity?.GetType().Name ?? "nothing"}, not a spawned entity.");
@@ -381,6 +378,23 @@ namespace Assets._ProjectGama.Scripts.Testing
 
             var go = Gamesystem.Instance.MapEditor.SpawnObject(position, spawn.prefab, Quaternion.identity, spawn.OnSpawned, item);
             return go.GetEntity().GetEntityId();
+        }
+
+        public bool PayForMenuItem(string category, string label)
+        {
+            var item = FindMenuItem(category, label);
+            var mapEditor = Gamesystem.Instance.MapEditor;
+            if (!mapEditor.CanBuy(item)) return false;
+            mapEditor.Buy(item);
+            return true;
+        }
+
+        private static BuildMenuItem FindMenuItem(string category, string label)
+        {
+            var menu = Gamesystem.Instance.buildingSettings.Items;
+            return menu.FirstOrDefault(c => c.label == category)?.items.FirstOrDefault(i => i.label == label)
+                   ?? throw new ArgumentException($"No build menu item \"{label}\" in category \"{category}\". Categories: " +
+                                                  string.Join("; ", menu.Select(c => $"{c.label}: {string.Join(", ", c.items.Select(i => i.label))}")));
         }
 
         public IReadOnlyList<string> ShowPopupPage(string pageId)

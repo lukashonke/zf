@@ -58,7 +58,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public List<Incomes> incomes = new List<Incomes>();
         
-        public Dictionary<PrefabIds, ItemCosts> currentCosts = new Dictionary<PrefabIds, ItemCosts>();
+        /// <summary>This level's copy of Content/prices.json; research unlocks prefabs in it.</summary>
+        public Dictionary<PrefabIds, PriceDef> currentCosts = new Dictionary<PrefabIds, PriceDef>();
         
         private GameObject openedZombieStorageItem;
 
@@ -116,7 +117,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Awake()
         {
-            currentCosts = Gamesystem.Instance.priceSettings.CopyCosts();
+            currentCosts = ContentDatabase.CreatePrices();
         }
 
         public void Start()

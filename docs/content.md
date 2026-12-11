@@ -11,11 +11,12 @@ Content/
   purchasables/<Id>.json      one upgrade, research item, build order or unlock per file; the file name is its id
   purchasable-settings.json   what each prefab offers to buy: purchasable id, action grid slot, cost, duration
   skills/<Id>.json            one skill per file; the file name is its id
-  build-menu.json             the build menu: categories in bar order, each with its items (what they build, price, placement rules)
+  build-menu.json             the build menu: categories in bar order, each with its items (what they build, placement rules)
+  prices.json                 what building each prefab costs: price, sell value, build duration, whether research must unlock it
   pages/<Id>.json             one encyclopedia or popup page per file (header and sections); the file name is its id
 ```
 
-Price Settings (`Settings/Gameplay/Price Settings.asset`) overrides the price, sell value and build duration of every build menu item whose prefab it lists, which is most of them; the prices in `build-menu.json` only count for the others.
+`prices.json` holds the only price of a prefab: every build menu item that builds it and every construction of it uses that entry, so items of the same prefab share it (the Vampire and Wood Demon attack baits build a `SkeletonBait` and cost what it costs). A prefab without an entry is free, builds at once from the menu and is never locked.
 
 Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup page message in a scene or timeline a `popupPageId`.
 
@@ -23,7 +24,7 @@ Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup
 
 ## Format
 
-- One JSON value per file: an object, or a list for `purchasable-settings.json` and `build-menu.json`. Comments (`//`, `/* */`) are allowed.
+- One JSON value per file: an object, or a list for `purchasable-settings.json`, `build-menu.json` and `prices.json`. Comments (`//`, `/* */`) are allowed.
 - Enums are written by name (`"Gunman"`, `"Multiply"`), never by number.
 - An object whose class differs from the field's declared type (an upgrade effect, an ammo effect) names its class in `"$type"`: `{ "$type": "HealEffect", "hpToAdd": 20 }`. The class name alone, no namespace. Only subclasses of the field's declared type are accepted. A purchasable file starts with its `"$type"`: `UpgradeDef`, `EntityUpgradeDef`, `BuildOrderDef` or `UnlockDef`. A skill file starts with its skill class: `AreaEffectSkillDef`, `SelfEffectSkillDef`, `ConstantBuffTargetSkillDef`, `ProjectileSkillDef`, `GenerateResourcesActiveSkillDef` or `SwitchCombatSkillDef` (in `Scripts/Content/Skills`, which also holds each skill's behaviour).
 - Fields follow Unity's rules: public fields and `[SerializeField]` fields of the class.
@@ -51,5 +52,6 @@ Content comes out of Odin-serialized ScriptableObjects one kind at a time. For e
 | Build menu | done; the source was the code generator `BuildingSettings.InitDefault`, which overwrote the Build Settings asset every level start; its spawn lambdas became the `soldierType` and `horde*` fields of `SpawnBuildEntity` |
 | Encyclopedia and popup pages | done; all 10 Page assets, including the 2 unused mission notices |
 | Skills | done; all 14 skill assets exported, including the unused `TestProjectile` and `VanDinciSupervise_Lv1` |
+| Prices | done; Price Settings overrode the build menu's own prices for the 63 items whose prefab it listed (39 of them differed) and won at runtime, so its 62 entries became `prices.json` and the menu's prices were dropped; a before/after dump of every menu item, every prefab's lock and build duration and every build order in Level1 and Level4 is identical |
 | Scenario settings (`ScenarioSettings` on each level's `Level` object) | done, but kept in Unity, not JSON: its monster spawn points are references to scene objects, which only the scene can hold. It is now a plain `MonoBehaviour`; spawn points are a list of named transforms, and victory conditions are Unity-serialized. |
 | Settings dictionaries | not started |

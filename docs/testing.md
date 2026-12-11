@@ -66,6 +66,8 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `TimeAndWaveTests.Attack_wave_spawns_its_enemies_when_its_time_comes` | `TimeManager` triggers a scheduled `AttackWave` on time, not before, with the exact enemy count. |
 | `BuildMenuTests.Soldier_from_the_menu_gets_the_type_its_item_names` | A soldier placed from the build menu gets the `soldierType` its item in `Content/build-menu.json` names. |
 | `BuildMenuTests.Horde_item_spawns_its_horde_around_the_first_enemy` | An admin horde item spawns its first enemy and `hordeSize` more. |
+| `PriceTests.Menu_item_charges_the_price_of_its_prefab` | Paying for a build menu item spends the price `Content/prices.json` gives its prefab. |
+| `PriceTests.Items_of_the_same_prefab_share_its_price` | A menu item that builds another item's prefab (Attack Bait (Vampire) builds a `SkeletonBait`) costs that prefab's price. |
 | `PageTests.Popup_page_renders_its_header_and_sections` | A page from `Content/pages` opens as a popup with its header and every section's text. |
 | `TimeAndWaveTests.Attack_wave_spawns_at_its_named_monster_spawn_point` | Level1 keeps its three named spawn points, and a wave group spawns at the one it names. |
 

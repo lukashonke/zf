@@ -21,8 +21,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [NonSerialized] public ILookup<PrefabIds, BuildMenuItem> ItemsLookup;
 
         /// <summary>
-        /// Gives the level a fresh build menu from content. Price Settings overrides the price, sell value and build
-        /// duration of every item whose prefab it lists.
+        /// Gives the level a fresh build menu from content, each item priced from Content/prices.json by its prefab.
         /// </summary>
         public void LoadMenu()
         {
@@ -31,8 +30,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
             foreach (BuildMenuItem item in Items.SelectMany(s => s.items))
             {
-                var costs = Gamesystem.Instance.priceSettings.GetCosts(item.id);
-                if (costs != null)
+                if (Gamestatus.Instance.currentCosts.TryGetValue(item.id, out var costs))
                 {
                     item.priceItems = costs.buyCosts.ToArray();
                     item.sellItems = costs.sellReceive.ToArray();

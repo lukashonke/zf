@@ -75,8 +75,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required]
         public ProgressSettings progressSettings;
         [Required]
-        public PriceSettings priceSettings;
-        [Required]
         public MapGenSettings mapgenSettings;
         [Required]
         public TileSettings tileSettings;
@@ -402,7 +400,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 StartCoroutine(RunHighPriorityChecks());
                 
                 damageSettings.Initialize();
-                priceSettings.Initialize();
                 // Read Content/ fresh each session: statics survive play mode when domain reload is off.
                 ContentDatabase.Reload();
                 tileSettings.Initialize();

@@ -32,14 +32,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public BuildEntity entity;
 
         /// <summary>
-        /// how much it costs
+        /// how much it costs; set from Content/prices.json by BuildingSettings.LoadMenu
         /// </summary>
-        public ItemCost[] priceItems;
+        [NonSerialized] public ItemCost[] priceItems;
 
         /// <summary>
-        /// how much is received back when this item is built.. and then sold.
+        /// how much is received back when this item is built.. and then sold; set from Content/prices.json
         /// </summary>
-        public ItemCost[] sellItems;
+        [NonSerialized] public ItemCost[] sellItems;
 
         /// <summary>
         /// how much this costs daily
@@ -126,7 +126,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public List<Type> requiredStructures;
 
-        public float buildDuration;
+        /// <summary>Set from Content/prices.json by BuildingSettings.LoadMenu; 0 builds at once.</summary>
+        [NonSerialized] public float buildDuration;
 
         public bool builtWithoutPosition;
 
@@ -138,8 +139,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public List<PrefabIds> upgrades;
 
         public int maxPerRoom;
-
-        public bool hiddenInPriceSettings;
 
         /// <summary>
         /// can only be built as attached to wall side (next to a wall)

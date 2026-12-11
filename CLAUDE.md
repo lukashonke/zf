@@ -47,7 +47,7 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 - `BaseAmmoEffect` subclasses (`Data/AmmoEffects`) hook damage calculation, projectile hit and melee hit; soldiers, shooting traps, projectiles, skills and upgrade effects hold one as an Odin-serialized field.
 - Skills are JSON files in `Content/skills` (see `docs/content.md`) loaded as `SkillDef` subclasses (`Scripts/Content/Skills`, data and behaviour); each unit gets its own `EntitySkill` through `SkillSystem.CreateEntitySkill(entity, skillId, ...)`.
 - Upgrades, research, build orders and unlocks are JSON files in `Content/purchasables` (see `docs/content.md`) loaded as `PurchasableDef` subclasses (`Scripts/Content/Purchasables.cs`); `Content/purchasable-settings.json` lists what each `PrefabIds` offers. Entities and `Gamestatus` keep owned upgrades as ids (the file name). `StatChange` modifies fields marked `[Upgradable]` by reflection and names them as `"Class.field"` in the JSON, so renaming such a field breaks loading of the content that uses it.
-- Prices, damage and XP live in `PriceSettings`, `DamageSettings`, `ProgressSettings`, all keyed by `PrefabIds`. The build menu is `Content/build-menu.json` (`docs/content.md`); `BuildingSettings.LoadMenu` gives each level a fresh copy, with prices from `PriceSettings` where it lists the prefab.
+- Prices live in `Content/prices.json`, one entry per `PrefabIds` (price, sell value, build duration, whether research must unlock it); every build menu item and construction of that prefab uses it. Damage and XP live in `DamageSettings` and `ProgressSettings`. The build menu is `Content/build-menu.json` (`docs/content.md`); `BuildingSettings.LoadMenu` gives each level a fresh copy, priced from `prices.json`.
 
 ## Map generation
 
@@ -58,7 +58,7 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 1. Add a value to `PrefabIds` with an explicit new number. Never renumber or reuse values: prefabs and save files store them.
 2. Create the prefab (via an editor script, see Hard rules) with the matching `Entity` subclass and `prefabId`. For new behaviour subclass the nearest existing class (`ShootingTrap`, `Soldier` + a `SoldierType` and `CharacterCombat`, `Zombie`).
 3. Add a field to `References` and add it to the `allPrefabs` array in `Gamesystem.OnEnable`; without it `GetPrefabById` (save/load, map gen) cannot find the prefab.
-4. Register the price in `PriceSettings`, the build menu entry in `Content/build-menu.json` and its purchasables in `Content/purchasable-settings.json`; add a `PrefabSpawners` entry if it should be placeable in the editor.
+4. Register the price in `Content/prices.json`, the build menu entry in `Content/build-menu.json` and its purchasables in `Content/purchasable-settings.json`; add a `PrefabSpawners` entry if it should be placeable in the editor.
 
 ## Scenes
 

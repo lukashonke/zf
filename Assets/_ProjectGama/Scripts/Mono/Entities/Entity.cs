@@ -159,7 +159,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [FoldoutGroup("Main")][Upgradable][Tooltip("How much build capacity tokens this entity consumes when built by player.")]
         public int buildCapacityTokens = 0;
 
-        //TODO was replaced by PriceSettings, delete when confirmed as replaced
+        //TODO was replaced by Content/prices.json, delete when confirmed as replaced
         [HideInInspector][FoldoutGroup("Main")][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
         

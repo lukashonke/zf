@@ -1,0 +1,344 @@
+[
+  {
+    "prefabId": "WoodenBarricade",
+    "buyCosts": { "Wood": 2, "Money": 10 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "ThinWoodenWall",
+    "buyCosts": { "Wood": 2 },
+    "sellReceive": { "Wood": 1 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "WoodenWall",
+    "buyCosts": { "Wood": 2 },
+    "sellReceive": { "Wood": 1 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "StoneThinWall",
+    "buyCosts": { "Stone": 4 },
+    "sellReceive": { "Stone": 1 },
+    "needsUnlocking": true,
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "StoneWall",
+    "buyCosts": { "Stone": 4 },
+    "sellReceive": { "Stone": 1 },
+    "needsUnlocking": true,
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "WoodenDoor",
+    "buyCosts": { "Wood": 2 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "StoneDoor",
+    "buyCosts": { "Stone": 4 },
+    "needsUnlocking": true,
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "StoneBunker",
+    "buyCosts": { "Stone": 30 },
+    "needsUnlocking": true,
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "ZombieBait",
+    "buyCosts": { "Money": 250 },
+    "needsUnlocking": true,
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "WerewolfBait",
+    "buyCosts": { "Money": 300 },
+    "needsUnlocking": true,
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "SkeletonBait",
+    "buyCosts": { "Money": 300 },
+    "needsUnlocking": true,
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "ZombieRepulsor",
+    "buyCosts": { "Money": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "WerewolfRepulsor",
+    "buyCosts": { "Money": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "SkeletonRepulsor",
+    "buyCosts": { "Money": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "ResourceCollectorBasic",
+    "buyCosts": { "Wood": 100, "Money": 50 },
+    "buildDuration": 7
+  },
+  {
+    "prefabId": "SmallObelisk",
+    "buyCosts": { "Wood": 100, "Money": 50 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "Cottage",
+    "buyCosts": { "Wood": 100, "Money": 100 },
+    "buildDuration": 15
+  },
+  {
+    "prefabId": "WorkerPortal",
+    "buyCosts": { "Wood": 200, "Money": 50 },
+    "buildDuration": 25
+  },
+  {
+    "prefabId": "Barracks",
+    "buyCosts": { "Wood": 150, "Money": 150 },
+    "buildDuration": 25
+  },
+  {
+    "prefabId": "Forge",
+    "buyCosts": { "Money": 400, "Stone": 200 },
+    "needsUnlocking": true,
+    "buildDuration": 25
+  },
+  {
+    "prefabId": "Tavern",
+    "buyCosts": { "Money": 400, "Wood": 200 },
+    "needsUnlocking": true,
+    "buildDuration": 25
+  },
+  {
+    "prefabId": "CentralStorage",
+    "buyCosts": { "Money": 400, "Wood": 200, "Stone": 200 },
+    "needsUnlocking": true,
+    "buildDuration": 25
+  },
+  {
+    "prefabId": "ResourceCollectorAdvanced",
+    "buyCosts": { "Wood": 50, "Stone": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "Lamp",
+    "buyCosts": { "Wood": 10 },
+    "buildDuration": 3
+  },
+  {
+    "prefabId": "WoodenFloor"
+  },
+  {
+    "prefabId": "StonePath"
+  },
+  {
+    "prefabId": "StoneBricks"
+  },
+  {
+    "prefabId": "SolarBurner",
+    "buyCosts": { "Wood": 100 },
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "RotatingArrowTrap",
+    "buyCosts": { "Wood": 50 },
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "ArrowTrap",
+    "buyCosts": { "Wood": 125 },
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "BallistaTrap",
+    "buyCosts": { "Wood": 300 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "MudTrap",
+    "buyCosts": { "Money": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "DecoyTrap",
+    "buyCosts": { "Wood": 50, "DemonEssence": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "SoulExtractorTrap",
+    "buyCosts": { "Iron": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "RotatingGunTrap",
+    "buyCosts": { "Wood": 50, "Explosium": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 16
+  },
+  {
+    "prefabId": "GunTrap",
+    "buyCosts": { "Wood": 125, "Explosium": 125 },
+    "needsUnlocking": true,
+    "buildDuration": 16
+  },
+  {
+    "prefabId": "ShipCannonTrap",
+    "buyCosts": { "Stone": 300, "Explosium": 300 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "RotatingStunTrap",
+    "buyCosts": { "Wood": 50, "Stone": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "FlamethrowerTrap",
+    "buyCosts": { "Wood": 300, "Explosium": 300 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "PushTrap",
+    "buyCosts": { "Wood": 75, "Stone": 75 },
+    "needsUnlocking": true,
+    "buildDuration": 16
+  },
+  {
+    "prefabId": "BearTrap",
+    "buyCosts": { "Iron": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 16
+  },
+  {
+    "prefabId": "WallSpikesTrap",
+    "buyCosts": { "Stone": 30 },
+    "buildDuration": 12
+  },
+  {
+    "prefabId": "RotateChainTrap",
+    "buyCosts": { "Stone": 75, "Iron": 75 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "BlowupManTrap",
+    "buyCosts": { "Wood": 50, "DemonEssence": 50, "Explosium": 100 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "MachinegunTrap",
+    "buyCosts": { "Iron": 400, "Explosium": 400 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "ShotgunTrap",
+    "buyCosts": { "Iron": 350, "Explosium": 350 },
+    "needsUnlocking": true,
+    "buildDuration": 18
+  },
+  {
+    "prefabId": "Spearman",
+    "buyCosts": { "Money": 200, "Iron": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 20
+  },
+  {
+    "prefabId": "Bowman",
+    "buyCosts": { "Money": 100, "Wood": 50 },
+    "buildDuration": 20
+  },
+  {
+    "prefabId": "Knight",
+    "buyCosts": { "Money": 450, "Iron": 125 },
+    "needsUnlocking": true,
+    "buildDuration": 30
+  },
+  {
+    "prefabId": "Gunman",
+    "buyCosts": { "Money": 200, "Explosium": 75 },
+    "needsUnlocking": true,
+    "buildDuration": 30
+  },
+  {
+    "prefabId": "Machinegunman",
+    "buyCosts": { "Money": 700, "Explosium": 400, "Iron": 200 },
+    "needsUnlocking": true,
+    "buildDuration": 35
+  },
+  {
+    "prefabId": "Scientist",
+    "buyCosts": { "Money": 1000, "DemonEssence": 200 },
+    "needsUnlocking": true,
+    "buildDuration": 40
+  },
+  {
+    "prefabId": "Worker",
+    "buyCosts": { "Money": 75 },
+    "buildDuration": 15
+  },
+  {
+    "prefabId": "AdminPlaceholder",
+    "buildDuration": 0
+  },
+  {
+    "prefabId": "ZombiePathBait",
+    "buyCosts": { "Money": 50 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "HealingWell",
+    "buyCosts": { "Wood": 50 },
+    "needsUnlocking": true,
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "WerewolfPathBait",
+    "buyCosts": { "Money": 50 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "SkeletonPathBait",
+    "buyCosts": { "Money": 50 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "VampirePathBait",
+    "buyCosts": { "Money": 50 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "WoodDemonPathBait",
+    "buyCosts": { "Money": 50 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "VampireRepulsor",
+    "buyCosts": { "Money": 50 },
+    "needsUnlocking": true
+  },
+  {
+    "prefabId": "WoodDemonRepulsor",
+    "buyCosts": { "Money": 50 },
+    "needsUnlocking": true
+  }
+]

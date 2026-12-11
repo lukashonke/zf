@@ -155,6 +155,12 @@ namespace Zf.TestBridge
         /// </summary>
         long BuildFromMenu(string category, string label, Vector3 position);
 
+        /// <summary>
+        /// Pays for an item of the level's build menu the way the map editor does when the player places it
+        /// (MapEditor.CanBuy, then MapEditor.Buy). Returns false, and pays nothing, when the player cannot afford it.
+        /// </summary>
+        bool PayForMenuItem(string category, string label);
+
         /// <summary>Opens a page of Content/pages as a popup (MapEditor.OpenPopupPage), closes it again and returns its visible texts, header first.</summary>
         IReadOnlyList<string> ShowPopupPage(string pageId);
     }
