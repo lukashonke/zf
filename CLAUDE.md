@@ -139,7 +139,7 @@ public class TrapTests : ArenaTest
 ## Git
 
 - Commit simple changes directly to master. For complex work, or when several agents work in parallel, use a branch in a git worktree and open a draft PR so it gets reviewed. A worktree needs its own `Library`: clone it with `cp -c -R` (APFS copy-on-write) while no editor is open.
-- A play mode run creates `Assets/InitTestScene*.unity` while it runs (git-ignored). If a run leaves tracked files modified, find out why before committing them: Unity re-saves assets it upgrades, plugins rewrite their own settings. Easy Save lists assembly names in `ES3Defaults.asset`: after adding, removing or renaming an asmdef, commit that file's change with it.
+- A play mode run creates `Assets/InitTestScene*.unity` while it runs (git-ignored). If a run leaves tracked files modified, find out why before committing them: Unity re-saves assets it upgrades, plugins rewrite their own settings. Easy Save lists assembly names in `ES3Defaults.asset` (sorted, by our patch in `ES3Postprocessor`, so a run leaves it alone): after adding, removing or renaming an asmdef, commit that file's change with it.
 
 ## Known open issues
 

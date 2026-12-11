@@ -98,6 +98,12 @@ public class ES3Postprocessor : UnityEditor.AssetModificationProcessor
             catch { }
         }
 
+        // zf change: CompilationPipeline returns assemblies in no stable order, so every play mode
+        // entry rewrote ES3Defaults.asset with a reshuffled list. Sort, and only dirty the asset when the list changed.
+        assemblyNames.Sort(System.StringComparer.Ordinal);
+        if (System.Linq.Enumerable.SequenceEqual(assemblyNames, defaults.settings.assemblyNames ?? new string[0]))
+            return;
+
         defaults.settings.assemblyNames = assemblyNames.ToArray();
         EditorUtility.SetDirty(defaults);
 #endif
