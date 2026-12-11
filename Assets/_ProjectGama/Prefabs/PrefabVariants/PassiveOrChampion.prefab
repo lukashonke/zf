@@ -44,56 +44,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 693e39627da0add408b01751dae709e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 2100000, guid: 8b8738ec88d45b6429de7b33b0943b7b, type: 2}
-    - {fileID: 1602611137000911175, guid: 320fb1d50384c524a9578b6064f6d084, type: 3}
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: variantTypes
-      Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 7
-      Data: 1|Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.PassivePrefabVariantType, Assembly-CSharp
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 2|Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.ChampionPrefabVariantType, Assembly-CSharp
-    - Name: chance
-      Entry: 3
-      Data: 4
-    - Name: hpMul
-      Entry: 4
-      Data: 10
-    - Name: goldAwardMul
-      Entry: 4
-      Data: 20
-    - Name: materialToSet
-      Entry: 10
-      Data: 0
-    - Name: championLightPrefab
-      Entry: 10
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+  variantTypes:
+  - rid: 3302075574500196360
+  - rid: 3302075574500196361
+  references:
+    version: 2
+    RefIds:
+    - rid: 3302075574500196360
+      type: {class: PassivePrefabVariantType, ns: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types, asm: Assembly-CSharp}
+      data:
+        chance: 100
+    - rid: 3302075574500196361
+      type: {class: ChampionPrefabVariantType, ns: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types, asm: Assembly-CSharp}
+      data:
+        chance: 4
+        hpMul: 10
+        goldAwardMul: 20
+        materialToSet: {fileID: 2100000, guid: 8b8738ec88d45b6429de7b33b0943b7b, type: 2}
+        championLightPrefab: {fileID: 1602611137000911175, guid: 320fb1d50384c524a9578b6064f6d084, type: 3}

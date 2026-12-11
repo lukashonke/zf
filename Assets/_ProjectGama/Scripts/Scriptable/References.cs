@@ -9,16 +9,18 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "References Settings", menuName = "Gama/Configuration/References Settings")]
-    public class References : SerializedScriptableObject
+    public class References : ScriptableObject
     {
         [Required] [FoldoutGroup("Icons")] public Sprite genericIcon;
 
@@ -309,6 +311,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [Required] [FoldoutGroup("Sprites")] public Sprite trapIndicatorUpgrade2;
 
 
-        public Dictionary<string, GameObject> dynamicReference = new Dictionary<string, GameObject>();
+        [FormerlySerializedAs("dynamicReferenceNative")]
+        public SerializableDictionary<string, GameObject> dynamicReference = new SerializableDictionary<string, GameObject>();
     }
 }

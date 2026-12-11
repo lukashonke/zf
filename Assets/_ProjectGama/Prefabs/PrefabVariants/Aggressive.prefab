@@ -44,36 +44,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 693e39627da0add408b01751dae709e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: variantTypes
-      Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AbstractPrefabVariantType, Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 1|Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types.AggressivePrefabVariantType, Assembly-CSharp
-    - Name: chance
-      Entry: 3
-      Data: 100
-    - Name: multiplyWanderTowardsPlayerSpeed
-      Entry: 4
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+  variantTypes:
+  - rid: 3302075574500196352
+  references:
+    version: 2
+    RefIds:
+    - rid: 3302075574500196352
+      type: {class: AggressivePrefabVariantType, ns: Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types, asm: Assembly-CSharp}
+      data:
+        chance: 100
+        multiplyWanderTowardsPlayerSpeed: 1

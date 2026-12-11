@@ -6,13 +6,14 @@ using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Mono.PrefabVariants.Types;
 using Assets._ProjectGama.Scripts.Util;
 using FunkyCode;
-using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Assets._ProjectGama.Scripts.Mono.PrefabVariants
 {
-    public class PrefabVariant : SerializedMonoBehaviour
+    public class PrefabVariant : MonoBehaviour
     {
+        [SerializeReference, FormerlySerializedAs("variantTypesNative")]
         public List<AbstractPrefabVariantType> variantTypes = new List<AbstractPrefabVariantType>();
         
         public void Start()

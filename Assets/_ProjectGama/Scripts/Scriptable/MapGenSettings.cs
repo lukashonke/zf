@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "MapGen Settings", menuName = "Gama/Configuration/MapGen Settings")]
-    public class MapGenSettings : SerializedScriptableObject
+    public class MapGenSettings : ScriptableObject
     {
-        [OdinSerialize][NonSerialized][TableList]
-        public List<MapGenReplaceSettings> settings;
+        [TableList, FormerlySerializedAs("settingsNative")]
+        public List<MapGenReplaceSettings> settings = new List<MapGenReplaceSettings>();
     }
 
     [Serializable]
