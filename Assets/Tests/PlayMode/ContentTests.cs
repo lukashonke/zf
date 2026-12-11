@@ -40,4 +40,26 @@ public class ContentTests
             Directory.Delete(folder, true);
         }
     }
+
+    [TestCase("[ { \"prefabId\": \"NoSuchPrefab\", \"name\": \"X\" } ]", "NoSuchPrefab", "Path 'prefabId', line 1", TestName = "Broken_texts_are_rejected(unknown prefab)")]
+    [TestCase("[ { \"prefabId\": \"Bowman\" }, { \"prefabId\": \"Bowman\" } ]", "Bowman is already listed at [0]", "[1].prefabId", TestName = "Broken_texts_are_rejected(duplicate prefab)")]
+    public void Broken_texts_are_rejected(string json, string expectedInMessage, string expectedPath)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "zf-content-test-" + Path.GetRandomFileName());
+        Directory.CreateDirectory(folder);
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, "texts.json"), json);
+
+            var error = Game.ReloadContent(folder);
+
+            Assert.That(error, Is.Not.Null, "Broken texts loaded without an error.");
+            Assert.That(error, Does.Contain("texts.json").And.Contain(expectedInMessage).And.Contain(expectedPath));
+            Assert.That(Game.ReloadContent(), Is.Null, "Content/ no longer loads after loading a broken folder.");
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
 }

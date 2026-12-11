@@ -194,6 +194,12 @@ namespace Zf.TestBridge
 
         /// <summary>Opens a page of Content/pages as a popup (MapEditor.OpenPopupPage), closes it again and returns its visible texts, header first.</summary>
         IReadOnlyList<string> ShowPopupPage(string pageId);
+
+        /// <summary>
+        /// Opens the entity's context menu the way a click on it does (ContextMenuManager.OpenContextMenu), closes it
+        /// again and returns its info panel texts: title, short description, additional description.
+        /// </summary>
+        IReadOnlyList<string> ShowContextMenuInfo(long entityId);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.
