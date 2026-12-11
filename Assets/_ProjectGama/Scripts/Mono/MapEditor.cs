@@ -2659,7 +2659,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             var buildCostPanel = buildTooltip.GetChildByNameRecursively("ItemCostPanel");
             var dailyCostPanel = buildTooltip.GetChildByNameRecursively("ItemDailyCostLabel");
             
-            var nameData = Gamesystem.Instance.nameSettings.GetNameData(data.id);
+            var nameData = ContentDatabase.GetText(data.id);
 
             foreach (Transform child in buildCostPanel.transform)
             {
