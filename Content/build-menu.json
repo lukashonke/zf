@@ -12,7 +12,6 @@
         },
         "action": "Buy",
         "tool": "Line",
-        "description": "Basic wall to protect against monsters.",
         "buildOnGround": true
       },
       {
@@ -24,7 +23,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/Door/WoodenDoor.prefab"
         },
         "action": "Buy",
-        "description": "Basic gate to guard against monsters.",
         "buildOnGround": true,
         "upgrades": [
           "ThinWoodenWall",
@@ -43,7 +41,6 @@
         },
         "action": "Buy",
         "tool": "Line",
-        "description": "Basic barricade to slow down monsters. Soldiers and monsters can see and shoot through.",
         "buildOnGround": true
       },
       {
@@ -56,7 +53,6 @@
         },
         "action": "Buy",
         "tool": "Line",
-        "description": "More durable wall which also makes monsters less likely to decide to claw their way through it.",
         "buildOnGround": true,
         "upgrades": [
           "ThinWoodenWall"
@@ -71,7 +67,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/Door/StoneDoor.prefab"
         },
         "action": "Buy",
-        "description": "Strong gate to guard against monsters.",
         "buildOnGround": true,
         "upgrades": [
           "WoodenDoor",
@@ -91,7 +86,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Soldiers can get into this building and fire through walls.",
         "additionalDescription": [
           ""
         ],
@@ -125,7 +119,6 @@
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -139,7 +132,6 @@
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -153,7 +145,6 @@
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -167,7 +158,6 @@
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -181,7 +171,6 @@
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -194,7 +183,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Zombies will attack this bait. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -207,7 +195,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Werewolves will attack this bait. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -220,7 +207,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Skeletons will attack this bait. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -233,7 +219,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Vampires will attack this bait. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -246,7 +231,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Wooden Demons will attack this bait. Use this to control their movement.",
         "buildOnGround": true
       },
       {
@@ -259,7 +243,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Zombies will do their best to not step on this object",
         "buildOnGround": true
       },
       {
@@ -272,7 +255,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Werewolves will do their best to not step on this object",
         "buildOnGround": true
       },
       {
@@ -285,7 +267,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Skeletons will do their best to not step on this object",
         "buildOnGround": true
       },
       {
@@ -298,7 +279,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Vampires will do their best to not step on this object",
         "buildOnGround": true
       },
       {
@@ -311,7 +291,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Wood Demons will do their best to not step on this object",
         "buildOnGround": true
       }
     ]
@@ -328,7 +307,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorBasic.prefab"
         },
         "action": "Buy",
-        "description": "Required for harvesting Wood and Stone.",
         "additionalDescription": [
           "first one is free"
         ],
@@ -344,7 +322,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/BaseCenter/SmallObelisk.prefab"
         },
         "action": "Buy",
-        "description": "Extends Build Area.",
         "buildOnGround": true
       },
       {
@@ -356,7 +333,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/Cottage/Cottage.prefab"
         },
         "action": "Buy",
-        "description": "Extends population limit",
         "buildOnGround": true
       },
       {
@@ -368,7 +344,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/Barracks/Barracks.prefab"
         },
         "action": "Buy",
-        "description": "Allows you to hire soldiers.",
         "additionalDescription": [
           ""
         ],
@@ -383,7 +358,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorAdvanced.prefab"
         },
         "action": "Buy",
-        "description": "Required for harvesting Iron, Explosium and Monster Essence.",
         "additionalDescription": [
           ""
         ],
@@ -398,7 +372,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/Forge/Forge.prefab"
         },
         "action": "Buy",
-        "description": "Required for purchasing offensive upgrades.",
         "additionalDescription": [
           ""
         ],
@@ -413,7 +386,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/CentralStorage/CentralStorage.prefab"
         },
         "action": "Buy",
-        "description": "Required for purchasing economical upgrades.",
         "additionalDescription": [
           ""
         ],
@@ -428,7 +400,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/Tavern/Tavern.prefab"
         },
         "action": "Buy",
-        "description": "DOES NOT DO ANYTHING YET! Required for purchasing and upgrading Heroes.",
         "additionalDescription": [
           ""
         ],
@@ -444,8 +415,7 @@
         },
         "action": "Buy",
         "tool": "Rect",
-        "ignoreNearbyMonstersChecks": true,
-        "description": "Decorative flooring."
+        "ignoreNearbyMonstersChecks": true
       }
     ]
   },
@@ -668,7 +638,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Deals damage to nearby enemies.",
         "buildOnGround": true
       },
       {
@@ -809,7 +778,6 @@
           "prefab": "_ProjectGama/Prefabs/Structures/HealingWell/HealingWell.prefab"
         },
         "action": "Buy",
-        "description": "Heals nearby soldiers.",
         "additionalDescription": [
           ""
         ],
@@ -947,7 +915,6 @@
         },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
-        "description": "Worker is required for obtaining resources.",
         "additionalDescription": [
           "weak melee attack"
         ],
@@ -971,8 +938,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Crippled/ZombieCrippled.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Extremely slow zombie. More like annoyance for player than challenge."
+        "ignoreBuildChecks": true
       },
       {
         "id": "Zombie",
@@ -982,8 +948,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieWeak.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Slow zombie."
+        "ignoreBuildChecks": true
       },
       {
         "id": "Zombie",
@@ -993,8 +958,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/Zombie.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Regular zombie."
+        "ignoreBuildChecks": true
       },
       {
         "id": "Zombie",
@@ -1004,8 +968,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieEnhanced.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Demon-essence-enhanced zombie."
+        "ignoreBuildChecks": true
       },
       {
         "id": "ZombieBloaterWeak",
@@ -1015,8 +978,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieBloaterWeak.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "TODO"
+        "ignoreBuildChecks": true
       },
       {
         "id": "ZombieBloater",
@@ -1026,8 +988,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieBloater.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "TODO"
+        "ignoreBuildChecks": true
       },
       {
         "id": "BloaterZombieEnhanced",
@@ -1037,8 +998,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieBloaterEnhanced.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "TODO"
+        "ignoreBuildChecks": true
       },
       {
         "id": "Zombie",
@@ -1048,8 +1008,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/ZombieCorpse.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "A corpse."
+        "ignoreBuildChecks": true
       },
       {
         "id": "Skeleton",
@@ -1059,8 +1018,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Skeletons/Skeleton.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "TODO"
+        "ignoreBuildChecks": true
       },
       {
         "id": "ArmoredSkeleton",
@@ -1070,8 +1028,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Skeletons/ArmoredSkeleton.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "TODO"
+        "ignoreBuildChecks": true
       },
       {
         "id": "Wolf",
@@ -1081,8 +1038,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/Wolf.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "TODO"
+        "ignoreBuildChecks": true
       },
       {
         "id": "Werewolf",
@@ -1092,8 +1048,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/Werewolf.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "TODO"
+        "ignoreBuildChecks": true
       },
       {
         "id": "LycanSpreader",
@@ -1103,8 +1058,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/LycanSpreader.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "TODO"
+        "ignoreBuildChecks": true
       },
       {
         "id": "Dryad",
@@ -1114,8 +1068,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/Dryad.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "A wood demon"
+        "ignoreBuildChecks": true
       },
       {
         "id": "Leshy",
@@ -1125,8 +1078,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/Leshy.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "A wood demon"
+        "ignoreBuildChecks": true
       },
       {
         "id": "DemonicLeshy",
@@ -1136,8 +1088,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/DemonicLeshy.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "A wood demon"
+        "ignoreBuildChecks": true
       },
       {
         "id": "Vampire",
@@ -1147,8 +1098,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Vampires/Vampire.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "A vampire"
+        "ignoreBuildChecks": true
       },
       {
         "id": "Vodyanoy",
@@ -1158,8 +1108,7 @@
           "prefab": "_ProjectGama/Prefabs/Enemies/Demons/Vodyanoy.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "A demon"
+        "ignoreBuildChecks": true
       },
       {
         "id": "Zombie",
@@ -1261,8 +1210,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Spearman.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Admin spawn soldier"
+        "ignoreBuildChecks": true
       },
       {
         "id": "AdminPlaceholder",
@@ -1272,8 +1220,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Bowman.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Admin spawn soldier"
+        "ignoreBuildChecks": true
       },
       {
         "id": "AdminPlaceholder",
@@ -1283,8 +1230,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Knight.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Admin spawn soldier"
+        "ignoreBuildChecks": true
       },
       {
         "id": "AdminPlaceholder",
@@ -1294,8 +1240,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Gunman.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Admin spawn soldier"
+        "ignoreBuildChecks": true
       },
       {
         "id": "AdminPlaceholder",
@@ -1305,8 +1250,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Machinegun.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Admin spawn soldier"
+        "ignoreBuildChecks": true
       },
       {
         "id": "AdminPlaceholder",
@@ -1316,8 +1260,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Scientist.prefab"
         },
         "action": "Buy",
-        "ignoreBuildChecks": true,
-        "description": "Admin spawn soldier"
+        "ignoreBuildChecks": true
       },
       {
         "label": "Delete",
