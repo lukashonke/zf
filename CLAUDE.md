@@ -5,7 +5,7 @@ Top-down 2D base-defense game in Unity. The player builds walls, doors, traps an
 ## Stack
 
 - Unity 6000.7.0f1 (6.7 LTS, Apple silicon), migrated from 2020.3 in December 2026. Built-in Render Pipeline, legacy Input Manager (`UnityEngine.Input`), uGUI + TextMesh Pro (TMP lives in `com.unity.ugui`).
-- Odin Inspector 4.1.0.1. Most game classes derive from `SerializedMonoBehaviour` / `SerializedScriptableObject`, so polymorphic fields (`BaseAmmoEffect`, `CharacterCombat`, `StatChange`, `UpgradeEffect`, dictionaries, `HashSet`s) are serialized by Odin, not Unity.
+- Unity serialization only (Odin was removed in December 2026). Polymorphic fields carry `[SerializeReference]` (`Character.selectedAmmoEffect`, trap and building effects), maps are `Util/SerializableDictionary`. Fields Unity cannot serialize (`Dictionary`, `HashSet`, nullables, abstract types without `[SerializeReference]`) are runtime state: they start from their initializer on every load.
 - A* Pathfinding Project 4.3.47 in `Assets/AstarPathfindingProject`. Save games use Easy Save 3 plus Newtonsoft.Json (`[JsonProperty]` on entity fields, see `Gamesaver`).
 - Map generation uses InsaneScatterbrain MapGraph (`Assets/Plugins/InsaneScatterbrain`, graphs in `Assets/_ProjectGama/MapGraphs`).
 
@@ -19,7 +19,7 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 - `Content/`: loading of the JSON game content in `<project>/Content` (`ContentDatabase`) and its definition classes.
 - `Common/`: enums and constants (`PrefabIds`, `Pools`, `Team`, `SoldierType`, ...). `Util/`, `Extensions/`: helpers (`Utils` is the 1700-line grab bag).
 - `Timeline/`: custom Timeline tracks (attack waves, messages, environment state, game events).
-- `Editor/`: Odin editor windows under the `Gama/` menu (Game Settings, Prefab Settings, Scene Settings, Prefab Spawner).
+- `Editor/`: the Prefab Spawner window (`Gama/Prefab Spawner...`: pick a `PrefabSpawners/` group, then click in the Scene view to place or delete prefabs), the `MapgenSceneSettings` inspector buttons and the content build step. One-off inspector actions are `[ContextMenu]` items in the component's menu.
 - Data assets: `Assets/_ProjectGama/Settings/{Gameplay,System,MapGen}` (settings SOs, including `System/References.asset`), `Prefabs/` (by kind: Soldiers, Enemies, Traps, Structures, Projectiles, Purchasables, Skills, ...), `PrefabSpawners/` (editor placement groups).
 - `Obsolete/` folders and `Data/Upgrades/` (71 code-defined `Upgrade` subclasses) look dead: nothing instantiates them; live upgrades are assets (see below). Do not extend them.
 
@@ -32,7 +32,7 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 
 ## Entity hierarchy
 
-`Entity : SerializedMonoBehaviour` (hp, armor, `prefabId`, `team`, upgrades, sounds; 2500 lines) is the base of everything that lives in the world.
+`Entity : MonoBehaviour` (hp, armor, `prefabId`, `team`, upgrades, sounds; 2500 lines) is the base of everything that lives in the world.
 
 - `Character : Entity`: AI (`BaseAi` + `AiModule`s), movement, skills, effects, `selectedAmmoEffect`.
   - `Player : Character` means a player-team unit, not the human: `Soldier` (combat chosen in `Awake` by `SoldierType`) and `Worker` (driven by `Data/Ai/Orchestrator`).
@@ -44,7 +44,7 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 ## Combat, effects, skills, upgrades
 
 - Combat behaviour is a plain `CharacterCombat` object (`Entities/Characters/Combat`): `ShootingSoldierCombat`, `GenericMeleeCombat`, `KnightCombat`, `SpearmanCombat`, `HybridCharacterCombat` (switches between several).
-- `BaseAmmoEffect` subclasses (`Data/AmmoEffects`) hook damage calculation, projectile hit and melee hit; soldiers, shooting traps, projectiles, skills and upgrade effects hold one as an Odin-serialized field.
+- `BaseAmmoEffect` subclasses (`Data/AmmoEffects`) hook damage calculation, projectile hit and melee hit; soldiers and traps hold theirs in `Character.selectedAmmoEffect` (`[SerializeReference]`, it also names the projectile prefab); skills and upgrade effects define theirs in the JSON content.
 - Skills are JSON files in `Content/skills` (see `docs/content.md`) loaded as `SkillDef` subclasses (`Scripts/Content/Skills`, data and behaviour); each unit gets its own `EntitySkill` through `SkillSystem.CreateEntitySkill(entity, skillId, ...)`.
 - Upgrades, research, build orders and unlocks are JSON files in `Content/purchasables` (see `docs/content.md`) loaded as `PurchasableDef` subclasses (`Scripts/Content/Purchasables.cs`); `Content/purchasable-settings.json` lists what each `PrefabIds` offers. Entities and `Gamestatus` keep owned upgrades as ids (the file name). `StatChange` modifies fields marked `[Upgradable]` by reflection and names them as `"Class.field"` in the JSON, so renaming such a field breaks loading of the content that uses it.
 - Prices live in `Content/prices.json`, one entry per `PrefabIds` (price, sell value, build duration, whether research must unlock it); every build menu item and construction of that prefab uses it. How each attack type fares against each armor type, the armor strength constant and collision damage live in `Content/damage.json`. The experience each level needs and the skills and upgrades a unit gets at each level live in `Content/progress.json`. The build menu is `Content/build-menu.json` (`docs/content.md`); `BuildingSettings.LoadMenu` gives each level a fresh copy, priced from `prices.json`.
@@ -68,17 +68,16 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 
 - Game code compiles into `Assembly-CSharp` (no asmdef). Vendor scripts sit in `Assets/Plugins` and `Assets/Standard Assets` (firstpass; Mad Compile Time Optimizer moved the scripts of the `Assets/<Vendor>` art packages there) or in their own asmdefs (A*, InsaneScatterbrain, Shapes, Quantum Console, CFXR, AFPSCounter).
 - Tests live in `Assets/Tests/PlayMode` (asmdef `Zf.PlayModeTests`). An asmdef cannot reference `Assembly-CSharp`, so tests reach the game only through the test seam: `Zf.TestBridge` (`Assets/_ProjectGama/TestBridge`, auto-referenced, no references) declares `IGameDriver` in plain types, and `Scripts/Testing/GameDriver.cs` implements it in `Assembly-CSharp` and registers itself on play mode entry. Details: `docs/testing.md`.
-- Vendor code: everything outside `Assets/_ProjectGama`, `Assets/Tests` and `Assets/Editor/OdinReferenceImportGuard.cs`. Change it only as far as a fix needs.
+- Vendor code: everything outside `Assets/_ProjectGama` and `Assets/Tests`. Change it only as far as a fix needs.
 
 ## Conventions and gotchas
 
-- Namespaces mirror folders as `Assets._ProjectGama.Scripts.<Folder>`; some newer files use `_ProjectGama.Scripts.<Folder>`. Follow the file's neighbours. Public fields are camelCase; Odin attributes (`[FoldoutGroup]`, `[Required]`, `[ShowIf]`, `[Button]`) drive the inspectors.
+- Namespaces mirror folders as `Assets._ProjectGama.Scripts.<Folder>`; some newer files use `_ProjectGama.Scripts.<Folder>`. Follow the file's neighbours. Public fields are camelCase; inspectors are Unity's default ones (`[Tooltip]`, `[HideInInspector]`, `[ContextMenu]`).
 - Logging is plain `Debug.Log/LogWarning/LogError`; there is no wrapper.
 - `Entity` and `Room` define their own `long GetEntityId()` (the game's entity id), declared `new` because it hides Unity 6's `Object.GetEntityId()`. On any other `UnityEngine.Object` the same call returns Unity's `EntityId`.
 - Query 2D physics into a buffer with `Physics2D.OverlapCircle/Linecast/BoxCast(..., Utils.LegacyContactFilter(layerMask), buffer)`; the `*NonAlloc` variants are deprecated.
-- Write `System.Linq.Enumerable.ToHashSet(x)`, not `x.ToHashSet()`: the extension is ambiguous between System.Linq and Sirenix.Utilities.
 - Newtonsoft.Json comes from the `com.unity.nuget.newtonsoft-json` package, whose AOT build works under IL2CPP. Do not add a Newtonsoft DLL to `Assets/`: it overrides the package in players, and the full .NET build fails every deserialization there with "Operation is not supported on this platform", while the editor and tests still pass.
-- `Assets/Editor/OdinReferenceImportGuard.cs` re-imports assets whose Odin references were dropped during import. Keep it.
+- Unity serializes a field name once per class hierarchy. A subclass field named like a base-class field (`effects` on a trap vs `Entity.effects`) logs "The same field name is serialized multiple times" and its data is undefined: give it its own name, with `[FormerlySerializedAs]` when it held data.
 - `Entity.attackers` is a `List` in the editor and a `HashSet` in players (`#if UNITY_EDITOR`).
 - A level must leave nothing behind when it unloads. Everything sits under the `System` root, so one `DontDestroyOnLoad(transform.root)` in a plugin keeps the whole level alive (the FPS counter's `keepAlive` did). Symptoms: "There are 2 event systems", two `AstarPath`s, exceptions every frame after a second level load.
 - When code destroys a component, clear every field and flag that points at it in the same place (`Character` death does this for `gamaPath` / `hasGamaPath`). The Unity 6 editor turns a reference to a destroyed object into a real null when it serializes the owner (always on leaving play mode), so a later `flag && component.Method()` throws instead of quietly doing nothing.

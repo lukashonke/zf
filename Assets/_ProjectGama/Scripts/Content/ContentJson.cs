@@ -65,8 +65,8 @@ namespace Assets._ProjectGama.Scripts.Content
     {
         protected override List<MemberInfo> GetSerializableMembers(Type objectType)
         {
-            // Walk up to object, but stop at engine and plugin base classes of assets (ScriptableObject, Odin's
-            // SerializedScriptableObject): their fields are bookkeeping, not content.
+            // Walk up to object, but stop at engine base classes of assets (ScriptableObject,
+            // MonoBehaviour): their fields are bookkeeping, not content.
             var levels = new List<List<MemberInfo>>();
             for (var t = objectType; t != null && t != typeof(object); t = t.BaseType)
             {

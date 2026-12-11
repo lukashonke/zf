@@ -9,8 +9,6 @@ using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
-using Sirenix.OdinInspector;
-using Sirenix.Utilities;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -24,10 +22,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class BlockedPath : Structure
     {
-        [JsonProperty][FoldoutGroup("Blocked Path")]
+        [JsonProperty]
         public int minCorpsesToShowUp = 2;
 
-        [JsonProperty][FoldoutGroup("Blocked Path")]
+        [JsonProperty]
         public int corpsesCount = 0;
 
         public override void Awake()

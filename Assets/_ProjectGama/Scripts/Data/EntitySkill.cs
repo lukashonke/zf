@@ -5,7 +5,6 @@ using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Content.Skills;
 using Assets._ProjectGama.Scripts.Mono.Entities;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Data
@@ -131,25 +130,7 @@ namespace Assets._ProjectGama.Scripts.Data
         
         public Hotkeys hotkey;
 
-        [ValueDropdown("actionGridValue")]
-        [ShowIf("isVisibleInGrid")]
         public int actionGridSlot;
-        
-        private static IEnumerable actionGridValue = new ValueDropdownList<int>()
-        {
-            {"0 (top left)", 0},
-            {"1", 1},
-            {"2", 2},
-            {"3 (top right)", 3},
-            {"4", 4},
-            {"5", 5},
-            {"6", 6},
-            {"7", 7},
-            {"8 (bottom left)", 8},
-            {"9", 9},
-            {"10", 10},
-            {"11 (buttom right)", 11},
-        };
     }
 
     [Flags]

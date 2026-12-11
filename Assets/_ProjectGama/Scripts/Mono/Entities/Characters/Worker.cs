@@ -33,7 +33,6 @@ using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using Pathfinding;
 using QFSW.QC.Containers;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
@@ -146,113 +145,110 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public class Worker : Player
     {
-        [HideInInspector][FoldoutGroup("References")]public StatusbarData workBar;
+        [HideInInspector]public StatusbarData workBar;
 
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onCarrySound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onDropSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onCraftStartSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onCraftFinishSound;
+        [SoundGroup] public string onCarrySound;
+        [SoundGroup] public string onDropSound;
+        [SoundGroup] public string onCraftStartSound;
+        [SoundGroup] public string onCraftFinishSound;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
+        [JsonProperty][Tooltip("How often are AI modules updated. Lower value means more responsive AI.")]
         public float aiUpdateInterval = 0.5f;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max distance in which other entities can be seen.")]
+        [JsonProperty][Upgradable][Tooltip("Max distance in which other entities can be seen.")]
         public float visibilityRange = 7f;
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
+        [JsonProperty][Tooltip("All historically hated entities are continously 'forgotten' by decreasing their hatred value. This interval specifies how often is hatred reduced. Lower value means if forgets hated objects more quickly.")]
         public float aggressionReduceInterval = 2f;
 
-        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [JsonProperty] [Tooltip("TODO")]
         public bool avoidPathsToDangerousAreas = false;
-        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [JsonProperty] [Tooltip("TODO")]
         public bool avoidWorkInDangerousAreas = false;
 
-        [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [Tooltip("TODO")]
         public bool isCurrentlyGettingAwayFromDangerousArea = false;
 
-        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [JsonProperty] [Tooltip("TODO")]
         public int avoidDangerousAreasLookAhead = 4;
 
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Critical hit chance when attacking. Max is 1000.")]
+        [JsonProperty][Tooltip("Critical hit chance when attacking. Max is 1000.")]
         public int criticalHitChance = 200;
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("If critical hit, damage is multiplied by this value.")]
+        [JsonProperty][Tooltip("If critical hit, damage is multiplied by this value.")]
         public float criticalDamageMultiplier = 5;
 
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Max distance in which this worker can still closely work. Eg. reload a trap.")] 
+        [JsonProperty][Tooltip("Max distance in which this worker can still closely work. Eg. reload a trap.")] 
         public float workDistance = 0.75f;
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Duration it takes to reload a trap is multiplied by this number. 1 means no change.")]
+        [JsonProperty][Tooltip("Duration it takes to reload a trap is multiplied by this number. 1 means no change.")]
         public float reloadTrapSpeedMul = 1f;
 
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Current focus (role) of the worker. Defines what kind of automatic work this worker is doing. Eg. woodcutting, transporting resources, reloading traps, etc.")]
+        [JsonProperty][Tooltip("Current focus (role) of the worker. Defines what kind of automatic work this worker is doing. Eg. woodcutting, transporting resources, reloading traps, etc.")]
         public WorkerFocus focus = WorkerFocus.None;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max number of items that can be carried by this worker.")]
+        [JsonProperty][Upgradable][Tooltip("Max number of items that can be carried by this worker.")]
         public int maximumCarry = 50;
 
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("How much is worker slowed down if it carries anything. 1 = by 0%, 0.3 = by 70%")]
+        [JsonProperty][Tooltip("How much is worker slowed down if it carries anything. 1 = by 0%, 0.3 = by 70%")]
         public float carrySlowDown = 1f;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
+        [JsonProperty][Upgradable][Tooltip("How often is it hitting harvested resource (eg. hitting tree with axe).")]
         public float harvestHitInterval = 1f;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [JsonProperty][Upgradable]
         public float woodHarvestHitInterval = 1f;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [JsonProperty][Upgradable]
         public float stoneHarvestHitInterval = 1f;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [JsonProperty][Upgradable]
         public float ironHarvestHitInterval = 1f;
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [JsonProperty][Upgradable]
         public float explosiumHarvestHitInterval = 1f;
         
-        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("How far can be to harvest resource.")]
+        [JsonProperty] [Tooltip("How far can be to harvest resource.")]
         public float harvestDistance = 0.5f;
 
-        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("1.0 = default, 1.1=+10%")]
+        [JsonProperty] [Tooltip("1.0 = default, 1.1=+10%")]
         public float workerConstructionSpeed = 1.0f;
 
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for woodcutters.")]
+        [JsonProperty][Tooltip("Policy for woodcutters.")]
         public WoodcuttingPolicy woodcuttingPolicy = WoodcuttingPolicy.CarryToClosestStorageBox;
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Policy for resource.")]
+        [JsonProperty][Tooltip("Policy for resource.")]
         public CarrierPolicy carrierPolicy = CarrierPolicy.DoAll;
-        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for workshop workers.")]
+        [JsonProperty] [Tooltip("Policy for workshop workers.")]
         public WorkshopWorkerPolicy workshopWorkerPolicy = WorkshopWorkerPolicy.CraftArrow;
-        [JsonProperty] [FoldoutGroup("Worker")] [Tooltip("Policy for corpse carriers.")]
+        [JsonProperty] [Tooltip("Policy for corpse carriers.")]
         public CarryCorpsePolicy corpseCarryPolicy = CarryCorpsePolicy.CarryCollectedByTrap;
         
         [JsonProperty]
-        [FoldoutGroup("Worker")]
         [Tooltip("Policy for miners.")]
         public MinerPolicy minerPolicy = MinerPolicy.MineAll;
 
-        [JsonProperty][FoldoutGroup("Worker")][Tooltip("Additional data used for AI Activity Orchestrator.")]
+        [JsonProperty][Tooltip("Additional data used for AI Activity Orchestrator.")]
         public OrchestratorData orchestratorData = new OrchestratorData();
 
-        [FoldoutGroup("Worker")][Tooltip("List of entities this worker is carrying.")]
+        [Tooltip("List of entities this worker is carrying.")]
         public List<Entity> carrying = new List<Entity>();
         [JsonProperty][HideInInspector] private List<long> carryingIds;
 
-        [FoldoutGroup("Worker")][Tooltip("Targeted resource to be harvested by this worker.")]
+        [Tooltip("Targeted resource to be harvested by this worker.")]
         public Entity harvestTarget; // TODO add restore/save
 
-        [FoldoutGroup("Worker")] [Tooltip("Maximum distance in which worker can build.")]
+        [Tooltip("Maximum distance in which worker can build.")]
         public float maxBuildDistance = 2f;
 
-        [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [Tooltip("TODO")]
         public Oven assignedOven;
-        [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [Tooltip("TODO")]
         public long assignedOvenId; // TODO use
 
-        [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [Tooltip("TODO")]
         public MonsterExtractor assignedMonsterExtractor;
-        [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [Tooltip("TODO")]
         public long assignedMonsterExtractorId; // TODO use
 
-        [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [Tooltip("TODO")]
         public WorkshopBench workshopBench; // TODO save / restore
-        [FoldoutGroup("AI")] [Tooltip("TODO")]
+        [Tooltip("TODO")]
         public long workshopBenchId; // TODO use
 
-        [FoldoutGroup("References")]
         public GameObject carryingInfoTemplate;
-        [FoldoutGroup("References")]
         public List<CarryingInfo> carryingInfo = new List<CarryingInfo>();
 
         public Worker()

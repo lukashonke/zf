@@ -55,7 +55,6 @@ MonoBehaviour:
     - QFSW.QC.QGUI
     - QFSW.QC.Serializers
     - QFSW.QC.UI
-    - Sirenix.OdinInspector.Modules.UnityMathematics
     - Zf.PlayModeTests
     - Zf.TestBridge
     showAdvancedSettings: 0

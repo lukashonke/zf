@@ -9,28 +9,23 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using Sirenix.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
-    public class StartSettings : SerializedMonoBehaviour
+    public class StartSettings : MonoBehaviour
     {
-        [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined upgrades")]
+        [JsonProperty] 
         public List<PrebuiltUpgrades> prebuiltTrapUpgrades = new List<PrebuiltUpgrades>();
 
-        [JsonProperty] [TabGroup("Start stuff")] [Title("Predefined orders to spawned workers.")]
+        [JsonProperty] 
         public List<InitialWorkerOrder> workerOrders = new List<InitialWorkerOrder>();
 
         public ScenarioAddResources startingResources;
 
-        [Title("Use custom population limit boost - free pop limit you have without building any houses")]
         public bool useCustomPopulationLimitBoost = false;
 
-        [ShowIf("useCustomPopulationLimitBoost")]
         public int customPopulationLimitBoostValue = 10;
 
         public List<PrefabIds> lockedBuilds = new List<PrefabIds>();

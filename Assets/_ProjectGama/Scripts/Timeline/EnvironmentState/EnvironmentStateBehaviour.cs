@@ -1,7 +1,6 @@
 ﻿using System;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
-using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -10,7 +9,6 @@ namespace _ProjectGama.Scripts.Timeline.EnvironmentState
     [Serializable]
     public class EnvironmentStateBehaviour : PlayableBehaviour
     {
-        [OdinSerialize]
         public EnvironmentStateSettings settings;
 
         [NonSerialized] private bool wasTriggered = false;

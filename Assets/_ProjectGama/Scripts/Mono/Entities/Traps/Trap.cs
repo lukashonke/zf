@@ -16,7 +16,6 @@ using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -28,49 +27,46 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Trap : Character, ITriggerable
     {
-        [FoldoutGroup("References")]
         public TrapTrigger.TrapTrigger trapTrigger;
         
-        [FoldoutGroup("References")]
         public GameObject workerAccessPoint;
 
-        [FoldoutGroup("Trap")] [ReadOnly] public Vector3Int[] tiles;
+        public Vector3Int[] tiles;
 
-        [FoldoutGroup("References")]
         public ReloadIndicator reloadIndicator;
 
         [HideInInspector]
         public ReloadIndicator.TrapIndicatorState forcedIndicatorState = ReloadIndicator.TrapIndicatorState.Default;
 
-        [FoldoutGroup("Trap")][Tooltip("List of tiles where this trap can be triggered.")]
+        [Tooltip("List of tiles where this trap can be triggered.")]
         public List<Vector3Int> triggerTiles = new List<Vector3Int>();
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How long it takes a worker to reload this trap.")]
+        [JsonProperty][Upgradable][Tooltip("How long it takes a worker to reload this trap.")]
         public float reloadTrapSpeed = 2f;
 
         public float reloadTrapSpeedMul = 1f;
         
         public float reloadTrapSpeedAdd = 0f;
         
-        [FoldoutGroup("Trap")][Tooltip("List of workers that are assigned to handle or reload this trap.")]
+        [Tooltip("List of workers that are assigned to handle or reload this trap.")]
         public List<Character> assignedWorkers = new List<Character>();
 
-        [JsonProperty][FoldoutGroup("Trap")][PropertyTooltip("If true, this trap is currently triggered.")]
+        [JsonProperty]
         public bool IsTriggered { get; set; }
 
-        [FoldoutGroup("Trap")][Tooltip("List of 2D colliders that are currently triggering this trap.")]
+        [Tooltip("List of 2D colliders that are currently triggering this trap.")]
         public List<Collider2D> triggeredBy = new List<Collider2D>();
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Max distance from this trap in which player can still draw/specify a trigger. This is to not have triggers too far away from this trap.")]
+        [JsonProperty][Upgradable][Tooltip("Max distance from this trap in which player can still draw/specify a trigger. This is to not have triggers too far away from this trap.")]
         public int maxTriggerDistanceFromTrap = 10;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("If true, this trap is being reloaded")]
+        [JsonProperty][Tooltip("If true, this trap is being reloaded")]
         public bool isReloading = false;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("If true, this trap can be activated even by friendly entities. (which can be fatal to them)")]
+        [JsonProperty][Tooltip("If true, this trap can be activated even by friendly entities. (which can be fatal to them)")]
         public bool canBeActivatedByFriendly = true;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Thickness of trigger")][OnValueChanged("RedrawTrigger")]
+        [JsonProperty][Tooltip("Thickness of trigger")]
         public float triggerThickness = 0.5f;
         
         public Worker operatedBy;

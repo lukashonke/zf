@@ -8,8 +8,6 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
@@ -20,7 +18,7 @@ using Object = UnityEngine.Object;
 namespace Assets._ProjectGama.Scripts.Scriptable
 {
     [CreateAssetMenu(fileName = "Pages Settings", menuName = "Gama/Configuration/Pages Settings")]
-    public class PagesSettings : SerializedScriptableObject
+    public class PagesSettings : ScriptableObject
     {
         public List<CodexSection> sections = new List<CodexSection>();
 

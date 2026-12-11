@@ -13,7 +13,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -46,12 +45,12 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         [FormerlySerializedAs("environmentStateSettingsNative")]
         public SerializableDictionary<EnvironmentState, EnvironmentStateVisualSettings> environmentStateSettings = new SerializableDictionary<EnvironmentState, EnvironmentStateVisualSettings>();
 
-        [FoldoutGroup("ResearchPanel")] public Color researchPurchasedColor;
-        [FoldoutGroup("ResearchPanel")] public Color researchLockedColor;
-        [FoldoutGroup("ResearchPanel")] public Color researchInProgressColor;
-        [FoldoutGroup("ResearchPanel")] public Sprite researchLockIcon;
+        public Color researchPurchasedColor;
+        public Color researchLockedColor;
+        public Color researchInProgressColor;
+        public Sprite researchLockIcon;
         
-        [Button("Recalculate shadows")]
+        [ContextMenu("Recalculate shadows")]
         public void UpdateShadows()
         {
             var obj = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();

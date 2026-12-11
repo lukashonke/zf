@@ -24,7 +24,6 @@ using FoW;
 using FunkyCode;
 using Guirao.UltimateTextDamage;
 using Shapes;
-using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -51,93 +50,79 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public static Tilemap Tilemap => Instance.StructuresTilemap;
         
-        [Required]
         public Scenarios.AttackSettings AttackSettings;
         
-        [Required]
         public Scenarios.StartSettings StartSettings;
         
-        [FormerlySerializedAs("MessageSettings")] [Required]
+        [FormerlySerializedAs("MessageSettings")] 
         public Scenarios.ScenarioSettings scenarioSettings;
 
-        [Required]
         public BuildingSettings buildingSettings;
-        [FormerlySerializedAs("combatSettings")] [Required]
+        [FormerlySerializedAs("combatSettings")] 
         public CombatAnimationSettings combatAnimationSettings;
-        [FormerlySerializedAs("tradeSettings")] [Required]
+        [FormerlySerializedAs("tradeSettings")] 
         public ResourceSettings resourceSettings;
-        [Required]
         public VisualSettings visualSettings;
-        [Required]
         public References references;
-        [Required]
         public MapGenSettings mapgenSettings;
-        [Required]
         public TileSettings tileSettings;
-        [Required]
         public PathfindingSettings pathfindingSettings;
-        [Required]
         public PerformanceSettings performanceSettings;
-        [Required]
         public NameSettings nameSettings;
-        [Required]
         public PagesSettings pageSettings;
 
         public UpgradableConstants upgradableConstants;
         
-        [Required] 
         public SkillSystem SkillSystem;
         
         // other
-        [FoldoutGroup("References")]public GamespaceCanvas GamespaceCanvas;
-        [FoldoutGroup("References")]public ContextMenuManager ContextMenuManager;
-        [FoldoutGroup("References")]public GameobjectSelector GameobjectSelector;
-        [FoldoutGroup("References")]public MapEditor MapEditor;
-        [FoldoutGroup("References")]public Gamestatus Status;
-        [FoldoutGroup("References")]public Gamesaver Gamesaver;
-        [FoldoutGroup("References")]public ActivityOrchestrator ActivityOrchestrator;
-        [FoldoutGroup("References")]public FogOfWarTeam FogOfWar;
-        [FormerlySerializedAs("DayNightManager")] [FoldoutGroup("References")]public TimeManager timeManager;
-        [FoldoutGroup("References")]public HoverSelectorManager HoverSelectorManager;
-        [FoldoutGroup("References")]public GameobjectHolder GameobjectHolder;
-        [FoldoutGroup("References")] public LightingManager2D LightingManager;
-        [FoldoutGroup("References")] public NotificationSystem NotificationSystem;
-        [FoldoutGroup("References")] public TileNotifier TileNotifier;
-        [FoldoutGroup("References")] public UltimateTextDamageManager TextManager;
-        [FoldoutGroup("References")] public MapgenSceneSettings MapGenSceneSettings;
-        [FoldoutGroup("References")] public MinimapController MinimapController;
-        [FoldoutGroup("References")] public GameObject CameraHolder;
+        public GamespaceCanvas GamespaceCanvas;
+        public ContextMenuManager ContextMenuManager;
+        public GameobjectSelector GameobjectSelector;
+        public MapEditor MapEditor;
+        public Gamestatus Status;
+        public Gamesaver Gamesaver;
+        public ActivityOrchestrator ActivityOrchestrator;
+        public FogOfWarTeam FogOfWar;
+        [FormerlySerializedAs("DayNightManager")] public TimeManager timeManager;
+        public HoverSelectorManager HoverSelectorManager;
+        public GameobjectHolder GameobjectHolder;
+        public LightingManager2D LightingManager;
+        public NotificationSystem NotificationSystem;
+        public TileNotifier TileNotifier;
+        public UltimateTextDamageManager TextManager;
+        public MapgenSceneSettings MapGenSceneSettings;
+        public MinimapController MinimapController;
+        public GameObject CameraHolder;
 
         [HideInInspector] public AiOrchestrator aiOrchestrator;
         
-        [Required]
         public GameObject World;
-        [Required]
         public GameObject WorldGenerated;
 
         //[FoldoutGroup("References")]public MMFeedback MMFeedback;
 
-        [FoldoutGroup("References")]public Grid Grid;
+        public Grid Grid;
         //public Tilemap TrapsTilemap; // tiles on top of structures - no colliders
-        [FoldoutGroup("References")]public Tilemap StructuresTilemap; // structures that cannot be walked on - eg. walls
-        [FoldoutGroup("References")]public Tilemap GroundTilemap; // walkable (grass, path, etc.)
-        [FoldoutGroup("References")]public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
-        [FoldoutGroup("References")]public Tilemap CustomFloorsTilemap;
-        [FoldoutGroup("References")]public Tilemap InvisibleObstaclesTilemap;
-        [FoldoutGroup("References")]public Tilemap MapGenTilemap;
+        public Tilemap StructuresTilemap; // structures that cannot be walked on - eg. walls
+        public Tilemap GroundTilemap; // walkable (grass, path, etc.)
+        public Tilemap TerrainTilemap; // terrain elements that cannot be walked on - eg. rocks, tree
+        public Tilemap CustomFloorsTilemap;
+        public Tilemap InvisibleObstaclesTilemap;
+        public Tilemap MapGenTilemap;
 
 
-        [FoldoutGroup("References")] public DamageStateView damageView;
+        public DamageStateView damageView;
 
-        [FoldoutGroup("References")]public GridInformation GridInformation;
+        public GridInformation GridInformation;
 
-        [Required] [FoldoutGroup("References")] public GameObject trapTriggersParent;
+        public GameObject trapTriggersParent;
 
-        [FoldoutGroup("UI")]public Dropdown gameactionDropdown;
+        public Dropdown gameactionDropdown;
 
-        [FoldoutGroup("Settings")] public int numberOfHighPriorityBackgroundEntityChecksPerFrame = 1;
-        [FoldoutGroup("Settings")] public int numberOfMediumPriorityBackgroundEntityChecksPerFrame = 1;
-        [FoldoutGroup("Settings")] public int numberOfLowPriorityBackgroundEntityChecksPerFrame = 1;
+        public int numberOfHighPriorityBackgroundEntityChecksPerFrame = 1;
+        public int numberOfMediumPriorityBackgroundEntityChecksPerFrame = 1;
+        public int numberOfLowPriorityBackgroundEntityChecksPerFrame = 1;
 
         [HideInInspector]public ZombieTraversalProvider ZombieTraversalProvider;
         [HideInInspector]public PlayerTraversalProvider playerTraversalProvider;

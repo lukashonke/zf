@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _ProjectGama.Scripts.Timeline.GameEvents
@@ -13,7 +12,6 @@ namespace _ProjectGama.Scripts.Timeline.GameEvents
     {
         public GameEventType type;
         
-        [ShowIf("type", GameEventType.AddResources)]
         public List<ScenarioAddResourcesItem> resources = new List<ScenarioAddResourcesItem>();
 
         public void Trigger()

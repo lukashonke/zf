@@ -8,7 +8,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Item;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -21,7 +20,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     {
         public Dictionary<GameResource, int> resources => Gamestatus.Instance.resources;
 
-        [JsonProperty][FoldoutGroup("Storage")][Tooltip("maximum storage capacity for this box")]
+        [JsonProperty][Tooltip("maximum storage capacity for this box")]
         public int capacity = 100 * 100;
 
         /// <summary>

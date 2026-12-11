@@ -16,7 +16,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
-using Sirenix.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -550,7 +549,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         /// </summary>
         public void ClearSelected()
         {
-            GameobjectHolder.Instance.players.ForEach(x => x.IsSelectedByPlayer = false);
+            foreach (var x in GameobjectHolder.Instance.players) x.IsSelectedByPlayer = false;
 
             if (singleSelectedEntity != null)
             {

@@ -12,15 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea4acf9e2af2475995c3d71d6a91d11c, type: 3}
   m_Name: Pages Settings
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
   sections:
   - icon: {fileID: 21300000, guid: ab46278f043262b4cbe4e452f85bba7e, type: 3}
     title: Introduction

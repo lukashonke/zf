@@ -18,7 +18,6 @@ using Assets._ProjectGama.Scripts.Scriptable;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
@@ -29,89 +28,87 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Player : Character
     {
-        [HideInInspector][FoldoutGroup("References")]public StatusbarData stressBar;
-        [HideInInspector][FoldoutGroup("References")]public StatusbarData meleeBar;
+        [HideInInspector]public StatusbarData stressBar;
+        [HideInInspector]public StatusbarData meleeBar;
         
-        [FoldoutGroup("References")][Sirenix.OdinInspector.ReadOnly]
         public GameObject attackTargetVisualiser;
         
-        [FoldoutGroup("References")][ReadOnly]
         public GameObject movementPathVisualiser;
 
-        [SoundGroup][FoldoutGroup("Sounds")] public string onSelectedSound;
-        [SoundGroup][FoldoutGroup("Sounds")] public string onOrderSound;
+        [SoundGroup]public string onSelectedSound;
+        [SoundGroup]public string onOrderSound;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to panic per single zombie seen")][ReadOnly] 
+        [JsonProperty][Tooltip("Chance to panic per single zombie seen")]
         public SoldierMentalStatus mentalStatus;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to panic per single zombie seen")] 
+        [JsonProperty][Tooltip("Chance to panic per single zombie seen")] 
         public float panicChancePerSingleZombie = 5f;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Chance to fast retreat if enemy is too close")] 
+        [JsonProperty][Tooltip("Chance to fast retreat if enemy is too close")] 
         public float fastRetreatChance = 100f;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("distance between soldier and his attack target when soldier will start retreating (he will slowly walk backwards, still shooting at target)")] 
+        [JsonProperty][Tooltip("distance between soldier and his attack target when soldier will start retreating (he will slowly walk backwards, still shooting at target)")] 
         public float retreatDistance = 3;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("distance between soldier and his attack target when soldier will start retreating QUICKLY (means he will turn around and run away)")] 
+        [JsonProperty][Tooltip("distance between soldier and his attack target when soldier will start retreating QUICKLY (means he will turn around and run away)")] 
         public float fastRetreatDistance = 1.5f;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("if panic is triggered, how long will it last")] 
+        [JsonProperty][Tooltip("if panic is triggered, how long will it last")] 
         public float panicDuration = 10f;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("how long does a fast retreat (run away) take")] 
+        [JsonProperty][Tooltip("how long does a fast retreat (run away) take")] 
         public float fastRetreatDuration = 3f;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("how long does a retreat take")] 
+        [JsonProperty][Tooltip("how long does a retreat take")] 
         public float retreatDuration = 0f;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("Max distance in which this worker can still closely interract with something.")] 
+        [JsonProperty][Tooltip("Max distance in which this worker can still closely interract with something.")] 
         public float interractionDistance = 0.5f;
 
-        [JsonProperty] [FoldoutGroup("AI")] [Tooltip("The soldier is ordered to retreat if zombie gets too close.")]
+        [JsonProperty] [Tooltip("The soldier is ordered to retreat if zombie gets too close.")]
         public bool isAllowingRetreat = true;
         
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("How often is Update() method called in activites.")] 
+        [JsonProperty][Tooltip("How often is Update() method called in activites.")] 
         public float activityUpdateInterval = .5f;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("List of activities running on this entity.")] 
+        [JsonProperty][Tooltip("List of activities running on this entity.")] 
         public List<Activity> activities = new List<Activity>();
         
         //[HideInInspector]
         public List<PlayerOrder> skillActions;
 
-        [JsonProperty][FoldoutGroup("AI")][Tooltip("If true, activities are currently paused and not running.")][ReadOnly] 
+        [JsonProperty][Tooltip("If true, activities are currently paused and not running.")]
         public bool isPausingActivities = false;
 
         [HideInInspector][Tooltip("If melee attack status bar is shown.")] 
         public bool meleeBarShown = false;
 
-        [JsonProperty][FoldoutGroup("Health")][Tooltip("TODO")]
+        [JsonProperty][Tooltip("TODO")]
         public float delayToResurrectZombie = 5f;
 
-        [FoldoutGroup("AI")][Tooltip("TODO")]
+        [Tooltip("TODO")]
         public bool fleeTowardsSafeZone = false;
 
-        [FoldoutGroup("Obsolete")][Tooltip("TODO")]
+        [Tooltip("TODO")]
         public bool isUnhappy;
         
-        [FoldoutGroup("Main")][Tooltip("Sends a notification whenever this player is leveled up.")]
+        [Tooltip("Sends a notification whenever this player is leveled up.")]
         public bool notifyPlayerWhenLevelUp = false;
 
-        [FoldoutGroup("Movement")][Tooltip("TODO")]
+        [Tooltip("TODO")]
         public float happinessMovementMul = 1f;
         
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
+        [JsonProperty][Upgradable][Tooltip("How many zombies can attack this soldier. If more zombies are attacking this player, other zombies will ignore him.")]
         public int maxAttackers = 10;
         
         /// <summary>The unit's skills by skill id; runtime state, never saved.</summary>
-        [NonSerialized][ShowInInspector][FoldoutGroup("Main")][Tooltip("Skill instances with their data")]
+        [NonSerialized][Tooltip("Skill instances with their data")]
         public Dictionary<string, EntitySkill> skillData = new Dictionary<string, EntitySkill>();
         
-        [JsonProperty][FoldoutGroup("Combat")][BoxGroup("Combat/Melee")][Tooltip("Upon hitting in melee attack, players movement will be blocked for this duration.")][ShowIf("hasMeleeAttack")]
+        [JsonProperty][Tooltip("Upon hitting in melee attack, players movement will be blocked for this duration.")]
         public float blockMovementOnMeleeAttackHitDuration;
         
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("When enemies are closer than this distance, the soldier will auto attack them (go to them and fight them).")]
+        [JsonProperty][Upgradable][Tooltip("When enemies are closer than this distance, the soldier will auto attack them (go to them and fight them).")]
         public float maxDistanceToAutoAttackEnemy = 5f;
 
         private bool visualiseOrderCoroutineRunning = false;

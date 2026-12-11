@@ -6,7 +6,6 @@ using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -25,10 +24,9 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         public float researchDuration;
 
-        [OnValueChanged("UpdateOriginalColor")]
         public Color originalColor;
 
-        [Button("Update Visual")]
+        [ContextMenu("Update Visual")]
         public void UpdateVisual()
         {
             foreach (Transform child in this.transform)

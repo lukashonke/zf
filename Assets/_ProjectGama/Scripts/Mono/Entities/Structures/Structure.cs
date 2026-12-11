@@ -21,7 +21,6 @@ using FoW;
 using Newtonsoft.Json;
 using Pathfinding;
 using Shapes;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -42,36 +41,29 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public abstract class Structure : Entity, ICanQueueBuild
     {
-        [FoldoutGroup("References")] 
         public GameObject spawnUnitPosition;
         
         //TODO Tile dat pryc u Structures a pouzivat jen GridInformation na ulozeni infa o tom kde je Structure
-        [ReadOnly][FoldoutGroup("Structure")] public Tile tile;
+        public Tile tile;
 
-        [FoldoutGroup("Structure")] 
         public SpriteRenderer damageOverlay;
-        [FoldoutGroup("Structure")] 
         public SpriteMask damageOverlayMask;
-        [FoldoutGroup("Structure")] 
         public DamageOverlayType damageOverlayType = DamageOverlayType.Unknown;
 
-        [FoldoutGroup("Structure")] 
         public GameObject leftOverWhenKilled;
 
-        [ReadOnly][FoldoutGroup("Structure")] 
         public Vector3Int startPosition;
-        [ReadOnly][FoldoutGroup("Structure")] 
         public Vector3Int[] tilesPositions;
         
         public int width = 1;
         public int height = 1;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] 
+        [Upgradable] 
         public int regenerateHpAmount = 10;
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] 
+        [Upgradable] 
         public float regenerateHpIntervalSec = 1f;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] 
+        [Upgradable] 
         public float delayToRegenerateHpSinceReceivedDamage = 10f;
 
         /// <summary>
@@ -81,52 +73,43 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         protected GameObject permanentInfo;
 
-        [FoldoutGroup("Structure")]
         public const float structureBoundsIncrease = .125f;
 
         private bool leftOverSpawned = false;
 
-        [FoldoutGroup("Structure")]
         public bool canBeAttackedWhenSeen = false;
 
-        [FoldoutGroup("Structure")]
         public bool unmaskFow = false;
         
-        [FoldoutGroup("Structure")]
         public Vector2Int unmaskFowSize = Vector2Int.zero;
 
-        [FoldoutGroup("References")]
         public CompositeStructure parentStructure;
 
-        [FoldoutGroup("Structure")]
         public int buildUnitsQueueSize = 5;
         
-        [FoldoutGroup("Structure")]
         public int buildUnitsInProgressCount = 1;
 
-        [ReadOnly][FoldoutGroup("Structure")]
         public Vector3? spawnUnitWaypoint;
         
-        [JsonProperty][FoldoutGroup("Upgrades")][Tooltip("List of upgrades owned by this entity.")][ReadOnly] 
+        [JsonProperty][Tooltip("List of upgrades owned by this entity.")]
         public HashSet<string> upgrades = new HashSet<string>();
 
-        [FoldoutGroup("Structure")]
         public float buildDurationMul = 1.0f;
         
-        [ReadOnly]public List<ScheduledBuild> scheduledBuilds = null;
-        [ReadOnly]public List<ScheduledBuild> inProgressBuilds = null;
+        public List<ScheduledBuild> scheduledBuilds = null;
+        public List<ScheduledBuild> inProgressBuilds = null;
         
         public bool isWalkable = true;
         
-        [FoldoutGroup("Main")][Upgradable][Tooltip("How much building speed is boosted. 0 = no boost, 0.5 = 50% boost.")]
+        [Upgradable][Tooltip("How much building speed is boosted. 0 = no boost, 0.5 = 50% boost.")]
         public float buildingBoost = 0;
 
         public StructureMaterial material = StructureMaterial.Wood;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("TODO")]
+        [Upgradable] [Tooltip("TODO")]
         public int experienceAwarded = 0;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [Tooltip("If 0, experience is only awarded if the soldier deals any damage to this zombie. If > 0, experience is given to all soldiers near the zombie in this distance.")]
+        [Upgradable] [Tooltip("If 0, experience is only awarded if the soldier deals any damage to this zombie. If > 0, experience is given to all soldiers near the zombie in this distance.")]
         public float experienceAwardedRadius = 20f;
 
         public override void Awake()
@@ -823,7 +806,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return canBeAttackedWhenSeen;
         }
 
-        [Button("Debug Tiles")]
+        [ContextMenu("Debug Tiles")]
         public void DebugTile()
         {
             drawingDebugInfo = !drawingDebugInfo;

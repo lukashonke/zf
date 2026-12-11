@@ -64,7 +64,7 @@ In a player build, `content.reload` reads `StreamingAssets/Content` inside the b
 
 ## Migration status
 
-Content comes out of Odin-serialized ScriptableObjects one kind at a time. For each kind a one-time editor script writes the JSON from the assets, loads it back the way the game does and compares every field with the assets; then the game switches to the JSON and the assets are deleted.
+Content came out of the former Odin-serialized ScriptableObjects one kind at a time. For each kind a one-time editor script writes the JSON from the assets, loads it back the way the game does and compares every field with the assets; then the game switches to the JSON and the assets are deleted.
 
 | Content | Status |
 |---|---|

@@ -19,7 +19,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Traps.PushTrapUtils;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -27,17 +26,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class PushTrap : ReloadingTrap, ICanFire
     {
-        [FoldoutGroup("References")][Tooltip("Handle which physically pushes enemies away.")]
+        [Tooltip("Handle which physically pushes enemies away.")]
         public PushTrapHandle handle;
 
-        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")] public string shotSound;
+        [SoundGroup] [Tooltip("TODO")] public string shotSound;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
+        [JsonProperty][Tooltip("If true, this trap was activated and to use it again, it needs to be reloaded.")]
         public bool fired = false;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO -- ?? How long does it take for this trap to fully retract - fire.")]
+        [JsonProperty][Tooltip("TODO -- ?? How long does it take for this trap to fully retract - fire.")]
         public float shootDuration = .5f;
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("TODO")][Upgradable]
+        [JsonProperty][Tooltip("TODO")][Upgradable]
         public float shootSpeed = .5f;
 
         private float minReloadTime;

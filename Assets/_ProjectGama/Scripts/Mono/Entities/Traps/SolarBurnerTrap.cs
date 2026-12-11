@@ -17,7 +17,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using PathologicalGames;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
@@ -35,13 +34,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         [UpgradableReference]
         public GameObject laserEffect;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [Upgradable]
         public float burnSpeed = 1f;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [Upgradable]
         public float damageInterval = 0.5f;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable]
+        [Upgradable]
         public int damagePerInterval = 5;
 
         public float hitEffectInterval = .5f;

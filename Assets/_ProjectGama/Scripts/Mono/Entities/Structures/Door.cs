@@ -10,7 +10,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using Pathfinding;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
@@ -21,16 +20,16 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class Door : Structure
     {
-        [JsonProperty][FoldoutGroup("Door")][Tooltip("Direction that point where this door moves when it slides open")]
+        [JsonProperty][Tooltip("Direction that point where this door moves when it slides open")]
         public Vector3 openDirection;
         
-        [JsonProperty][FoldoutGroup("Door")][Tooltip("True if door are opened")]
+        [JsonProperty][Tooltip("True if door are opened")]
         public bool opened = false;
-        [JsonProperty][FoldoutGroup("Door")][Tooltip("if true, door is supposed to be opened (it might be opened or it might be opening atm). If false, door is supposed to be closed.")]
+        [JsonProperty][Tooltip("if true, door is supposed to be opened (it might be opened or it might be opening atm). If false, door is supposed to be closed.")]
         public bool targetOpened = true;
-        [JsonProperty][FoldoutGroup("Door")][Tooltip("force door to be always open")]
+        [JsonProperty][Tooltip("force door to be always open")]
         public bool forceOpened = false;
-        [JsonProperty][FoldoutGroup("Door")][Tooltip("how long does it take to open or close the door")]
+        [JsonProperty][Tooltip("how long does it take to open or close the door")]
         public float openSpeed = 1f;
 
         private float openStatus; // closed = 0, opened = 100

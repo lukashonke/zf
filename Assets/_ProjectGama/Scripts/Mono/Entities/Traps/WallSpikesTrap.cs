@@ -10,7 +10,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -18,17 +17,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
 {
     public class WallSpikesTrap : StationaryTrap
     {
-        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")] public string spikedSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")] public string dealDamageSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] [Tooltip("TODO")] public string onVelocityDamageSound;
+        [SoundGroup] [Tooltip("TODO")] public string spikedSound;
+        [SoundGroup] [Tooltip("TODO")] public string dealDamageSound;
+        [SoundGroup] [Tooltip("TODO")] public string onVelocityDamageSound;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("How often can this trap give damage. This number is shared for all entities that touch this trap.")]
+        [JsonProperty][Tooltip("How often can this trap give damage. This number is shared for all entities that touch this trap.")]
         public float damageDealInterval = 2f;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("Amount of damage given to nearby monsters.")]
+        [JsonProperty][Tooltip("Amount of damage given to nearby monsters.")]
         public int damageNearby = 30;
 
-        [JsonProperty][FoldoutGroup("Trap")][Tooltip("When enemy hits this trap with velocity, the received damage = velocity * this value.")]
+        [JsonProperty][Tooltip("When enemy hits this trap with velocity, the received damage = velocity * this value.")]
         public float velocityToDamageMultiplier = 3f;
 
         private float nextDealDamage;

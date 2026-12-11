@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Assets._ProjectGama.Scripts.Scriptable;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono
@@ -13,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Mono
     {
         public ShadowType shadowType;
 
-        [Button("Recalculate shadow")]
+        [ContextMenu("Recalculate shadow")]
         public void RecalculateShadow()
         {
             var pos = Gamesystem.Instance.visualSettings.shadowPosition[shadowType];

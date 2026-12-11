@@ -15,7 +15,6 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

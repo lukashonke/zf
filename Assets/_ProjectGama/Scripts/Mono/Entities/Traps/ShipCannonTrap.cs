@@ -17,7 +17,6 @@ using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using Newtonsoft.Json;
 using PathologicalGames;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -26,7 +25,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
     [JsonObject(MemberSerialization.OptIn)]
     public class ShipCannonTrap : ShootingTrap, ICanFire
     {
-        [SoundGroup] [FoldoutGroup("Sounds")] public string kaboomShotSound;
+        [SoundGroup] public string kaboomShotSound;
 
         private ParticleSystem reloadedFireEffect;
         private ParticleSystem kaboomShotEffect;

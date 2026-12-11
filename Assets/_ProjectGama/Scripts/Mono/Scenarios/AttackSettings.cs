@@ -8,21 +8,19 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Scriptable;
 using Newtonsoft.Json;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
-    public class AttackSettings : SerializedMonoBehaviour
+    public class AttackSettings : MonoBehaviour
     {
         public int currentTimeSeconds => (int) Gamesystem.Instance.timeManager.GetTimeInGameSeconds();
 
-        [JsonProperty][TabGroup("Attacks")] [Title("Continous attack.")]
+        [JsonProperty]
         public ContinousAttackSettings continousAttacks;
 
-        [JsonProperty][TabGroup("Attacks")] [Title("Prescriped waves of attacks.")] 
-        [TableList()]
+        [JsonProperty]
         //[ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "generatedWaveName")]
         public List<AttackWave> attackWaves = new List<AttackWave>();
 
@@ -65,32 +63,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             });
         }
 
-        [BoxGroup("Create quick wawe")]
-        [ResponsiveButtonGroup("Create quick wawe/Quick Wave Group Buttons")]
+        [ContextMenu("Quick wave/AddWeakZombie")]
         public void AddWeakZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombieWeakPrefab);
 
-        [BoxGroup("Create quick wawe")]
-        [ResponsiveButtonGroup("Create quick wawe/Quick Wave Group Buttons")]
+        [ContextMenu("Quick wave/AddZombie")]
         public void AddZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombiePrefab);
 
-        [BoxGroup("Create quick wawe")]
-        [ResponsiveButtonGroup("Create quick wawe/Quick Wave Group Buttons")]
+        [ContextMenu("Quick wave/AddFatZombie")]
         public void AddFatZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombieFatPrefab);
 
-        [BoxGroup("Create quick wawe")]
-        [ResponsiveButtonGroup("Create quick wawe/Quick Wave Group Buttons")]
+        [ContextMenu("Quick wave/AddSkinnyZombie")]
         public void AddSkinnyZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombieSkinnyPrefab);
 
-        [BoxGroup("Create quick wawe")]
-        [ResponsiveButtonGroup("Create quick wawe/Quick Wave Group Buttons")]
+        [ContextMenu("Quick wave/AddEnhancedZombie")]
         public void AddEnhancedZombie() => AddQuickWaveGroupEnemies(Gamesystem.References.zombieEnhancedPrefab);
 
-        [BoxGroup("Create quick wawe")]
-        [ResponsiveButtonGroup("Create quick wawe/Quick Wave Group Buttons")]
+        [ContextMenu("Quick wave/AddWerewolf")]
         public void AddWerewolf() => AddQuickWaveGroupEnemies(Gamesystem.References.werewolfPrefab);
 
-        [BoxGroup("Create quick wawe")]
-        [ResponsiveButtonGroup("Create quick wawe/Quick Wave Group Buttons")]
+        [ContextMenu("Quick wave/AddSkeleton")]
         public void AddSkeleton() => AddQuickWaveGroupEnemies(Gamesystem.References.armoredSkeleton);
         
         /// <summary>

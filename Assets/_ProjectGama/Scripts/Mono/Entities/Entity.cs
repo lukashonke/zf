@@ -28,7 +28,6 @@ using Michsky.UI.ModernUIPack;
 using Newtonsoft.Json;
 using Pathfinding;
 using Shapes;
-using Sirenix.OdinInspector;
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
@@ -43,51 +42,50 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
     /// base game's object. Can be zombie, soldier, wall, door, projectile, etc. 
     /// </summary>
     [JsonObject(MemberSerialization.OptIn)]
-    public abstract class Entity : SerializedMonoBehaviour
+    public abstract class Entity : MonoBehaviour
     {
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][HorizontalGroup("BALANCE/CurrentHp")][Tooltip("How much health points does the entity currently have")][ProgressBar(0, "maxHp", 1, 0, 0, Height = 20)]
+        [JsonProperty][Upgradable][Tooltip("How much health points does the entity currently have")]
         public int hp;
-        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [HorizontalGroup("BALANCE/CurrentArmor")] [ProgressBar(0, "maxArmor", 1, 1, 0)][Tooltip("How much armor points does the entity currently have")]
+        [JsonProperty] [Upgradable] [Tooltip("How much armor points does the entity currently have")]
         public int armor;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][HorizontalGroup("BALANCE/MaxHp")][MinValue(0)][MaxValue(1000000)][Tooltip("Max number of health points")][Upgradable]
+        [JsonProperty][Tooltip("Max number of health points")][Upgradable]
         public int maxHp;
-        [JsonProperty] [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] [HorizontalGroup("BALANCE/MaxHp")] [Tooltip("How much armor points does the entity currently have")]
+        [JsonProperty] [Upgradable] [Tooltip("How much armor points does the entity currently have")]
         public int maxArmor;
         
         
-        [HideInInspector][FoldoutGroup("References")] public Rigidbody2D rb;
+        [HideInInspector]public Rigidbody2D rb;
         [HideInInspector] public bool hasRb;
-        [FoldoutGroup("References")][ReadOnly] public GameObject parentEntity;
-        [FoldoutGroup("References")][ReadOnly] public Entity parentEntityEntity;
-        [HideInInspector][FoldoutGroup("References")] public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
-        [HideInInspector][FoldoutGroup("References")] public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
-        [HideInInspector][FoldoutGroup("References")] public FogOfWarEvents fowEvents; // fog of war event subscriberCh
+        public GameObject parentEntity;
+        public Entity parentEntityEntity;
+        [HideInInspector]public Collider2D triggerCollider; // if entity has a trigger collider, its here. Otherwise any other collider is here
+        [HideInInspector]public Collider2D physicsCollider; // if entity has a non-Trigger collider, its here. Otherwise any collider is here.
+        [HideInInspector]public FogOfWarEvents fowEvents; // fog of war event subscriberCh
 
-        [HideInInspector][FoldoutGroup("References")] public Statusbar statusbar;
+        [HideInInspector]public Statusbar statusbar;
         
-        [HideInInspector][FoldoutGroup("References")]public StatusbarData healthBar;
+        [HideInInspector]public StatusbarData healthBar;
         
-        [HideInInspector][FoldoutGroup("References")] protected GameObject selectedIndicator;
+        [HideInInspector]protected GameObject selectedIndicator;
         
-        [HideInInspector][FoldoutGroup("References")] public SpriteRenderer spriteRenderer;
+        [HideInInspector]public SpriteRenderer spriteRenderer;
         
-        [HideInInspector][FoldoutGroup("References")] public CompositeStructure parentCompositeStructure;
+        [HideInInspector]public CompositeStructure parentCompositeStructure;
         
-        [FoldoutGroup("References")]
         public GameObject minimapBlipPrefab;
 
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onBuiltSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onDieSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onArrowHitSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onGunHitSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onArrowHitWhenDeadSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onGunHitWhenDeadSound;
-        [SoundGroup] [FoldoutGroup("Sounds")] public string onChickenHitSound;
+        [SoundGroup] public string onBuiltSound;
+        [SoundGroup] public string onDieSound;
+        [SoundGroup] public string onArrowHitSound;
+        [SoundGroup] public string onGunHitSound;
+        [SoundGroup] public string onArrowHitWhenDeadSound;
+        [SoundGroup] public string onGunHitWhenDeadSound;
+        [SoundGroup] public string onChickenHitSound;
 
-        [JsonProperty][FoldoutGroup("Object")] [Tooltip("Required for save / load functionality. The enum is there only to reserve 'unique IDs' for prefabs. ")]
+        [JsonProperty][Tooltip("Required for save / load functionality. The enum is there only to reserve 'unique IDs' for prefabs. ")]
         public PrefabIds prefabId;
-        [FoldoutGroup("Object")][Tooltip("ID of the living entity")][ReadOnly]
+        [Tooltip("ID of the living entity")]
         public long entityId;
 
         [HideInInspector][Tooltip("If true, this is not a real living object, but only a half faded out 'placeholder' that the player is currently building")]
@@ -95,10 +93,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [JsonProperty][HideInInspector][Tooltip("If true, this entity is registered in the GameobjectHolder and its reference is stored and accessable.")]
         public bool isRegistered = false;
 
-        [JsonProperty][FoldoutGroup("Main")][Tooltip("Whether this entity is in the zombie team or in the player's team. Affects who this entity attacks.")]
+        [JsonProperty][Tooltip("Whether this entity is in the zombie team or in the player's team. Affects who this entity attacks.")]
         public Team team;
 
-        [FoldoutGroup("Main")][Tooltip("How many AP are generated when this entity spawns.")]
+        [Tooltip("How many AP are generated when this entity spawns.")]
         public int activityPoints = 0;
 
         /// <summary>
@@ -106,25 +104,25 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// Default is 1. 
         /// If bigger, it is easier to be hit by projectiles, if smaller, it is more difficult.
         /// </summary>
-        [JsonProperty][FoldoutGroup("Main")][Tooltip("Default 1. Affects accuracy of projectiles, etc. Bigger entities are easier to hit. Smaller are more difficult to hit.")]
+        [JsonProperty][Tooltip("Default 1. Affects accuracy of projectiles, etc. Bigger entities are easier to hit. Smaller are more difficult to hit.")]
         public float physicalSize = 1;
 
-        [JsonProperty][FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("Default 1. Affects physical pushing of this entity. This value affects RigidBody2D mass making this object physically heavier.")]
+        [JsonProperty][Upgradable][Tooltip("Default 1. Affects physical pushing of this entity. This value affects RigidBody2D mass making this object physically heavier.")]
         public float physicalWeight = 1;
 
-        [JsonProperty] [FoldoutGroup("Health")] [ReadOnly] [Tooltip("Specifies if entity is alive or dead.")]
+        [JsonProperty] [Tooltip("Specifies if entity is alive or dead.")]
         public bool isAlive;
 
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable] public int armorStrength = 0;
+        [Upgradable] public int armorStrength = 0;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public ArmorType armorType;
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public AttackType attackType;
 
         #if UNITY_EDITOR
-        [FoldoutGroup("AI")][Tooltip("List of entities that currently have this entity as attack target.")]
+        [Tooltip("List of entities that currently have this entity as attack target.")]
         public List<Entity> attackers = new List<Entity>(); // list is visible in Unity Editor
         #else
         public HashSet<Entity> attackers = new HashSet<Entity>(); // use more performant hashset on production build
@@ -133,34 +131,34 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [HideInInspector][Tooltip("Stored size of attackers of make accessing it fast.")]
         public int attackersCount;
 
-        [StoreEntityReferenceUsing(nameof(carriedById))][FoldoutGroup("Main")][Tooltip("Who is currently carrying this entity")][ReadOnly]
+        [StoreEntityReferenceUsing(nameof(carriedById))][Tooltip("Who is currently carrying this entity")]
         public Entity carriedBy = null;
         [JsonProperty][HideInInspector] 
         public long carriedById;
 
-        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")][ReadOnly]
+        [JsonProperty] [Tooltip("Which entity marked this entity as target for carrying. Used as 'reservation' for pick up and carry.")]
         public long? markedCarriedById = null;
 
-        [JsonProperty] [FoldoutGroup("Main")] [Tooltip("TODO")][ReadOnly]
+        [JsonProperty] [Tooltip("TODO")]
         public long? drawnById = null;
 
-        [FoldoutGroup("Main")][Tooltip("Is this entity visible in fog of war?")][ReadOnly]
+        [Tooltip("Is this entity visible in fog of war?")]
         public bool currentlyVisibleDueToFow;
 
-        [FoldoutGroup("Main")][Tooltip("Point towards which this entity is ALWAYS rotated (including when moving). Used eg. when shooting at a target.")][ReadOnly]
+        [Tooltip("Point towards which this entity is ALWAYS rotated (including when moving). Used eg. when shooting at a target.")]
         public Vector3? rotationTarget;
 
-        [FoldoutGroup("Main")][Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")][ReadOnly]
+        [Tooltip("Points towards which this entity is rotated ONLY if it has nothing to do.")]
         public IdleRotationTarget? idleRotationTarget;
 
-        [FoldoutGroup("Main")][Upgradable][Tooltip("If true, this entity is not built instantly.")]
+        [Upgradable][Tooltip("If true, this entity is not built instantly.")]
         public bool builtByWorker;
 
-        [FoldoutGroup("Main")][Upgradable][Tooltip("How much build capacity tokens this entity consumes when built by player.")]
+        [Upgradable][Tooltip("How much build capacity tokens this entity consumes when built by player.")]
         public int buildCapacityTokens = 0;
 
         //TODO was replaced by Content/prices.json, delete when confirmed as replaced
-        [HideInInspector][FoldoutGroup("Main")][Upgradable][ShowIf("builtByWorker")][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
+        [HideInInspector][Upgradable][Tooltip("How long does it take to build this entity by a worker (or automatically).")]
         public float buildDuration = 4f;
         
         [HideInInspector]
@@ -184,10 +182,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         protected bool onHoverSelected;
         protected bool onEntityInfoOpened;
 
-        [ReadOnly][FoldoutGroup("Movement")][Tooltip("If true, this entity can walk 'inside walls'.")]
+        [Tooltip("If true, this entity can walk 'inside walls'.")]
         public bool hasColliderWithWallsDisabled = false;
 
-        [ReadOnly][FoldoutGroup("Main")][Tooltip("If true, this entity was constructed or purchased by Player ingame.")]
+        [Tooltip("If true, this entity was constructed or purchased by Player ingame.")]
         public bool builtByPlayer = false;
 
         private Dictionary<LineRenderer, Func<Vector3[]>> lineRenderers;

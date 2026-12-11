@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ namespace Assets._ProjectGama.Scripts.Util
     /// The entry list is the stored data, so entries with a null or duplicate key stay in the asset (the first one wins in lookups).
     /// </summary>
     [Serializable]
-    public class SerializableDictionary<TKey, TValue> : ISerializationCallbackReceiver
+    public class SerializableDictionary<TKey, TValue> : ISerializationCallbackReceiver, IEnumerable<KeyValuePair<TKey, TValue>>
     {
         [Serializable]
         public struct Entry
@@ -52,6 +53,10 @@ namespace Assets._ProjectGama.Scripts.Util
             entries.Add(new Entry { key = key, value = value });
             lookup = null;
         }
+
+        public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator() => Lookup.GetEnumerator();
+
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
         public void OnBeforeSerialize() { }
 

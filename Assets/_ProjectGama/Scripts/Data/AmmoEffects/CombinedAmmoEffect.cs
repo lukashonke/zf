@@ -7,7 +7,6 @@ using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
-using Sirenix.OdinInspector;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
@@ -17,7 +16,6 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
     [Serializable]
     public class CombinedAmmoEffect : BaseAmmoEffect
     {
-        [Required]
         public List<BaseAmmoEffect> effects;
 
         public override string GetDefaultName()

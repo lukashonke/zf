@@ -1,5 +1,4 @@
 ﻿using System;
-using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -9,7 +8,6 @@ namespace _ProjectGama.Scripts.Timeline.AttackWaves
     [Serializable]
     public class AttackWavesClip : PlayableAsset, ITimelineClipAsset
     {
-        [OdinSerialize]
         public AttackWavesBehaviour template;
         
         [NonSerialized]public TimelineClip clipPassthrough = null;

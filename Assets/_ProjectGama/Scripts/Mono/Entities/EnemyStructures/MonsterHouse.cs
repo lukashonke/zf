@@ -7,23 +7,20 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Assets._ProjectGama.Scripts.Util;
-using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
 {
     public class MonsterHouse : Structure
     {
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
-        public Dictionary<GameResource, int> resourcesReceivedWhenKilled = new Dictionary<GameResource, int>();
+        [Upgradable][Tooltip("TODO")]
+        [FormerlySerializedAs("resourcesReceivedWhenKilledNative")] public SerializableDictionary<GameResource, int> resourcesReceivedWhenKilled = new SerializableDictionary<GameResource, int>();
 
-        // Odin migration twin: holds a native copy of the Odin field above until Odin is removed.
-        [HideInInspector] public Assets._ProjectGama.Scripts.Util.SerializableDictionary<GameResource, int> resourcesReceivedWhenKilledNative = new Assets._ProjectGama.Scripts.Util.SerializableDictionary<GameResource, int>();
-
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public List<AttackSpawnGroup> spawnEntitySettings = new List<AttackSpawnGroup>();
         
-        [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")]
+        [Upgradable][Tooltip("TODO")]
         public int instantAggressionForSpawnedZombiesDuringAttack = 5;
 
         private List<AttackSpawnGroup> spawnEntitySettingsInternal;

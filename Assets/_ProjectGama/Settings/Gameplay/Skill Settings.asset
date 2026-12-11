@@ -12,12 +12,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb9d6faf4b7241c79b1ae80829a7c710, type: 3}
   m_Name: Skill Settings
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []

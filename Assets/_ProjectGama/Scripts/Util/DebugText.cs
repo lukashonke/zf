@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
-using Sirenix.Utilities;
 using TMPro;
 using UnityEngine;
 using Object = UnityEngine.Object;

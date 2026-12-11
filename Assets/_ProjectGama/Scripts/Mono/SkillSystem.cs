@@ -4,13 +4,12 @@ using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Content.Skills;
 using Assets._ProjectGama.Scripts.Mono.Entities;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
     [CreateAssetMenu(fileName = "Skill Settings", menuName = "Gama/Configuration/Skill Settings")]
-    public class SkillSystem : SerializedScriptableObject
+    public class SkillSystem : ScriptableObject
     {
         public void Initialize()
         {

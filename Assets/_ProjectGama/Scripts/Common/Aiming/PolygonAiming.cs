@@ -6,7 +6,6 @@ using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Util;
 using Shapes;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace _ProjectGama.Scripts.Common.Aiming
@@ -27,13 +26,10 @@ namespace _ProjectGama.Scripts.Common.Aiming
 
         public bool fillPolygonWithColor;
 
-        [Sirenix.OdinInspector.ShowIf("fillPolygonWithColor")]
         public Color polygonColorStart = new Color(0.5f, 0.5f, 0.5f, 0.5f);
         
-        [Sirenix.OdinInspector.ShowIf("fillPolygonWithColor")]
         public Color polygonColorEnd = new Color(0.5f, 0.5f, 0.5f, 0.5f);
 
-        [Sirenix.OdinInspector.ShowIf("fillPolygonWithColor")]
         public float polygonTransientRange = 2f;
         
         public override IEnumerator AimingTick(Entity entity)
