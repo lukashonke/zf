@@ -5,24 +5,16 @@
   "disabledPurchases": [
     "RotatingArrowTrap_FasterReload"
   ],
-  "upgradeIndex": 0,
   "upgradeBranch": "Branch2",
   "upgradeEffects": [
     {
       "$type": "AmmoEffectUpgradeEffect",
       "ammoEffect": {
         "$type": "MultipleCustomAmmoEffect",
-        "effectClass": "Default",
-        "ammoName": "Custom Effects",
-        "ammoDescription": "Effects are wildly unknown.",
         "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/Arrow/BoostingArrow.prefab",
         "effects": [
           {
             "$type": "BoostKillRewardEffect",
-            "duration": 0,
-            "onlyOneEffectOfThisTypeOnEntity": false,
-            "refreshWhenEffectAdded": false,
-            "chance": 1000,
             "goldRewardPercentAdd": 10,
             "monsterEssenceRewardPercentAdd": 10
           },
@@ -31,16 +23,13 @@
             "duration": 60,
             "onlyOneEffectOfThisTypeOnEntity": true,
             "refreshWhenEffectAdded": true,
-            "chance": 1000,
-            "multiply": 0.05,
-            "add": 0
+            "multiply": 0.05
           },
           {
             "$type": "MeleeDamageBuffEffect",
             "duration": 60,
             "onlyOneEffectOfThisTypeOnEntity": true,
             "refreshWhenEffectAdded": true,
-            "chance": 1000,
             "multiply": 0.05
           }
         ]

@@ -5,22 +5,17 @@
   "disabledPurchases": [
     "RotatingStunTrap_LongerStun"
   ],
-  "upgradeIndex": 0,
-  "upgradeBranch": "Branch1",
   "statChanges": [
     {
       "field": "RotatingStunTrap.projectilesShot",
-      "setType": "Set",
       "value": "4"
     },
     {
       "field": "RotatingStunTrap.maxAmmo",
-      "setType": "Set",
       "value": "4"
     },
     {
       "field": "RotatingStunTrap.fireSpreadDegrees",
-      "setType": "Set",
       "value": "8"
     }
   ]

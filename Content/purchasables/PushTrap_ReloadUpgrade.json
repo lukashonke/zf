@@ -5,8 +5,6 @@
   "disabledPurchases": [
     "PushTrap_ForceUpgrade"
   ],
-  "upgradeIndex": 0,
-  "upgradeBranch": "Branch1",
   "statChanges": [
     {
       "field": "PushTrap.reloadTrapSpeed",

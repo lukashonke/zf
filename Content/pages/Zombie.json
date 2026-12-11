@@ -2,13 +2,6 @@
   "sections": [
     {
       "$type": "TitleWithLeftImage",
-      "baseSize": 24,
-      "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-      },
       "text": "Zombie",
       "imageDimensions": {
         "x": 60,
@@ -19,13 +12,6 @@
     },
     {
       "$type": "PageTextSection",
-      "baseSize": 16,
-      "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-      },
       "text": "Zombie is a basic monster with no particular strenghts or weaknesses. They have low HP but relatively high HP pool.\n\nZombies usually attack in large groups. "
     },
     {
@@ -41,98 +27,39 @@
     },
     {
       "$type": "StatsSection",
-      "columns": 2,
-      "cellSize": {
-        "x": 300,
-        "y": 50
-      },
       "stats": [
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_153.png#icon_game_153",
-          "text": "<color=#A25B5C>Weakness:</color> <b>none</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#A25B5C>Weakness:</color> <b>none</b>"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "<color=#5ba27c>Resistance:</color> <b>poison</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#5ba27c>Resistance:</color> <b>poison</b>"
         },
-        {
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
-        },
+        {},
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "<color=#5ba27c>Resistance:</color> <b>stun</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#5ba27c>Resistance:</color> <b>stun</b>"
         }
       ]
     },
     {
       "$type": "StatsSection",
-      "columns": 2,
-      "cellSize": {
-        "x": 300,
-        "y": 50
-      },
       "stats": [
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_16.png#icon_game_16",
-          "text": "<color=#A25B5C>HP:</color> <b>200-240</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#A25B5C>HP:</color> <b>200-240</b>"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "<color=#5ba27c>Melee damage:</color> <b>15</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#5ba27c>Melee damage:</color> <b>15</b>"
         },
         {
-          "text": "TODO",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "TODO"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "TODO",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "TODO"
         }
       ]
     },
@@ -149,7 +76,6 @@
     },
     {
       "$type": "PageTextSection",
-      "baseSize": 16,
       "color": {
         "r": 0.764151,
         "g": 0.764151,
@@ -160,13 +86,6 @@
     },
     {
       "$type": "TitleWithLeftImage",
-      "baseSize": 24,
-      "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-      },
       "imageDimensions": {
         "x": 149,
         "y": 121

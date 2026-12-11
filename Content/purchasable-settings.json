@@ -4,25 +4,21 @@
     "purchasables": [
       {
         "purchasable": "DualArrowTrap_2ArrowsPerShot",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 300
           }
-        ],
-        "buyDuration": 0
+        ]
       },
       {
         "purchasable": "DualArrowTrap_PoisonArrows",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 300
           }
-        ],
-        "buyDuration": 0
+        ]
       }
     ]
   },
@@ -31,25 +27,21 @@
     "purchasables": [
       {
         "purchasable": "PushTrap_ReloadUpgrade",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 200
           }
-        ],
-        "buyDuration": 0
+        ]
       },
       {
         "purchasable": "PushTrap_ForceUpgrade",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 200
           }
-        ],
-        "buyDuration": 0
+        ]
       }
     ]
   },
@@ -57,14 +49,10 @@
     "prefabId": "RotateChainTrap",
     "purchasables": [
       {
-        "purchasable": "RotateChainTrap_Upgrade1",
-        "slot": 0,
-        "buyDuration": 0
+        "purchasable": "RotateChainTrap_Upgrade1"
       },
       {
-        "purchasable": "RotateChainTrap_Upgrade2",
-        "slot": 0,
-        "buyDuration": 0
+        "purchasable": "RotateChainTrap_Upgrade2"
       }
     ]
   },
@@ -72,34 +60,27 @@
     "prefabId": "Barracks",
     "purchasables": [
       {
-        "purchasable": "BuildBowman",
-        "slot": 0,
-        "buyDuration": 0
+        "purchasable": "BuildBowman"
       },
       {
         "purchasable": "BuildSpearman",
-        "slot": 1,
-        "buyDuration": 0
+        "slot": 1
       },
       {
         "purchasable": "BuildKnight",
-        "slot": 2,
-        "buyDuration": 0
+        "slot": 2
       },
       {
         "purchasable": "BuildBlunderbussman",
-        "slot": 3,
-        "buyDuration": 0
+        "slot": 3
       },
       {
         "purchasable": "BuildMachinegunman",
-        "slot": 4,
-        "buyDuration": 0
+        "slot": 4
       },
       {
         "purchasable": "BuildScientist",
-        "slot": 5,
-        "buyDuration": 0
+        "slot": 5
       }
     ]
   },
@@ -108,25 +89,21 @@
     "purchasables": [
       {
         "purchasable": "DualGunTrap_4Projectiles",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 450
           }
-        ],
-        "buyDuration": 0
+        ]
       },
       {
         "purchasable": "DualGunTrap_SilverBullets",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 450
           }
-        ],
-        "buyDuration": 0
+        ]
       }
     ]
   },
@@ -134,14 +111,10 @@
     "prefabId": "SoulExtractorTrap",
     "purchasables": [
       {
-        "purchasable": "SoulExtractorTrap_Upgrade1",
-        "slot": 0,
-        "buyDuration": 0
+        "purchasable": "SoulExtractorTrap_Upgrade1"
       },
       {
-        "purchasable": "SoulExtractorTrap_Upgrade2",
-        "slot": 0,
-        "buyDuration": 0
+        "purchasable": "SoulExtractorTrap_Upgrade2"
       }
     ]
   },
@@ -149,14 +122,10 @@
     "prefabId": "BearTrap",
     "purchasables": [
       {
-        "purchasable": "BearTrap_Upgrade1",
-        "slot": 0,
-        "buyDuration": 0
+        "purchasable": "BearTrap_Upgrade1"
       },
       {
-        "purchasable": "BearTrap_Upgrade2",
-        "slot": 0,
-        "buyDuration": 0
+        "purchasable": "BearTrap_Upgrade2"
       }
     ]
   },
@@ -165,25 +134,21 @@
     "purchasables": [
       {
         "purchasable": "RotatingArrowTrap_FasterReload",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 150
           }
-        ],
-        "buyDuration": 0
+        ]
       },
       {
         "purchasable": "RotatingArrowTrap_BoostMonsters",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 150
           }
-        ],
-        "buyDuration": 0
+        ]
       }
     ]
   },
@@ -192,25 +157,21 @@
     "purchasables": [
       {
         "purchasable": "RotatingGunTrap_SnipingKit",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 300
           }
-        ],
-        "buyDuration": 0
+        ]
       },
       {
         "purchasable": "RotatingGunTrap_ReloadSpeed",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 300
           }
-        ],
-        "buyDuration": 0
+        ]
       }
     ]
   },
@@ -219,25 +180,21 @@
     "purchasables": [
       {
         "purchasable": "RotatingStunTrap_LongerStun",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 200
           }
-        ],
-        "buyDuration": 0
+        ]
       },
       {
         "purchasable": "RotatingStunTrap_MoreProjectiles",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 200
           }
-        ],
-        "buyDuration": 0
+        ]
       }
     ]
   },
@@ -334,7 +291,6 @@
     "purchasables": [
       {
         "purchasable": "WoodCapacityBoost_1",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
@@ -399,7 +355,6 @@
     "purchasables": [
       {
         "purchasable": "HpUpgrade_1",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
@@ -572,25 +527,21 @@
     "purchasables": [
       {
         "purchasable": "SolarBurnerTrap_MoreDamage",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 200
           }
-        ],
-        "buyDuration": 0
+        ]
       },
       {
         "purchasable": "SolarBurnerTrap_FasterCorpseBurn",
-        "slot": 0,
         "buyCosts": [
           {
             "resource": "Money",
             "ammount": 200
           }
-        ],
-        "buyDuration": 0
+        ]
       }
     ]
   }

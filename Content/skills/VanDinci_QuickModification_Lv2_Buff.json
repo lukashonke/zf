@@ -2,21 +2,13 @@
   "$type": "SelfEffectSkillDef",
   "skillName": "Quick Modification Speed Buff",
   "description": "Quick Modification Speed Buff",
-  "reuseDelay": 0,
-  "castDuration": 0,
-  "canMoveWhileCasting": false,
-  "hitEffectLifetime": 0,
-  "castEffectLifetime": 0,
   "effects": [
     {
       "$type": "MovementSpeedBuffEffect",
       "duration": 10,
       "onlyOneEffectOfThisTypeOnEntity": true,
       "refreshWhenEffectAdded": true,
-      "chance": 1000,
-      "multiply": 1.5,
-      "add": 0
+      "multiply": 1.5
     }
-  ],
-  "prefabToSpawnOnTargetsLifetime": 0
+  ]
 }

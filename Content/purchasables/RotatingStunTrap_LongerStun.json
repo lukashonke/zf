@@ -5,7 +5,6 @@
   "disabledPurchases": [
     "RotatingStunTrap_MoreProjectiles"
   ],
-  "upgradeIndex": 0,
   "upgradeBranch": "Branch2",
   "statChanges": [
     {
@@ -19,15 +18,12 @@
       "$type": "AmmoEffectUpgradeEffect",
       "ammoEffect": {
         "$type": "StunAmmoEffect",
-        "effectClass": "Default",
-        "ammoName": "Stun",
         "ammoDescription": "Stuns enemy",
         "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/StunBullet/StrongStunBullet.prefab",
         "effect": {
           "duration": 12,
           "onlyOneEffectOfThisTypeOnEntity": true,
-          "refreshWhenEffectAdded": true,
-          "chance": 1000
+          "refreshWhenEffectAdded": true
         }
       }
     }

@@ -3,31 +3,12 @@
   "sections": [
     {
       "$type": "Title",
-      "baseSize": 24,
-      "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-      },
       "text": "You have finished the mission!"
     },
     {
       "$type": "TitleWithLeftImage",
-      "baseSize": 24,
-      "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-      },
       "text": "Thank you, here's a gift for you. ",
-      "imageDimensions": {
-        "x": 100,
-        "y": 100
-      },
-      "image": "_ProjectGama/Sprites/grafika1/trap_04_preview.png#trap_04_preview",
-      "layoutHeight": 100
+      "image": "_ProjectGama/Sprites/grafika1/trap_04_preview.png#trap_04_preview"
     }
   ]
 }

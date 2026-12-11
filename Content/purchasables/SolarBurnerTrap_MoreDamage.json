@@ -5,8 +5,6 @@
   "disabledPurchases": [
     "SolarBurnerTrap_FasterCorpseBurn"
   ],
-  "upgradeIndex": 0,
-  "upgradeBranch": "Branch1",
   "statChanges": [
     {
       "field": "SolarBurnerTrap.damagePerInterval",

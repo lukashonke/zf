@@ -7,7 +7,6 @@
     "IncreaseTrapCapacity_1"
   ],
   "canBuyOnlyOneGlobally": true,
-  "target": "EntityWhoBoughtUpgrade",
   "statChanges": [
     {
       "field": "UpgradableConstants.buildCapacityTokens",

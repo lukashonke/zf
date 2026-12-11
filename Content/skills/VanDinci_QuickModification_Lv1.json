@@ -5,6 +5,5 @@
   "reuseDelay": 5,
   "castDuration": 0.5,
   "defaultIcon": "Fantasy RPG Icons/Sigil/PNG/shadow/1.png#1",
-  "canMoveWhileCasting": false,
   "additionalSkillCalled": "VanDinci_QuickModification_Lv1_Buff"
 }

@@ -8,7 +8,6 @@
     "AgeProgress_EstablishColony"
   ],
   "canBuyOnlyOneGlobally": true,
-  "target": "EntityWhoBoughtUpgrade",
   "statChanges": [
     {
       "field": "UpgradableConstants.buildCapacityTokens",

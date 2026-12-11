@@ -3,8 +3,6 @@
   "name": "More Workers I",
   "shortDescription": "Adds 3 more workers to this building.",
   "icon": "_ProjectGama/Sprites/grafika1/characters/worker_04_preview.png#worker_04_preview",
-  "canBuyOnlyOneGlobally": false,
-  "target": "EntityWhoBoughtUpgrade",
   "filterTargetPrefabIds": [
     "Worker"
   ],

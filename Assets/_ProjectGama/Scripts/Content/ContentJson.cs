@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -9,6 +10,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Serialization;
 using UnityEngine;
 
@@ -47,7 +49,8 @@ namespace Assets._ProjectGama.Scripts.Content
 
     /// <summary>
     /// Unity's rules: public fields and [SerializeField] fields, never properties or [NonSerialized] fields.
-    /// Empty strings and collections are left out when writing, and come back empty (not null) when reading.
+    /// A field whose value equals what the class initializes it to is left out when writing, and a missing field keeps
+    /// that initial value when reading. Empty strings and collections come back empty (not null).
     /// </summary>
     public class UnityFieldsContractResolver : DefaultContractResolver
     {
@@ -74,12 +77,50 @@ namespace Assets._ProjectGama.Scripts.Content
             property.Readable = true;
             property.Writable = true;
             var field = (FieldInfo) member;
-            if (field.FieldType == typeof(string))
-                property.ShouldSerialize = o => !string.IsNullOrEmpty((string) field.GetValue(o));
-            else if (typeof(ICollection).IsAssignableFrom(field.FieldType) || IsGenericCollection(field.FieldType))
-                property.ShouldSerialize = o => field.GetValue(o) is IEnumerable e && e.Cast<object>().Any();
+            property.ShouldSerialize = o =>
+            {
+                var initial = InitialInstance(o.GetType());
+                // A class that cannot be constructed without arguments: only empty values are left out.
+                if (initial == null) return !IsEmpty(field.GetValue(o)) || !(field.FieldType == typeof(string) || IsCollection(field.FieldType));
+                return !SameValue(field.GetValue(o), field.GetValue(initial));
+            };
             return property;
         }
+
+        private static readonly ConcurrentDictionary<Type, object> InitialInstances = new ConcurrentDictionary<Type, object>();
+
+        /// <summary>A freshly constructed instance holding the class's field initializers, or null when there is no parameterless constructor.</summary>
+        private static object InitialInstance(Type type) => InitialInstances.GetOrAdd(type, t =>
+        {
+            if (t.IsValueType) return Activator.CreateInstance(t);
+            if (typeof(UnityEngine.Object).IsAssignableFrom(t) || t.IsAbstract) return null;
+            var constructor = t.GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
+            try
+            {
+                return constructor?.Invoke(null);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        });
+
+        /// <summary>Equal as written: null, "" and empty collections are alike; anything else is compared by its JSON.</summary>
+        private static bool SameValue(object value, object initial)
+        {
+            if (IsEmpty(value) || IsEmpty(initial)) return IsEmpty(value) && IsEmpty(initial);
+            if (value.GetType() != initial.GetType()) return false;
+            if (value is UnityEngine.Object) return (UnityEngine.Object) value == (UnityEngine.Object) initial;
+            if (value is string || value.GetType().IsPrimitive || value.GetType().IsEnum) return value.Equals(initial);
+            return JToken.DeepEquals(JToken.FromObject(value, Writer.Value), JToken.FromObject(initial, Writer.Value));
+        }
+
+        private static bool IsEmpty(object value) =>
+            value == null || value is string s && s.Length == 0 || !(value is string) && value is IEnumerable e && !e.Cast<object>().Any();
+
+        private static bool IsCollection(Type t) => typeof(ICollection).IsAssignableFrom(t) || IsGenericCollection(t);
+
+        private static readonly Lazy<JsonSerializer> Writer = new Lazy<JsonSerializer>(() => JsonSerializer.Create(ContentJson.Settings));
 
         protected override JsonObjectContract CreateObjectContract(Type objectType)
         {

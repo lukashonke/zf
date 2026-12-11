@@ -5,8 +5,6 @@
   "disabledPurchases": [
     "RotatingArrowTrap_BoostMonsters"
   ],
-  "upgradeIndex": 0,
-  "upgradeBranch": "Branch1",
   "statChanges": [
     {
       "field": "RotatingArrowTrap.reloadTrapSpeed",

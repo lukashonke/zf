@@ -5,41 +5,25 @@
   "reuseDelay": -1,
   "castDuration": 0.8,
   "defaultIcon": "_ProjectGama/Sprites/grafika1/characters/animal_01_tail.png#animal_01_tail",
-  "canMoveWhileCasting": false,
   "areaType": "Circle",
-  "hitEffectLifetime": 0,
-  "castEffectLifetime": 0,
   "effects": [
     {
       "$type": "AimSpeedBuffEffect",
       "duration": 15,
-      "onlyOneEffectOfThisTypeOnEntity": false,
-      "refreshWhenEffectAdded": false,
-      "chance": 1000,
       "multiply": -0.5
     },
     {
       "$type": "MeleeAttackSpeedBuffEffect",
       "duration": 15,
-      "onlyOneEffectOfThisTypeOnEntity": false,
-      "refreshWhenEffectAdded": false,
-      "chance": 1000,
       "multiply": -0.5
     },
     {
       "$type": "ReloadSpeedBuffEffect",
       "duration": 15,
-      "onlyOneEffectOfThisTypeOnEntity": false,
-      "refreshWhenEffectAdded": false,
-      "chance": 1000,
       "multiply": -0.5
     }
   ],
   "circleRadius": 3,
   "targetFilter": "Soldiers, Workers",
-  "requiresAiming": false,
-  "rotateTowardsTarget": false,
-  "canAffectSelf": false,
-  "affectOnlyDirectLineOfSight": true,
-  "prefabToSpawnOnTargetsLifetime": 0
+  "rotateTowardsTarget": false
 }

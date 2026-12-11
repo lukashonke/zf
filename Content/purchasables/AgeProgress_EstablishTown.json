@@ -17,7 +17,6 @@
   "statChanges": [
     {
       "field": "UpgradableConstants.age",
-      "setType": "Set",
       "value": "2"
     }
   ]

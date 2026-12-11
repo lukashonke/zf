@@ -5,12 +5,10 @@
   "disabledPurchases": [
     "SolarBurnerTrap_MoreDamage"
   ],
-  "upgradeIndex": 0,
   "upgradeBranch": "Branch2",
   "statChanges": [
     {
       "field": "SolarBurnerTrap.burnSpeed",
-      "setType": "Set",
       "value": "2"
     }
   ],

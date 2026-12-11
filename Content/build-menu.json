@@ -24,21 +24,8 @@
         ],
         "action": "Buy",
         "tool": "Line",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Basic wall to protect against monsters.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "WoodenDoor",
@@ -55,28 +42,14 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Basic gate to guard against monsters.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
         "buildOnGround": true,
         "upgrades": [
           "ThinWoodenWall",
           "WoodenWall",
           "StoneThinWall",
           "StoneWall"
-        ],
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "WoodenBarricade",
@@ -100,21 +73,8 @@
         ],
         "action": "Buy",
         "tool": "Line",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Basic barricade to slow down monsters. Soldiers and monsters can see and shoot through.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "StoneThinWall",
@@ -138,24 +98,11 @@
         ],
         "action": "Buy",
         "tool": "Line",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "More durable wall which also makes monsters less likely to decide to claw their way through it.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
         "buildOnGround": true,
         "upgrades": [
           "ThinWoodenWall"
-        ],
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "StoneDoor",
@@ -172,17 +119,7 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Strong gate to guard against monsters.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
         "buildOnGround": true,
         "upgrades": [
           "WoodenDoor",
@@ -190,11 +127,7 @@
           "WoodenWall",
           "StoneThinWall",
           "StoneWall"
-        ],
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "StoneBunker",
@@ -211,58 +144,27 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldiers can get into this building and fire through walls.",
         "additionalDescription": [
           ""
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
-        "id": "Unknown",
         "label": "Destroy",
         "entity": {
-          "$type": "TiledBuildEntity",
-          "snapToTileCenter": false
+          "$type": "TiledBuildEntity"
         },
         "action": "DeleteStructure",
         "tool": "Rect",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
         "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
         "cursorType": "Delete"
       }
-    ],
-    "setsWarriorWaypointOnRightClick": false,
-    "setsWorkerWaypointOnRightClick": false
+    ]
   },
   {
-    "label": "Rooms",
-    "setsWarriorWaypointOnRightClick": false,
-    "setsWorkerWaypointOnRightClick": false
+    "label": "Rooms"
   },
   {
     "label": "Baits",
@@ -273,10 +175,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/ZombiePathBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/ZombiePathBait.prefab"
         },
         "priceItems": [
           {
@@ -286,21 +185,9 @@
         ],
         "action": "Buy",
         "tool": "Line",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "WerewolfPathBait",
@@ -308,10 +195,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/WerewolfPathBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/WerewolfPathBait.prefab"
         },
         "priceItems": [
           {
@@ -321,21 +205,9 @@
         ],
         "action": "Buy",
         "tool": "Line",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "SkeletonPathBait",
@@ -343,10 +215,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/SkeletonPathBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/SkeletonPathBait.prefab"
         },
         "priceItems": [
           {
@@ -356,21 +225,9 @@
         ],
         "action": "Buy",
         "tool": "Line",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "VampirePathBait",
@@ -378,10 +235,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/VampirePathBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/VampirePathBait.prefab"
         },
         "priceItems": [
           {
@@ -391,21 +245,9 @@
         ],
         "action": "Buy",
         "tool": "Line",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "WoodDemonPathBait",
@@ -413,10 +255,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/WoodDemonPathBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/PathBait/WoodDemonPathBait.prefab"
         },
         "priceItems": [
           {
@@ -426,21 +265,9 @@
         ],
         "action": "Buy",
         "tool": "Line",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Monsters prefer to walk near this trap. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "ZombieBait",
@@ -448,10 +275,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/ZombieAttackBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/ZombieAttackBait.prefab"
         },
         "priceItems": [
           {
@@ -460,22 +284,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Zombies will attack this bait. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "WerewolfBait",
@@ -483,10 +294,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/WerewolfAttackBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/WerewolfAttackBait.prefab"
         },
         "priceItems": [
           {
@@ -495,22 +303,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Werewolves will attack this bait. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "SkeletonBait",
@@ -518,10 +313,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/SkeletonAttackBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/SkeletonAttackBait.prefab"
         },
         "priceItems": [
           {
@@ -530,22 +322,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Skeletons will attack this bait. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "SkeletonBait",
@@ -553,10 +332,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/VampireAttackBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/VampireAttackBait.prefab"
         },
         "priceItems": [
           {
@@ -565,22 +341,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Vampires will attack this bait. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "SkeletonBait",
@@ -588,10 +351,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/WoodenDemonAttackBait.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/WoodenDemonAttackBait.prefab"
         },
         "priceItems": [
           {
@@ -600,22 +360,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Wooden Demons will attack this bait. Use this to control their movement.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "ZombieRepulsor",
@@ -623,10 +370,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/ZombieRepulsor.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/ZombieRepulsor.prefab"
         },
         "priceItems": [
           {
@@ -635,22 +379,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Zombies will do their best to not step on this object",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "WerewolfRepulsor",
@@ -658,10 +389,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/WerewolfRepulsor.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/WerewolfRepulsor.prefab"
         },
         "priceItems": [
           {
@@ -670,22 +398,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Werewolves will do their best to not step on this object",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "SkeletonRepulsor",
@@ -693,10 +408,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/SkeletonRepulsor.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/SkeletonRepulsor.prefab"
         },
         "priceItems": [
           {
@@ -705,22 +417,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Skeletons will do their best to not step on this object",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "VampireRepulsor",
@@ -728,10 +427,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/VampireRepulsor.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/VampireRepulsor.prefab"
         },
         "priceItems": [
           {
@@ -740,22 +436,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Vampires will do their best to not step on this object",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "WoodDemonRepulsor",
@@ -763,10 +446,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/WoodDemonRepulsor.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/WoodDemonRepulsor.prefab"
         },
         "priceItems": [
           {
@@ -775,26 +455,11 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Wood Demons will do their best to not step on this object",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       }
-    ],
-    "setsWarriorWaypointOnRightClick": false,
-    "setsWorkerWaypointOnRightClick": false
+    ]
   },
   {
     "label": "Buildings",
@@ -805,10 +470,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorBasic.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorBasic.prefab"
         },
         "priceItems": [
           {
@@ -817,25 +479,12 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Required for harvesting Wood and Stone.",
         "additionalDescription": [
           "first one is free"
         ],
         "freeUnits": 1,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "SmallObelisk",
@@ -843,10 +492,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/BaseCenter/SmallObelisk.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/BaseCenter/SmallObelisk.prefab"
         },
         "priceItems": [
           {
@@ -859,22 +505,8 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Extends Build Area.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Cottage",
@@ -882,10 +514,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Cottage/Cottage.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Cottage/Cottage.prefab"
         },
         "priceItems": [
           {
@@ -898,22 +527,8 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Extends population limit",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Barracks",
@@ -921,10 +536,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Barracks/Barracks.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Barracks/Barracks.prefab"
         },
         "priceItems": [
           {
@@ -937,25 +549,11 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Allows you to hire soldiers.",
         "additionalDescription": [
           ""
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "ResourceCollectorAdvanced",
@@ -963,10 +561,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorAdvanced.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorAdvanced.prefab"
         },
         "priceItems": [
           {
@@ -979,25 +574,11 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Required for harvesting Iron, Explosium and Monster Essence.",
         "additionalDescription": [
           ""
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Forge",
@@ -1005,10 +586,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Forge/Forge.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Forge/Forge.prefab"
         },
         "priceItems": [
           {
@@ -1021,25 +599,11 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Required for purchasing offensive upgrades.",
         "additionalDescription": [
           ""
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "CentralStorage",
@@ -1047,10 +611,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/CentralStorage/CentralStorage.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/CentralStorage/CentralStorage.prefab"
         },
         "priceItems": [
           {
@@ -1063,25 +624,11 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Required for purchasing economical upgrades.",
         "additionalDescription": [
           ""
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Tavern",
@@ -1089,10 +636,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/Tavern/Tavern.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/Tavern/Tavern.prefab"
         },
         "priceItems": [
           {
@@ -1109,57 +653,26 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "DOES NOT DO ANYTHING YET! Required for purchasing and upgrading Heroes.",
         "additionalDescription": [
           ""
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "WoodenFloor",
         "label": "Wooden floor",
         "entity": {
           "$type": "TileBuildEntity",
-          "snapToTileCenter": false,
           "placeholder": "_ProjectGama/Prefabs/_Obsolete/Rooms/RoomPlaceholder.prefab",
-          "tile": "_ProjectGama/Prefabs/Misc/Tiles/Floor/WoodenFloorTile.asset",
-          "tileType": "CustomFloor"
+          "tile": "_ProjectGama/Prefabs/Misc/Tiles/Floor/WoodenFloorTile.asset"
         },
         "action": "Buy",
         "tool": "Rect",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
-        "description": "Decorative flooring.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "description": "Decorative flooring."
       }
-    ],
-    "setsWarriorWaypointOnRightClick": false,
-    "setsWorkerWaypointOnRightClick": false
+    ]
   },
   {
     "label": "Traps",
@@ -1170,10 +683,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/SolarBurnerTrap/SolarBurnerTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/SolarBurnerTrap/SolarBurnerTrap.prefab"
         },
         "priceItems": [
           {
@@ -1182,30 +692,16 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
         "additionalDescription": [
           "must be built on wall"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "RotatingArrowTrap",
@@ -1213,10 +709,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/ArrowTrap/RotatingArrowTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/ArrowTrap/RotatingArrowTrap.prefab"
         },
         "priceItems": [
           {
@@ -1225,8 +718,6 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
@@ -1234,22 +725,10 @@
           "can rotate in wide angle",
           "must be built on wall"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "ArrowTrap",
@@ -1257,10 +736,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/ArrowTrap/ArrowTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/ArrowTrap/ArrowTrap.prefab"
         },
         "priceItems": [
           {
@@ -1269,30 +745,16 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
         "additionalDescription": [
           "must be built on wall"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "RotatingStunTrap",
@@ -1300,10 +762,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/StunTrap/RotatingStunTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/StunTrap/RotatingStunTrap.prefab"
         },
         "priceItems": [
           {
@@ -1316,8 +775,6 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
@@ -1325,22 +782,10 @@
           "can rotate in wide angle",
           "must be built on wall"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "MudTrap",
@@ -1348,10 +793,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/MudTrap/MudTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/MudTrap/MudTrap.prefab"
         },
         "priceItems": [
           {
@@ -1360,24 +802,11 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "additionalDescription": [
           "must be built on ground"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "WallSpikesTrap",
@@ -1385,10 +814,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/WallSpikesTrap/WallSpikes.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/WallSpikesTrap/WallSpikes.prefab"
         },
         "priceItems": [
           {
@@ -1397,24 +823,11 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "additionalDescription": [
           "must be built on wall side"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": true,
-        "cursorType": "Normal"
+        "buildOnWallSide": true
       },
       {
         "id": "SoulExtractorTrap",
@@ -1422,10 +835,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/SoulExtractorTrap/SoulExtractorTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/SoulExtractorTrap/SoulExtractorTrap.prefab"
         },
         "priceItems": [
           {
@@ -1438,30 +848,16 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
         "additionalDescription": [
           "must be built on wall"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "RotatingGunTrap",
@@ -1469,10 +865,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/GunTrap/RotatingGunTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/GunTrap/RotatingGunTrap.prefab"
         },
         "priceItems": [
           {
@@ -1485,8 +878,6 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
@@ -1495,22 +886,10 @@
           "must be built on wall",
           "noisy - attracts monsters"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "GunTrap",
@@ -1518,10 +897,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/GunTrap/GunTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/GunTrap/GunTrap.prefab"
         },
         "priceItems": [
           {
@@ -1534,8 +910,6 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
@@ -1543,22 +917,10 @@
           "must be built on wall",
           "noisy - attracts monsters"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "PushTrap",
@@ -1566,10 +928,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/PushTrap/PushTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/PushTrap/PushTrap.prefab"
         },
         "priceItems": [
           {
@@ -1578,29 +937,15 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "additionalDescription": [
           "must be built on wall"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "BearTrap",
@@ -1608,10 +953,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/BearTrap/BearTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/BearTrap/BearTrap.prefab"
         },
         "priceItems": [
           {
@@ -1620,21 +962,8 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "RotateChainTrap",
@@ -1642,10 +971,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/RotateChainTrap/RotateChainTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/RotateChainTrap/RotateChainTrap.prefab"
         },
         "priceItems": [
           {
@@ -1658,22 +984,9 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Deals damage to nearby enemies.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "BallistaTrap",
@@ -1681,10 +994,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/BallistaTrap/BallistaTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/BallistaTrap/BallistaTrap.prefab"
         },
         "priceItems": [
           {
@@ -1693,29 +1003,15 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
         "additionalDescription": [
           "must be built on wall"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "DecoyTrap",
@@ -1723,10 +1019,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/DecoyTrap/DecoyTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/DecoyTrap/DecoyTrap.prefab"
         },
         "priceItems": [
           {
@@ -1739,25 +1032,12 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "additionalDescription": [
           "you get one for free!",
           "disappears when destroyed"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "ShipCannonTrap",
@@ -1765,10 +1045,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/ShipCannonTrap/ShipCannon.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/ShipCannonTrap/ShipCannon.prefab"
         },
         "priceItems": [
           {
@@ -1781,27 +1058,13 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
         "additionalDescription": [
           "must be built on wall",
           "very loud"
-        ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "FlamethrowerTrap",
@@ -1809,10 +1072,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/FlamethrowerTrap/FlamethrowerTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/FlamethrowerTrap/FlamethrowerTrap.prefab"
         },
         "priceItems": [
           {
@@ -1829,30 +1089,16 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
         "additionalDescription": [
           "must be built on wall"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "BlowupManTrap",
@@ -1860,10 +1106,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/BlowManTrap/BlowupManTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/BlowManTrap/BlowupManTrap.prefab"
         },
         "priceItems": [
           {
@@ -1880,24 +1123,11 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "additionalDescription": [
           "explodes when destroyed"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "MachinegunTrap",
@@ -1905,10 +1135,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/MachinegunTrap/MachinegunTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/MachinegunTrap/MachinegunTrap.prefab"
         },
         "priceItems": [
           {
@@ -1921,8 +1148,6 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
@@ -1930,22 +1155,10 @@
           "must be built on wall",
           "noisy - attracts monsters"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "ShotgunTrap",
@@ -1953,10 +1166,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Traps/ShotgunTrap/ShotgunTrap.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Traps/ShotgunTrap/ShotgunTrap.prefab"
         },
         "priceItems": [
           {
@@ -1969,8 +1179,6 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
@@ -1978,22 +1186,10 @@
           "must be built on wall",
           "noisy - attracts monsters"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
         "requiredStructures": [
           "Wall",
           "DynamicSpriteWall"
-        ],
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        ]
       },
       {
         "id": "HealingWell",
@@ -2001,10 +1197,7 @@
         "entity": {
           "$type": "SpawnBuildEntity",
           "snapToTileCenter": true,
-          "prefab": "_ProjectGama/Prefabs/Structures/HealingWell/HealingWell.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Structures/HealingWell/HealingWell.prefab"
         },
         "priceItems": [
           {
@@ -2013,29 +1206,13 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Heals nearby soldiers.",
         "additionalDescription": [
           ""
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       }
-    ],
-    "setsWarriorWaypointOnRightClick": false,
-    "setsWorkerWaypointOnRightClick": false
+    ]
   },
   {
     "label": "Soldiers",
@@ -2045,11 +1222,8 @@
         "label": "Bowman",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Bowman.prefab",
-          "soldierType": "Bowman",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "soldierType": "Bowman"
         },
         "priceItems": [
           {
@@ -2062,37 +1236,24 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding a bow and light armor.",
         "additionalDescription": [
           "strong versus single monsters",
           "fast and silent"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
         "spawnAtWarriorPortal": true,
-        "spawnAtWorkerPortal": false,
         "consumesPopulationLimit": true,
-        "buildDuration": 0,
         "builtWithoutPosition": true,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Spearman",
         "label": "Spearman",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Spearman.prefab",
-          "soldierType": "Spearman",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "soldierType": "Spearman"
         },
         "priceItems": [
           {
@@ -2105,37 +1266,24 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding a spear and light armor.",
         "additionalDescription": [
           "strong against weak enemies",
           "easily overwhelmed"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
         "spawnAtWarriorPortal": true,
-        "spawnAtWorkerPortal": false,
         "consumesPopulationLimit": true,
-        "buildDuration": 0,
         "builtWithoutPosition": true,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Knight",
         "label": "Knight",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Knight.prefab",
-          "soldierType": "Knight",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "soldierType": "Knight"
         },
         "priceItems": [
           {
@@ -2148,37 +1296,24 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Heavily armored soldier with a hammer.",
         "additionalDescription": [
           "tanky versus multiple enemies",
           "very slow"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
         "spawnAtWarriorPortal": true,
-        "spawnAtWorkerPortal": false,
         "consumesPopulationLimit": true,
-        "buildDuration": 0,
         "builtWithoutPosition": true,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Gunman",
         "label": "Gunman",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Gunman.prefab",
-          "soldierType": "Gunman",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "soldierType": "Gunman"
         },
         "priceItems": [
           {
@@ -2191,37 +1326,24 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding blunderbuss and light armor.",
         "additionalDescription": [
           "strong ranged damage",
           "noisy - attracts monsters"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
         "spawnAtWarriorPortal": true,
-        "spawnAtWorkerPortal": false,
         "consumesPopulationLimit": true,
-        "buildDuration": 0,
         "builtWithoutPosition": true,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Machinegunman",
         "label": "Machinegunman",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Machinegun.prefab",
-          "soldierType": "Machinegunman",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "soldierType": "Machinegunman"
         },
         "priceItems": [
           {
@@ -2238,37 +1360,23 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding a machinegun and light armor.",
         "additionalDescription": [
           "strong ranged damage",
           "noisy - attracts monsters"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
         "spawnAtWarriorPortal": true,
-        "spawnAtWorkerPortal": false,
         "consumesPopulationLimit": true,
-        "buildDuration": 0,
         "builtWithoutPosition": true,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Scientist",
         "label": "Scientist",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Scientist.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Scientist.prefab"
         },
         "priceItems": [
           {
@@ -2281,36 +1389,22 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding a special blaster gun shooting Monster Essence projectiles.",
         "additionalDescription": [
           "TODO"
         ],
-        "freeUnits": 0,
         "limitUnits": 1,
         "spawnAtWarriorPortal": true,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
         "builtWithoutPosition": true,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       },
       {
         "id": "Worker",
         "label": "Worker",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Soldiers/Worker/Worker.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Worker/Worker.prefab"
         },
         "priceItems": [
           {
@@ -2323,25 +1417,15 @@
           }
         ],
         "action": "Buy",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
         "ignoreNearbyMonstersChecks": true,
         "description": "Worker is required for obtaining resources.",
         "additionalDescription": [
           "weak melee attack"
         ],
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
         "spawnAtWorkerPortal": true,
         "consumesPopulationLimit": true,
-        "buildDuration": 0,
         "builtWithoutPosition": true,
-        "buildOnGround": true,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": false,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "buildOnGround": true
       }
     ],
     "setsWarriorWaypointOnRightClick": true,
@@ -2355,574 +1439,235 @@
         "label": "Crippled Zombie",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Crippled/ZombieCrippled.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Crippled/ZombieCrippled.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Extremely slow zombie. More like annoyance for player than challenge.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Weak Zombie",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieWeak.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieWeak.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Slow zombie.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Zombie",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/Zombie.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/Zombie.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Regular zombie.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Enhanced Zombie",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieEnhanced.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieEnhanced.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Demon-essence-enhanced zombie.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "ZombieBloaterWeak",
         "label": "Weak Zombie Bloater",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieBloaterWeak.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieBloaterWeak.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "TODO",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "ZombieBloater",
         "label": "Zombie Bloater",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieBloater.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieBloater.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "TODO",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "BloaterZombieEnhanced",
         "label": "Enhanced Zombie Bloater",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieBloaterEnhanced.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieBloaterEnhanced.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "TODO",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Zombie Corpse",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/ZombieCorpse.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/ZombieCorpse.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "A corpse.",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Skeleton",
         "label": "Skeleton",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Skeletons/Skeleton.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Skeletons/Skeleton.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "TODO",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "ArmoredSkeleton",
         "label": "Armored Skeleton",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Skeletons/ArmoredSkeleton.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Skeletons/ArmoredSkeleton.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "TODO",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Wolf",
         "label": "Wolf",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/Wolf.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/Wolf.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "TODO",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Werewolf",
         "label": "Werewolf",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/Werewolf.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/Werewolf.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "TODO",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "LycanSpreader",
         "label": "Lycan Spreader",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/LycanSpreader.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Werewolves/LycanSpreader.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "TODO",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Dryad",
         "label": "Dryad",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/Dryad.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/Dryad.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "A wood demon",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Leshy",
         "label": "Leshy",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/Leshy.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/Leshy.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "A wood demon",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "DemonicLeshy",
         "label": "Demonic Leshy",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/DemonicLeshy.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/WoodDemons/DemonicLeshy.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "A wood demon",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Vampire",
         "label": "Vampire",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Vampires/Vampire.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Vampires/Vampire.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "A vampire",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Vodyanoy",
         "label": "Vodyanoy (TODO)",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Demons/Vodyanoy.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Demons/Vodyanoy.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "A demon",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Dummy",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/ShootingTarget.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/ShootingTarget.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
-        "id": "Unknown",
         "label": "Delete",
         "action": "DeleteLiving",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
         "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
         "cursorType": "Delete"
       }
-    ],
-    "setsWarriorWaypointOnRightClick": false,
-    "setsWorkerWaypointOnRightClick": false
+    ]
   },
   {
     "label": "AdminHordes",
@@ -2932,370 +1677,157 @@
         "label": "100 Zombies",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Crippled/ZombieCrippled.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 100,
-          "hordeMovesToPlayer": false
+          "hordeSize": 100
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "10 Aggressive Zombies",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieSkinny.prefab",
-          "soldierType": "Unknown",
           "hordeSize": 10,
           "hordeMovesToPlayer": true
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Crippled Zombies",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Crippled/ZombieCrippled.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 10,
-          "hordeMovesToPlayer": false
+          "hordeSize": 10
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Weak Zombies",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Weak/ZombieWeak.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 10,
-          "hordeMovesToPlayer": false
+          "hordeSize": 10
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Zombies",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Regular/Zombie.prefab",
-          "soldierType": "Unknown",
           "hordeSize": 10,
           "hordePrefabs": [
             "_ProjectGama/Prefabs/Enemies/Zombies/Regular/Zombie.prefab",
             "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieFat.prefab",
             "_ProjectGama/Prefabs/Enemies/Zombies/Regular/ZombieSkinny.prefab"
-          ],
-          "hordeMovesToPlayer": false
+          ]
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "Zombie",
         "label": "Demonic Zombies",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
           "prefab": "_ProjectGama/Prefabs/Enemies/Zombies/Enhanced/ZombieEnhanced.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 10,
-          "hordeMovesToPlayer": false
+          "hordeSize": 10
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "AdminPlaceholder",
         "label": "Spearman",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Spearman.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Spearman.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Admin spawn soldier",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "AdminPlaceholder",
         "label": "Bowman",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Bowman.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Bowman.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Admin spawn soldier",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "AdminPlaceholder",
         "label": "Knight",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Knight.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Knight.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Admin spawn soldier",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "AdminPlaceholder",
         "label": "Gunman",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Gunman.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Gunman.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Admin spawn soldier",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "AdminPlaceholder",
         "label": "Machinegunman",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Machinegun.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Machinegun.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Admin spawn soldier",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
         "id": "AdminPlaceholder",
         "label": "Scientist",
         "entity": {
           "$type": "SpawnBuildEntity",
-          "snapToTileCenter": false,
-          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Scientist.prefab",
-          "soldierType": "Unknown",
-          "hordeSize": 0,
-          "hordeMovesToPlayer": false
+          "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Scientist.prefab"
         },
         "action": "Buy",
-        "tool": "Single",
         "ignoreBuildChecks": true,
-        "ignoreNearbyMonstersChecks": false,
         "description": "Admin spawn soldier",
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
-        "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
-        "cursorType": "Normal"
+        "hiddenInPriceSettings": true
       },
       {
-        "id": "Unknown",
         "label": "Delete",
         "action": "DeleteLiving",
-        "tool": "Single",
-        "ignoreBuildChecks": false,
-        "ignoreNearbyMonstersChecks": false,
-        "freeUnits": 0,
-        "limitUnits": 0,
-        "spawnAtWarriorPortal": false,
-        "spawnAtWorkerPortal": false,
-        "consumesPopulationLimit": false,
-        "buildDuration": 0,
-        "builtWithoutPosition": false,
-        "buildOnGround": false,
-        "maxPerRoom": 0,
         "hiddenInPriceSettings": true,
-        "buildOnWallSide": false,
         "cursorType": "Delete"
       }
-    ],
-    "setsWarriorWaypointOnRightClick": false,
-    "setsWorkerWaypointOnRightClick": false
+    ]
   }
 ]

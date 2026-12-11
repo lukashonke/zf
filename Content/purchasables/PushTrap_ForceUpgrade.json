@@ -5,12 +5,10 @@
   "disabledPurchases": [
     "PushTrap_ReloadUpgrade"
   ],
-  "upgradeIndex": 0,
   "upgradeBranch": "Branch2",
   "statChanges": [
     {
       "field": "PushTrap.enableStunEffect",
-      "setType": "Set",
       "value": "true"
     },
     {

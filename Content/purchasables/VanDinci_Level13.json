@@ -2,8 +2,6 @@
   "$type": "EntityUpgradeDef",
   "name": "Van Dinci Level 2",
   "shortDescription": "Van Dinci Level 2",
-  "upgradeIndex": 0,
-  "upgradeBranch": "Branch1",
   "statChanges": [
     {
       "field": "Soldier.shootDamage",

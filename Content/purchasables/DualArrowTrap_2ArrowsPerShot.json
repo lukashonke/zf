@@ -5,17 +5,13 @@
   "disabledPurchases": [
     "DualArrowTrap_PoisonArrows"
   ],
-  "upgradeIndex": 0,
-  "upgradeBranch": "Branch1",
   "statChanges": [
     {
       "field": "ArrowTrap.maxAmmo",
-      "setType": "Set",
       "value": "4"
     },
     {
       "field": "ArrowTrap.projectilesShot",
-      "setType": "Set",
       "value": "4"
     }
   ]

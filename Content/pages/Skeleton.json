@@ -2,13 +2,6 @@
   "sections": [
     {
       "$type": "TitleWithLeftImage",
-      "baseSize": 24,
-      "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-      },
       "text": "Skeleton",
       "imageDimensions": {
         "x": 60,
@@ -19,13 +12,6 @@
     },
     {
       "$type": "PageTextSection",
-      "baseSize": 16,
-      "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-      },
       "text": "Skeleton is an ugly monster with resistances to most projectiles, but weaknesses to physical force, explosions and melee slashing attacks."
     },
     {
@@ -41,138 +27,55 @@
     },
     {
       "$type": "StatsSection",
-      "columns": 2,
-      "cellSize": {
-        "x": 300,
-        "y": 50
-      },
       "stats": [
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_153.png#icon_game_153",
-          "text": "<color=#A25B5C>Weakness:</color> <b>physical force</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#A25B5C>Weakness:</color> <b>physical force</b>"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "<color=#5ba27c>Resistance:</color> <b>arrows, spears</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#5ba27c>Resistance:</color> <b>arrows, spears</b>"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_153.png#icon_game_153",
-          "text": "<color=#A25B5C>Weakness:</color> <b>explosion</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#A25B5C>Weakness:</color> <b>explosion</b>"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "<color=#5ba27c>Resistance:</color> <b>heat and fire</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#5ba27c>Resistance:</color> <b>heat and fire</b>"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_153.png#icon_game_153",
-          "text": "<color=#A25B5C>Weakness:</color> <b>melee smashing</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#A25B5C>Weakness:</color> <b>melee smashing</b>"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "<color=#5ba27c>Resistance:</color> <b>bullets</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#5ba27c>Resistance:</color> <b>bullets</b>"
         },
-        {
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
-        },
+        {},
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "<color=#5ba27c>Resistance:</color> <b>stun</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#5ba27c>Resistance:</color> <b>stun</b>"
         }
       ]
     },
     {
       "$type": "StatsSection",
-      "columns": 2,
-      "cellSize": {
-        "x": 300,
-        "y": 50
-      },
       "stats": [
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_16.png#icon_game_16",
-          "text": "<color=#A25B5C>HP:</color> <b>TODO</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#A25B5C>HP:</color> <b>TODO</b>"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "<color=#5ba27c>Melee damage:</color> <b>TODO</b>",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "<color=#5ba27c>Melee damage:</color> <b>TODO</b>"
         },
         {
-          "text": "TODO",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "TODO"
         },
         {
           "icon": "_ProjectGama/Sprites/Icons/icon_game/icon_game_99.png#icon_game_99",
-          "text": "TODO",
-          "textColor": {
-            "r": 0.76,
-            "g": 0.76,
-            "b": 0.76,
-            "a": 1
-          }
+          "text": "TODO"
         }
       ]
     },
@@ -189,7 +92,6 @@
     },
     {
       "$type": "PageTextSection",
-      "baseSize": 16,
       "color": {
         "r": 0.764151,
         "g": 0.764151,
@@ -200,13 +102,6 @@
     },
     {
       "$type": "TitleWithLeftImage",
-      "baseSize": 24,
-      "color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
-      },
       "imageDimensions": {
         "x": 150,
         "y": 100

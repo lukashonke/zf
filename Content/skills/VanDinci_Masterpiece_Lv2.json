@@ -5,7 +5,6 @@
   "reuseDelay": 1,
   "castDuration": 60,
   "defaultIcon": "Fantasy RPG Icons/Aeromancer Skills Icon Pack/PNG/43.png#43",
-  "canMoveWhileCasting": false,
   "canAbortByMoving": true,
   "continueProgressOnAbort": true,
   "restartWhenFinished": true,

@@ -5,24 +5,19 @@
   "disabledPurchases": [
     "DualArrowTrap_2ArrowsPerShot"
   ],
-  "upgradeIndex": 0,
   "upgradeBranch": "Branch2",
   "upgradeEffects": [
     {
       "$type": "AmmoEffectUpgradeEffect",
       "ammoEffect": {
         "$type": "CustomAmmoEffect",
-        "effectClass": "Default",
         "ammoName": "Poison Effect",
         "ammoDescription": "Target is poisoned for 20 seconds.",
         "projectilePrefab": "_ProjectGama/Prefabs/Projectiles/Arrow/PoisonArrow.prefab",
         "effect": {
           "$type": "DamageOverTimeDebuffEffect",
           "duration": 20,
-          "onlyOneEffectOfThisTypeOnEntity": false,
           "refreshWhenEffectAdded": true,
-          "chance": 1000,
-          "firstIntervalIsImmediate": true,
           "damageIntervalDuration": 2,
           "damagePerInterval": 20,
           "damageIntervals": 10,

@@ -4,7 +4,5 @@
   "shortDescription": "This upgrade has no effects yet.",
   "disabledPurchases": [
     "BearTrap_Upgrade2"
-  ],
-  "upgradeIndex": 0,
-  "upgradeBranch": "Branch1"
+  ]
 }

@@ -4,7 +4,6 @@
   "shortDescription": "Add 30 more capacity tokens to trap limit. ",
   "icon": "_ProjectGama/Sprites/grafika1/trap_14_preview_opened.png#trap_14_preview_opened",
   "canBuyOnlyOneGlobally": true,
-  "target": "EntityWhoBoughtUpgrade",
   "statChanges": [
     {
       "field": "UpgradableConstants.buildCapacityTokens",
