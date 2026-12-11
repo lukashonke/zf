@@ -16,9 +16,12 @@ Content/
   damage.json                 damage multiplier by armor type, then attack type; armor strength constant; collision damage
   progress.json               experience needed per level; per unit prefab, the skills and entity upgrades it gets at which level
   pages/<Id>.json             one encyclopedia or popup page per file (header and sections); the file name is its id
+  texts.json                  what the UI calls each prefab: name, short description, additional description
 ```
 
 `prices.json` holds the only price of a prefab: every build menu item that builds it and every construction of it uses that entry, so items of the same prefab share it (the Vampire and Wood Demon attack baits build a `SkeletonBait` and cost what it costs). A prefab without an entry is free, builds at once from the menu and is never locked.
+
+`texts.json` holds the only name and descriptions of a prefab. Hover panels, the context menu and level-up notices show the name; the context menu shows both descriptions; the build menu tooltip shows the item's `label` as its title and the prefab's short description, and only for a prefab without an entry the item's own `description`. A prefab without an entry has no title, so hovering and clicking it show nothing. A build menu item's `description` is otherwise shown only where the item is offered outside the menu: as the tooltip of a build order's action button (the Barracks soldiers) and in the room wizard.
 
 `damage.json` gives a multiplier for each pair of the target's armor type and the attack type, as `"multipliers": { "<ArmorType>": { "<AttackType>": 0.25 } }`; a pair that is not listed is 1.
 
@@ -36,7 +39,7 @@ Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup
 
 ## Format
 
-- One JSON value per file: an object, or a list for `purchasable-settings.json`, `build-menu.json` and `prices.json`. Comments (`//`, `/* */`) are allowed.
+- One JSON value per file: an object, or a list for `purchasable-settings.json`, `build-menu.json`, `prices.json` and `texts.json`. Comments (`//`, `/* */`) are allowed.
 - Enums are written by name (`"Gunman"`, `"Multiply"`), never by number.
 - An object whose class differs from the field's declared type (an upgrade effect, an ammo effect) names its class in `"$type"`: `{ "$type": "HealEffect", "hpToAdd": 20 }`. The class name alone, no namespace. Only subclasses of the field's declared type are accepted. A purchasable file starts with its `"$type"`: `UpgradeDef`, `EntityUpgradeDef`, `BuildOrderDef` or `UnlockDef`. A skill file starts with its skill class: `AreaEffectSkillDef`, `SelfEffectSkillDef`, `ConstantBuffTargetSkillDef`, `ProjectileSkillDef`, `GenerateResourcesActiveSkillDef` or `SwitchCombatSkillDef` (in `Scripts/Content/Skills`, which also holds each skill's behaviour).
 - Fields follow Unity's rules: public fields and `[SerializeField]` fields of the class.
@@ -75,5 +78,6 @@ Content came out of the former Odin-serialized ScriptableObjects one kind at a t
 | Progression | done; Progress Settings' 17 level thresholds and its one unit (Van Dinci: 7 skills, 7 upgrades) became `progress.json`; loading checks every `skillId` against `skills/` and every `upgradeId` against the `EntityUpgradeDef`s in `purchasables/` |
 | Damage | done; the 180 listed armor type and attack type pairs of Damage Settings became `damage.json`, which lists only the 84 that are not 1; all 240 pairs and both constants read back equal, in the exporter and in a before/after dump in Level1 and Level4 |
 | Prices | done; Price Settings overrode the build menu's own prices for the 63 items whose prefab it listed (39 of them differed) and won at runtime, so its 62 entries became `prices.json` and the menu's prices were dropped; a before/after dump of every menu item, every prefab's lock and build duration and every build order in Level1 and Level4 is identical |
+| Prefab names and descriptions | done; Name Settings' 157 entries became `texts.json`, with the "TODO" texts of 59 kept; their unused preview sprites were dropped. The build menu tooltip showed an item's own `description` only for a prefab without a Name Settings entry, so 57 of its 63 descriptions were never displayed and were removed; the 6 Barracks soldiers keep theirs, which their build orders show. A dump of every prefab's title and description and every build menu and order tooltip in Level1 is identical before and after |
 | Scenario settings (`ScenarioSettings` on each level's `Level` object) | done, but kept in Unity, not JSON: its monster spawn points are references to scene objects, which only the scene can hold. It is now a plain `MonoBehaviour`; spawn points are a list of named transforms, and victory conditions are Unity-serialized. |
 | Settings dictionaries | not started |
