@@ -26,6 +26,14 @@ Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup
 
 `Content/` is outside `Assets/`, so Unity does not import it and creates no `.meta` files. The editor and the play mode tests read it from the project root. A player build gets a copy in `StreamingAssets/Content` from a build step.
 
+## Player builds
+
+`ContentBuildStep` (editor) runs before every player build:
+
+- It loads all content and fails the build on any content error.
+- It adds `Content/` to the player's `StreamingAssets/Content`. The files go straight into the build output; nothing is copied into `Assets/`.
+- A player has no AssetDatabase, so it writes the assets the content names by path into a `ContentAssetRegistry` in `Assets/ContentBuild/Resources`. A string value shaped like `dir/file.ext` or `dir/file.ext#sub` counts as an asset path; one that names no asset fails the build. The folder is deleted after the build, after a failed build too, and is git-ignored.
+
 ## Format
 
 - One JSON value per file: an object, or a list for `purchasable-settings.json`, `build-menu.json` and `prices.json`. Comments (`//`, `/* */`) are allowed.
@@ -44,7 +52,15 @@ Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup
 
 ## Loading and checking
 
-Loading is strict: an unknown field, an unknown enum name, an unknown `"$type"`, a missing asset path, a dangling id or an unknown stat field fails with the file name and the JSON path of the bad value. `ContentTests` loads every file and fails on the first such error, so `tools/test.sh ContentTests` is the check after any content edit.
+Loading is strict: an unknown field, an unknown enum name, an unknown `"$type"`, a missing asset path, a dangling id or an unknown stat field fails with the file name and the JSON path of the bad value. `ContentTests` loads every file and fails with the list of all such errors, so `tools/test.sh ContentTests` is the check after any content edit.
+
+## Reloading while the game runs
+
+Edit a file in `Content/`, open the in-game console (Quantum Console) and run `content.reload`. It prints how many purchasables, skills and pages it loaded, or the same error text the tests show. If the files have an error, the content loaded before stays in use.
+
+Reload replaces the definitions in `ContentDatabase`, so every lookup after it sees the new files. It does not touch what was already applied: an upgrade bought before keeps the stats it gave, and an entity keeps the definitions it already holds. To see a changed upgrade effect, buy it again or restart the level. Code that caches definitions can listen to `ContentDatabase.Reloaded`.
+
+In a player build, `content.reload` reads `StreamingAssets/Content` inside the build, and asset paths resolve only to assets that were in the content at build time.
 
 ## Migration status
 
