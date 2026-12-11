@@ -1055,6 +1055,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 gamaPath.canMove = false;
                 gamaPath.ClearPath();
                 Destroy(gamaPath);
+                // Drop the reference with the flag: the movement job trusts hasGamaPath, and the editor turns a
+                // reference to a destroyed component into a real null whenever it serializes this object.
+                gamaPath = null;
+                hasGamaPath = false;
             }
 
             if (seeker != null)
