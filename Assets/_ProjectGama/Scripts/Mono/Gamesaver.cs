@@ -28,7 +28,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         private JsonSerializerSettings jsonSettings = new JsonSerializerSettings
         {
             TypeNameHandling = TypeNameHandling.All,
-            Converters = { new HashSetJsonConverter() },
+            Converters = { new HashSetJsonConverter(), new Vector3JsonConverter() },
         };
 
         /// <summary>The JSON Save writes for one entity or room.</summary>
