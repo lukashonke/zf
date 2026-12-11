@@ -39,12 +39,20 @@ namespace Assets._ProjectGama.Scripts.Content
                 new UnityAssetConverter(),
                 new StatFieldConverter(),
                 new GameTypeConverter(),
+                new ItemCostsConverter(),
             },
         };
 
         public static string Serialize<T>(T value) => JsonConvert.SerializeObject(value, typeof(T), Settings);
 
-        public static T Deserialize<T>(string json) => JsonConvert.DeserializeObject<T>(json, Settings);
+        private static readonly JsonLoadSettings NoDuplicateKeys = new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error };
+
+        public static T Deserialize<T>(string json)
+        {
+            // Reading ahead for "$type" keeps only the last of two equal keys; parse once first to reject them.
+            JToken.Parse(json, NoDuplicateKeys);
+            return JsonConvert.DeserializeObject<T>(json, Settings);
+        }
     }
 
     /// <summary>
@@ -274,6 +282,52 @@ namespace Assets._ProjectGama.Scripts.Content
             if (type == null)
                 throw new JsonSerializationException($"Class name \"{name}\" is ambiguous: several classes have that name.");
             return type;
+        }
+    }
+}
+
+namespace Assets._ProjectGama.Scripts.Content
+{
+    /// <summary>
+    /// A cost list (List&lt;ItemCost&gt; or ItemCost[]) written on one line as an object keyed by resource name, in list
+    /// order: { "Money": 300, "Wood": 50 }. An unknown resource fails with its JSON path; ContentJson.Deserialize rejects
+    /// a repeated one, like any repeated key.
+    /// </summary>
+    public class ItemCostsConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType) =>
+            objectType == typeof(List<Mono.Building.ItemCost>) || objectType == typeof(Mono.Building.ItemCost[]);
+
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+        {
+            // One line per list: resource names are identifiers, so they need no escaping.
+            var costs = ((IEnumerable<Mono.Building.ItemCost>) value).Select(c => $"\"{c.resource}\": {c.ammount.ToString(CultureInfo.InvariantCulture)}").ToList();
+            writer.WriteRawValue(costs.Count == 0 ? "{}" : "{ " + string.Join(", ", costs) + " }");
+        }
+
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            if (reader.TokenType != JsonToken.StartObject)
+                throw new JsonSerializationException($"{reader.Path}: a cost list must be an object of resource names and amounts, such as {{ \"Money\": 300 }}.");
+            var costs = new List<Mono.Building.ItemCost>();
+            while (ReadSkippingComments(reader) && reader.TokenType == JsonToken.PropertyName)
+            {
+                var name = (string) reader.Value;
+                if (!Enum.TryParse<GameResource>(name, false, out var resource) || name != resource.ToString())
+                    throw new JsonSerializationException($"{reader.Path}: \"{name}\" is not a resource. Valid: {string.Join(", ", Enum.GetNames(typeof(GameResource)))}.");
+                if (!ReadSkippingComments(reader) || reader.TokenType != JsonToken.Integer)
+                    throw new JsonSerializationException($"{reader.Path}: the amount of {name} must be a whole number.");
+                costs.Add(new Mono.Building.ItemCost(resource, Convert.ToInt32(reader.Value, CultureInfo.InvariantCulture)));
+            }
+            return objectType.IsArray ? (object) costs.ToArray() : costs;
+        }
+
+        private static bool ReadSkippingComments(JsonReader reader)
+        {
+            while (reader.Read())
+                if (reader.TokenType != JsonToken.Comment) return true;
+            return false;
         }
     }
 }

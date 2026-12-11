@@ -10,18 +10,8 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Wall/WoodenThinWall.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 2
-          }
-        ],
-        "sellItems": [
-          {
-            "resource": "Wood",
-            "ammount": 1
-          }
-        ],
+        "priceItems": { "Wood": 2 },
+        "sellItems": { "Wood": 1 },
         "action": "Buy",
         "tool": "Line",
         "description": "Basic wall to protect against monsters.",
@@ -35,12 +25,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Door/WoodenDoor.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 2
-          }
-        ],
+        "priceItems": { "Wood": 2 },
         "action": "Buy",
         "description": "Basic gate to guard against monsters.",
         "buildOnGround": true,
@@ -59,18 +44,8 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Wall/WoodenBarricade_ShootThrough.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 1
-          }
-        ],
-        "sellItems": [
-          {
-            "resource": "Wood",
-            "ammount": 0
-          }
-        ],
+        "priceItems": { "Wood": 1 },
+        "sellItems": { "Wood": 0 },
         "action": "Buy",
         "tool": "Line",
         "description": "Basic barricade to slow down monsters. Soldiers and monsters can see and shoot through.",
@@ -84,18 +59,8 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Wall/StoneThinWall.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Stone",
-            "ammount": 2
-          }
-        ],
-        "sellItems": [
-          {
-            "resource": "Stone",
-            "ammount": 1
-          }
-        ],
+        "priceItems": { "Stone": 2 },
+        "sellItems": { "Stone": 1 },
         "action": "Buy",
         "tool": "Line",
         "description": "More durable wall which also makes monsters less likely to decide to claw their way through it.",
@@ -112,12 +77,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Door/StoneDoor.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Stone",
-            "ammount": 2
-          }
-        ],
+        "priceItems": { "Stone": 2 },
         "action": "Buy",
         "description": "Strong gate to guard against monsters.",
         "buildOnGround": true,
@@ -137,12 +97,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Tower/WoodenTowerAndStairs.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Stone",
-            "ammount": 2
-          }
-        ],
+        "priceItems": { "Stone": 2 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldiers can get into this building and fire through walls.",
@@ -177,12 +132,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/PathBait/ZombiePathBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 10
-          }
-        ],
+        "priceItems": { "Money": 10 },
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
@@ -197,12 +147,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/PathBait/WerewolfPathBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 10
-          }
-        ],
+        "priceItems": { "Money": 10 },
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
@@ -217,12 +162,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/PathBait/SkeletonPathBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 10
-          }
-        ],
+        "priceItems": { "Money": 10 },
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
@@ -237,12 +177,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/PathBait/VampirePathBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 10
-          }
-        ],
+        "priceItems": { "Money": 10 },
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
@@ -257,12 +192,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/PathBait/WoodDemonPathBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 10
-          }
-        ],
+        "priceItems": { "Money": 10 },
         "action": "Buy",
         "tool": "Line",
         "ignoreNearbyMonstersChecks": true,
@@ -277,12 +207,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/ZombieAttackBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 100
-          }
-        ],
+        "priceItems": { "Money": 100 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Zombies will attack this bait. Use this to control their movement.",
@@ -296,12 +221,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/WerewolfAttackBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ],
+        "priceItems": { "Money": 200 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Werewolves will attack this bait. Use this to control their movement.",
@@ -315,12 +235,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/SkeletonAttackBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ],
+        "priceItems": { "Money": 200 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Skeletons will attack this bait. Use this to control their movement.",
@@ -334,12 +249,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/VampireAttackBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ],
+        "priceItems": { "Money": 200 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Vampires will attack this bait. Use this to control their movement.",
@@ -353,12 +263,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/AttackBait/WoodenDemonAttackBait.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ],
+        "priceItems": { "Money": 200 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Wooden Demons will attack this bait. Use this to control their movement.",
@@ -372,12 +277,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/ZombieRepulsor.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Zombies will do their best to not step on this object",
@@ -391,12 +291,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/WerewolfRepulsor.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Werewolves will do their best to not step on this object",
@@ -410,12 +305,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/SkeletonRepulsor.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Skeletons will do their best to not step on this object",
@@ -429,12 +319,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/VampireRepulsor.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Vampires will do their best to not step on this object",
@@ -448,12 +333,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Repulsor/WoodDemonRepulsor.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Wood Demons will do their best to not step on this object",
@@ -472,12 +352,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorBasic.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 100
-          }
-        ],
+        "priceItems": { "Wood": 100 },
         "action": "Buy",
         "description": "Required for harvesting Wood and Stone.",
         "additionalDescription": [
@@ -494,16 +369,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/BaseCenter/SmallObelisk.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 100
-          },
-          {
-            "resource": "Money",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Wood": 100, "Money": 50 },
         "action": "Buy",
         "description": "Extends Build Area.",
         "buildOnGround": true
@@ -516,16 +382,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Cottage/Cottage.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 100
-          },
-          {
-            "resource": "Money",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Wood": 100, "Money": 50 },
         "action": "Buy",
         "description": "Extends population limit",
         "buildOnGround": true
@@ -538,16 +395,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Barracks/Barracks.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 200
-          },
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ],
+        "priceItems": { "Wood": 200, "Money": 200 },
         "action": "Buy",
         "description": "Allows you to hire soldiers.",
         "additionalDescription": [
@@ -563,16 +411,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/ResourceCollector/ResourceCollectorAdvanced.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 100
-          },
-          {
-            "resource": "Stone",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Wood": 100, "Stone": 50 },
         "action": "Buy",
         "description": "Required for harvesting Iron, Explosium and Monster Essence.",
         "additionalDescription": [
@@ -588,16 +427,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Forge/Forge.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Stone",
-            "ammount": 100
-          }
-        ],
+        "priceItems": { "Money": 400, "Stone": 100 },
         "action": "Buy",
         "description": "Required for purchasing offensive upgrades.",
         "additionalDescription": [
@@ -613,16 +443,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/CentralStorage/CentralStorage.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Wood",
-            "ammount": 200
-          }
-        ],
+        "priceItems": { "Money": 400, "Wood": 200 },
         "action": "Buy",
         "description": "Required for purchasing economical upgrades.",
         "additionalDescription": [
@@ -638,20 +459,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/Tavern/Tavern.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Wood",
-            "ammount": 100
-          },
-          {
-            "resource": "Stone",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 400, "Wood": 100, "Stone": 50 },
         "action": "Buy",
         "description": "DOES NOT DO ANYTHING YET! Required for purchasing and upgrading Heroes.",
         "additionalDescription": [
@@ -685,12 +493,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/SolarBurnerTrap/SolarBurnerTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 100
-          }
-        ],
+        "priceItems": { "Wood": 100 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -711,12 +514,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/ArrowTrap/RotatingArrowTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Wood": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -738,12 +536,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/ArrowTrap/ArrowTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 125
-          }
-        ],
+        "priceItems": { "Wood": 125 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -764,16 +557,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/StunTrap/RotatingStunTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 100
-          },
-          {
-            "resource": "Stone",
-            "ammount": 100
-          }
-        ],
+        "priceItems": { "Wood": 100, "Stone": 100 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -795,12 +579,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/MudTrap/MudTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "additionalDescription": [
@@ -816,12 +595,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/WallSpikesTrap/WallSpikes.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 30
-          }
-        ],
+        "priceItems": { "Wood": 30 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "additionalDescription": [
@@ -837,16 +611,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/SoulExtractorTrap/SoulExtractorTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 50
-          },
-          {
-            "resource": "Stone",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Wood": 50, "Stone": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -867,16 +632,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/GunTrap/RotatingGunTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Stone",
-            "ammount": 50
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Stone": 50, "Explosium": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -899,16 +655,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/GunTrap/GunTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Stone",
-            "ammount": 150
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 150
-          }
-        ],
+        "priceItems": { "Stone": 150, "Explosium": 150 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -930,12 +677,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/PushTrap/PushTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 100
-          }
-        ],
+        "priceItems": { "Wood": 100 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -955,12 +697,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/BearTrap/BearTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Iron",
-            "ammount": 25
-          }
-        ],
+        "priceItems": { "Iron": 25 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "buildOnGround": true
@@ -973,16 +710,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/RotateChainTrap/RotateChainTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Stone",
-            "ammount": 100
-          },
-          {
-            "resource": "Iron",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Stone": 100, "Iron": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Deals damage to nearby enemies.",
@@ -996,12 +724,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/BallistaTrap/BallistaTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 300
-          }
-        ],
+        "priceItems": { "Wood": 300 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "material": "_ProjectGama/Materials/TrapBlueMaterial.mat",
@@ -1021,16 +744,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/DecoyTrap/DecoyTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 50
-          },
-          {
-            "resource": "DemonEssence",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Wood": 50, "DemonEssence": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "additionalDescription": [
@@ -1047,16 +761,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/ShipCannonTrap/ShipCannon.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Stone",
-            "ammount": 300
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 300
-          }
-        ],
+        "priceItems": { "Stone": 300, "Explosium": 300 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -1074,20 +779,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/FlamethrowerTrap/FlamethrowerTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 100
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 200
-          },
-          {
-            "resource": "Iron",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Wood": 100, "Explosium": 200, "Iron": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -1108,20 +800,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/BlowManTrap/BlowupManTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 50
-          },
-          {
-            "resource": "DemonEssence",
-            "ammount": 50
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 30
-          }
-        ],
+        "priceItems": { "Wood": 50, "DemonEssence": 50, "Explosium": 30 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "additionalDescription": [
@@ -1137,16 +816,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/MachinegunTrap/MachinegunTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Iron",
-            "ammount": 300
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 400
-          }
-        ],
+        "priceItems": { "Iron": 300, "Explosium": 400 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -1168,16 +838,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Traps/ShotgunTrap/ShotgunTrap.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Stone",
-            "ammount": 200
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 300
-          }
-        ],
+        "priceItems": { "Stone": 200, "Explosium": 300 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "placeWallBelowItem": "ThinWoodenWall",
@@ -1199,12 +860,7 @@
           "snapToTileCenter": true,
           "prefab": "_ProjectGama/Prefabs/Structures/HealingWell/HealingWell.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Wood",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Wood": 50 },
         "action": "Buy",
         "description": "Heals nearby soldiers.",
         "additionalDescription": [
@@ -1225,16 +881,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Bowman.prefab",
           "soldierType": "Bowman"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 300
-          },
-          {
-            "resource": "Wood",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 300, "Wood": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding a bow and light armor.",
@@ -1255,16 +902,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Spearman.prefab",
           "soldierType": "Spearman"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 300
-          },
-          {
-            "resource": "Wood",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 300, "Wood": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding a spear and light armor.",
@@ -1285,16 +923,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Knight.prefab",
           "soldierType": "Knight"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 700
-          },
-          {
-            "resource": "Iron",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 700, "Iron": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Heavily armored soldier with a hammer.",
@@ -1315,16 +944,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Gunman.prefab",
           "soldierType": "Gunman"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 700
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 700, "Explosium": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding blunderbuss and light armor.",
@@ -1345,20 +965,7 @@
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Machinegun.prefab",
           "soldierType": "Machinegunman"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 700
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 100
-          },
-          {
-            "resource": "Iron",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 700, "Explosium": 100, "Iron": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding a machinegun and light armor.",
@@ -1378,16 +985,7 @@
           "$type": "SpawnBuildEntity",
           "prefab": "_ProjectGama/Prefabs/Soldiers/Soldier/Scientist.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 1000
-          },
-          {
-            "resource": "DemonEssence",
-            "ammount": 200
-          }
-        ],
+        "priceItems": { "Money": 1000, "DemonEssence": 200 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Soldier wielding a special blaster gun shooting Monster Essence projectiles.",
@@ -1406,16 +1004,7 @@
           "$type": "SpawnBuildEntity",
           "prefab": "_ProjectGama/Prefabs/Soldiers/Worker/Worker.prefab"
         },
-        "priceItems": [
-          {
-            "resource": "Money",
-            "ammount": 20
-          },
-          {
-            "resource": "Wood",
-            "ammount": 50
-          }
-        ],
+        "priceItems": { "Money": 20, "Wood": 50 },
         "action": "Buy",
         "ignoreNearbyMonstersChecks": true,
         "description": "Worker is required for obtaining resources.",

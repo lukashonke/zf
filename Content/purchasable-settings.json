@@ -4,21 +4,11 @@
     "purchasables": [
       {
         "purchasable": "DualArrowTrap_2ArrowsPerShot",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 300
-          }
-        ]
+        "buyCosts": { "Money": 300 }
       },
       {
         "purchasable": "DualArrowTrap_PoisonArrows",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 300
-          }
-        ]
+        "buyCosts": { "Money": 300 }
       }
     ]
   },
@@ -27,21 +17,11 @@
     "purchasables": [
       {
         "purchasable": "PushTrap_ReloadUpgrade",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ]
+        "buyCosts": { "Money": 200 }
       },
       {
         "purchasable": "PushTrap_ForceUpgrade",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ]
+        "buyCosts": { "Money": 200 }
       }
     ]
   },
@@ -89,21 +69,11 @@
     "purchasables": [
       {
         "purchasable": "DualGunTrap_4Projectiles",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 450
-          }
-        ]
+        "buyCosts": { "Money": 450 }
       },
       {
         "purchasable": "DualGunTrap_SilverBullets",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 450
-          }
-        ]
+        "buyCosts": { "Money": 450 }
       }
     ]
   },
@@ -134,21 +104,11 @@
     "purchasables": [
       {
         "purchasable": "RotatingArrowTrap_FasterReload",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 150
-          }
-        ]
+        "buyCosts": { "Money": 150 }
       },
       {
         "purchasable": "RotatingArrowTrap_BoostMonsters",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 150
-          }
-        ]
+        "buyCosts": { "Money": 150 }
       }
     ]
   },
@@ -157,21 +117,11 @@
     "purchasables": [
       {
         "purchasable": "RotatingGunTrap_SnipingKit",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 300
-          }
-        ]
+        "buyCosts": { "Money": 300 }
       },
       {
         "purchasable": "RotatingGunTrap_ReloadSpeed",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 300
-          }
-        ]
+        "buyCosts": { "Money": 300 }
       }
     ]
   },
@@ -180,21 +130,11 @@
     "purchasables": [
       {
         "purchasable": "RotatingStunTrap_LongerStun",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ]
+        "buyCosts": { "Money": 200 }
       },
       {
         "purchasable": "RotatingStunTrap_MoreProjectiles",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ]
+        "buyCosts": { "Money": 200 }
       }
     ]
   },
@@ -204,84 +144,31 @@
       {
         "purchasable": "IncreaseTrapCapacity_1",
         "slot": 4,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          },
-          {
-            "resource": "Wood",
-            "ammount": 100
-          }
-        ],
+        "buyCosts": { "Money": 200, "Wood": 100 },
         "buyDuration": 30
       },
       {
         "purchasable": "IncreaseTrapCapacity_2",
         "slot": 4,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Wood",
-            "ammount": 200
-          },
-          {
-            "resource": "Stone",
-            "ammount": 200
-          }
-        ],
+        "buyCosts": { "Money": 400, "Wood": 200, "Stone": 200 },
         "buyDuration": 30
       },
       {
         "purchasable": "IncreaseTrapCapacity_3",
         "slot": 4,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 600
-          },
-          {
-            "resource": "Wood",
-            "ammount": 300
-          },
-          {
-            "resource": "Stone",
-            "ammount": 300
-          }
-        ],
+        "buyCosts": { "Money": 600, "Wood": 300, "Stone": 300 },
         "buyDuration": 30
       },
       {
         "purchasable": "IncreaseTrapCapacity_4",
         "slot": 4,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 800
-          },
-          {
-            "resource": "Wood",
-            "ammount": 400
-          },
-          {
-            "resource": "Stone",
-            "ammount": 400
-          }
-        ],
+        "buyCosts": { "Money": 800, "Wood": 400, "Stone": 400 },
         "buyDuration": 30
       },
       {
         "purchasable": "WorkerSpeedUpgrade_1",
         "slot": 8,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ],
+        "buyCosts": { "Money": 200 },
         "buyDuration": 30
       }
     ]
@@ -291,61 +178,25 @@
     "purchasables": [
       {
         "purchasable": "WoodCapacityBoost_1",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Wood",
-            "ammount": 50
-          }
-        ],
+        "buyCosts": { "Money": 400, "Wood": 50 },
         "buyDuration": 30
       },
       {
         "purchasable": "StoneCapacityBoost_1",
         "slot": 1,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Stone",
-            "ammount": 50
-          }
-        ],
+        "buyCosts": { "Money": 400, "Stone": 50 },
         "buyDuration": 30
       },
       {
         "purchasable": "ExplosiumCapacityBoost_1",
         "slot": 2,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 50
-          }
-        ],
+        "buyCosts": { "Money": 400, "Explosium": 50 },
         "buyDuration": 30
       },
       {
         "purchasable": "IronCapacityBoost_1",
         "slot": 3,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Iron",
-            "ammount": 50
-          }
-        ],
+        "buyCosts": { "Money": 400, "Iron": 50 },
         "buyDuration": 30
       }
     ]
@@ -355,99 +206,37 @@
     "purchasables": [
       {
         "purchasable": "HpUpgrade_1",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Iron",
-            "ammount": 100
-          }
-        ],
+        "buyCosts": { "Money": 400, "Iron": 100 },
         "buyDuration": 30
       },
       {
         "purchasable": "StrongerMeleeWeapons_1",
         "slot": 1,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Stone",
-            "ammount": 200
-          },
-          {
-            "resource": "Iron",
-            "ammount": 150
-          }
-        ],
+        "buyCosts": { "Money": 400, "Stone": 200, "Iron": 150 },
         "buyDuration": 30
       },
       {
         "purchasable": "StrongerRangedWeapon_1",
         "slot": 2,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Stone",
-            "ammount": 200
-          },
-          {
-            "resource": "Iron",
-            "ammount": 150
-          }
-        ],
+        "buyCosts": { "Money": 400, "Stone": 200, "Iron": 150 },
         "buyDuration": 30
       },
       {
         "purchasable": "FasterRangedWeapons_1",
         "slot": 3,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Iron",
-            "ammount": 150
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 150
-          }
-        ],
+        "buyCosts": { "Money": 400, "Iron": 150, "Explosium": 150 },
         "buyDuration": 30
       },
       {
         "purchasable": "TrapReloadBoost_1",
         "slot": 4,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Iron",
-            "ammount": 200
-          }
-        ],
+        "buyCosts": { "Money": 400, "Iron": 200 },
         "buyDuration": 30
       },
       {
         "purchasable": "TrapWallBuildBoost_1",
         "slot": 5,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          }
-        ],
+        "buyCosts": { "Money": 400 },
         "buyDuration": 30
       }
     ]
@@ -458,31 +247,13 @@
       {
         "purchasable": "FasterWoodCollection_1",
         "slot": 4,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Wood",
-            "ammount": 50
-          }
-        ],
+        "buyCosts": { "Money": 400, "Wood": 50 },
         "buyDuration": 30
       },
       {
         "purchasable": "FasterStoneCollection_1",
         "slot": 5,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Stone",
-            "ammount": 50
-          }
-        ],
+        "buyCosts": { "Money": 400, "Stone": 50 },
         "buyDuration": 30
       }
     ]
@@ -493,31 +264,13 @@
       {
         "purchasable": "FasterExplosiumCollection_1",
         "slot": 4,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Explosium",
-            "ammount": 50
-          }
-        ],
+        "buyCosts": { "Money": 400, "Explosium": 50 },
         "buyDuration": 30
       },
       {
         "purchasable": "FasterIronCollection_1",
         "slot": 5,
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 400
-          },
-          {
-            "resource": "Iron",
-            "ammount": 50
-          }
-        ],
+        "buyCosts": { "Money": 400, "Iron": 50 },
         "buyDuration": 30
       }
     ]
@@ -527,21 +280,11 @@
     "purchasables": [
       {
         "purchasable": "SolarBurnerTrap_MoreDamage",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ]
+        "buyCosts": { "Money": 200 }
       },
       {
         "purchasable": "SolarBurnerTrap_FasterCorpseBurn",
-        "buyCosts": [
-          {
-            "resource": "Money",
-            "ammount": 200
-          }
-        ]
+        "buyCosts": { "Money": 200 }
       }
     ]
   }

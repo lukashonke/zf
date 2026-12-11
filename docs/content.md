@@ -33,6 +33,8 @@ Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup
 - A reference from one build menu item to another (a trap's `placeWallBelowItem`) is that item's `PrefabIds` name and means the first item with that id in the menu.
 - A class of the game (`requiredStructures`) is its bare name: `"Wall"`.
 - A reference to any other Unity asset (an icon, an effect prefab) is its path under `Assets/`: `"_ProjectGama/Prefabs/Effects/Ray.prefab"`. A sprite adds `#<sprite name>`, also when the texture holds one sprite: `"_ProjectGama/Sprites/grafika1/trap_18_preview.png#trap_18_preview"`.
+- A cost (a price, a sell value, the cost of a purchasable offer) is an object of resource names and whole amounts, paid in the order written: `"buyCosts": { "Money": 300, "Wood": 50 }`. An unknown resource fails to load.
+- A key may appear only once in an object; a repeated key fails to load.
 - A stat change names the field as `<Type>.<field>`, for example `"Soldier.attackRange"`; the field must carry `[Upgradable]`.
 
 ## Loading and checking
