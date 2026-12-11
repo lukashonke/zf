@@ -85,6 +85,7 @@ namespace Assets._ProjectGama.Scripts.Content
             pricesText = null;
             damage = null;
             progress = null;
+            texts = null;
         }
 
         private static void Load()
@@ -107,6 +108,7 @@ namespace Assets._ProjectGama.Scripts.Content
             var loadedPages = LoadPages(errors);
             var loadedPrices = LoadPrices(errors);
             var loadedDamage = LoadFile<DamageDef>(DamageFile, errors);
+            var loadedTexts = LoadTexts(errors);
 
             var loadedSkills = LoadSkills(loaded, errors);
             var loadedProgress = LoadProgress(loaded, loadedSkills, errors);
@@ -121,6 +123,7 @@ namespace Assets._ProjectGama.Scripts.Content
             damage = loadedDamage;
             skills = loadedSkills;
             progress = loadedProgress;
+            texts = loadedTexts;
         }
 
         // ---- Skills: Content/skills/<id>.json ----

@@ -1081,7 +1081,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual string GetEntityUiTitle()
         {
-            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
+            var nameData = ContentDatabase.GetText(prefabId);
             return nameData?.name;
         }
 
@@ -1099,7 +1099,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         /// </summary>
         public virtual string GetUiDescription()
         {
-            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
+            var nameData = ContentDatabase.GetText(prefabId);
             if (nameData == null) return "Unknown";
             
             var retValue = nameData.shortDescription 
@@ -1122,7 +1122,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
                 infoPanel.itemTitle.GetComponent<TextMeshProUGUI>().text = "Info";
             }
             
-            var nameData = Gamesystem.Instance.nameSettings.GetNameData(prefabId);
+            var nameData = ContentDatabase.GetText(prefabId);
             string briefDescription;
             string additionalDescription;
             if (nameData == null)

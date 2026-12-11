@@ -81,7 +81,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         public Material material;
 
         /// <summary>
-        /// UI description
+        /// Tooltip text where the item is offered outside the build menu: a build order's action button (hiring at
+        /// the Barracks) and the room wizard. The build menu tooltip shows the prefab's shortDescription from
+        /// Content/texts.json instead, and this text only for a prefab without an entry there.
         /// </summary>
         public string description;
 

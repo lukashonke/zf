@@ -68,7 +68,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         public TileSettings tileSettings;
         public PathfindingSettings pathfindingSettings;
         public PerformanceSettings performanceSettings;
-        public NameSettings nameSettings;
         public PagesSettings pageSettings;
 
         public UpgradableConstants upgradableConstants;

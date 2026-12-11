@@ -460,6 +460,23 @@ namespace Assets._ProjectGama.Scripts.Testing
             }
         }
 
+        public IReadOnlyList<string> ShowContextMenuInfo(long entityId)
+        {
+            var entity = Find(entityId) ?? throw new ArgumentException($"No entity #{entityId}.");
+            var menu = Gamesystem.Instance.ContextMenuManager;
+            menu.OpenContextMenu(entity, false);
+            try
+            {
+                var info = Gamesystem.Instance.MapEditor.entityClickInfoCache;
+                return new[] { info.itemTitle, info.itemBriefDescription, info.itemAdditionalDescription }
+                    .Select(go => go.GetComponent<TextMeshProUGUI>().text).ToList();
+            }
+            finally
+            {
+                menu.CloseOpenObjectContextMenu();
+            }
+        }
+
         private static Entity Find(long id)
         {
             var holder = GameobjectHolder.Instance;
