@@ -36,6 +36,9 @@ public class BearTrap : ReloadingTrap
 
     public List<Effect> effects = new List<Effect>();
 
+    // Odin migration twin: holds a native copy of the Odin field above until Odin is removed.
+    [HideInInspector][SerializeReference] public List<Effect> effectsNative = new List<Effect>();
+
     public override void Awake()
     {
         base.Awake();

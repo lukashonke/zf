@@ -13,6 +13,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.EnemyStructures
     {
         public Dictionary<GameResource, int> resourcesReceivedWhenKilled = new Dictionary<GameResource, int>();
 
+        // Odin migration twin: holds a native copy of the Odin field above until Odin is removed.
+        [HideInInspector] public Assets._ProjectGama.Scripts.Util.SerializableDictionary<GameResource, int> resourcesReceivedWhenKilledNative = new Assets._ProjectGama.Scripts.Util.SerializableDictionary<GameResource, int>();
+
         public Sprite spriteChangeToOnDie;
 
         public TreasureChest()

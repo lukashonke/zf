@@ -675,6 +675,8 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  animationReferencesNative:
+    entries: []
   gamaPath: {fileID: 0}
   hasGamaPath: 0
   seeker: {fileID: 0}
@@ -767,6 +769,8 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
+  selectedAmmoEffectNative:
+    rid: 3302075579096367157
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
@@ -825,6 +829,16 @@ MonoBehaviour:
   - {fileID: 8934000364752587740}
   - {fileID: 2604573648752916133}
   - {fileID: 2067273652741233884}
+  references:
+    version: 2
+    RefIds:
+    - rid: 3302075579096367157
+      type: {class: NoAmmoEffect, ns: Assets._ProjectGama.Scripts.Data.AmmoEffects, asm: Assembly-CSharp}
+      data:
+        effectClass: 0
+        ammoName: None
+        ammoDescription: No special effect
+        projectilePrefab: {fileID: 100000, guid: 0f4b1598a4c39f94fb6213e62f19f8eb, type: 3}
 --- !u!114 &8836939977304326257
 MonoBehaviour:
   m_ObjectHideFlags: 0

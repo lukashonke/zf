@@ -2962,6 +2962,111 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7315946960774672197, guid: 0fa25ab208a255348a9b67bc4e69603f, type: 3}
   m_PrefabInstance: {fileID: 55653158}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &60056861
+GameObject:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 60056862}
+  - component: {fileID: 60056865}
+  - component: {fileID: 60056864}
+  - component: {fileID: 60056863}
+  m_Layer: 0
+  m_Name: 'On Render: Camera Buffer (Default, RGB24, Id: 1, Camera: Main Camera )'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &60056862
+Transform:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60056861}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -26.8, y: -15.1, z: -19.697}
+  m_LocalScale: {x: 10.683333, y: 8.016666, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1017054955}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &60056863
+MeshFilter:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60056861}
+  m_Mesh: {fileID: 2031695433}
+--- !u!23 &60056864
+MeshRenderer:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60056861}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 0
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 1086836656}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &60056865
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60056861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b47c1ec6d2a33a409f80179aa609c94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::FunkyCode.OnRenderMode
+  meshRenderer: {fileID: 60056864}
+  meshFilter: {fileID: 60056863}
 --- !u!1 &61565320
 GameObject:
   m_ObjectHideFlags: 0
@@ -5198,6 +5303,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &87534862
 MonoBehaviour:
@@ -6557,6 +6666,10 @@ MonoBehaviour:
   experienceAwarded: 500
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 500
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &103579007
 MonoBehaviour:
@@ -9992,185 +10105,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7315946960774672197, guid: 9e8c00ea186a234428a12245e406f7b3, type: 3}
   m_PrefabInstance: {fileID: 156112399}
   m_PrefabAsset: {fileID: 0}
---- !u!43 &156386485
-Mesh:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 12
-  m_SubMeshes:
-  - serializedVersion: 2
-    firstByte: 0
-    indexCount: 6
-    topology: 0
-    baseVertex: 0
-    firstVertex: 0
-    vertexCount: 4
-    localAABB:
-      m_Center: {x: 0, y: 0, z: 0}
-      m_Extent: {x: 1, y: 1, z: 0}
-  m_Shapes:
-    vertices: []
-    shapes: []
-    channels: []
-    fullWeights: []
-  m_BindPose: []
-  m_BoneNameHashes: 
-  m_RootBoneNameHash: 0
-  m_BonesAABB: []
-  m_VariableBoneCountWeights:
-    m_Data: 
-  m_MeshCompression: 0
-  m_IsReadable: 1
-  m_KeepVertices: 0
-  m_KeepIndices: 0
-  m_IndexFormat: 0
-  m_IndexBuffer: 020001000000000003000200y
-  m_VertexData:
-    serializedVersion: 3
-    m_VertexCount: 4
-    m_Channels:
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 3
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 12
-      format: 0
-      dimension: 2
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    m_DataSize: 80
-    _typelessdata: 000080bf000080bf0000000000000000000000000000803f000080bf000000000000803f000000000000803f0000803f000000000000803f0000803f000080bf0000803f00000000000000000000803f
-  m_CompressedMesh:
-    m_Vertices:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_UV:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Normals:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Tangents:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Weights:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_NormalSigns:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_TangentSigns:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_FloatColors:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_BoneIndices:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Triangles:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_UVInfo: 0
-  m_LocalAABB:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 1, y: 1, z: 0}
-  m_CookingOptions: 30
-  m_PreBakeConvexCollisionMesh: 0
-  m_PreBakeTriangleCollisionMesh: 0
-  m_BakedConvexCollisionMesh: 
-  m_BakedTriangleCollisionMesh: 
-  'm_MeshMetrics[0]': 1
-  'm_MeshMetrics[1]': 1
-  m_MeshOptimizationFlags: 1
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
-  m_MeshLodInfo:
-    serializedVersion: 2
-    m_LodSelectionCurve:
-      serializedVersion: 1
-      m_LodSlope: 0
-      m_LodBias: 0
-    m_NumLevels: 1
-    m_SubMeshes:
-    - serializedVersion: 2
-      m_Levels:
-      - serializedVersion: 1
-        m_IndexStart: 0
-        m_IndexCount: 0
 --- !u!1 &157339621
 GameObject:
   m_ObjectHideFlags: 0
@@ -12663,6 +12597,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &190383221
 MonoBehaviour:
@@ -20134,6 +20072,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &300884434
 MonoBehaviour:
@@ -21191,111 +21133,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7315946960774672197, guid: ec9ce6c466ba04b43b1dad3cde237449, type: 3}
   m_PrefabInstance: {fileID: 329084846}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &329841802
-GameObject:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 329841803}
-  - component: {fileID: 329841806}
-  - component: {fileID: 329841805}
-  - component: {fileID: 329841804}
-  m_Layer: 0
-  m_Name: 'On Render: Camera Buffer (Default, RGB24, Id: 1, Camera: Main Camera )'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &329841803
-Transform:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 329841802}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -26.8, y: -15.1, z: -19.697}
-  m_LocalScale: {x: 10.683333, y: 8.016666, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1017054955}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &329841804
-MeshFilter:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 329841802}
-  m_Mesh: {fileID: 156386485}
---- !u!23 &329841805
-MeshRenderer:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 329841802}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 0
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 935788510}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &329841806
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 329841802}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b47c1ec6d2a33a409f80179aa609c94, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp-firstpass::FunkyCode.OnRenderMode
-  meshRenderer: {fileID: 329841805}
-  meshFilter: {fileID: 329841804}
 --- !u!1001 &330599564
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29425,6 +29262,10 @@ MonoBehaviour:
   experienceAwarded: 500
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 500
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &424438029
 MonoBehaviour:
@@ -34497,6 +34338,10 @@ MonoBehaviour:
   experienceAwarded: 2000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 1200
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &484801984
 MonoBehaviour:
@@ -130371,6 +130216,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &525808703
 MonoBehaviour:
@@ -133131,6 +132980,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &564976128
 MonoBehaviour:
@@ -135039,6 +134892,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &591496666
 MonoBehaviour:
@@ -136628,6 +136485,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &617737902
 MonoBehaviour:
@@ -370302,9 +370163,6 @@ MonoBehaviour:
   resourceSettings: {fileID: 11400000, guid: e2cea14bdcea48e469b0340a5922aa7b, type: 2}
   visualSettings: {fileID: 11400000, guid: 0c742a15f5aef7449807cdf2f509eec0, type: 2}
   references: {fileID: 11400000, guid: 7229fb22ed81dba4a856a7b833e1a68e, type: 2}
-  damageSettings: {fileID: 11400000, guid: 82b0d4f047c7ff64ea2c89ee486383b2, type: 2}
-  progressSettings: {fileID: 11400000, guid: ed9d6b02a9905574e8589a9fea830a55, type: 2}
-  priceSettings: {fileID: 11400000, guid: a65a59363b8ce6d4bb04c36d648ff785, type: 2}
   mapgenSettings: {fileID: 11400000, guid: e04b7d7adbd165148b2f30774cfe2a75, type: 2}
   tileSettings: {fileID: 11400000, guid: 0d136544ddc7d654d8b6ff1e2cc30e21, type: 2}
   pathfindingSettings: {fileID: 11400000, guid: 1769340dcb298c741b43aa6ade2d4f61, type: 2}
@@ -377193,6 +377051,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &821219205
 MonoBehaviour:
@@ -384591,38 +384453,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7315946960774672197, guid: 0015345e4ecaa274ba1fe6580fdb9111, type: 3}
   m_PrefabInstance: {fileID: 935680306}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &935788510
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Light2D/Internal/Multiply
-  m_Shader: {fileID: 4800000, guid: 8f8b48660dacfbf4fb273a0cc7db3a0d, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 1591099408}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats: []
-    m_Colors: []
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1001 &938172269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -385963,6 +385793,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 500
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &954028403
 MonoBehaviour:
@@ -388895,6 +388729,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &984077381
 MonoBehaviour:
@@ -391382,7 +391220,7 @@ Transform:
   - {fileID: 1056895998}
   - {fileID: 1537080719}
   - {fileID: 2088331486}
-  - {fileID: 329841803}
+  - {fileID: 60056862}
   m_Father: {fileID: 2013329443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1017972015
@@ -393147,6 +392985,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &1040489117
 MonoBehaviour:
@@ -485686,6 +485528,38 @@ Material:
     - _Color: {r: 1, g: 0, b: 0, a: 0.155}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!21 &1086836656
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Light2D/Internal/Multiply
+  m_Shader: {fileID: 4800000, guid: 8f8b48660dacfbf4fb273a0cc7db3a0d, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2118328445}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats: []
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1001 &1087981034
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -496810,6 +496684,10 @@ MonoBehaviour:
   experienceAwarded: 500
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 500
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &1213575603
 MonoBehaviour:
@@ -510401,6 +510279,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &1386042865
 MonoBehaviour:
@@ -516325,6 +516207,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &1470053785
 MonoBehaviour:
@@ -520567,6 +520453,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 1200
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &1532858499
 MonoBehaviour:
@@ -524841,43 +524731,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7315946960774672197, guid: 1e2d86d23c0bf6645963db4ec42558ed, type: 3}
   m_PrefabInstance: {fileID: 1589781143}
   m_PrefabAsset: {fileID: 0}
---- !u!84 &1591099408
-RenderTexture:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 6
-  m_Width: 640
-  m_Height: 480
-  m_AntiAliasing: 1
-  m_MipCount: -1
-  m_DepthStencilFormat: 0
-  m_ColorFormat: 69
-  m_MipMap: 0
-  m_GenerateMips: 1
-  m_SRGB: 0
-  m_UseDynamicScale: 0
-  m_UseDynamicScaleExplicit: 0
-  m_BindMS: 0
-  m_EnableCompatibleFormat: 1
-  m_EnableRandomWrite: 0
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 1
-    m_WrapV: 1
-    m_WrapW: 1
-  m_Dimension: 2
-  m_VolumeDepth: 1
-  m_ShadowSamplingMode: 2
 --- !u!1001 &1595809616
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -535755,6 +535608,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &1742367060
 MonoBehaviour:
@@ -536193,6 +536050,10 @@ MonoBehaviour:
   experienceAwarded: 500
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 500
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &1749831192
 MonoBehaviour:
@@ -542667,6 +542528,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 500
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &1840406360
 MonoBehaviour:
@@ -554418,6 +554283,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 300
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &2000903163
 MonoBehaviour:
@@ -556703,6 +556572,185 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7315946960774672197, guid: 0fa25ab208a255348a9b67bc4e69603f, type: 3}
   m_PrefabInstance: {fileID: 2030717111}
   m_PrefabAsset: {fileID: 0}
+--- !u!43 &2031695433
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 6
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 4
+    localAABB:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 1, y: 1, z: 0}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
+  m_IndexFormat: 0
+  m_IndexBuffer: 020001000000000003000200y
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 4
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 80
+    _typelessdata: 000080bf000080bf0000000000000000000000000000803f000080bf000000000000803f000000000000803f0000803f000000000000803f0000803f000080bf0000803f00000000000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 1, y: 1, z: 0}
+  m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
 --- !u!1001 &2031914600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -561363,6 +561411,43 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7315946960774672197, guid: 71eda6f8d8415c94a8e7f43f75bfbafe, type: 3}
   m_PrefabInstance: {fileID: 2117195997}
   m_PrefabAsset: {fileID: 0}
+--- !u!84 &2118328445
+RenderTexture:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 6
+  m_Width: 640
+  m_Height: 480
+  m_AntiAliasing: 1
+  m_MipCount: -1
+  m_DepthStencilFormat: 0
+  m_ColorFormat: 69
+  m_MipMap: 0
+  m_GenerateMips: 1
+  m_SRGB: 0
+  m_UseDynamicScale: 0
+  m_UseDynamicScaleExplicit: 0
+  m_BindMS: 0
+  m_EnableCompatibleFormat: 1
+  m_EnableRandomWrite: 0
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_Dimension: 2
+  m_VolumeDepth: 1
+  m_ShadowSamplingMode: 2
 --- !u!1001 &2119712677
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -564394,6 +564479,10 @@ MonoBehaviour:
   experienceAwarded: 500
   experienceAwardedRadius: 20
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 500
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

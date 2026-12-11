@@ -206,7 +206,7 @@ MonoBehaviour:
       Data: 
     - Name: upgrades
       Entry: 7
-      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.Purchasable, Assembly-CSharp]], System.Core
+      Data: 0|System.Collections.Generic.HashSet`1[[System.String, mscorlib]], System.Core
     - Name: 
       Entry: 12
       Data: 0
@@ -331,6 +331,12 @@ MonoBehaviour:
   experienceAwarded: 0
   experienceAwardedRadius: 20
   isBuilding: 1
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 8
+      value: 250
+    - key: 0
+      value: 600
   spawnEntitySettings:
   - entitiesToSpawn:
     - prefab: {fileID: 7315946960774672195, guid: 03a2115033847fa4ca59717a3592c7c1, type: 3}

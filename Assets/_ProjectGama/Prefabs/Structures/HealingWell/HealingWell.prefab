@@ -237,7 +237,7 @@ MonoBehaviour:
       Data: 
     - Name: upgrades
       Entry: 7
-      Data: 0|System.Collections.Generic.HashSet`1[[Assets._ProjectGama.Scripts.Scriptable.Upgrade.Purchasable, Assembly-CSharp]], System.Core
+      Data: 0|System.Collections.Generic.HashSet`1[[System.String, mscorlib]], System.Core
     - Name: 
       Entry: 12
       Data: 0
@@ -360,3 +360,19 @@ MonoBehaviour:
   maxHealingPotential: 10
   minHealingPotential: 1
   testWithHarming: 0
+  buffEffectNative:
+    rid: 3302075579096367143
+  references:
+    version: 2
+    RefIds:
+    - rid: 3302075579096367143
+      type: {class: HealOverTimeBuffEffect, ns: _ProjectGama.Scripts.Data.Effects.BuffEffects, asm: Assembly-CSharp}
+      data:
+        duration: 2
+        onlyOneEffectOfThisTypeOnEntity: 1
+        refreshWhenEffectAdded: 0
+        chance: 1000
+        firstIntervalIsImmediate: 1
+        healIntervalDuration: 1
+        healPerInterval: 10
+        healIntervals: 1

@@ -414,6 +414,12 @@ MonoBehaviour:
   experienceAwarded: 0
   experienceAwardedRadius: 20
   isBuilding: 1
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 8
+      value: 100
+    - key: 0
+      value: 300
   spawnEntitySettings:
   - entitiesToSpawn:
     - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}

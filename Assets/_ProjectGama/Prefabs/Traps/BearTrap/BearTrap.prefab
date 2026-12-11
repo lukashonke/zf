@@ -518,6 +518,8 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  animationReferencesNative:
+    entries: []
   gamaPath: {fileID: 0}
   hasGamaPath: 0
   seeker: {fileID: 0}
@@ -610,6 +612,8 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
+  selectedAmmoEffectNative:
+    rid: 3302075579096367152
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
@@ -633,6 +637,30 @@ MonoBehaviour:
   reloadStartSound: 
   reloadEndSound: 
   immobilizeDuration: 15
+  effectsNative:
+  - rid: 3302075579096367153
+  references:
+    version: 2
+    RefIds:
+    - rid: 3302075579096367152
+      type: {class: NoAmmoEffect, ns: Assets._ProjectGama.Scripts.Data.AmmoEffects, asm: Assembly-CSharp}
+      data:
+        effectClass: 0
+        ammoName: None
+        ammoDescription: No special effect
+        projectilePrefab: {fileID: 0}
+    - rid: 3302075579096367153
+      type: {class: DamageOverTimeDebuffEffect, ns: _ProjectGama.Scripts.Data.Effects.BuffEffects, asm: Assembly-CSharp}
+      data:
+        duration: 30
+        onlyOneEffectOfThisTypeOnEntity: 1
+        refreshWhenEffectAdded: 1
+        chance: 1000
+        firstIntervalIsImmediate: 1
+        damageIntervalDuration: 1
+        damagePerInterval: 20
+        damageIntervals: 30
+        damageAttackType: 12
 --- !u!114 &6221908149785065101
 MonoBehaviour:
   m_ObjectHideFlags: 0

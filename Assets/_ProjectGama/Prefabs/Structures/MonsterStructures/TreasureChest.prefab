@@ -446,6 +446,10 @@ MonoBehaviour:
   experienceAwarded: 1000
   experienceAwardedRadius: 10
   isBuilding: 0
+  resourcesReceivedWhenKilledNative:
+    entries:
+    - key: 0
+      value: 500
   spriteChangeToOnDie: {fileID: 21300000, guid: 890fcbc5597caaf45aaad747dc875068, type: 3}
 --- !u!114 &7018217568506128001
 MonoBehaviour:

@@ -19,6 +19,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
 
         public Dictionary<StructureSpriteType, Sprite> shadowSprite = new Dictionary<StructureSpriteType, Sprite>();
 
+        // Odin migration twin: holds a native copy of the Odin field above until Odin is removed.
+        [HideInInspector] public SerializableDictionary<StructureSpriteType, Sprite> spriteNative = new SerializableDictionary<StructureSpriteType, Sprite>();
+        [HideInInspector] public SerializableDictionary<StructureSpriteType, Sprite> shadowSpriteNative = new SerializableDictionary<StructureSpriteType, Sprite>();
+
         public Vector3 originalPosition;
         [NonSerialized] private bool originalPositionSet;
 

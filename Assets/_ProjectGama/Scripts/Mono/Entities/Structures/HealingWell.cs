@@ -20,6 +20,9 @@ public class HealingWell : Structure
 
     public BuffEffect buffEffect;
 
+    // Odin migration twin: holds a native copy of the Odin field above until Odin is removed.
+    [HideInInspector][SerializeReference] public BuffEffect buffEffectNative;
+
     void Start()
     {
         base.Start();

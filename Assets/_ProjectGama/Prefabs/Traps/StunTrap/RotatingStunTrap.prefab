@@ -717,6 +717,8 @@ MonoBehaviour:
   onDieEffect: {fileID: 0}
   fowUnit: {fileID: 0}
   receiveCriticalDamageEffect: {fileID: 0}
+  animationReferencesNative:
+    entries: []
   gamaPath: {fileID: 0}
   hasGamaPath: 0
   seeker: {fileID: 0}
@@ -809,6 +811,8 @@ MonoBehaviour:
   collisionDamageInterval: 1
   enableAnimator: 1
   meleeAttackSchedulesEnd: 0
+  selectedAmmoEffectNative:
+    rid: 3302075579096367167
   structureStandingOn: {fileID: 0}
   currentVisualsName: 
   transformationCoroutineRunning: 0
@@ -857,6 +861,21 @@ MonoBehaviour:
   nextCanResetRotationTime: 0
   playerForcedAttackTarget: {fileID: 0}
   IsReloaded: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 3302075579096367167
+      type: {class: StunAmmoEffect, ns: Assets._ProjectGama.Scripts.Data.AmmoEffects, asm: Assembly-CSharp}
+      data:
+        effectClass: 0
+        ammoName: Stun
+        ammoDescription: Stuns enemy
+        projectilePrefab: {fileID: 100000, guid: 9f67fb48a8974684db8f3e13ec9f76db, type: 3}
+        effect:
+          duration: 6
+          onlyOneEffectOfThisTypeOnEntity: 1
+          refreshWhenEffectAdded: 1
+          chance: 1000
 --- !u!1001 &1243069793062011689
 PrefabInstance:
   m_ObjectHideFlags: 0

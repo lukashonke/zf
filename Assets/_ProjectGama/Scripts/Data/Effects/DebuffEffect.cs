@@ -2,6 +2,7 @@
 
 namespace _ProjectGama.Scripts.Data.Effects
 {
+    [System.Serializable]
     public abstract class DebuffEffect : Effect
     {
         

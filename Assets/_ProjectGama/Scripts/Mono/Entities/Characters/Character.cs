@@ -85,6 +85,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         [Tooltip("References to animations.")]
         public Dictionary<string, AnimationClip> animationReferences = new Dictionary<string, AnimationClip>();
 
+        // Odin migration twin: holds a native copy of the Odin field above until Odin is removed.
+        [HideInInspector] public SerializableDictionary<string, AnimationClip> animationReferencesNative = new SerializableDictionary<string, AnimationClip>();
+
         [HideInInspector]public GamaAnimator animator;
         [HideInInspector]public GamaPath gamaPath;
         [HideInInspector]public bool hasGamaPath;
@@ -342,6 +345,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
         [FoldoutGroup(Constants.balancePrefabTabName)][Upgradable][Tooltip("TODO")][Required]
         public BaseAmmoEffect selectedAmmoEffect;
+
+        // Odin migration twin: holds a native copy of the Odin field above until Odin is removed.
+        [HideInInspector][SerializeReference] public BaseAmmoEffect selectedAmmoEffectNative;
         
         [HideInInspector] public Structure structureStandingOn;
         
