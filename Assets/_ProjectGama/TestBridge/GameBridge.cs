@@ -142,8 +142,17 @@ namespace Zf.TestBridge
         /// <summary>Ids of the purchasables the entity can buy right now (CharUtils.GetAvailableUpgrades).</summary>
         IReadOnlyList<string> AvailableUpgrades(long entityId);
 
-        /// <summary>A public field of the entity, formatted with the invariant culture, to assert on stats.</summary>
+        /// <summary>
+        /// A public field of the entity, formatted with the invariant culture, to assert on stats. A collection is
+        /// written as its elements joined by ", ".
+        /// </summary>
         string ReadField(long entityId, string fieldName);
+
+        /// <summary>The JSON Gamesaver.Save writes for the entity (Gamesaver.ToJson). Writes no file.</summary>
+        string SaveEntityJson(long entityId);
+
+        /// <summary>Fills the entity from JSON of <see cref="SaveEntityJson"/> the way Gamesaver.Load does (Gamesaver.FromJson).</summary>
+        void LoadEntityJson(long entityId, string json);
 
         /// <summary>
         /// Gives a player unit the skill (an id from Content/skills) if it lacks it, then triggers it the way its

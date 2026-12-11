@@ -352,8 +352,15 @@ namespace Assets._ProjectGama.Scripts.Testing
             var entity = Require(entityId);
             var field = entity.GetType().GetField(fieldName, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)
                         ?? throw new ArgumentException($"{entity.GetType().Name} has no public field {fieldName}.");
-            return Convert.ToString(field.GetValue(entity), System.Globalization.CultureInfo.InvariantCulture);
+            var value = field.GetValue(entity);
+            if (value is System.Collections.IEnumerable items && !(value is string))
+                return string.Join(", ", items.Cast<object>().Select(i => Convert.ToString(i, System.Globalization.CultureInfo.InvariantCulture)));
+            return Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
         }
+
+        public string SaveEntityJson(long entityId) => Gamesystem.Instance.Gamesaver.ToJson(Require(entityId));
+
+        public void LoadEntityJson(long entityId, string json) => Gamesystem.Instance.Gamesaver.FromJson(json, Require(entityId));
 
         public bool UseSkill(long entityId, string skillId)
         {

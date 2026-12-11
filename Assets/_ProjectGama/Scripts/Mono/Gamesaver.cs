@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
+using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
 using Entity = Assets._ProjectGama.Scripts.Mono.Entities.Entity;
@@ -27,7 +28,14 @@ namespace Assets._ProjectGama.Scripts.Mono
         private JsonSerializerSettings jsonSettings = new JsonSerializerSettings
         {
             TypeNameHandling = TypeNameHandling.All,
+            Converters = { new HashSetJsonConverter() },
         };
+
+        /// <summary>The JSON Save writes for one entity or room.</summary>
+        public string ToJson(object o) => JsonConvert.SerializeObject(o, jsonSettings);
+
+        /// <summary>Fills an entity or room from JSON written by <see cref="ToJson"/>, as Load does.</summary>
+        public void FromJson(string json, object target) => JsonConvert.PopulateObject(json, target, jsonSettings);
 
         public void OnEnable()
         {
@@ -146,7 +154,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 ES3.Save($"{key}-roomType", (int)room.GetRoomType(), settings);
 
                 // serialize main object into json
-                var json = JsonConvert.SerializeObject(room, jsonSettings);
+                var json = ToJson(room);
                 ES3.Save($"{key}-data", json, settings);
 
                 ids.Add(key);
@@ -180,7 +188,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 ES3.Save($"{key}-prefabId", (int)entity.prefabId, settings);
 
                 // serialize main object into json
-                var json = JsonConvert.SerializeObject(o, jsonSettings);
+                var json = ToJson(o);
                 ES3.Save($"{key}-data", json, settings);
             }
 
@@ -223,7 +231,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     ES3.Save($"{id}-pos", go.gameObject.transform.position, settings);
 
                     var json = ES3.Load<string>($"{id}-data", settings);
-                    JsonConvert.PopulateObject(json, go.GetComponent<Room>(), jsonSettings);
+                    FromJson(json, go.GetComponent<Room>());
 
                     go.GetComponent<Room>().Reinitialize();
                 }
@@ -249,7 +257,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var json = ES3.Load<string>($"{id}-data", settings);
 
                 var comp = go.GetComponentInChildren<T>();
-                JsonConvert.PopulateObject(json, comp, jsonSettings);
+                FromJson(json, comp);
             }
         }
 

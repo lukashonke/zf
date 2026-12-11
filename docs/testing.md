@@ -63,6 +63,7 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `EconomyTests.Resources_are_capped_by_storage_capacity` | Wood never exceeds storage capacity. |
 | `TimeAndWaveTests.Game_clock_advances_with_simulated_time` | 144 game seconds per simulated second. |
 | `SkillTests.Area_skill_from_content_frightens_enemies_and_its_additional_skill_buffs_soldiers` | A skill loaded from `Content/skills` casts through the game's skill path: its effects reach enemies, its `additionalSkillCalled` buffs allies, its reuse delay blocks a second cast. |
+| `SaveTests.Entity_with_upgrades_survives_a_save_and_load` | An entity's upgrades survive Gamesaver's JSON round trip, and sets keep the `{"$type", "$values"}` form existing save files have. |
 | `TimeAndWaveTests.Attack_wave_spawns_its_enemies_when_its_time_comes` | `TimeManager` triggers a scheduled `AttackWave` on time, not before, with the exact enemy count. |
 | `BuildMenuTests.Soldier_from_the_menu_gets_the_type_its_item_names` | A soldier placed from the build menu gets the `soldierType` its item in `Content/build-menu.json` names. |
 | `BuildMenuTests.Horde_item_spawns_its_horde_around_the_first_enemy` | An admin horde item spawns its first enemy and `hordeSize` more. |
@@ -73,4 +74,4 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `PageTests.Popup_page_renders_its_header_and_sections` | A page from `Content/pages` opens as a popup with its header and every section's text. |
 | `TimeAndWaveTests.Attack_wave_spawns_at_its_named_monster_spawn_point` | Level1 keeps its three named spawn points, and a wave group spawns at the one it names. |
 
-Not covered yet: save and load (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), placing and paying for build menu items through the map editor's tools, worker jobs, fixed traps with trap triggers.
+Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), placing and paying for build menu items through the map editor's tools, worker jobs, fixed traps with trap triggers.
