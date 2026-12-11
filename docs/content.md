@@ -49,4 +49,5 @@ Content comes out of Odin-serialized ScriptableObjects one kind at a time. For e
 | Build menu | done; the source was the code generator `BuildingSettings.InitDefault`, which overwrote the Build Settings asset every level start; its spawn lambdas became the `soldierType` and `horde*` fields of `SpawnBuildEntity` |
 | Encyclopedia and popup pages | done; all 10 Page assets, including the 2 unused mission notices |
 | Skills | done; all 14 skill assets exported, including the unused `TestProjectile` and `VanDinciSupervise_Lv1` |
-| Scenario settings, settings dictionaries | not started |
+| Scenario settings (`ScenarioSettings` on each level's `Level` object) | done, but kept in Unity, not JSON: its monster spawn points are references to scene objects, which only the scene can hold. It is now a plain `MonoBehaviour`; spawn points are a list of named transforms, and victory conditions are Unity-serialized. |
+| Settings dictionaries | not started |

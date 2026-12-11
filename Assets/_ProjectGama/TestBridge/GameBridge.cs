@@ -113,10 +113,13 @@ namespace Zf.TestBridge
         double SecondsSinceLevelStart { get; }
 
         /// <summary>
-        /// Adds a one-time attack wave to the level's AttackSettings that spawns the enemies at the level's first
-        /// monster spawn point once <see cref="SecondsSinceLevelStart"/> reaches the given value.
+        /// Adds a one-time attack wave to the level's AttackSettings that spawns the enemies at the named monster spawn
+        /// point (the level's first one when null) once <see cref="SecondsSinceLevelStart"/> reaches the given value.
         /// </summary>
-        void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart);
+        void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart, string spawnName = null);
+
+        /// <summary>The level's named monster spawn points (ScenarioSettings.monsterSpawnPoints) and their positions.</summary>
+        IReadOnlyDictionary<string, Vector3> MonsterSpawnPoints { get; }
 
         /// <summary>Number of projectiles currently spawned from the projectile pool.</summary>
         int ActiveProjectiles { get; }

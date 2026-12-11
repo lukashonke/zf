@@ -26,7 +26,7 @@ using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
-    public class ScenarioSettings : SerializedMonoBehaviour
+    public class ScenarioSettings : MonoBehaviour
     {
         [Sirenix.OdinInspector.ReadOnly] public PlayableDirector director;
         [Sirenix.OdinInspector.ReadOnly] public bool continuousAttacksPaused;
@@ -34,7 +34,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Tooltip("Podle vzdalenosti k attack targetu pri random crawlovani, sance ze zombik se rozbehne zautocit se vynasobi timto cislem. Vzdalenost je v druhe mocnine.")]
         public AnimationCurve chanceReducePerDistanceToAttackRightAway;
         
-        public Dictionary<string, Transform> monsterSpawns;
+        [Tooltip("Named points where attack wave groups and continuous attacks spawn monsters.")]
+        public List<MonsterSpawn> monsterSpawnPoints = new List<MonsterSpawn>();
 
         public bool enableResearch = true;
 
@@ -61,6 +62,36 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             Debug.Log("continuos attacks paused val " + val);
             continuousAttacksPaused = val;
         }
+
+        [NonSerialized] private Dictionary<string, Transform> monsterSpawnsByName;
+
+        /// <summary>The transform of the monster spawn point with this name; throws when the level has no such point.</summary>
+        public Transform GetMonsterSpawn(string spawnName)
+        {
+            if (monsterSpawnsByName == null)
+            {
+                var byName = new Dictionary<string, Transform>();
+                foreach (var spawn in monsterSpawnPoints)
+                {
+                    if (byName.ContainsKey(spawn.name))
+                        throw new InvalidOperationException($"{name}: monster spawn \"{spawn.name}\" is listed twice in ScenarioSettings.monsterSpawnPoints.");
+                    byName.Add(spawn.name, spawn.spawn);
+                }
+                monsterSpawnsByName = byName;
+            }
+
+            if (!monsterSpawnsByName.TryGetValue(spawnName ?? "", out var transform) || transform == null)
+                throw new KeyNotFoundException($"{name}: no monster spawn \"{spawnName}\" in ScenarioSettings.monsterSpawnPoints ({string.Join(", ", monsterSpawnsByName.Keys)}).");
+            return transform;
+        }
+    }
+
+    /// <summary>A named scene point where monsters spawn; attack waves refer to it by name.</summary>
+    [Serializable]
+    public class MonsterSpawn
+    {
+        public string name;
+        public Transform spawn;
     }
 
     [Serializable]
@@ -95,6 +126,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         LostBaseCenter
     }
 
+    [Serializable]
     public class VictoryCondition
     {
         public VictoryConditionType conditionType;
@@ -618,7 +650,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             {
                 if (defaultSpawnsInScene == null)
                 {
-                    defaultSpawnsInScene = defaultSpawns.Select(s => Gamesystem.Instance.scenarioSettings.monsterSpawns[s]).ToList();
+                    defaultSpawnsInScene = defaultSpawns.Select(Gamesystem.Instance.scenarioSettings.GetMonsterSpawn).ToList();
                 }
 
                 return defaultSpawnsInScene;
@@ -840,7 +872,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             {
                 if (spawnsInScene == null)
                 {
-                    spawnsInScene = spawns.Select(s => Gamesystem.Instance.scenarioSettings.monsterSpawns[s]).ToList();
+                    spawnsInScene = spawns.Select(Gamesystem.Instance.scenarioSettings.GetMonsterSpawn).ToList();
                 }
 
                 return spawnsInScene;

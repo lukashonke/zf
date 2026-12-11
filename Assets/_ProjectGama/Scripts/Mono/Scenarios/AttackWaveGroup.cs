@@ -53,7 +53,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             
             foreach (AttackWaveGroupEntity entity in entitiesToSpawn)
             {
-                var spawned = entity.SpawnEntity(Gamesystem.Instance.scenarioSettings.monsterSpawns[spawnPosition].transform.position, this, waweRepeatCount);
+                var spawned = entity.SpawnEntity(Gamesystem.Instance.scenarioSettings.GetMonsterSpawn(spawnPosition).position, this, waweRepeatCount);
                 spawnedMonsters.AddRange(spawned);
                 spawnedMonstersOriginalCount += spawned.Count;
             }

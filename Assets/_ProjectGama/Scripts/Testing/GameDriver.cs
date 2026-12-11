@@ -62,10 +62,10 @@ namespace Assets._ProjectGama.Scripts.Testing
                 }
             }
 
-            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawns;
+            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawnPoints;
             if (spawns != null)
             {
-                sb.AppendLine("monster spawns: " + string.Join(", ", spawns.Select(s => $"{s.Key} {(s.Value != null ? s.Value.position.ToString("F1") : "null")}")));
+                sb.AppendLine("monster spawns: " + string.Join(", ", spawns.Select(s => $"{s.name} {(s.spawn != null ? s.spawn.position.ToString("F1") : "null")}")));
             }
 
             var bases = holder.structures.SelectMany(s => s.Value).Where(s => s is BaseCenter).ToList();
@@ -140,7 +140,7 @@ namespace Assets._ProjectGama.Scripts.Testing
         private Vector3 FindArenaCenter()
         {
             var baseCenter = GameobjectHolder.Instance.structures.Values.SelectMany(s => s).OfType<BaseCenter>().FirstOrDefault();
-            var spawn = Gamesystem.Instance.scenarioSettings.monsterSpawns?.Values.FirstOrDefault(t => t != null);
+            var spawn = Gamesystem.Instance.scenarioSettings.monsterSpawnPoints?.Select(s => s.spawn).FirstOrDefault(t => t != null);
             if (baseCenter == null || spawn == null)
             {
                 throw new InvalidOperationException("The level needs a BaseCenter and a monster spawn point to place the test arena.");
@@ -282,7 +282,7 @@ namespace Assets._ProjectGama.Scripts.Testing
 
         public double SecondsSinceLevelStart => Gamesystem.Instance.timeManager.GetSecondsSinceStart();
 
-        public void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart)
+        public void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart, string spawnName = null)
         {
             var prefab = Gamesystem.Instance.GetPrefabById((int) ParseEnum<PrefabIds>(enemyPrefabId));
             if (prefab == null || prefab.GetZombie() == null)
@@ -290,10 +290,10 @@ namespace Assets._ProjectGama.Scripts.Testing
                 throw new ArgumentException($"{enemyPrefabId} is not an enemy prefab in Gamesystem's prefab list.");
             }
 
-            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawns;
+            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawnPoints;
             if (spawns == null || spawns.Count == 0)
             {
-                throw new InvalidOperationException("The level has no monster spawn points (ScenarioSettings.monsterSpawns).");
+                throw new InvalidOperationException("The level has no monster spawn points (ScenarioSettings.monsterSpawnPoints).");
             }
 
             var settings = Gamesystem.Instance.AttackSettings;
@@ -308,7 +308,7 @@ namespace Assets._ProjectGama.Scripts.Testing
                 {
                     new AttackWaveGroup
                     {
-                        spawnPosition = spawns.Keys.First(),
+                        spawnPosition = spawnName ?? spawns[0].name,
                         // Scene-authored groups always carry a behaviour step; zombies read it every background check.
                         behaviour = new AttackWaveGroupBehaviourStep { behaviour = AttackWaveGroupBehaviour.Idle },
                         entitiesToSpawn = new List<AttackWaveGroupEntity>
@@ -321,6 +321,9 @@ namespace Assets._ProjectGama.Scripts.Testing
             });
             settings.ApplyOnStart();
         }
+
+        public IReadOnlyDictionary<string, Vector3> MonsterSpawnPoints =>
+            Gamesystem.Instance.scenarioSettings.monsterSpawnPoints.ToDictionary(s => s.name, s => s.spawn.position);
 
         public int ActiveProjectiles => PoolManager.Pools[Pools.Projectiles].Count;
 
