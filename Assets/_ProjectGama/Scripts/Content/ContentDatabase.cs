@@ -17,7 +17,7 @@ namespace Assets._ProjectGama.Scripts.Content
     /// The game's content definitions, loaded from Content/ on first use (see docs/content.md).
     /// Reload() reads the files again; entities keep the definitions they already hold.
     /// </summary>
-    public static class ContentDatabase
+    public static partial class ContentDatabase
     {
         public const string PurchasablesFolder = "purchasables";
         public const string PurchasableSettingsFile = "purchasable-settings.json";
@@ -68,6 +68,7 @@ namespace Assets._ProjectGama.Scripts.Content
             purchasables = null;
             purchasableSettings = null;
             skills = null;
+            buildMenuText = null;
             Load();
             Reloaded?.Invoke();
         }
@@ -88,6 +89,7 @@ namespace Assets._ProjectGama.Scripts.Content
             foreach (var offer in settings.SelectMany(s => s.purchasables))
                 if (!loaded.ContainsKey(offer.purchasable))
                     errors.Add($"{PurchasableSettingsFile}: refers to purchasable \"{offer.purchasable}\", which does not exist.");
+            var loadedBuildMenu = LoadBuildMenu(errors);
 
             var loadedSkills = LoadSkills(loaded, errors);
 
@@ -95,6 +97,7 @@ namespace Assets._ProjectGama.Scripts.Content
                 throw new ContentException($"Content in {Root} has {errors.Count} error(s):\n" + string.Join("\n", errors));
             purchasables = loaded;
             purchasableSettings = settings.GroupBy(s => s.prefabId).ToDictionary(g => g.Key, g => g.First());
+            buildMenuText = loadedBuildMenu;
             skills = loadedSkills;
         }
 

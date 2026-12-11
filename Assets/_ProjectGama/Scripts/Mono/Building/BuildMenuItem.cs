@@ -5,6 +5,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Mono.Rooms;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -63,6 +64,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
         public bool ignoreNearbyMonstersChecks;
 
+        /// <summary>
+        /// the wall built first when this item is placed where there is no wall; written in content as the wall item's prefab id
+        /// </summary>
+        [JsonConverter(typeof(BuildMenuItemIdConverter))]
         public BuildMenuItem placeWallBelowItem;
 
         /// <summary>
@@ -83,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// <summary>
         /// func to retrieve UI description dynamically
         /// </summary>
-        [HideInInspector]public Func<string> descriptionFunc;
+        [NonSerialized] public Func<string> descriptionFunc;
 
         /// <summary>
         /// additional UI description
@@ -100,7 +105,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// <summary>
         /// func to retrieve additional UI description dynamically
         /// </summary>
-        [HideInInspector]public Func<List<string>> additionalDescriptionFunc;
+        [NonSerialized] public Func<List<string>> additionalDescriptionFunc;
 
         /// <summary>
         /// can only be built in one of these room types

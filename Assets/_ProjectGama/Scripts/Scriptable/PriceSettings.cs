@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
@@ -40,7 +41,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         private void RefreshCosts()
         {
-            foreach (var g in Gamesystem.Instance.buildingSettings.Items.SelectMany(s => s.items).Where(p => !p.hiddenInPriceSettings).ToLookup(s => s.id))
+            foreach (var g in ContentDatabase.CreateBuildMenu().SelectMany(s => s.items).Where(p => !p.hiddenInPriceSettings).ToLookup(s => s.id))
             {
                 if (costsData.All(c => c.prefabId != g.Key))
                 {

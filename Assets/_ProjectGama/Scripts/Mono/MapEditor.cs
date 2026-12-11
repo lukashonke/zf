@@ -1907,7 +1907,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     var spawnEntity = menuItem.entity as SpawnBuildEntity;
 
-                    var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnAtPos.Value, spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
+                    var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnAtPos.Value, spawnEntity.prefab, Quaternion.identity, spawnEntity.OnSpawned, menuItem);
 
                     var character = go.GetCharacter();
 
@@ -2261,7 +2261,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.requiredRooms != null && !activeBuildingItem.builtWithoutPosition)
+                if (activeBuildingItem.requiredRooms.Count > 0 && !activeBuildingItem.builtWithoutPosition)
                 {
                     if (!CheckIsBuildableArea(pos))
                     {
@@ -2385,7 +2385,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
 
-                if (activeBuildingItem.requiredStructures != null && !activeBuildingItem.builtWithoutPosition)
+                if (activeBuildingItem.requiredStructures.Count > 0 && !activeBuildingItem.builtWithoutPosition)
                 {
                     if (!CheckIsBuildableArea(pos))
                     {
@@ -2685,7 +2685,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 additionalDescription = data.additionalDescriptionFunc();
             }
-            else if (data.additionalDescription != null)
+            else if (data.additionalDescription.Count > 0)
             {
                 additionalDescription = data.additionalDescription.ToList();
             }

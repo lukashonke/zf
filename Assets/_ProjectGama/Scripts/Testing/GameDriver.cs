@@ -6,6 +6,7 @@ using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -360,6 +361,21 @@ namespace Assets._ProjectGama.Scripts.Testing
 
         public IReadOnlyList<string> ActiveEffects(long entityId) =>
             Require(entityId).GetEffects()?.effects?.Select(e => e.effect.GetType().Name).ToList() ?? new List<string>();
+
+        public long BuildFromMenu(string category, string label, Vector3 position)
+        {
+            var menu = Gamesystem.Instance.buildingSettings.Items;
+            var item = menu.FirstOrDefault(c => c.label == category)?.items.FirstOrDefault(i => i.label == label)
+                       ?? throw new ArgumentException($"No build menu item \"{label}\" in category \"{category}\". Categories: " +
+                                                      string.Join("; ", menu.Select(c => $"{c.label}: {string.Join(", ", c.items.Select(i => i.label))}")));
+            if (!(item.entity is SpawnBuildEntity spawn))
+            {
+                throw new ArgumentException($"Build menu item \"{label}\" builds a {item.entity?.GetType().Name ?? "nothing"}, not a spawned entity.");
+            }
+
+            var go = Gamesystem.Instance.MapEditor.SpawnObject(position, spawn.prefab, Quaternion.identity, spawn.OnSpawned, item);
+            return go.GetEntity().GetEntityId();
+        }
 
         private static Entity Find(long id)
         {

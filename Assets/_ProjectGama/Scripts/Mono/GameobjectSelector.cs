@@ -146,7 +146,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             //actionPlaceholders.Reverse();
             
-            Gamesystem.Instance.buildingSettings.InitDefault();
+            Gamesystem.Instance.buildingSettings.LoadMenu();
 
             BuildActionPanel(typeof(Player), Player.GetActions());
             BuildActionPanel(typeof(Soldier), Soldier.GetActions());

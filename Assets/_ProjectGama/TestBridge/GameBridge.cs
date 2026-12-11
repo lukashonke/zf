@@ -144,6 +144,13 @@ namespace Zf.TestBridge
 
         /// <summary>Class names of the effects (buffs, debuffs) active on the entity, such as "FearEffect".</summary>
         IReadOnlyList<string> ActiveEffects(long entityId);
+
+        /// <summary>
+        /// Places an item of the level's build menu (Content/build-menu.json), found by category and item label, the way
+        /// the map editor does (MapEditor.SpawnObject with the item's spawn action). Only items that spawn an entity;
+        /// returns the spawned entity's id.
+        /// </summary>
+        long BuildFromMenu(string category, string label, Vector3 position);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.

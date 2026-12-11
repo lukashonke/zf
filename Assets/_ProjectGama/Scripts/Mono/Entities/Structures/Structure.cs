@@ -1107,7 +1107,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
                     spawnPosition = GetPosition();
                 }
 
-                var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnPosition, spawnEntity.prefab, Quaternion.identity, spawnEntity.onSpawnAction, menuItem);
+                var go = Gamesystem.Instance.MapEditor.SpawnObject(spawnPosition, spawnEntity.prefab, Quaternion.identity, spawnEntity.OnSpawned, menuItem);
 
                 var character = go.GetCharacter();
 

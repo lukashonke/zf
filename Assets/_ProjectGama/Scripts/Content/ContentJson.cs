@@ -36,6 +36,7 @@ namespace Assets._ProjectGama.Scripts.Content
                 new FloatConverter(),
                 new UnityAssetConverter(),
                 new StatFieldConverter(),
+                new GameTypeConverter(),
             },
         };
 
@@ -202,6 +203,36 @@ namespace Assets._ProjectGama.Scripts.Content
             if (field == null || field.GetCustomAttribute<UpgradableAttribute>() == null)
                 throw new JsonSerializationException($"Stat field \"{text}\": {typeName} has no public [Upgradable] field {fieldName}.");
             return new CustomSerializedFieldInfo(field);
+        }
+    }
+}
+
+namespace Assets._ProjectGama.Scripts.Content
+{
+    /// <summary>A class of the game written as its bare name, for example "Wall"; the name must be unique in the game assembly.</summary>
+    public class GameTypeConverter : JsonConverter<Type>
+    {
+        private static readonly Lazy<Dictionary<string, Type>> TypesByName = new Lazy<Dictionary<string, Type>>(() =>
+            typeof(ContentJson).Assembly.GetTypes()
+                .GroupBy(t => t.Name)
+                .ToDictionary(g => g.Key, g => g.Count() == 1 ? g.First() : null));
+
+        public override void WriteJson(JsonWriter writer, Type value, JsonSerializer serializer)
+        {
+            if (value.Assembly != typeof(ContentJson).Assembly || TypesByName.Value[value.Name] != value)
+                throw new JsonSerializationException($"Class {value.FullName} cannot be written by name: it is not a uniquely named class of the game.");
+            writer.WriteValue(value.Name);
+        }
+
+        public override Type ReadJson(JsonReader reader, Type objectType, Type existingValue, bool hasExistingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var name = reader.Value as string;
+            if (name == null || !TypesByName.Value.TryGetValue(name, out var type))
+                throw new JsonSerializationException($"Unknown class \"{reader.Value}\".");
+            if (type == null)
+                throw new JsonSerializationException($"Class name \"{name}\" is ambiguous: several classes have that name.");
+            return type;
         }
     }
 }
