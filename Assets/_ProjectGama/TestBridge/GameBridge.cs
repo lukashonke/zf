@@ -151,6 +151,15 @@ namespace Zf.TestBridge
         /// </summary>
         bool UseSkill(long entityId, string skillId);
 
+        /// <summary>
+        /// Gives a player unit experience through Character.AddXp, which levels it up by Content/progress.json and
+        /// hands out the skills and upgrades listed for its new levels. Units that cannot level up ignore it.
+        /// </summary>
+        void AddExperience(long entityId, int xp);
+
+        /// <summary>Ids (from Content/skills) of the skills a player unit has.</summary>
+        IReadOnlyList<string> SkillIds(long entityId);
+
         /// <summary>Class names of the effects (buffs, debuffs) active on the entity, such as "FearEffect".</summary>
         IReadOnlyList<string> ActiveEffects(long entityId);
 

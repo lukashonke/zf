@@ -71,8 +71,6 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Required]
         public References references;
         [Required]
-        public ProgressSettings progressSettings;
-        [Required]
         public MapGenSettings mapgenSettings;
         [Required]
         public TileSettings tileSettings;
@@ -402,7 +400,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 tileSettings.Initialize();
                 
                 SkillSystem.Initialize();
-                progressSettings.Initialize();
 
                 aiOrchestrator.Start();
                 

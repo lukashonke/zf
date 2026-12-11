@@ -296,7 +296,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             while (true)
             {
-                var experienceForNextLevel = Gamesystem.Instance.progressSettings.levelUpExperienceRequired[level + 1];
+                var experienceForNextLevel = ContentDatabase.Progress.levelUpExperienceRequired[level + 1];
 
                 if (experienceForNextLevel <= experience)
                 {
@@ -322,10 +322,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
 
             bool anySkillAdded = false;
 
-            var skillInfo = Gamesystem.Instance.progressSettings.GetProgressInfo(this.prefabId);
+            var skillInfo = ContentDatabase.Progress.GetProgressInfo(this.prefabId);
             if (skillInfo != null)
             {
-                foreach (SkillInfoUnlock skillUnlock in skillInfo.skillUnlocks)
+                foreach (var skillUnlock in skillInfo.skillUnlocks)
                 {
                     if (skillUnlock.levelRequired == this.level)
                     {

@@ -8,6 +8,7 @@ using System.Text;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data;
 using Assets._ProjectGama.Scripts.Data.Ai;
 using Assets._ProjectGama.Scripts.Data.Ai.Modules;
@@ -651,7 +652,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
             if(armor > 0) sb.AppendLine($"Armor: {armor} / {maxArmor}");
             
             sb.AppendLine($"Level: {level}");
-            sb.AppendLine($"XP: {experience} / {Gamesystem.Instance.progressSettings.levelUpExperienceRequired[level+1]}");
+            sb.AppendLine($"XP: {experience} / {ContentDatabase.Progress.levelUpExperienceRequired[level+1]}");
 
             sb.AppendLine($"Attack type: {attackType.ToString()}");
             sb.AppendLine($"Armor type: {armorType.ToString()}");

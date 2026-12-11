@@ -72,6 +72,7 @@ namespace Assets._ProjectGama.Scripts.Content
             pages = null;
             pricesText = null;
             damage = null;
+            progress = null;
             Load();
             Reloaded?.Invoke();
         }
@@ -98,6 +99,7 @@ namespace Assets._ProjectGama.Scripts.Content
             var loadedDamage = LoadFile<DamageDef>(DamageFile, errors);
 
             var loadedSkills = LoadSkills(loaded, errors);
+            var loadedProgress = LoadProgress(loaded, loadedSkills, errors);
 
             if (errors.Count > 0)
                 throw new ContentException($"Content in {Root} has {errors.Count} error(s):\n" + string.Join("\n", errors));
@@ -108,6 +110,7 @@ namespace Assets._ProjectGama.Scripts.Content
             pricesText = loadedPrices;
             damage = loadedDamage;
             skills = loadedSkills;
+            progress = loadedProgress;
         }
 
         // ---- Skills: Content/skills/<id>.json ----

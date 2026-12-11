@@ -371,6 +371,18 @@ namespace Assets._ProjectGama.Scripts.Testing
             return true;
         }
 
+        public void AddExperience(long entityId, int xp)
+        {
+            if (!(Require(entityId) is Character character))
+                throw new ArgumentException($"Entity {entityId} is not a character; only characters gain experience.");
+            character.AddXp(xp);
+        }
+
+        public IReadOnlyList<string> SkillIds(long entityId) =>
+            Require(entityId) is Player player
+                ? player.skillData.Keys.ToList()
+                : throw new ArgumentException($"Entity {entityId} is not a player unit; only player units have skills.");
+
         public IReadOnlyList<string> ActiveEffects(long entityId) =>
             Require(entityId).GetEffects()?.effects?.Select(e => e.effect.GetType().Name).ToList() ?? new List<string>();
 

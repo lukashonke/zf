@@ -1,0 +1,100 @@
+{
+  "levelUpExperienceRequired": [
+    0,
+    0,
+    50,
+    200,
+    500,
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    7000,
+    10000,
+    14000,
+    19000,
+    25000,
+    30000,
+    1000000000
+  ],
+  "progressInfo": [
+    {
+      "prefabId": "VanDinci",
+      "skillUnlocks": [
+        {
+          "skillId": "VanDinci_QuickModification_Lv1",
+          "levelRequired": 2,
+          "hotkey": "W",
+          "slot": 9
+        },
+        {
+          "skillId": "VanDinci_PerfectHuman_Lv1",
+          "levelRequired": 4,
+          "hotkey": "E",
+          "slot": 10
+        },
+        {
+          "skillId": "VanDinci_Masterpiece_Lv1",
+          "levelRequired": 6,
+          "hotkey": "R",
+          "slot": 11
+        },
+        {
+          "skillId": "VanDinci_LungsOfGod_Lv2",
+          "levelRequired": 8,
+          "hotkey": "Q",
+          "slot": 8
+        },
+        {
+          "skillId": "VanDinci_QuickModification_Lv2",
+          "levelRequired": 10,
+          "hotkey": "W",
+          "slot": 9
+        },
+        {
+          "skillId": "VanDinci_PerfectHuman_Lv2",
+          "levelRequired": 12,
+          "hotkey": "E",
+          "slot": 10
+        },
+        {
+          "skillId": "VanDinci_Masterpiece_Lv2",
+          "levelRequired": 14,
+          "hotkey": "R",
+          "slot": 11
+        }
+      ],
+      "upgradeUnlocks": [
+        {
+          "upgradeId": "VanDinci_Level3",
+          "levelRequired": 3
+        },
+        {
+          "upgradeId": "VanDinci_Level5",
+          "levelRequired": 5
+        },
+        {
+          "upgradeId": "VanDinci_Level7",
+          "levelRequired": 7
+        },
+        {
+          "upgradeId": "VanDinci_Level9",
+          "levelRequired": 9
+        },
+        {
+          "upgradeId": "VanDinci_Level10",
+          "levelRequired": 10
+        },
+        {
+          "upgradeId": "VanDinci_Level11",
+          "levelRequired": 11
+        },
+        {
+          "upgradeId": "VanDinci_Level13",
+          "levelRequired": 13
+        }
+      ]
+    }
+  ]
+}

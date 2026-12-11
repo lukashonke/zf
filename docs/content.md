@@ -14,6 +14,7 @@ Content/
   build-menu.json             the build menu: categories in bar order, each with its items (what they build, placement rules)
   prices.json                 what building each prefab costs: price, sell value, build duration, whether research must unlock it
   damage.json                 damage multiplier by armor type, then attack type; armor strength constant; collision damage
+  progress.json               experience needed per level; per unit prefab, the skills and entity upgrades it gets at which level
   pages/<Id>.json             one encyclopedia or popup page per file (header and sections); the file name is its id
 ```
 
@@ -32,7 +33,7 @@ Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup
 - An object whose class differs from the field's declared type (an upgrade effect, an ammo effect) names its class in `"$type"`: `{ "$type": "HealEffect", "hpToAdd": 20 }`. The class name alone, no namespace. Only subclasses of the field's declared type are accepted. A purchasable file starts with its `"$type"`: `UpgradeDef`, `EntityUpgradeDef`, `BuildOrderDef` or `UnlockDef`. A skill file starts with its skill class: `AreaEffectSkillDef`, `SelfEffectSkillDef`, `ConstantBuffTargetSkillDef`, `ProjectileSkillDef`, `GenerateResourcesActiveSkillDef` or `SwitchCombatSkillDef` (in `Scripts/Content/Skills`, which also holds each skill's behaviour).
 - Fields follow Unity's rules: public fields and `[SerializeField]` fields of the class.
 - A missing field means the class's default: the value its field initializer gives (`public int baseSize = 24;`), or 0, false, empty for a field without one. Look at the class for it. Files are written with every field that equals that default left out, so a file shows only what differs. Missing strings and lists read back as empty, never null.
-- A reference to another content item is its id (file name without `.json`): `requiresPurchased` in a purchasable, `additionalSkillCalled` in a skill, `skill` in an `AddSkillUpgradeEffect`. Unity assets that name a skill (`Progress Settings` skill unlocks, a soldier prefab's `skills` list) hold its id in `skillId`.
+- A reference to another content item is its id (file name without `.json`): `requiresPurchased` in a purchasable, `additionalSkillCalled` in a skill, `skill` in an `AddSkillUpgradeEffect`, `skillId` and `upgradeId` in `progress.json`. A soldier prefab's `skills` list, a Unity asset, holds a skill's id in `skillId`.
 - A reference to an entity prefab is its `PrefabIds` name. The build menu is the exception: an item places one exact prefab (several zombie variants share a `PrefabIds` value), so it names the prefab by asset path.
 - A reference from one build menu item to another (a trap's `placeWallBelowItem`) is that item's `PrefabIds` name and means the first item with that id in the menu.
 - A class of the game (`requiredStructures`) is its bare name: `"Wall"`.
@@ -55,6 +56,7 @@ Content comes out of Odin-serialized ScriptableObjects one kind at a time. For e
 | Build menu | done; the source was the code generator `BuildingSettings.InitDefault`, which overwrote the Build Settings asset every level start; its spawn lambdas became the `soldierType` and `horde*` fields of `SpawnBuildEntity` |
 | Encyclopedia and popup pages | done; all 10 Page assets, including the 2 unused mission notices |
 | Skills | done; all 14 skill assets exported, including the unused `TestProjectile` and `VanDinciSupervise_Lv1` |
+| Progression | done; Progress Settings' 17 level thresholds and its one unit (Van Dinci: 7 skills, 7 upgrades) became `progress.json`; loading checks every `skillId` against `skills/` and every `upgradeId` against the `EntityUpgradeDef`s in `purchasables/` |
 | Damage | done; the 180 listed armor type and attack type pairs of Damage Settings became `damage.json`, which lists only the 84 that are not 1; all 240 pairs and both constants read back equal, in the exporter and in a before/after dump in Level1 and Level4 |
 | Prices | done; Price Settings overrode the build menu's own prices for the 63 items whose prefab it listed (39 of them differed) and won at runtime, so its 62 entries became `prices.json` and the menu's prices were dropped; a before/after dump of every menu item, every prefab's lock and build duration and every build order in Level1 and Level4 is identical |
 | Scenario settings (`ScenarioSettings` on each level's `Level` object) | done, but kept in Unity, not JSON: its monster spawn points are references to scene objects, which only the scene can hold. It is now a plain `MonoBehaviour`; spawn points are a list of named transforms, and victory conditions are Unity-serialized. |
