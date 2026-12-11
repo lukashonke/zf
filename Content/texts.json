@@ -1,0 +1,817 @@
+[
+  {
+    "prefabId": "ZombieBait",
+    "name": "Attack Bait (Zombie)",
+    "shortDescription": "Zombies will attack this bait. Use this to control their movement."
+  },
+  {
+    "prefabId": "WerewolfBait",
+    "name": "Attack Bait (Werewolf)",
+    "shortDescription": "Werewolves  will attack this bait. Use this to control their movement."
+  },
+  {
+    "prefabId": "SkeletonBait",
+    "name": "Attack Bait (Skeleton)",
+    "shortDescription": "Skeletons will attack this bait. Use this to control their movement."
+  },
+  {
+    "prefabId": "VampireBait",
+    "name": "Attack Bait (Vampire)",
+    "shortDescription": "Vampires will attack this bait. Use this to control their movement."
+  },
+  {
+    "prefabId": "WoodDemonBait",
+    "name": "Attack Bait (Wood Demon)",
+    "shortDescription": "Wood Demons will attack this bait. Use this to control their movement."
+  },
+  {
+    "prefabId": "ZombiePathBait",
+    "name": "Path Bait (Zombie)",
+    "shortDescription": "Zombies prefer to walk near this trap. Use this to control their movement."
+  },
+  {
+    "prefabId": "ZombiePathBaitTile",
+    "name": "Path Bait Tile (Zombie)",
+    "shortDescription": "Zombie  prefer to walk on this tile."
+  },
+  {
+    "prefabId": "SkeletonPathBait",
+    "name": "Path Bait (Skeleton)",
+    "shortDescription": "Skeletons prefer to walk near this trap. Use this to control their movement."
+  },
+  {
+    "prefabId": "SkeletonPathBaitTile",
+    "name": "Path Bait Tile (Skeleton)",
+    "shortDescription": "Skeletons  prefer to walk on this tile."
+  },
+  {
+    "prefabId": "WerewolfPathBait",
+    "name": "Path Bait (Werewolf)",
+    "shortDescription": "Werewolves prefer to walk near this trap. Use this to control their movement."
+  },
+  {
+    "prefabId": "WerewolfPathBaitTile",
+    "name": "Path Bait Tile (Werewolf)",
+    "shortDescription": "Werewolves  prefer to walk on this tile."
+  },
+  {
+    "prefabId": "VampirePathBait",
+    "name": "Path Bait (Vampire)",
+    "shortDescription": "Vampires prefer to walk near this trap. Use this to control their movement."
+  },
+  {
+    "prefabId": "VampirePathBaitTile",
+    "name": "Path Bait Tile (Vampire)",
+    "shortDescription": "Vampires  prefer to walk on this tile."
+  },
+  {
+    "prefabId": "WoodDemonPathBait",
+    "name": "Path Bait (Wood Demon)",
+    "shortDescription": "Wood Demons prefer to walk near this trap. Use this to control their movement."
+  },
+  {
+    "prefabId": "WoodDemonPathBaitTile",
+    "name": "Path Bait Tile (Wood Demon)",
+    "shortDescription": "Wood Demons  prefer to walk on this tile."
+  },
+  {
+    "prefabId": "Zombie",
+    "name": "Zombie",
+    "shortDescription": "Basic zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "Possessed",
+    "name": "Possessed",
+    "shortDescription": "(not used)"
+  },
+  {
+    "prefabId": "ShootingTarget",
+    "name": "Shooting Target",
+    "shortDescription": "You can hit with everything you got and it won't even flinch. "
+  },
+  {
+    "prefabId": "Infected",
+    "name": "Infected",
+    "shortDescription": "(not used)"
+  },
+  {
+    "prefabId": "InfectedRunner",
+    "name": "Infected Runner",
+    "shortDescription": "(not used)"
+  },
+  {
+    "prefabId": "InfectedArmored",
+    "name": "Infected Armored",
+    "shortDescription": "(not used)"
+  },
+  {
+    "prefabId": "Werewolf",
+    "name": "Werewolf",
+    "shortDescription": "Fast and fierce monster that is especially dangerous to your soldiers.",
+    "additionalDescription": "- No particular resistance\n- Vulnerabe to fire and poison"
+  },
+  {
+    "prefabId": "ArmoredSkeleton",
+    "name": "Armored Skeleton",
+    "shortDescription": "Fast and armored skeleton. ",
+    "additionalDescription": "- Rresistant to bullets and arrows, piercing attacks, stun, poison and fire. \n- Vulnerable to physical force, explosion and smashing attacks."
+  },
+  {
+    "prefabId": "ZombieEnhanced",
+    "name": "Zombie Enhanced",
+    "shortDescription": "Mutated zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieFat",
+    "name": "Fat Zombie",
+    "shortDescription": "Basic zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieSkinny",
+    "name": "Skinny Zombie",
+    "shortDescription": "Basic zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieWeak",
+    "name": "Weak Zombie",
+    "shortDescription": "Weakened zombie. Slow and attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieFatWeak",
+    "name": "Fat Weak Zombie",
+    "shortDescription": "Weakened zombie. Slow and attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieSkinnyWeak",
+    "name": "Skinny Weak Zombie",
+    "shortDescription": "Weakened zombie. Slow and attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieFatEnhanced",
+    "name": "Fat Enhanced Zombie",
+    "shortDescription": "Mutated zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieSkinnyEnhanced",
+    "name": "Skinny Enhanced Zombie",
+    "shortDescription": "Mutated zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieBloater",
+    "name": "Zombie Bloater",
+    "shortDescription": "Giant bloated zombie with lots of health. ",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieCrippled",
+    "name": "Crippled Zombie",
+    "shortDescription": "Weakest zombie. Very slow and attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieSkinnyCrippled",
+    "name": "Skinny Cripled Zombie",
+    "shortDescription": "Weakest zombie. Very slow and attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "ZombieFatCrippled",
+    "name": "Fat Crippled Zombie",
+    "shortDescription": "Weakest zombie. Very slow and attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "Leshy",
+    "name": "Leshy",
+    "shortDescription": "Wwooden demon. Very slow and hard to kill. ",
+    "additionalDescription": "- Very resistant against arrows and piercing attacks\n- Resistant against bullets and piercing attacks\n- Weak against fire"
+  },
+  {
+    "prefabId": "Vodyanoy",
+    "name": "Vodyanoy",
+    "shortDescription": "Unknown lesser demon. Propably very dangerous. "
+  },
+  {
+    "prefabId": "Skeleton",
+    "name": "Skeleton",
+    "shortDescription": "Fast armed skeleton. ",
+    "additionalDescription": "- Rresistant to bullets and arrows, piercing attacks, stun, poison and fire. \n- Vulnerable to physical force, explosion and smashing attacks."
+  },
+  {
+    "prefabId": "BloaterZombie",
+    "name": "Zombie Bloater",
+    "shortDescription": "Giant bloated zombie with lots of health. ",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "Wolf",
+    "name": "Wolf",
+    "shortDescription": "Fast companion to usually more dangerous werewolves.",
+    "additionalDescription": "- No particular resistance\n- Vulnerabe to fire and poison"
+  },
+  {
+    "prefabId": "Vampire",
+    "name": "Vampire",
+    "shortDescription": "Ancient blood-sucking demon with resistances to almost all attacks.",
+    "additionalDescription": "- Very resistant to almost everything. \n- Weak against bleed"
+  },
+  {
+    "prefabId": "Dryad",
+    "name": "Dryad",
+    "shortDescription": "A servant to wooden demons. Attacks in groups.",
+    "additionalDescription": "- Very resistant against arrows and piercing attacks\n- Resistant against bullets and piercing attacks\n- Weak against fire"
+  },
+  {
+    "prefabId": "BloaterZombieEnhanced",
+    "name": "Enhanced Zombie Bloater",
+    "shortDescription": "Giant bloated mutated zombie with lots of health. ",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "LycanSpreader",
+    "name": "Lycan Spreader",
+    "shortDescription": "A werewolf capable of turning hit enemies into werewolves.",
+    "additionalDescription": "- No particular resistance\n- Vulnerabe to fire and poison"
+  },
+  {
+    "prefabId": "DemonicLeshy",
+    "name": "Demonic Leshy",
+    "shortDescription": "Advanced wooden demon. Very slow and hard to kill. ",
+    "additionalDescription": "- Very resistant against arrows and piercing attacks\n- Resistant against bullets and piercing attacks\n- Weak against fire"
+  },
+  {
+    "prefabId": "ZombieBloaterWeak",
+    "name": "Weak Zombie Bloater",
+    "shortDescription": "Giant bloated  zombie with lots of health. ",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "Barracks",
+    "name": "Barracks",
+    "shortDescription": "Required for hiring soldiers. "
+  },
+  {
+    "prefabId": "WorkerPortal",
+    "name": "Worker Portal",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "BaseCenter",
+    "name": "Base Center",
+    "shortDescription": "A center of your base. Required to build workers.",
+    "additionalDescription": "Targeted by monsters."
+  },
+  {
+    "prefabId": "Cottage",
+    "name": "Cottage",
+    "shortDescription": "Extends population limit, allows you to hire more soldiers and workers."
+  },
+  {
+    "prefabId": "SmallObelisk",
+    "name": "Obelisk",
+    "shortDescription": "Extends Build Area, allowing you to build further from your Base Center."
+  },
+  {
+    "prefabId": "CentralStorage",
+    "name": "Central Storage",
+    "shortDescription": "Required for purchasing economical upgrades."
+  },
+  {
+    "prefabId": "Forge",
+    "name": "Forge",
+    "shortDescription": "Requires for purchasing combat upgrades."
+  },
+  {
+    "prefabId": "Tavern",
+    "name": "Tavern",
+    "shortDescription": "DO NOT BUY DOESNT DO ANYTHING YET!!"
+  },
+  {
+    "prefabId": "ResourceCollectorBasic",
+    "name": "Resource Collector",
+    "shortDescription": "Required for gathering Wood and Stone."
+  },
+  {
+    "prefabId": "ResourceCollectorAdvanced",
+    "name": "Advanced Resource Collector",
+    "shortDescription": "Required for gathering Explosium and Iron."
+  },
+  {
+    "prefabId": "HealingWell",
+    "name": "Healing Well",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WoodenWall",
+    "name": "Wooden Wall",
+    "shortDescription": "Basic protection against monsters."
+  },
+  {
+    "prefabId": "WoodenDoor",
+    "name": "Wooden Door",
+    "shortDescription": "Basic protection against monsters."
+  },
+  {
+    "prefabId": "ThinWoodenWall",
+    "name": "Wooden Wall",
+    "shortDescription": "Basic protection against monsters."
+  },
+  {
+    "prefabId": "StoneWall",
+    "name": "Stone Wall",
+    "shortDescription": "Strong protection against monsters. Monsters are less likely to punch through."
+  },
+  {
+    "prefabId": "WoodenBarricade",
+    "name": "Wooden Barricade",
+    "shortDescription": "Weak protection against monsters. You can see and shoot through barricades."
+  },
+  {
+    "prefabId": "StoneDoor",
+    "name": "Stone Door",
+    "shortDescription": "Strong protection against monsters. Monsters are less likely to punch through."
+  },
+  {
+    "prefabId": "WoodenPassage",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "StonePassage",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WoodenBunker",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "StoneThinWall",
+    "name": "Stone Wall",
+    "shortDescription": "Strong protection against monsters. Monsters are less likely to punch through."
+  },
+  {
+    "prefabId": "StoneBunker",
+    "name": "Outpost",
+    "shortDescription": "Object which allows your soldiers to shoot through walls."
+  },
+  {
+    "prefabId": "ArrowTrap",
+    "name": "Crossbow Trap",
+    "shortDescription": "Basic ranged trap which shoots two arrows and cannot rotate."
+  },
+  {
+    "prefabId": "SpreadArrowTrap",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "MudTrap",
+    "name": "Mud Trap",
+    "shortDescription": "A tile of mud which slows down monsters and soldiers walking on it. "
+  },
+  {
+    "prefabId": "WallSpikesTrap",
+    "name": "Wall Spikes Trap",
+    "shortDescription": "Makes walking by the walls dangerous. Effective when combined with Push Traps. "
+  },
+  {
+    "prefabId": "PushTrap",
+    "name": "Push Trap",
+    "shortDescription": "Pushes enemies away forcefully. "
+  },
+  {
+    "prefabId": "RotateChainTrap",
+    "name": "Rotate Chain Trap",
+    "shortDescription": "Swings chain around itself, dealing damage to nearby enemies."
+  },
+  {
+    "prefabId": "GunTrap",
+    "name": "Gun Trap",
+    "shortDescription": "Advanced ranged trap which shoots two bullets and cannot rotate."
+  },
+  {
+    "prefabId": "BlowupManTrap",
+    "name": "Explosive Decoy Trap",
+    "shortDescription": "Monsters will attack this trap upon seeing it. Explodes when destroyed."
+  },
+  {
+    "prefabId": "DecoyTrap",
+    "name": "Decoy Trap",
+    "shortDescription": "Monsters will attack this trap upon seeing it. "
+  },
+  {
+    "prefabId": "StunTrap",
+    "name": "TODO",
+    "shortDescription": "- not used"
+  },
+  {
+    "prefabId": "ShipCannonTrap",
+    "name": "Cannon Trap",
+    "shortDescription": "Powerful ranged trap which shoots large stone balls. "
+  },
+  {
+    "prefabId": "SoulExtractorTrap",
+    "name": "Soul Extractor Trap",
+    "shortDescription": "Enables you to harvest dead monster souls and converts them into Monster Essence."
+  },
+  {
+    "prefabId": "BearTrap",
+    "name": "Bear Trap",
+    "shortDescription": "Captures passing enemies on place and makes them bleed. "
+  },
+  {
+    "prefabId": "RotatingArrowTrap",
+    "name": "Rotating Crossbow Trap",
+    "shortDescription": "Basic ranged trap which shoots one arrow and can rotate."
+  },
+  {
+    "prefabId": "RotatingGunTrap",
+    "name": "TODO",
+    "shortDescription": "Advanced ranged trap which shoots one bullet and cannot rotate."
+  },
+  {
+    "prefabId": "RotatingStunTrap",
+    "name": "Stun Trap",
+    "shortDescription": "Ranged trap which shoots bullets that stun enemies. Useful to slow down strong monsters.",
+    "additionalDescription": "- Prioritizes targetting stronger monsters"
+  },
+  {
+    "prefabId": "BallistaTrap",
+    "name": "Ballista Trap",
+    "shortDescription": "Powerful ranged trap which shoots giant arrows which hurt single monsters."
+  },
+  {
+    "prefabId": "FlamethrowerTrap",
+    "name": "Flamethrower Trap",
+    "shortDescription": "Powerful close-ranged trap which burns enemies."
+  },
+  {
+    "prefabId": "MachinegunTrap",
+    "name": "Machinegun Trap",
+    "shortDescription": "Powerful ranged trap which shoots lots of bullets."
+  },
+  {
+    "prefabId": "ShotgunTrap",
+    "name": "Shotgun Trap",
+    "shortDescription": "Powerful ranged trap with magazine for two strong bullets and low range."
+  },
+  {
+    "prefabId": "Spearman",
+    "name": "Sperman",
+    "shortDescription": "Melee soldier effective at dealing with single monsters.",
+    "additionalDescription": "- Medium Armor"
+  },
+  {
+    "prefabId": "Bowman",
+    "name": "Bowman",
+    "shortDescription": "Quick soldier equipped with bow which excels in high numbers.",
+    "additionalDescription": "- Generates little noise when shooting\n- Light Armor"
+  },
+  {
+    "prefabId": "Gunman",
+    "name": "Gunman",
+    "shortDescription": "Armored soldier equipped with a bone-shattering gun with better piercing and higher damage than arrow. ",
+    "additionalDescription": "- Generates noise when shooting\n- Medium Armor"
+  },
+  {
+    "prefabId": "Knight",
+    "name": "Knight",
+    "shortDescription": "Armored soldier equipped with two-handed hammer. Effective at tanking and dealing with groups of enemies.",
+    "additionalDescription": "- Slow movement\n- Heavy Armor"
+  },
+  {
+    "prefabId": "Machinegunman",
+    "name": "Machinegunman",
+    "shortDescription": "Elite soldier equipped with a machinegun. Great at dealing lots of damage in short burst.",
+    "additionalDescription": "- High rate of fire\n- Slow movement\n- Light Armor"
+  },
+  {
+    "prefabId": "Scientist",
+    "name": "Scientist",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "VanDinci",
+    "name": "Van Dinci",
+    "shortDescription": "Your first hero. Master of science, arts and benchpress. ",
+    "additionalDescription": "Balanced, can be used as a support or offensive hero. "
+  },
+  {
+    "prefabId": "Worker",
+    "name": "Worker",
+    "shortDescription": "Required for gathering resources."
+  },
+  {
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "ZombieSpawner",
+    "name": "Zombie Spawner",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Soldier",
+    "name": "Soldier",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Tree",
+    "name": "Tree",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Lamp",
+    "name": "Lamp",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "AmmoBox",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "StorageBox",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "LargeStorageBox",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "TreeResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "StoneResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "LargeWoodStorageBox",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "LargeCorpseStorageBox",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Cctv",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "BlockedPath",
+    "name": "Blocked Path",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WorkshopBench",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "DefaultArrowResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "StoneRock",
+    "name": "Stone Rock",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "ExplosiumRock",
+    "name": "Explosium Rock",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "ExplosiumResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "DefaultStoneBulletResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "FoodResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "DemonEssenceResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Bed",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "FruitBush",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "CropField",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Oven",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WheatResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "CctvSmall",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "CorpseStorageBox",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "StoneBricks",
+    "name": "Stone Bricks",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "StonePath",
+    "name": "Stone Path",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Crossbowman",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "ZombiePathVisualiser",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "MonsterExtractor",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "CorpseResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "ZombieRepulsor",
+    "name": "Zombie Repulsor",
+    "shortDescription": "A tile which all Zombies will try to avoid at all costs."
+  },
+  {
+    "prefabId": "WerewolfRepulsor",
+    "name": "Werewolf Repulsor",
+    "shortDescription": "A tile which all Werewolves will try to avoid at all costs."
+  },
+  {
+    "prefabId": "SkeletonRepulsor",
+    "name": "Skeleton Repulsor",
+    "shortDescription": "A tile which all Skeletons will try to avoid at all costs."
+  },
+  {
+    "prefabId": "PiercingArrowResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "PiercingStoneBulletResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WoodenFloor",
+    "name": "Wooden Floow",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "BaseCenterCctv",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "ZombieHouse",
+    "name": "Small Demonic Nest"
+  },
+  {
+    "prefabId": "StrongZombieHouse",
+    "name": "Demonic Nest"
+  },
+  {
+    "prefabId": "Farm",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Stairs",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "TreasureChest",
+    "name": "Treasure Chest",
+    "shortDescription": "May contain useful resources."
+  },
+  {
+    "prefabId": "Tree2",
+    "name": "Tree",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "DeadTree",
+    "name": "Tree",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "IronResource",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "IronRock",
+    "name": "Iron Rock",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "SolarBurner",
+    "name": "Solar Burner Trap",
+    "shortDescription": "Burns corpses and deals burning damage. ",
+    "additionalDescription": "- Damage increases over time when concentrating fire on single target"
+  },
+  {
+    "prefabId": "AdminPlaceholder",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "VeryStrongZombieHouse",
+    "name": "Large Demonic Nest"
+  },
+  {
+    "prefabId": "SkeletonPathVisualiser",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WerewolfPathVisualiser",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "VampirePathVisualiser",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WoodDemonPathVisualiser",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "VodyanoyMiniBoss",
+    "name": "Glitchy Vodyanoy",
+    "shortDescription": "Unknown demon. Propably extremely dangerous."
+  },
+  {
+    "prefabId": "VampireRepulsor",
+    "name": "Vampire Repulsor",
+    "shortDescription": "A tile which all Vampires will try to avoid at all costs."
+  },
+  {
+    "prefabId": "WoodDemonRepulsor",
+    "name": "Wood Demon Repulsor",
+    "shortDescription": "A tile which all Wood Demons will try to avoid at all costs."
+  }
+]
