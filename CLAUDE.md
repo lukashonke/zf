@@ -96,13 +96,17 @@ Claim only what the highest rung you reached proves.
 2. Tests: `tools/test.sh [filter]` runs the play mode suite in batch mode (about 2 minutes; the filter is a `-testFilter` regex such as `CombatTests`) and prints total / passed / failed with each failure's message. It exits non-zero on compile errors, a missing or unparsable result XML or any failed test, and warns about tracked files the run modified. The suite: `LevelSmokeTest` (Level1 and Level4 run 60 s without an exception) and gameplay tests that assert on game state through the seam. Running Unity by hand: never combine `-quit` with `-runTests`, and take the verdict from the NUnit XML.
 3. Look at the frames the smoke test writes: `Logs/smoke-<Level>.png`, exceptions in `Logs/smoke-<Level>-exceptions.txt`.
 4. Player build (IL2CPP, about 15 minutes the first time): the same binary with `-batchmode -quit -buildTarget StandaloneOSX -buildOSXUniversalPlayer <out>/zf.app -logFile <log>`; the log must contain `Build Finished, Result: Success.` Run `<out>/zf.app/Contents/MacOS/ProjectGama -batchmode -logFile <log>` for a minute and check that log for exceptions. Needed only for changes that can behave differently outside the editor (`#if UNITY_EDITOR`, reflection, stripping).
-5. Ask the human for a visual check of anything gameplay- or UI-related. Tests cannot drive input (legacy Input Manager); they drive the game through `IGameDriver`.
+5. Look at the running game yourself (play mode screenshot, below) for anything visual. Ask the human to check what needs mouse or keyboard: nothing here can drive input (legacy Input Manager), tests and snippets drive the game through `IGameDriver`.
 
 Batch mode cannot open the project while a GUI editor has it open, and `unity test` refuses for the same reason. Against a running editor use the Unity CLI from the project root:
 
 - `unity status`: the editor must be listed as `ready`.
 - `unity recompile .`: prints one row per compile error; an empty table means a clean compile.
 - `unity command test run --mode playmode --async-tests true`, then poll `unity command test status` until `status: completed` and read its `summary` and `results`.
+- Start and stop an editor yourself: `unity open . --until-ready`, `unity close .` (close discards unsaved scene changes; play mode alone marks the scene dirty). Close it before `tools/test.sh`.
+- See the game: `unity command scene open --path _ProjectGama/Scenes/Level1`, `unity command editor.playmode start`, wait about 20 s, `unity command capture game_view --output-path <png outside the repo>`, read the PNG, `unity command editor.playmode stop`. The level starts under a mission intro window; close it by invoking the active `CloseButton`'s `onClick`.
+- Read or change live state with `unity command script eval --file <.cs outside Assets/>`; `Zf.TestBridge.GameBridge.Driver` is available there in play mode. The `unity-pipeline` skill covers the rest of `unity command`.
+- `unity command console status` must report `consoleErrors: 0`. One error at editor start, "Insecure connection not allowed" from the A* update checker, is expected.
 
 ## Adding a test for a new feature
 
