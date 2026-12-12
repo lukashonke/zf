@@ -25,7 +25,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
                 if (entity is Character || entity is NaturalObject || entity is ZombieHole)
                 {
-                    if (GameInput.LeftButton.WasPressedThisFrame())
+                    if (GamePointer.Left.WasPressedThisFrame())
                     {
                         Gamesystem.Instance.MapEditor.UnmarkAll();
                         entity.DeleteMe();

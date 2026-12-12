@@ -116,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
 		public static Vector3 GetDirectionVectorToMousePos(Transform from)
 		{
-			Vector3 mousePos = Camera.main.ScreenToWorldPoint(GameInput.MousePosition);
+			Vector3 mousePos = Camera.main.ScreenToWorldPoint(GamePointer.Position);
 			mousePos.z = 0;
 
 			Vector3 target = mousePos - from.position;
@@ -125,7 +125,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
 		public static Quaternion GetRotationToMouse(Transform t)
 		{
-			Vector3 mousePos = Camera.main.ScreenToWorldPoint(GameInput.MousePosition);
+			Vector3 mousePos = Camera.main.ScreenToWorldPoint(GamePointer.Position);
 			mousePos.z = 0;
 
 			Vector3 target = mousePos - t.position;

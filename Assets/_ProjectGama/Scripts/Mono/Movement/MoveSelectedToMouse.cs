@@ -83,7 +83,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                     }
                 }
                 
-                if (GameInput.Modifier.IsPressed())
+                if (GamePointer.ModifierHeld)
                 {
                     KeyCode code = 0;
 
@@ -124,7 +124,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
             bool handleSelection = true;
 
-            if (GameInput.RightButton.WasPressedThisFrame())
+            if (GamePointer.Right.WasPressedThisFrame())
             {
                 var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
                 if (selected.Count > 0)
@@ -153,7 +153,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 }
                 
             }
-            else if (GameInput.LeftButton.WasPressedThisFrame())
+            else if (GamePointer.Left.WasPressedThisFrame())
             {
                 var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
                 if (selected.Count > 0)
@@ -191,7 +191,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             {
                 Gamesystem.Instance.GameobjectSelector.Tick();
                 
-                if (GameInput.LeftButton.WasPressedThisFrame() ||GameInput.Cancel.WasPressedThisFrame())
+                if (GamePointer.Left.WasPressedThisFrame() ||GamePointer.CancelWasPressedThisFrame())
                 {
                     if (isDragging)
                     {
@@ -211,14 +211,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 }
                 else
                 {
-                    if (GameInput.RightButton.WasPressedThisFrame() && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
+                    if (GamePointer.Right.WasPressedThisFrame() && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
                     {
                         if (!Gamesystem.Instance.MapEditor.IsEnabled() && !Gamesystem.Instance.MouseOverUi())
                         {
                             dragStart = Utils.GetMousePosition();
                         }
                     }
-                    else if (GameInput.RightButton.WasReleasedThisFrame())
+                    else if (GamePointer.Right.WasReleasedThisFrame())
                     {
                         if (isDragging) // create formation
                         {
@@ -257,7 +257,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                             }
                         }
                     }
-                    else if (GameInput.RightButton.IsPressed())
+                    else if (GamePointer.Right.IsPressed())
                     {
                         if (isDragging)
                         {

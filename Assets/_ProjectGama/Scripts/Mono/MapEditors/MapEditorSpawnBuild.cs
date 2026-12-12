@@ -37,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                 targetPos = mousePositionWorld;
             }
 
-            if (GameInput.LeftButton.WasPressedThisFrame() || forceBuild)
+            if (GamePointer.Left.WasPressedThisFrame() || forceBuild)
             {
                 if (!CanUse(activeBuildingItem, spawnEntity, buildQueue))
                 {
@@ -143,7 +143,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                     MasterAudio.PlaySoundAndForget(Gamesystem.References.cannotBuildHereSoundEffect);
                 }
             }
-            else if (GameInput.RightButton.WasReleasedThisFrame())
+            else if (GamePointer.Right.WasReleasedThisFrame())
             {
                 var overlap = Utils.GetObjectsAtPosition(Utils.GetMousePosition());
 

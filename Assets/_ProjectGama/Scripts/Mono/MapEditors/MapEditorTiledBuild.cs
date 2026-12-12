@@ -20,7 +20,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
             var tilePos = tilemap.WorldToCell(mousePositionWorld);
 
             // BUILD TILE
-            if (GameInput.LeftButton.WasPressedThisFrame() || force)
+            if (GamePointer.Left.WasPressedThisFrame() || force)
             {
                 if (activeBuildingItem.tool == BuildTool.Single || force)
                 {
@@ -59,7 +59,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                     MapEditor.isDeleteDragging = false;
                 }
             }
-            else if (GameInput.RightButton.WasPressedThisFrame())
+            else if (GamePointer.Right.WasPressedThisFrame())
             {
                 if (activeBuildingItem.tool == BuildTool.Single)
                 {
@@ -88,7 +88,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                     MapEditor.isDeleteDragging = true;
                 }
             }
-            else if (GameInput.LeftButton.WasReleasedThisFrame() || GameInput.RightButton.WasReleasedThisFrame())
+            else if (GamePointer.Left.WasReleasedThisFrame() || GamePointer.Right.WasReleasedThisFrame())
             {
                 if (MapEditor.isDragging)
                 {

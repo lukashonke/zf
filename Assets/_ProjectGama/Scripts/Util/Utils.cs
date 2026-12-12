@@ -139,7 +139,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static GameObject GetObjectAtMousePosition()
         {
-            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(GameInput.MousePosition), Vector2.zero);
+            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(GamePointer.Position), Vector2.zero);
 
             if (hit.transform == null) return null;
 
@@ -162,7 +162,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static Vector3 GetMousePosition()
         {
-            var v = Camera.main.ScreenToWorldPoint(GameInput.MousePosition);
+            var v = Camera.main.ScreenToWorldPoint(GamePointer.Position);
             return new Vector3(v.x, v.y);
         }
 
