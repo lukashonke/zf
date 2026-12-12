@@ -1191,29 +1191,29 @@ namespace Assets._ProjectGama.Scripts.Util
             switch (resource)
             {
                 case GameResource.Wood:
-                    return Gamesystem.References.woodResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.TreeResource);
                 case GameResource.Stone:
-                    return Gamesystem.References.stoneResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.StoneResource);
                 case GameResource.Explosium:
-                    return Gamesystem.References.explosiumResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.ExplosiumResource);
                 case GameResource.Food:
-                    return Gamesystem.References.foodResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.FoodResource);
                 case GameResource.DemonEssence:
-                    return Gamesystem.References.demonEssenceResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.DemonEssenceResource);
                 case GameResource.Wheat:
-                    return Gamesystem.References.wheatResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.WheatResource);
                 case GameResource.Corpse:
-                    return Gamesystem.References.corpseResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.CorpseResource);
                 case GameResource.DefaultArrow:
-                    return Gamesystem.References.defaultArrowResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.DefaultArrowResource);
                 case GameResource.ImprovedArrow:
-                    return Gamesystem.References.piercingArrowResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.PiercingArrowResource);
                 case GameResource.DefaultStoneBullet:
-                    return Gamesystem.References.defaultStoneBulletResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.DefaultStoneBulletResource);
                 case GameResource.ImprovedStoneBullet:
-                    return Gamesystem.References.piercingStoneBulletResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.PiercingStoneBulletResource);
                 case GameResource.Iron:
-                    return Gamesystem.References.ironResource;
+                    return Gamesystem.Instance.GetPrefab(PrefabIds.IronResource);
                 default:
                     throw new ArgumentOutOfRangeException(nameof(resource), resource, null);
             }

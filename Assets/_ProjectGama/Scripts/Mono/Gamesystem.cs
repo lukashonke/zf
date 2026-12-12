@@ -313,6 +313,10 @@ namespace Assets._ProjectGama.Scripts.Mono
             return prefab;
         }
 
+        /// <summary>The entity prefab code asks for by id (a PrefabIds constant); throws when no prefab has the id.</summary>
+        public GameObject GetPrefab(string id) =>
+            GetPrefabById(id) ?? throw new KeyNotFoundException($"No entity prefab under {EntityPrefabs.Folder} has the prefabId \"{id}\".");
+
         /// <summary>
         /// The category of the prefab with this id. An id only a build menu item has (the Outpost's StoneBunker) takes the
         /// category of the prefab its first item places.
@@ -584,7 +588,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     var tileCenterPos = StructuresTilemap.CellToWorld(cellPos);
 
-                    var go = CreateObject(references.blockedPathPrefab, new Vector3(tileCenterPos.x + .5f, tileCenterPos.y + .5f), Quaternion.identity, true);
+                    var go = CreateObject(GetPrefab(PrefabIds.BlockedPath), new Vector3(tileCenterPos.x + .5f, tileCenterPos.y + .5f), Quaternion.identity, true);
                     var blockedPath = ((BlockedPath) go.GetEntity());
 
                     blockedPath.RegisterCharacterInPathblock(character, out pathBlockCanBeDeleted);

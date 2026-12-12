@@ -77,10 +77,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             
             AstarPath.active.AddWorkItem(() =>
             {
+                // The item runs later: after a level unload the tilemap may be gone, and the graph with it.
+                var tilemap = Gamesystem.Instance != null ? Gamesystem.Tilemap : null;
+                if (tilemap == null) return;
                 foreach (var vector3 in tiles)
                 {
                     var graph = AstarPath.active.data.gridGraph;
-                    var node = graph.GetNearest(TilemapUtils.TileCenter(vector3, Gamesystem.Tilemap)).node as GridNode;
+                    var node = graph.GetNearest(TilemapUtils.TileCenter(vector3, tilemap)).node as GridNode;
 
                     if (node != null)
                     {

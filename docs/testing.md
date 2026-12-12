@@ -104,6 +104,7 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `TimeAndWaveTests.Json_wave_spawns_its_enemies_at_its_named_spawn_point_when_its_time_comes` | A wave loaded as `waves.json` text spawns on time on the scenario clock, not before, the exact enemies, at the spawn point it names; Level1 keeps its three named spawn points. |
 | `TimeAndWaveTests.Scenario_clock_stands_while_a_wave_is_alive` | A later wave waits until the alive one is killed, as the Timeline's pause did. |
 | `TimeAndWaveTests.Json_wave_with_an_unknown_spawn_point_is_rejected` | A wave naming a spawn point the level lacks fails to load with the file and JSON path, and nothing spawns. |
+| `ContentTests.Broken_continuous_attacks_are_rejected(...)` | A `continuous-attacks.json` whose enemy is not an enemy prefab or names no prefab, or that leaves out a monster class, fails to load with a message naming the file and the entry. |
 | `ContentTests.Broken_waves_are_rejected(...)` | A `levels/<scene>/waves.json` with a duplicate id, a negative time or an unknown enemy fails to load with the file and the JSON path. |
 | `MenuTests.Menu_button_starts_its_level(Level1/Level4)` | The build starts at `Menu`; its level button loads the level by name, the level becomes ready and leaves one EventSystem, without an exception. |
 | `InputTests.Clicking_a_unit_selects_it` | A left click on a soldier selects it and only it (GameobjectSelector). |

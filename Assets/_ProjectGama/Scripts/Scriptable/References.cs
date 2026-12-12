@@ -71,154 +71,8 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         // cursors
         public Texture2D deleteCursor;
 
-        // prefabs
-        public GameObject woodenWallPrefab;
-        public GameObject woodenBarricadeSeeThroughPrefab;
-        public GameObject thinWoodenWall;
-        public GameObject woodenBarricade;
-        public GameObject stoneWallPrefab;
-        public GameObject woodenDoor;
-        public GameObject stoneDoor;
-        public GameObject treePrefab;
-        public GameObject tree2Prefab;
-        public GameObject deadTreePrefab;
-        public GameObject fruitBushPrefab;
-        public GameObject stoneRockPrefab;
-        public GameObject explosiumRockPrefab;
-        public GameObject ironRockPrefab;
-        public GameObject lampPrefab;
-        public GameObject ammoBox;
-        public GameObject storageBox;
-        public GameObject largeStorageBox;
-        public GameObject largeWoodStorageBox;
-        public GameObject largeCorpseStorageBox;
-        public GameObject corpseStorageBox;
-        public GameObject cctv;
-        public GameObject cctvSmall;
-        public GameObject workshopBench;
-        public GameObject bed;
-        public GameObject oven;
-        public GameObject monsterExtractor;
-        public GameObject warriorPortal;
-        public GameObject workerPortal;
-        public GameObject cropField;
-        public GameObject zombieRepulsor;
-        public GameObject werewolfRepulsor;
-        public GameObject skeletonRepulsor;
-        public GameObject woodDemonRepulsor;
-        public GameObject vampireRepulsor;
-        public GameObject obelisk;
-        public GameObject miniObelisk;
-        public GameObject zombieHouse;
-        public GameObject zombieHouseStrong;
-        public GameObject zombieHouseVeryStrong;
-        public GameObject farm;
-        public GameObject stairs;
-        public GameObject woodenBunker;
-        public GameObject thinStoneWall;
-        public GameObject treasureChest;
-        public GameObject healingWell;
+        // prefabs that are not entities (projectiles; room, tile and UI helpers). Code gets an entity prefab by id: Gamesystem.GetPrefab.
         
-        public GameObject centralStorage;
-        public GameObject cottage;
-        public GameObject forge;
-        public GameObject heroPub;
-        public GameObject resourceCollectorBasic;
-        public GameObject resourceCollectorAdvanced;
-
-        public GameObject arrowTrapPrefab;
-        public GameObject rotatingArrowTrapPrefab;
-        public GameObject mudTrap;
-        public GameObject bearTrap;
-        public GameObject wallSpikesTrap;
-        public GameObject pushTrap;
-        public GameObject zombieSpawnerPrefab;
-        public GameObject rotateChainTrap;
-        public GameObject gunTrap;
-        public GameObject rotatingGunTrap;
-        public GameObject shipCannonTrap;
-        public GameObject rotatingStunTrap;
-        public GameObject blowupManTrap;
-        public GameObject decoyTrap;
-        public GameObject corpsePullTrap;
-        public GameObject solarBurnerTrap;
-        public GameObject ballistaTrap;
-        public GameObject flamethrowerTrap;
-        public GameObject machinegunTrap;
-        public GameObject shotgunTrap;
-        
-        public GameObject zombieBaitPrefab;
-        public GameObject werewolfBaitPrefab;
-        public GameObject skeletonBaitPrefab;
-        public GameObject vampireBaitPrefab;
-        public GameObject woodDemonBaitPrefab;
-        
-        public GameObject zombiePathBaitTileTrap;
-        public GameObject zombiePathBaitTrap;
-        
-        public GameObject skeletonPathBaitTileTrap;
-        public GameObject skeletonPathBaitTrap;
-        
-        public GameObject werewolfPathBaitTileTrap;
-        public GameObject werewolfPathBaitTrap;
-        
-        public GameObject vampirePathBaitTileTrap;
-        public GameObject vampirePathBaitTrap;
-        
-        public GameObject woodDemonPathBaitTileTrap;
-        public GameObject woodDemonPathBaitTrap;
-
-        public GameObject soldierSpearmanPrefab;
-        public GameObject soldierKnightPrefab;
-        public GameObject soldierBlunderbussPrefab;
-        public GameObject soldierBowPrefab;
-        public GameObject soldierMagePrefab;
-        public GameObject soldierMachinegunPrefab;
-        public GameObject workerPrefab;
-        public GameObject heroVanDinci;
-
-        public GameObject zombieCrippledPrefab;
-        public GameObject zombieCrippledFatPrefab;
-        public GameObject zombieCrippledSkinnyPrefab;
-        public GameObject zombieWeakPrefab;
-        public GameObject zombieWeakFatPrefab;
-        public GameObject zombieWeakSkinnyPrefab;
-        public GameObject zombiePrefab;
-        public GameObject zombieFatPrefab;
-        public GameObject zombieSkinnyPrefab;
-        public GameObject zombieEnhancedPrefab;
-        public GameObject zombieCorpsePrefab;
-        public GameObject zombieEnhancedFatPrefab;
-        public GameObject zombieEnhancedSkinnyPrefab;
-        public GameObject werewolfPrefab;
-        public GameObject leshyPrefab;
-        public GameObject demonicLeshyPrefab;
-        public GameObject vodyanoyPrefab;
-        public GameObject vodyanoyMiniBossPrefab;
-        public GameObject armoredSkeleton;
-        public GameObject shootingTargetPrefab;
-        public GameObject skeleton;
-        public GameObject bloaterZombie;
-        public GameObject bloaterZombieEnhanced;
-        public GameObject bloaterZombieWeak;
-        public GameObject wolf;
-        public GameObject vampire;
-        public GameObject dryad;
-        public GameObject lycanSpreader;
-
-        public GameObject woodResource;
-        public GameObject wheatResource;
-        public GameObject foodResource;
-        public GameObject demonEssenceResource;
-        public GameObject stoneResource;
-        public GameObject explosiumResource;
-        public GameObject defaultArrowResource;
-        public GameObject defaultStoneBulletResource;
-        public GameObject piercingArrowResource;
-        public GameObject piercingStoneBulletResource;
-        public GameObject corpseResource;
-        public GameObject ironResource;
-
         public GameObject baracksRoomPrefab;
         public GameObject monsterExtractorRoomPrefab;
         public GameObject resourceStorageRoomPrefab;
@@ -235,8 +89,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public GameObject defaultStoneBullet;
         public GameObject piercingStoneBullet;
 
-
-        public GameObject blockedPathPrefab;
         public GameObject[] bloodPrefabs;
         public GameObject roomPlaceholder;
         public GameObject roomDeletePlaceholder;
@@ -249,7 +101,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public GameObject waypointIndicator;
         public GameObject buildableTileIndicator;
         public GameObject temporaryBuildableTileIndicator;
-
 
         public GameObject projectileHitEffect;
         public GameObject hitEffect;
@@ -308,7 +159,6 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public Sprite trapIndicatorDefault;
         public Sprite trapIndicatorUpgrade1;
         public Sprite trapIndicatorUpgrade2;
-
 
         [FormerlySerializedAs("dynamicReferenceNative")]
         public SerializableDictionary<string, GameObject> dynamicReference = new SerializableDictionary<string, GameObject>();
