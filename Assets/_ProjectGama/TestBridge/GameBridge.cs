@@ -230,6 +230,18 @@ namespace Zf.TestBridge
         /// again and returns its info panel texts: title, short description, additional description.
         /// </summary>
         IReadOnlyList<string> ShowContextMenuInfo(long entityId);
+
+        /// <summary>Id of the entity under the hover pointer (HoverSelectorManager: the mouse, or a touch long press), or 0.</summary>
+        long HoveredEntityId { get; }
+
+        /// <summary>The player is aiming one of the entity's skills (it waits for a click or tap on the target).</summary>
+        bool IsAiming(long entityId);
+
+        /// <summary>Position of the player's BaseCenter (the building the level is lost with).</summary>
+        Vector3 BaseCenterPosition { get; }
+
+        /// <summary>The map editor would build the build menu item at the point now (MapEditor.CanBuildOn and CanBuildAtPosition): free, buildable ground in the base's building area.</summary>
+        bool CanBuildMenuItemAt(string category, string label, Vector3 position);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.
