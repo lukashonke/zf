@@ -11,6 +11,7 @@ using Assets._ProjectGama.Scripts.Util;
 using Newtonsoft.Json;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Assets._ProjectGama.Scripts.Common;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
@@ -83,11 +84,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 GameObject o;
                 if (Utils.ChanceCheck(zombieChance, 100))
                 {
-                    o = Gamesystem.CreateObject(Gamesystem.References.zombieEnhancedPrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                    o = Gamesystem.CreateObject(Gamesystem.Instance.GetPrefab(PrefabIds.ZombieEnhanced), Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
                 else //if(Utils.ChanceCheck(pos))
                 {
-                    o = Gamesystem.CreateObject(Gamesystem.References.zombiePrefab, Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
+                    o = Gamesystem.CreateObject(Gamesystem.Instance.GetPrefab(PrefabIds.Zombie), Utils.GenerateRandomPositionAround(GetPosition(), 0.4f, 0.05f), this.transform.rotation, true);
                 }
 
                 if (o != null)

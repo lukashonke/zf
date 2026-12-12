@@ -484,7 +484,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         {
             if (!isAlive && carriedBy == null)
             {
-                Gamesystem.CreateObject(Gamesystem.References.zombiePrefab, GetPosition(), transform.rotation, true);
+                Gamesystem.CreateObject(Gamesystem.Instance.GetPrefab(PrefabIds.Zombie), GetPosition(), transform.rotation, true);
 
                 DeleteMe();
             }

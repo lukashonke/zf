@@ -1,0 +1,16 @@
+[
+  { "monsterClass": "CrippledZombie", "enemies": ["ZombieCrippled", "ZombieFatCrippled", "ZombieSkinnyCrippled"] },
+  { "monsterClass": "WeakZombie", "enemies": ["ZombieWeak", "ZombieFatWeak", "ZombieSkinnyWeak"] },
+  { "monsterClass": "Zombie", "enemies": ["Zombie", "ZombieFat", "ZombieSkinny"] },
+  { "monsterClass": "EnhancedZombie", "enemies": ["ZombieEnhanced", "ZombieFatEnhanced", "ZombieSkinnyEnhanced"] },
+  { "monsterClass": "Werewolf", "enemies": ["Werewolf"] },
+  { "monsterClass": "Skeleton", "enemies": ["Skeleton"] },
+  { "monsterClass": "ArmoredSkeleton", "enemies": ["ArmoredSkeleton"] },
+  { "monsterClass": "Wolf", "enemies": ["Wolf"] },
+  { "monsterClass": "WoodDemons", "enemies": ["Leshy"] },
+  { "monsterClass": "BloaterZombieEnhanced", "enemies": ["BloaterZombieEnhanced"] },
+  { "monsterClass": "BloaterZombieWeak", "enemies": ["ZombieBloaterWeak"] },
+  { "monsterClass": "Dryads", "enemies": ["Dryad"] },
+  { "monsterClass": "Vampires", "enemies": ["Vampire"] },
+  { "monsterClass": "BloaterZombie", "enemies": ["ZombieBloater"] }
+]
