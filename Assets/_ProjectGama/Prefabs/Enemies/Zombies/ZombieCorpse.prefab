@@ -320,7 +320,7 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 4
+  prefabId: 158
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

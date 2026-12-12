@@ -9,7 +9,9 @@
   "canBuyOnlyOneGlobally": true,
   "target": "AllCurrentAndFutureEntities",
   "filterTargetPrefabIds": [
-    "Worker"
+    "Worker",
+    "WorkerAdvanced",
+    "WorkerBag"
   ],
   "statChanges": [
     {

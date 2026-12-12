@@ -81,6 +81,18 @@
     "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
   },
   {
+    "prefabId": "ZombieCorpse",
+    "name": "Zombie",
+    "shortDescription": "Basic zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "InvincibleZombie",
+    "name": "Zombie",
+    "shortDescription": "Basic zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
     "prefabId": "ShootingTarget",
     "name": "Shooting Target",
     "shortDescription": "You can hit with everything you got and it won't even flinch. "
@@ -245,6 +257,12 @@
     "additionalDescription": "Targeted by monsters."
   },
   {
+    "prefabId": "BaseCenterHen",
+    "name": "Base Center",
+    "shortDescription": "A center of your base. Required to build workers.",
+    "additionalDescription": "Targeted by monsters."
+  },
+  {
     "prefabId": "Cottage",
     "name": "Cottage",
     "shortDescription": "Extends population limit, allows you to hire more soldiers and workers."
@@ -310,12 +328,27 @@
     "shortDescription": "Weak protection against monsters. You can see and shoot through barricades."
   },
   {
+    "prefabId": "WoodenBarricadeAttackableAutomatically",
+    "name": "Wooden Barricade",
+    "shortDescription": "Weak protection against monsters. You can see and shoot through barricades."
+  },
+  {
+    "prefabId": "WoodenBarricadeSolid",
+    "name": "Wooden Barricade",
+    "shortDescription": "Weak protection against monsters. You can see and shoot through barricades."
+  },
+  {
     "prefabId": "StoneDoor",
     "name": "Stone Door",
     "shortDescription": "Strong protection against monsters. Monsters are less likely to punch through."
   },
   {
     "prefabId": "WoodenBunker",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WoodenTower",
     "name": "TODO",
     "shortDescription": "TODO"
   },
@@ -472,6 +505,16 @@
     "shortDescription": "Required for gathering resources."
   },
   {
+    "prefabId": "WorkerBag",
+    "name": "Worker",
+    "shortDescription": "Required for gathering resources."
+  },
+  {
+    "prefabId": "WorkerAdvanced",
+    "name": "Worker",
+    "shortDescription": "Required for gathering resources."
+  },
+  {
     "name": "Unknown",
     "shortDescription": "TODO"
   },
@@ -596,6 +639,11 @@
     "shortDescription": "TODO"
   },
   {
+    "prefabId": "LargeOven",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
     "prefabId": "WheatResource",
     "name": "Unknown",
     "shortDescription": "TODO"
@@ -685,6 +733,11 @@
   },
   {
     "prefabId": "Tree2",
+    "name": "Tree",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Tree3",
     "name": "Tree",
     "shortDescription": "TODO"
   },
