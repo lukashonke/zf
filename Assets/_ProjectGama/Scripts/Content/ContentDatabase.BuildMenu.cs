@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Building;
@@ -32,7 +31,7 @@ namespace Assets._ProjectGama.Scripts.Content
             string text;
             try
             {
-                text = File.ReadAllText(Path.Combine(Root, BuildMenuFile));
+                text = Files.ReadText(BuildMenuFile);
             }
             catch (Exception e)
             {

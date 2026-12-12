@@ -37,6 +37,9 @@ namespace Assets._ProjectGama.Scripts.Content
         /// <summary>For tests only: load from this folder instead of <see cref="Root"/>'s default.</summary>
         internal static string RootOverride { get; set; }
 
+        /// <summary>The files under <see cref="Root"/>, whether a folder or (on Android) StreamingAssets inside the APK.</summary>
+        private static ContentFiles Files => ContentFiles.Open(Root);
+
         public static IReadOnlyDictionary<string, PurchasableDef> Purchasables
         {
             get
@@ -168,10 +171,9 @@ namespace Assets._ProjectGama.Scripts.Content
 
         private static T LoadFile<T>(string file, List<string> errors) where T : class
         {
-            var path = Path.Combine(Root, file);
             try
             {
-                return ContentJson.Deserialize<T>(File.ReadAllText(path)) ?? throw new ContentException("the file is empty.");
+                return ContentJson.Deserialize<T>(Files.ReadText(file)) ?? throw new ContentException("the file is empty.");
             }
             catch (Exception e)
             {
@@ -183,18 +185,18 @@ namespace Assets._ProjectGama.Scripts.Content
         private static Dictionary<string, T> LoadFolder<T>(string folder, List<string> errors, Action<T, string> setId) where T : class
         {
             var result = new Dictionary<string, T>();
-            var dir = Path.Combine(Root, folder);
-            if (!Directory.Exists(dir))
+            var files = Files;
+            if (!files.FolderExists(folder))
             {
-                errors.Add($"Folder {dir} does not exist.");
+                errors.Add($"Folder {Path.Combine(Root, folder)} does not exist.");
                 return result;
             }
-            foreach (var file in Directory.GetFiles(dir, "*.json").OrderBy(f => f, StringComparer.Ordinal))
+            foreach (var file in files.Files(folder, ".json"))
             {
                 var id = Path.GetFileNameWithoutExtension(file);
                 try
                 {
-                    var def = ContentJson.Deserialize<T>(File.ReadAllText(file));
+                    var def = ContentJson.Deserialize<T>(files.ReadText(file));
                     if (def == null) throw new ContentException("the file is empty.");
                     setId(def, id);
                     result.Add(id, def);

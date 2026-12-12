@@ -33,18 +33,18 @@ namespace Assets._ProjectGama.Scripts.Content
         private static Dictionary<string, PageDef> LoadPages(List<string> errors)
         {
             var result = new Dictionary<string, PageDef>();
-            var dir = Path.Combine(Root, PagesFolder);
-            if (!Directory.Exists(dir))
+            var files = Files;
+            if (!files.FolderExists(PagesFolder))
             {
-                errors.Add($"Folder {dir} does not exist.");
+                errors.Add($"Folder {Path.Combine(Root, PagesFolder)} does not exist.");
                 return result;
             }
-            foreach (var file in Directory.GetFiles(dir, "*.json").OrderBy(f => f, StringComparer.Ordinal))
+            foreach (var file in files.Files(PagesFolder, ".json"))
             {
                 var id = Path.GetFileNameWithoutExtension(file);
                 try
                 {
-                    var page = ContentJson.Deserialize<PageDef>(File.ReadAllText(file)) ?? throw new ContentException("the file is empty.");
+                    var page = ContentJson.Deserialize<PageDef>(files.ReadText(file)) ?? throw new ContentException("the file is empty.");
                     page.id = id;
                     for (var i = 0; i < page.sections.Count; i++)
                         if (page.sections[i] == null)

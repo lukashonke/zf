@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
@@ -16,14 +15,14 @@ namespace Assets._ProjectGama.Scripts.Content
         public static string WavesFilePath(string level) => $"{LevelsFolder}/{level}/{WavesFile}";
 
         /// <summary>
-        /// Reads the level's waves from disk, so an edit shows at the next level start, and checks them against the
+        /// Reads the level's waves from the content files, so an edit shows at the next level start, and checks them against the
         /// scene's spawn point names. Null when the level has no waves file. Throws a ContentException listing every problem.
         /// </summary>
         public static LevelWavesDef LoadLevelWaves(string level, ICollection<string> spawnNames)
         {
             var file = WavesFilePath(level);
-            var path = Path.Combine(Root, file);
-            return File.Exists(path) ? ParseLevelWaves(file, File.ReadAllText(path), spawnNames) : null;
+            var files = Files;
+            return files.FileExists(file) ? ParseLevelWaves(file, files.ReadText(file), spawnNames) : null;
         }
 
         /// <summary>Parses and checks one level's waves; <paramref name="file"/> names them in errors.</summary>
@@ -39,13 +38,12 @@ namespace Assets._ProjectGama.Scripts.Content
         /// <summary>Checks every level's waves file without its scene: everything but the spawn point names.</summary>
         private static void CheckAllLevelWaves(List<string> errors)
         {
-            var dir = Path.Combine(Root, LevelsFolder);
-            if (!Directory.Exists(dir)) return;
-            foreach (var levelDir in Directory.GetDirectories(dir).OrderBy(d => d, StringComparer.Ordinal))
+            var files = Files;
+            if (!files.FolderExists(LevelsFolder)) return;
+            foreach (var level in files.Folders(LevelsFolder))
             {
-                var file = WavesFilePath(Path.GetFileName(levelDir));
-                var path = Path.Combine(Root, file);
-                if (File.Exists(path)) CheckLevelWaves(file, File.ReadAllText(path), null, errors);
+                var file = WavesFilePath(level);
+                if (files.FileExists(file)) CheckLevelWaves(file, files.ReadText(file), null, errors);
             }
         }
 

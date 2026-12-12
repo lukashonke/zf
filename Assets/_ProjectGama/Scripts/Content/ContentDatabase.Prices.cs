@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 
@@ -28,7 +27,7 @@ namespace Assets._ProjectGama.Scripts.Content
             var before = errors.Count;
             foreach (var group in prices.GroupBy(p => p.prefabId).Where(g => g.Count() > 1))
                 errors.Add($"{PricesFile}: prefab {group.Key} is listed {group.Count()} times.");
-            return errors.Count == before ? File.ReadAllText(Path.Combine(Root, PricesFile)) : null;
+            return errors.Count == before ? Files.ReadText(PricesFile) : null;
         }
     }
 }
