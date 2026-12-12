@@ -81,29 +81,9 @@
     "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
   },
   {
-    "prefabId": "Possessed",
-    "name": "Possessed",
-    "shortDescription": "(not used)"
-  },
-  {
     "prefabId": "ShootingTarget",
     "name": "Shooting Target",
     "shortDescription": "You can hit with everything you got and it won't even flinch. "
-  },
-  {
-    "prefabId": "Infected",
-    "name": "Infected",
-    "shortDescription": "(not used)"
-  },
-  {
-    "prefabId": "InfectedRunner",
-    "name": "Infected Runner",
-    "shortDescription": "(not used)"
-  },
-  {
-    "prefabId": "InfectedArmored",
-    "name": "Infected Armored",
-    "shortDescription": "(not used)"
   },
   {
     "prefabId": "Werewolf",
@@ -205,12 +185,6 @@
     "name": "Skeleton",
     "shortDescription": "Fast armed skeleton. ",
     "additionalDescription": "- Rresistant to bullets and arrows, piercing attacks, stun, poison and fire. \n- Vulnerable to physical force, explosion and smashing attacks."
-  },
-  {
-    "prefabId": "BloaterZombie",
-    "name": "Zombie Bloater",
-    "shortDescription": "Giant bloated zombie with lots of health. ",
-    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
   },
   {
     "prefabId": "Wolf",
@@ -341,16 +315,6 @@
     "shortDescription": "Strong protection against monsters. Monsters are less likely to punch through."
   },
   {
-    "prefabId": "WoodenPassage",
-    "name": "TODO",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "StonePassage",
-    "name": "TODO",
-    "shortDescription": "TODO"
-  },
-  {
     "prefabId": "WoodenBunker",
     "name": "TODO",
     "shortDescription": "TODO"
@@ -369,11 +333,6 @@
     "prefabId": "ArrowTrap",
     "name": "Crossbow Trap",
     "shortDescription": "Basic ranged trap which shoots two arrows and cannot rotate."
-  },
-  {
-    "prefabId": "SpreadArrowTrap",
-    "name": "TODO",
-    "shortDescription": "TODO"
   },
   {
     "prefabId": "MudTrap",
@@ -522,11 +481,6 @@
     "shortDescription": "TODO"
   },
   {
-    "prefabId": "Soldier",
-    "name": "Soldier",
-    "shortDescription": "TODO"
-  },
-  {
     "prefabId": "Tree",
     "name": "Tree",
     "shortDescription": "TODO"
@@ -653,21 +607,6 @@
   },
   {
     "prefabId": "CorpseStorageBox",
-    "name": "Unknown",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "StoneBricks",
-    "name": "Stone Bricks",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "StonePath",
-    "name": "Stone Path",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "Crossbowman",
     "name": "Unknown",
     "shortDescription": "TODO"
   },

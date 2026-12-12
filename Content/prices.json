@@ -141,12 +141,6 @@
     "prefabId": "WoodenFloor"
   },
   {
-    "prefabId": "StonePath"
-  },
-  {
-    "prefabId": "StoneBricks"
-  },
-  {
     "prefabId": "SolarBurner",
     "buyCosts": { "Wood": 100 },
     "buildDuration": 12
