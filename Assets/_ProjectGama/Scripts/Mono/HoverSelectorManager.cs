@@ -5,6 +5,7 @@ using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
+using Assets._ProjectGama.Scripts.Mono.UI;
 using Assets._ProjectGama.Scripts.Util;
 using TMPro;
 using UnityEngine;
@@ -180,7 +181,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                 unitInfoPanelTemplate.SetActive(true);
                 //unitInfoPanelTemplate.GetComponent<RectTransform>().position = Input.mousePosition;
             }
-            unitInfoPanelTemplate.GetComponent<RectTransform>().position = Camera.main.WorldToScreenPoint(entity.GetPosition() + new Vector3(0, entity.transform.localScale.y / 2f, 0));
+            // The phone HUD shows it in its info slot (PhoneHudLayout), never under the finger.
+            if (!UiProfile.IsPhone)
+            {
+                unitInfoPanelTemplate.GetComponent<RectTransform>().position = Camera.main.WorldToScreenPoint(entity.GetPosition() + new Vector3(0, entity.transform.localScale.y / 2f, 0));
+            }
 
             unitInfoPanelShownForEntity = entity;
             unitInfoPanelShown = true;

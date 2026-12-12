@@ -9,30 +9,53 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 /// <summary>
-/// The phone UI profile at a phone's resolution and density (2400 x 1080 at 440 dpi, with a camera cutout and a
-/// gesture bar taken out of the safe area): the HUD's controls must be on screen, inside the safe area, apart from each
-/// other and big enough for a finger. And the desktop profile must leave the HUD exactly as the prefab and scene build it.
+/// The phone UI profile at the window shapes a phone or a foldable gives the game (a phone and a foldable's cover screen
+/// in landscape, its nearly square inner screen held either way, and a window that changes shape while the level runs):
+/// in every state a player sees (nothing selected, a build category open, an item picked, a unit selected, a trap with
+/// upgrades selected, an order held, a unit long-pressed) the HUD's controls must be inside the safe area, apart from each other and at
+/// least 48 dp, its panels (minimap, info card, tooltips) must not cover a control, and the info slot right of the
+/// minimap must show the tooltip of what the player inspects. And the desktop profile must leave the HUD exactly as the
+/// prefab and scene build it. Each state is saved to Logs/phone-&lt;shape&gt;-&lt;state&gt;.png.
 /// </summary>
 public class PhoneUiTests : ArenaTest
 {
-    const int Width = 2400;
-    const int Height = 1080;
-    const float Dpi = 440;
     const float MinTouchDp = 48;
 
-    /// <summary>A camera cutout takes 110 px at the left, rounded corners 40 px at the right, the gesture bar 40 px at the bottom.</summary>
-    static readonly Rect SafeArea = new Rect(110, 40, Width - 110 - 40, Height - 40);
+    /// <summary>A window shape: its size in pixels, its density and the part no camera cutout, corner or gesture bar covers.</summary>
+    struct Shape
+    {
+        public string Name;
+        public int Width, Height;
+        public float Dpi;
+        public Rect? SafeArea;
 
-    /// <summary>
-    /// Controls that stay under 48 dp on the phone for now, by a part of their path: the level state's icons (hover
-    /// tooltips; tapping them does nothing a player needs) and the action rows of the selected entity's card (27 units
-    /// high in a card shrunk to fit). Listed so that any other small control fails the test.
-    /// </summary>
-    static readonly string[] KnownSmall = { "/StateIcons/", "/ItemActionsPanel/" };
+        public Shape(string name, int width, int height, float dpi, Rect? safeArea)
+        {
+            Name = name;
+            Width = width;
+            Height = height;
+            Dpi = dpi;
+            SafeArea = safeArea;
+        }
+
+        public Rect Safe => SafeArea ?? new Rect(0, 0, Width, Height);
+    }
+
+    /// <summary>A phone in landscape: a camera cutout takes 110 px at the left, rounded corners 40 px at the right, the gesture bar 40 px at the bottom.</summary>
+    static readonly Shape Phone = new Shape("phone", 2400, 1080, 440, new Rect(110, 40, 2400 - 110 - 40, 1080 - 40));
+
+    /// <summary>A foldable's cover screen in landscape (21:9), its camera cutout at the left.</summary>
+    static readonly Shape Cover = new Shape("cover", 2520, 1080, 422, new Rect(100, 0, 2520 - 100, 1080));
+
+    /// <summary>A foldable's inner screen, held in landscape: nearly square, its camera in the right half of the top edge.</summary>
+    static readonly Shape InnerLandscape = new Shape("inner-landscape", 2184, 1968, 374, new Rect(0, 0, 2184, 1968 - 60));
+
+    /// <summary>The inner screen held in portrait.</summary>
+    static readonly Shape InnerPortrait = new Shape("inner-portrait", 1968, 2184, 374, new Rect(0, 0, 1968, 2184 - 60));
 
     SimulatedInput keys;
     SimulatedTouch touch;
-    GameViewResolution view;
+    readonly List<GameViewResolution> views = new List<GameViewResolution>();
 
     [SetUp]
     public void AddDevices()
@@ -45,7 +68,8 @@ public class PhoneUiTests : ArenaTest
     public void RemoveDevices()
     {
         Game.SetUiProfile(null);
-        view?.Dispose();
+        for (var i = views.Count - 1; i >= 0; i--) views[i].Dispose();
+        views.Clear();
         touch?.Dispose();
         keys?.Dispose();
     }
@@ -56,45 +80,236 @@ public class PhoneUiTests : ArenaTest
     }
 
     [UnityTest]
-    public IEnumerator Phone_hud_keeps_its_controls_in_the_safe_area_apart_and_finger_sized()
+    public IEnumerator Phone_hud_fits_a_phone_in_landscape() => AuditStates(Phone);
+
+    [UnityTest]
+    public IEnumerator Phone_hud_fits_a_foldable_cover_screen() => AuditStates(Cover);
+
+    [UnityTest]
+    public IEnumerator Phone_hud_fits_a_foldable_inner_screen_in_landscape() => AuditStates(InnerLandscape);
+
+    [UnityTest]
+    public IEnumerator Phone_hud_fits_a_foldable_inner_screen_in_portrait() => AuditStates(InnerPortrait);
+
+    /// <summary>Every state a player sees, at one window shape.</summary>
+    IEnumerator AuditStates(Shape shape)
     {
+        Game.AddResource("Wood", 200); // a wall the player cannot afford cannot be picked
         var soldier = Game.Spawn("Bowman", At(0, 0));
-        var holder = GameObject.Find("CameraHolder").transform;
-        var at = At(0, 0);
-        holder.position = new Vector3(at.x, at.y, holder.position.z);
+        var trap = Game.Spawn("RotatingGunTrap", At(3, 0));
+        CenterCamera();
         yield return keys.PressKey(Key.Escape);
-
-        view = new GameViewResolution(Width, Height);
-        yield return Frames(3);
-        Assert.That(new Vector2(Screen.width, Screen.height), Is.EqualTo(new Vector2(Width, Height)), "The Game view must render at the phone's resolution.");
-        Game.SetUiProfile(true, Dpi, SafeArea);
+        yield return Resize(shape);
+        Game.SetUiProfile(true, shape.Dpi, shape.SafeArea);
         yield return Frames(3);
 
-        // What a player sees in play: an open build category, then a selected unit (its card, its orders, the touch
-        // toolbar; the game hides the build categories while units are selected).
-        var problems = new StringBuilder();
-        var seen = new List<Control>();
-        Audit("nothing selected", problems, seen);
+        var audit = new HudAudit(shape);
+        audit.Check("idle");
 
         yield return touch.Tap(Game.BuildMenuButtonScreenPosition("Walls"));
         yield return Frames(3);
-        Audit("Walls open", problems, seen);
-        SaveFrame("phone-hud-build.png");
+        audit.Check("category");
+
+        yield return touch.Tap(Game.BuildMenuButtonScreenPosition("Walls", "Wooden Wall"));
+        yield return Frames(3);
+        audit.Check("picked");
+        audit.ExpectInInfoSlot("Tooltip", "The picked build item's tooltip");
+        yield return touch.Tap(audit.CenterOf("TouchToolbar/Buttons/Cancel"));
+        yield return Frames(3);
+
+        // A long press on a unit shows its info in the info slot while the finger stays down.
+        var unitOnScreen = SimulatedInput.ScreenPoint(Game.Get(soldier).Position);
+        var press = touch.Down(unitOnScreen);
+        yield return new WaitForSecondsRealtime(1.5f);
+        audit.Check("hover");
+        audit.ExpectInInfoSlot("UnitInfoPanel", "The long-pressed unit's info");
+        touch.Up(press, unitOnScreen);
+        yield return Frames(3);
 
         yield return touch.Tap(SimulatedInput.ScreenPoint(Game.Get(soldier).Position));
         Assert.That(Game.SelectedIds, Is.EqualTo(new[] { soldier }), "The tap must select the unit, so its card and orders show.");
         yield return Frames(3);
-        Audit("unit selected", problems, seen);
+        audit.Check("unit");
+        yield return touch.Tap(audit.CenterOf("TouchToolbar/Buttons/Deselect"));
+        yield return Frames(3);
 
-        SaveFrame("phone-hud-selected.png");
+        yield return touch.Tap(SimulatedInput.ScreenPoint(Game.Get(trap).Position));
+        Assert.That(Game.SelectedIds, Is.EqualTo(new[] { trap }), "The tap must select the trap, so its card with upgrades shows.");
+        yield return Frames(3);
+        audit.Check("trap");
 
-        var paths = seen.Select(c => c.Path).ToList();
-        foreach (var expected in new[] { "/BuildMenu_Walls", "/ItemExample(Clone)", "/Order0", "/Timecontrol/Pause", "/CodexButton", "TouchToolbar/Buttons/Deselect" })
+        // Holding an order shows its tooltip in the info slot, in the card's place; lifting the finger elsewhere does not run it.
+        var order = audit.CenterOf("/Order0");
+        var finger = touch.Down(order);
+        yield return Frames(3);
+        audit.Check("order-held");
+        audit.ExpectInInfoSlot("Tooltip", "A held order's tooltip");
+        touch.Move(finger, new Vector2(Screen.width / 2f, Screen.height * 0.7f));
+        yield return Frames(2);
+        touch.Up(finger, new Vector2(Screen.width / 2f, Screen.height * 0.7f));
+        yield return Frames(2);
+
+        audit.ExpectSeen("/BuildMenu_Walls", "/ItemExample(Clone)", "/Order0", "/Timecontrol/Pause", "/CodexButton",
+            "TouchToolbar/Buttons/Deselect", "TouchToolbar/Buttons/Cancel", "/Action_Branch", "/ItemActionsPanel/", "/StateIcons/");
+        audit.AssertClean();
+    }
+
+    /// <summary>
+    /// A foldable unfolded, rotated and folded while the level runs: the HUD lays itself out again for each new window
+    /// (the safe area is the screen's own here), and the camera keeps the world's size on screen.
+    /// </summary>
+    [UnityTest]
+    public IEnumerator Phone_hud_and_camera_follow_the_window_when_it_changes_shape()
+    {
+        var soldier = Game.Spawn("Bowman", At(0, 0));
+        Game.Spawn("RotatingGunTrap", At(3, 0));
+        CenterCamera();
+        yield return keys.PressKey(Key.Escape);
+        yield return Resize(new Shape("start", Phone.Width, Phone.Height, Phone.Dpi, null));
+        Game.SetUiProfile(true, Phone.Dpi);
+        yield return Frames(3);
+        yield return touch.Tap(SimulatedInput.ScreenPoint(Game.Get(soldier).Position));
+        yield return Frames(3);
+        var worldPerPixel = Camera.main.orthographicSize / Screen.height;
+
+        foreach (var shape in new[] { InnerLandscape, InnerPortrait, Cover })
         {
-            Assert.That(paths, Has.Some.Contains(expected), () => $"The audit must see {expected} among:\n" + string.Join("\n", paths));
+            var window = new Shape("resized-" + shape.Name, shape.Width, shape.Height, Phone.Dpi, null);
+            yield return Resize(window);
+            yield return Frames(3);
+            Assert.That(Camera.main.orthographicSize / Screen.height, Is.EqualTo(worldPerPixel).Within(1e-4f),
+                () => $"At {shape.Name} the camera must show the world at the size it had: {Camera.main.orthographicSize} for {Screen.height} px.");
+            var audit = new HudAudit(window);
+            audit.Check("unit");
+            audit.ExpectSeen("/Order0", "TouchToolbar/Buttons/Deselect", "/Timecontrol/Pause");
+            audit.AssertClean();
+        }
+    }
+
+    void CenterCamera()
+    {
+        var holder = GameObject.Find("CameraHolder").transform;
+        var at = At(1.5f, 0);
+        holder.position = new Vector3(at.x, at.y, holder.position.z);
+    }
+
+    IEnumerator Resize(Shape shape)
+    {
+        views.Add(new GameViewResolution(shape.Width, shape.Height));
+        yield return Frames(3);
+        Assert.That(new Vector2(Screen.width, Screen.height), Is.EqualTo(new Vector2(shape.Width, shape.Height)), "The Game view must render at the window's resolution.");
+    }
+
+    /// <summary>Checks what the HUD shows now and collects the problems, so one run reports every state of a shape.</summary>
+    sealed class HudAudit
+    {
+        readonly Shape shape;
+        readonly StringBuilder problems = new StringBuilder();
+        readonly List<Control> seen = new List<Control>();
+
+        public HudAudit(Shape shape) => this.shape = shape;
+
+        /// <summary>Controls inside the safe area, at least 48 dp and apart; panels inside the safe area and over no control. Saves the frame.</summary>
+        public void Check(string state)
+        {
+            var safe = shape.Safe;
+            var label = $"{shape.Name} {state}";
+            var controls = Controls();
+            seen.AddRange(controls);
+            foreach (var control in controls)
+            {
+                if (!Inside(control.Screen, safe)) problems.AppendLine($"{label}: outside the safe area {safe}: {control}");
+                var dp = Mathf.Min(control.Screen.width, control.Screen.height) * 160f / shape.Dpi;
+                if (dp < MinTouchDp - 0.5f) problems.AppendLine($"{label}: {dp:0} dp, under {MinTouchDp} dp: {control}");
+            }
+
+            for (var i = 0; i < controls.Count; i++)
+            {
+                for (var j = i + 1; j < controls.Count; j++)
+                {
+                    if (Overlap(controls[i], controls[j])) problems.AppendLine($"{label}: overlap: {controls[i]} and {controls[j]}");
+                }
+            }
+
+            var panels = Panels();
+            for (var i = 0; i < panels.Count; i++)
+            {
+                var panel = panels[i];
+                if (!Inside(panel.Screen, safe)) problems.AppendLine($"{label}: panel outside the safe area {safe}: {panel}");
+                foreach (var control in controls)
+                {
+                    if (Overlap(panel, control)) problems.AppendLine($"{label}: panel covers a control: {panel} over {control}");
+                }
+
+                for (var j = i + 1; j < panels.Count; j++)
+                {
+                    if (Overlap(panel, panels[j])) problems.AppendLine($"{label}: panels overlap: {panel} and {panels[j]}");
+                }
+            }
+
+            SaveFrame($"phone-{shape.Name}-{state}.png");
         }
 
-        Assert.That(problems.Length == 0, () => $"{problems}\nControls checked:\n" + string.Join("\n", seen));
+        /// <summary>
+        /// A tooltip shows in the info slot: where the selected entity's card is (the tooltip takes its place),
+        /// or right of the minimap on the bottom edge.
+        /// </summary>
+        public void ExpectInInfoSlot(string panelName, string what)
+        {
+            var tooltip = Panels().FirstOrDefault(p => p.Transform.name.Contains(panelName));
+            if (tooltip.Transform == null)
+            {
+                problems.AppendLine($"{shape.Name}: {what} is not shown.");
+                return;
+            }
+
+            var card = FindHud("EntityInfo", t => t.gameObject.activeInHierarchy && t.anchorMin == Vector2.zero);
+            Vector2 slot;
+            if (card != null)
+            {
+                slot = Corners(card).min;
+            }
+            else
+            {
+                var minimap = Corners(FindHud("BottomLeft", t => true));
+                var gap = Mathf.Abs(minimap.yMin - shape.Safe.yMin);
+                slot = new Vector2(minimap.xMax + gap, minimap.yMin);
+            }
+
+            if ((tooltip.Screen.min - slot).magnitude > 2)
+            {
+                problems.AppendLine($"{shape.Name}: {what} must be in the info slot at {slot}: {tooltip}");
+            }
+        }
+
+        public Vector2 CenterOf(string pathPart)
+        {
+            var control = Controls().FirstOrDefault(c => c.Path.Contains(pathPart));
+            Assert.That(control.Transform, Is.Not.Null, () => $"{shape.Name}: no control {pathPart} among:\n" + string.Join("\n", Controls()));
+            return control.Screen.center;
+        }
+
+        public void ExpectSeen(params string[] parts)
+        {
+            var paths = seen.Select(c => c.Path).ToList();
+            foreach (var expected in parts)
+            {
+                if (!paths.Any(p => p.Contains(expected))) problems.AppendLine($"{shape.Name}: the audit never saw {expected}.");
+            }
+        }
+
+        public void AssertClean() =>
+            Assert.That(problems.Length == 0, () => $"{problems}\nControls checked:\n" + string.Join("\n", seen.Select(c => c.ToString()).Distinct()));
+
+        static bool Inside(Rect r, Rect safe) => r.xMin >= safe.xMin - 1 && r.xMax <= safe.xMax + 1 && r.yMin >= safe.yMin - 1 && r.yMax <= safe.yMax + 1;
+
+        static bool Overlap(Control a, Control b)
+        {
+            if (a.Transform.IsChildOf(b.Transform) || b.Transform.IsChildOf(a.Transform)) return false;
+            var overlap = Rect.MinMaxRect(Mathf.Max(a.Screen.xMin, b.Screen.xMin), Mathf.Max(a.Screen.yMin, b.Screen.yMin),
+                Mathf.Min(a.Screen.xMax, b.Screen.xMax), Mathf.Min(a.Screen.yMax, b.Screen.yMax));
+            return overlap.width > 1 && overlap.height > 1;
+        }
     }
 
     /// <summary>Writes the last frame drawn to Logs/ (batch mode never reaches the end of a frame to capture the current one).</summary>
@@ -105,38 +320,45 @@ public class PhoneUiTests : ArenaTest
         Object.Destroy(frame);
     }
 
-    /// <summary>Checks the controls on screen now: inside the safe area, at least 48 dp (or known small), not overlapping.</summary>
-    static void Audit(string state, StringBuilder problems, List<Control> seen)
+    static RectTransform FindHud(string name, System.Func<RectTransform, bool> filter)
     {
-        var controls = Controls();
-        seen.AddRange(controls);
-        foreach (var control in controls)
-        {
-            var r = control.Screen;
-            if (r.xMin < SafeArea.xMin - 1 || r.xMax > SafeArea.xMax + 1 || r.yMin < SafeArea.yMin - 1 || r.yMax > SafeArea.yMax + 1)
-            {
-                problems.AppendLine($"{state}: outside the safe area {SafeArea}: {control}");
-            }
+        var hud = GameObject.Find("EditorUI");
+        return hud.GetComponentsInChildren<RectTransform>(true).FirstOrDefault(t => t.name == name && filter(t));
+    }
 
-            var dp = Mathf.Min(r.width, r.height) * 160f / Dpi;
-            if (dp < MinTouchDp - 0.5f && !KnownSmall.Any(part => control.Path.Contains(part)))
-            {
-                problems.AppendLine($"{state}: {dp:0} dp, under {MinTouchDp} dp: {control}");
-            }
+    static Rect Corners(RectTransform rect)
+    {
+        var corners = new Vector3[4];
+        rect.GetWorldCorners(corners);
+        return Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
+    }
+
+    /// <summary>
+    /// The HUD's panels that must not cover a control: the minimap, the selected entity's card, the tooltips the info
+    /// slot shows (build item, order, long-press info), as drawn now.
+    /// </summary>
+    static List<Control> Panels()
+    {
+        var result = new List<Control>();
+        var hud = GameObject.Find("EditorUI");
+        foreach (var rect in hud.GetComponentsInChildren<RectTransform>())
+        {
+            var isPanel = rect.name == "BottomLeft" || rect.name == "BuildTooltip"
+                || rect.name == "EntityInfo" && rect.anchorMin == Vector2.zero
+                || rect.name.StartsWith("Tooltip") && rect.parent != null && (rect.parent.name == "TopView" || rect.parent.name == "OrdersPanel");
+            if (isPanel) Add(result, rect);
         }
 
-        for (var i = 0; i < controls.Count; i++)
-        {
-            for (var j = i + 1; j < controls.Count; j++)
-            {
-                var a = controls[i];
-                var b = controls[j];
-                if (a.Transform.IsChildOf(b.Transform) || b.Transform.IsChildOf(a.Transform)) continue;
-                var overlap = Rect.MinMaxRect(Mathf.Max(a.Screen.xMin, b.Screen.xMin), Mathf.Max(a.Screen.yMin, b.Screen.yMin),
-                    Mathf.Min(a.Screen.xMax, b.Screen.xMax), Mathf.Min(a.Screen.yMax, b.Screen.yMax));
-                if (overlap.width > 1 && overlap.height > 1) problems.AppendLine($"{state}: overlap: {a} and {b}");
-            }
-        }
+        var space = GameObject.Find("GamespaceCanvas");
+        var hover = space != null ? space.transform.Find("UnitInfoPanel") as RectTransform : null;
+        if (hover != null && hover.gameObject.activeInHierarchy) Add(result, hover);
+        return result;
+    }
+
+    static void Add(List<Control> list, RectTransform rect)
+    {
+        var screen = Corners(rect);
+        if (screen.width >= 1 && screen.height >= 1) list.Add(new Control(rect, screen));
     }
 
     [UnityTest]
@@ -150,7 +372,7 @@ public class PhoneUiTests : ArenaTest
         Assert.That(scaler.referenceResolution, Is.EqualTo(new Vector2(1920, 1080)));
         var before = Snapshot(hud);
 
-        Game.SetUiProfile(true, Dpi, new Rect(0, 0, Screen.width, Screen.height));
+        Game.SetUiProfile(true, Phone.Dpi, new Rect(0, 0, Screen.width, Screen.height));
         yield return Frames(2);
         Assert.That(scaler.uiScaleMode, Is.EqualTo(CanvasScaler.ScaleMode.ConstantPixelSize), "The phone profile must take over the HUD's scale.");
         Assert.That(Snapshot(hud), Is.Not.EqualTo(before), "The phone profile must change the HUD's layout.");
@@ -180,12 +402,19 @@ public class PhoneUiTests : ArenaTest
         return result;
     }
 
+    /// <summary>A control or panel as drawn when it was seen; its path stays readable after the game destroys it.</summary>
     struct Control
     {
         public Transform Transform;
         public Rect Screen;
+        public string Path;
 
-        public string Path => PathOf(Transform);
+        public Control(Transform transform, Rect screen)
+        {
+            Transform = transform;
+            Screen = screen;
+            Path = PathOf(transform);
+        }
 
         public override string ToString() => $"{Path} at {Screen.xMin:0},{Screen.yMin:0} size {Screen.width:0}x{Screen.height:0} px";
 
@@ -215,7 +444,7 @@ public class PhoneUiTests : ArenaTest
                 rect.GetWorldCorners(corners);
                 var screen = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
                 if (screen.width < 1 || screen.height < 1) continue;
-                result.Add(new Control { Transform = selectable.transform, Screen = screen });
+                result.Add(new Control(selectable.transform, screen));
             }
         }
 
