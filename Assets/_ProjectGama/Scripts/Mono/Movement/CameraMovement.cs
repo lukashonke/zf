@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Assets._ProjectGama.Scripts.Common;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement
 {
@@ -31,7 +32,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
         public void Update()
         {
-            if (freeView && (Input.GetMouseButton(0) || Input.GetMouseButton(1)))
+            if (freeView && (GameInput.LeftButton.IsPressed() || GameInput.RightButton.IsPressed()))
 			{
 				freeView = false;
 			}
@@ -42,12 +43,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             }
 
             // prostredni tlacitko stisknuty
-			if (Input.GetMouseButton(2))
+			if (GameInput.MiddleButton.IsPressed())
 			{
 				freeView = true;
 
-		        float mouseX = Input.GetAxis("Mouse X");
-		        float mouseY = Input.GetAxis("Mouse Y");
+		        // The old "Mouse X" / "Mouse Y" axes: the mouse delta times their sensitivity 0.1, no smoothing.
+		        var mouseDelta = GameInput.PointerDelta.ReadValue<Vector2>() * 0.1f;
+		        float mouseX = mouseDelta.x;
+		        float mouseY = mouseDelta.y;
 
 		        Vector3 cameraPos = new Vector3(-mouseX, -mouseY, 0);
 
@@ -57,7 +60,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 	        }
 	        else
 	        {
-		        if (Input.GetAxis("Mouse ScrollWheel") > 0)
+		        if (GameInput.Scroll.ReadValue<float>() > 0)
 		        {
                     if (Camera.main.orthographicSize >= minZoom)
                     {
@@ -65,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                         Camera.main.gameObject.transform.position = new Vector3(Camera.main.gameObject.transform.position.x, Camera.main.gameObject.transform.position.y, Camera.main.gameObject.transform.position.z + cameraZPerZoomUnit);
 					}
 		        }
-				if (Input.GetAxis("Mouse ScrollWheel") < 0)
+				if (GameInput.Scroll.ReadValue<float>() < 0)
 				{
                     if (Camera.main.orthographicSize <= maxZoom)
                     {
@@ -83,19 +86,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 				}
 
 				// Do camera movement by mouse position
-		        if (Input.GetKey(KeyCode.LeftArrow))
+		        if (GameInput.CameraLeft.IsPressed())
 		        {
 			        transform.Translate(Vector3.right*-edgeScrollSpeed*Time.deltaTime);
 		        }
-		        if (Input.GetKey(KeyCode.RightArrow))
+		        if (GameInput.CameraRight.IsPressed())
 		        {
 			        transform.Translate(Vector3.right * edgeScrollSpeed * Time.deltaTime);
 		        }
-		        if (Input.GetKey(KeyCode.DownArrow))
+		        if (GameInput.CameraDown.IsPressed())
 		        {
 			        transform.Translate(Vector3.up * -edgeScrollSpeed * Time.deltaTime);
 		        }
-		        if (Input.GetKey(KeyCode.UpArrow))
+		        if (GameInput.CameraUp.IsPressed())
 		        {
 					transform.Translate(Vector3.up * edgeScrollSpeed * Time.deltaTime);
 		        }

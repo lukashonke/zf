@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Util;
 using DarkTonic.MasterAudio;
 using UnityEngine;
+using Assets._ProjectGama.Scripts.Common;
 
 namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 {
@@ -42,7 +43,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
         public static void Handle(BuildMenuItem activeBuildingItem, UpgradeBuildEntity upgrade, Vector3 mousePositionWorld, ICanQueueBuild buildQueue, bool forceBuild)
         {
-            if (Input.GetMouseButtonDown(0) || forceBuild)
+            if (GameInput.LeftButton.WasPressedThisFrame() || forceBuild)
             {
                 if (!CanUse(activeBuildingItem, upgrade, buildQueue))
                 {

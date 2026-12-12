@@ -41,7 +41,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public Canvas canvas;
         public Image selectionBox;
-        public KeyCode copyKey = KeyCode.LeftControl;
      
         private Vector3 startScreenPos;
         private RectTransform rt;
@@ -203,14 +202,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 singleSelectedEntity.UpdateWhilePlayerSelected();
             }
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (GameInput.Cancel.WasPressedThisFrame())
             {
                 ClearSelected();
             }
 
             bool doubleClick = false;
 
-            if (Input.GetMouseButtonUp(0))
+            if (GameInput.LeftButton.WasReleasedThisFrame())
             {
                 doubleClick = IsDoubleClick();
 
@@ -220,7 +219,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (!IsDragNDropSelecting())
                 {
-                    var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(Input.mousePosition), 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
+                    var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(GameInput.MousePosition), 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
                     if (colliders.Length > 0)
                     {
                         var hitInfo = colliders.OrderByDescending(GetSelectPriority).First();
@@ -281,8 +280,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     if (entity == ch)
                                     {
                                         foundSelectable = true;
-                                        //While holding the copyKey, we can add and remove objects from our selection
-                                        if (Input.GetKey(copyKey))
+                                        //While holding the Modifier key, we can add and remove objects from our selection
+                                        if (GameInput.Modifier.IsPressed())
                                         {
                                             //Toggle the selection
                                             UpdateSelection(character, !entity.IsSelectedByPlayer);
@@ -291,7 +290,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                         }
                                         else
                                         {
-                                            //If the copyKey was not held, we clear our current selection and select only this unit
+                                            //If the Modifier key was not held, we clear our current selection and select only this unit
                                             ClearSelected();
                                             UpdateSelection(character, true);
 
@@ -353,10 +352,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
             }
-            else if (Input.GetMouseButtonDown(0)) // prepsat na ButtomUp - ButtomDown bude jen na drag n drop
+            else if (GameInput.LeftButton.WasPressedThisFrame()) // prepsat na ButtomUp - ButtomDown bude jen na drag n drop
             {
                 //Storing these variables for the selectionBox
-                startScreenPos = Input.mousePosition;
+                startScreenPos = GameInput.MousePosition;
                 isSelecting = true;
             }
      
@@ -366,10 +365,10 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 Bounds b = new Bounds();
                 //The center of the bounds is inbetween startpos and current pos
-                b.center = Vector3.Lerp(startScreenPos, Input.mousePosition, 0.5f);
+                b.center = Vector3.Lerp(startScreenPos, GameInput.MousePosition, 0.5f);
                 //We make the size absolute (negative bounds don't contain anything)
-                b.size = new Vector3(Mathf.Abs(startScreenPos.x - Input.mousePosition.x),
-                    Mathf.Abs(startScreenPos.y - Input.mousePosition.y),
+                b.size = new Vector3(Mathf.Abs(startScreenPos.x - GameInput.MousePosition.x),
+                    Mathf.Abs(startScreenPos.y - GameInput.MousePosition.y),
                     0);
      
                 //To display our selectionbox image in the same place as our bounds

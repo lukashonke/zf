@@ -7,6 +7,7 @@ using DarkTonic.MasterAudio;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Assets._ProjectGama.Scripts.Common;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
@@ -51,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (Gamesystem.Instance.MapEditor.IsEnabled()) return;
 
-            if (Input.GetMouseButtonDown(0))
+            if (GameInput.LeftButton.WasPressedThisFrame())
             {
                 var pos = Utils.GetMousePosition();
 
@@ -84,7 +85,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            /*if (menuShown && Input.GetMouseButtonDown(0))
+            /*if (menuShown && GameInput.LeftButton.WasPressedThisFrame())
             {
                 if (!Gamesystem.Instance.MouseOverUi()) // TODo filter this rect only
                 {

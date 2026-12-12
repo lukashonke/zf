@@ -291,7 +291,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
             
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (GameInput.Cancel.WasPressedThisFrame())
             {
                 MapEditorEscapeButton.OnClick();
 
@@ -315,7 +315,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (consoleOpened) return;
 
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (GameInput.Pause.WasPressedThisFrame())
             {
                 if (Time.timeScale == 0)
                 {
@@ -329,29 +329,29 @@ namespace Assets._ProjectGama.Scripts.Mono
                 return;
             }
 
-            if (Input.GetMouseButtonDown(0))
+            if (GameInput.LeftButton.WasPressedThisFrame())
             {
                 CloseActiveMenu(false);
             }
 
-            if (Input.GetKeyDown(KeyCode.Delete))
+            if (GameInput.DestroyTool.WasPressedThisFrame())
             {
                 PreselectDestroyTool();
             }
 
-            if (Input.GetKeyDown(KeyCode.KeypadMinus))
+            if (GameInput.SlowDown.WasPressedThisFrame())
             {
                 SlowDownTime();
                 return;
             }
 
-            if (Input.GetKeyDown(KeyCode.KeypadPlus))
+            if (GameInput.SpeedUp.WasPressedThisFrame())
             {
                 SpeedupTimeMore();
                 return;
             }
 
-            if (Input.GetMouseButtonDown(1))
+            if (GameInput.RightButton.WasPressedThisFrame())
             {
                 bool updated = false;
 
@@ -398,7 +398,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 var mousePositionWorld = Utils.GetMousePosition();
 
                 // ROTATE PLACEHOLDER
-                if (Input.GetKeyDown(KeyCode.R))
+                if (GameInput.RotatePlaceholder.WasPressedThisFrame())
                 {
                     if (this.placeholder != null)
                     {

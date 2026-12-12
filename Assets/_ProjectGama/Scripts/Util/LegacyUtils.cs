@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Text;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Assets._ProjectGama.Scripts.Common;
 
 namespace Assets._ProjectGama.Scripts.Util
 {
@@ -115,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
 		public static Vector3 GetDirectionVectorToMousePos(Transform from)
 		{
-			Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+			Vector3 mousePos = Camera.main.ScreenToWorldPoint(GameInput.MousePosition);
 			mousePos.z = 0;
 
 			Vector3 target = mousePos - from.position;
@@ -124,7 +125,7 @@ namespace Assets._ProjectGama.Scripts.Util
 
 		public static Quaternion GetRotationToMouse(Transform t)
 		{
-			Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+			Vector3 mousePos = Camera.main.ScreenToWorldPoint(GameInput.MousePosition);
 			mousePos.z = 0;
 
 			Vector3 target = mousePos - t.position;

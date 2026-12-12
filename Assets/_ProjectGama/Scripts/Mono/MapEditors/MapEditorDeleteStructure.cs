@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                 MapEditor.Mark(tilePos);
             }
 
-            if (Input.GetMouseButtonDown(0))
+            if (GameInput.LeftButton.WasPressedThisFrame())
             {
                 if (activeBuildingItem.tool == BuildTool.Single)
                 {
@@ -75,7 +75,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                     MapEditor.isDeleteDragging = false;
                 }
             }
-            else if (Input.GetMouseButtonUp(0))
+            else if (GameInput.LeftButton.WasReleasedThisFrame())
             {
                 if (MapEditor.isDragging)
                 {
