@@ -111,8 +111,7 @@ namespace Assets._ProjectGama.Scripts.Testing
             var gamesystem = Gamesystem.Instance;
             var holder = GameobjectHolder.Instance;
 
-            // Scripted scenario (timeline): attack waves, continuous attacks, environment changes.
-            // The timeline is frozen rather than stopped: its clips keep coroutines that read the playable graph.
+            // Scripted scenario (timeline): messages, environment changes, game events. Frozen, and continuous attacks paused.
             gamesystem.scenarioSettings.SetContinuousAttacksPaused(true);
             var director = gamesystem.scenarioSettings.director;
             if (director != null && director.playableGraph.IsValid())
@@ -123,9 +122,8 @@ namespace Assets._ProjectGama.Scripts.Testing
                 }
             }
 
-            // Level AttackSettings: continuous attacks and timed waves.
-            gamesystem.AttackSettings.continousAttacks = null;
-            gamesystem.AttackSettings.attackWaves = new List<AttackWave>();
+            // The level's attack waves (waves.json): none, on a clock of their own.
+            gamesystem.AttackSettings.SetWaves(new LevelWavesDef(), null);
             gamesystem.AttackSettings.ApplyOnStart();
 
             // Enemy spawners: unregistered, so TimeManager no longer ticks them, but kept in the scene because their
@@ -310,44 +308,24 @@ namespace Assets._ProjectGama.Scripts.Testing
 
         public double SecondsSinceLevelStart => Gamesystem.Instance.timeManager.GetSecondsSinceStart();
 
-        public void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart, string spawnName = null)
+        public double ScenarioSeconds => Gamesystem.Instance.AttackSettings.ScenarioSeconds;
+
+        public string LoadLevelWaves(string json)
         {
-            var prefab = Gamesystem.Instance.GetPrefabById((int) ParseEnum<PrefabIds>(enemyPrefabId));
-            if (prefab == null || prefab.GetZombie() == null)
-            {
-                throw new ArgumentException($"{enemyPrefabId} is not an enemy prefab in Gamesystem's prefab list.");
-            }
-
-            var spawns = Gamesystem.Instance.scenarioSettings.monsterSpawnPoints;
-            if (spawns == null || spawns.Count == 0)
-            {
-                throw new InvalidOperationException("The level has no monster spawn points (ScenarioSettings.monsterSpawnPoints).");
-            }
-
             var settings = Gamesystem.Instance.AttackSettings;
-            settings.attackWaves.Add(new AttackWave
+            var file = ContentDatabase.WavesFilePath(settings.gameObject.scene.name);
+            var spawnNames = Gamesystem.Instance.scenarioSettings.monsterSpawnPoints.Select(s => s.name).ToList();
+            try
             {
-                waveName = "test wave " + enemyPrefabId,
-                doTrigger = true,
-                durationIsTimeSeconds = true,
-                durationSinceStart = atSecondsSinceLevelStart,
-                waveType = WaveType.Once,
-                spawnedGroups = new List<AttackWaveGroup>
-                {
-                    new AttackWaveGroup
-                    {
-                        spawnPosition = spawnName ?? spawns[0].name,
-                        // Scene-authored groups always carry a behaviour step; zombies read it every background check.
-                        behaviour = new AttackWaveGroupBehaviourStep { behaviour = AttackWaveGroupBehaviour.Idle },
-                        entitiesToSpawn = new List<AttackWaveGroupEntity>
-                        {
-                            // Random.Range(int, int) excludes the maximum, so min == max spawns exactly count.
-                            new AttackWaveGroupEntity { prefab = prefab, minCount = count, maxCount = count },
-                        },
-                    },
-                },
-            });
+                settings.SetWaves(ContentDatabase.ParseLevelWaves(file, json, spawnNames), null);
+            }
+            catch (ContentException e)
+            {
+                return e.Message;
+            }
+            settings.continousAttacks.OnStart();
             settings.ApplyOnStart();
+            return null;
         }
 
         public IReadOnlyDictionary<string, Vector3> MonsterSpawnPoints =>

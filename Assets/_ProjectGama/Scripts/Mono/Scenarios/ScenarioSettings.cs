@@ -159,10 +159,10 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class Message
     {
-        public string title;
+        public string title = "";
         
         [Multiline(3)]
-        public string text;
+        public string text = "";
         
         public float showDuration;
 
@@ -179,7 +179,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         public Sprite icon;
 
         /// <summary>Id of the page in Content/pages shown by a PopupPage message.</summary>
-        public string popupPageId;
+        public string popupPageId = "";
 
         public bool closable;
 
@@ -252,42 +252,30 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         PopupPage
     }
     
+    /// <summary>A scripted attack wave of Content/levels/&lt;scene&gt;/waves.json; AttackSettings runs it.</summary>
     [Serializable]
     public class ScenarioAttackWave
     {
+        public string id;
+
+        [Tooltip("Seconds on the scenario clock (level start, stopped while a wave is alive) when the wave spawns.")]
+        public float at;
+
         public bool sendNotificationMessage;
 
-        //public bool completeWhenAttackWaweKilled = true;
-
+        [Tooltip("Seconds after which the wave counts as finished even if its monsters live; 0 waits for them.")]
         public int autoCompleteAfterSeconds = 0;
         
-        public Message message;
+        public Message message = new Message();
 
         public bool notifyAboutAttackInAdvance;
         
-        public Message messageInAdvance;
+        public Message messageInAdvance = new Message();
 
         public int preAttackNotifySeconds = 60;
         
         // TODO rewrite to ScenarioSettings reference
         public List<AttackWaveGroup> spawnedGroups = new List<AttackWaveGroup>();
-
-        public void Initialize()
-        {
-            wasSpawned = false;
-        }
-
-        /*public void Initialize()
-        {
-            
-        }
-
-        private IEnumerator Schedule()
-        {
-            yield return new WaitForSeconds(Time.time + preAttackNotifySeconds);
-            
-            messageInAdvance.Trigger();
-        }*/
 
         public bool Spawn()
         {
@@ -352,14 +340,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             if (allFinished)
             {
                 isFinished = true;
-                finishCallback?.Invoke();
             }
-        }
-
-        [NonSerialized] private Action finishCallback;
-        public void SetFinishCallback(Action action)
-        {
-            finishCallback = action;
         }
     }
 
@@ -435,9 +416,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         }
     }
 
+    /// <summary>A window of continuous attacks in Content/levels/&lt;scene&gt;/waves.json; AttackSettings runs it.</summary>
     [Serializable]
     public class ScenarioContinuousAttacks
     {
+        public string id;
+
+        [Tooltip("Seconds on the scenario clock when the window opens.")]
+        public float start;
+
+        [Tooltip("Seconds the window stays open; useFromToCount moves from its 'from' to its 'to' count over it.")]
+        public float duration;
+
         [Tooltip("Control how much enemies will spawn")]
         public List<ScenarioContinousAttackSettingsType> settings = new List<ScenarioContinousAttackSettingsType>();
 
@@ -608,7 +598,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         
         public bool randomizeAbs = false;
         
-        public AnimationCurve curve;
+        public AnimationCurve curve = new AnimationCurve();
 
         public float wanderTowardsPlayerTilesPerSecond = 0.016f;
 
@@ -665,27 +655,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
             return countPerMinute;
         }
-
-        public void PreviewRandomizeGraph(int frames=300)
-        {
-            List<Keyframe> points = new List<Keyframe>();
-            for (int i = 0; i < frames; i++)
-            {
-                if (i % ((int)(frames / 300)) == 0)
-                {
-                    points.Add(new Keyframe(i, countPerMinute * CalcRandomMul(i) + (i * randomizeIncreasePerSecond)));
-                }
-                
-            }
-            randomizePreview = new AnimationCurve(points.ToArray());
-        }
-
-        public void ClearPreview()
-        {
-            randomizePreview = new AnimationCurve();
-        }
-
-        public AnimationCurve randomizePreview;
     }
 
     [Serializable]

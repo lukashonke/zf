@@ -1,0 +1,346 @@
+{
+  "waves": [
+    {
+      "id": "wave1",
+      "at": 520.033,
+      "notifyAboutAttackInAdvance": true,
+      "messageInAdvance": {
+        "title": "Attack wave incoming soon!",
+        "text": "A small horde of zombies is sent to attack you.",
+        "showDuration": 40,
+        "type": "BottomNotification",
+        "bgColor": {
+          "r": 0.2627451,
+          "g": 0.08235294,
+          "b": 0.09803922,
+          "a": 0.9019608
+        },
+        "notificationHeight": 96,
+        "icon": "_ProjectGama/Sprites/grafika1/characters/enemy_02_head.png#enemy_02_head"
+      },
+      "preAttackNotifySeconds": 40,
+      "spawnedGroups": [
+        {
+          "spawnPosition": "zombie1",
+          "entitiesToSpawn": [
+            {
+              "enemy": "ZombieWeak",
+              "minCount": 40,
+              "maxCount": 40,
+              "radius": 2
+            },
+            {
+              "enemy": "ZombieBloaterWeak",
+              "minCount": 2,
+              "maxCount": 2
+            }
+          ],
+          "behaviour": {
+            "behaviour": "MoveToPlayer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave2",
+      "at": 1010.033,
+      "message": {
+        "title": "Monster Attack",
+        "text": "A wawe of zombies incoming!",
+        "showDuration": 20,
+        "type": "Notification"
+      },
+      "notifyAboutAttackInAdvance": true,
+      "messageInAdvance": {
+        "title": "Attack wave incoming soon!",
+        "text": "A horde of zombies is sent to attack you.",
+        "showDuration": 60,
+        "type": "BottomNotification",
+        "bgColor": {
+          "r": 0.2627451,
+          "g": 0.08235294,
+          "b": 0.09803922,
+          "a": 0.9019608
+        },
+        "notificationHeight": 96,
+        "icon": "_ProjectGama/Sprites/grafika1/characters/enemy_02_head.png#enemy_02_head"
+      },
+      "spawnedGroups": [
+        {
+          "spawnPosition": "zombie1",
+          "entitiesToSpawn": [
+            {
+              "enemy": "Zombie",
+              "minCount": 60,
+              "maxCount": 60,
+              "radius": 2
+            },
+            {
+              "enemy": "ZombieBloater",
+              "minCount": 8,
+              "maxCount": 8,
+              "radius": 2
+            }
+          ],
+          "behaviour": {
+            "behaviour": "MoveToPlayer"
+          }
+        }
+      ]
+    }
+  ],
+  "continuousAttacks": [
+    {
+      "id": "zombies1",
+      "start": 40.033,
+      "duration": 240,
+      "settings": [
+        {
+          "monsterClass": "WeakZombie",
+          "countPerMinute": 3.601253,
+          "countPerMinuteFrom": 3,
+          "countPerMinuteTo": 15,
+          "useFromToCount": true,
+          "randomizeMul": 1,
+          "randomizePeriod": 400,
+          "randomizeShift": 2,
+          "randomizeIncreasePerSecond": 0.03,
+          "randomizeAbs": true,
+          "curve": {
+            "keys": [
+              {
+                "time": 0,
+                "value": 8,
+                "inTangent": 0.0119047621,
+                "outTangent": 0.0119047621
+              },
+              {
+                "time": 420,
+                "value": 13,
+                "inTangent": 0.0119047621,
+                "outTangent": 0.0119047621
+              }
+            ]
+          },
+          "ai": {
+            "behaviour": "MoveToPlayer",
+            "chanceToMoveToBuilding": 10
+          }
+        }
+      ],
+      "defaultSpawns": [
+        "zombie1",
+        "zombie2",
+        "zombie3"
+      ]
+    },
+    {
+      "id": "zombies2",
+      "start": 280.033,
+      "duration": 240,
+      "settings": [
+        {
+          "monsterClass": "WeakZombie",
+          "countPerMinute": 29.995472,
+          "countPerMinuteFrom": 15,
+          "countPerMinuteTo": 30,
+          "useFromToCount": true,
+          "randomizeMul": 1,
+          "randomizePeriod": 400,
+          "randomizeShift": 2,
+          "randomizeIncreasePerSecond": 0.03,
+          "randomizeAbs": true,
+          "curve": {
+            "keys": [
+              {
+                "time": 0,
+                "value": 8,
+                "inTangent": 0.0119047621,
+                "outTangent": 0.0119047621
+              },
+              {
+                "time": 420,
+                "value": 13,
+                "inTangent": 0.0119047621,
+                "outTangent": 0.0119047621
+              }
+            ]
+          },
+          "ai": {
+            "behaviour": "MoveToPlayer",
+            "chanceToMoveToBuilding": 10
+          }
+        },
+        {
+          "monsterClass": "Zombie",
+          "countPerMinute": 14.9975853,
+          "countPerMinuteFrom": 7,
+          "countPerMinuteTo": 15,
+          "useFromToCount": true,
+          "ai": {
+            "behaviour": "MoveToPlayer"
+          }
+        }
+      ],
+      "defaultSpawns": [
+        "zombie1",
+        "zombie2",
+        "zombie3"
+      ]
+    },
+    {
+      "id": "zombies3",
+      "start": 530.033,
+      "duration": 480,
+      "settings": [
+        {
+          "monsterClass": "Zombie",
+          "countPerMinute": 79.93911,
+          "countPerMinuteFrom": 40,
+          "countPerMinuteTo": 80,
+          "useFromToCount": true,
+          "randomizeMul": 1,
+          "randomizePeriod": 400,
+          "randomizeShift": 2,
+          "randomizeIncreasePerSecond": 0.025,
+          "randomizeAbs": true,
+          "curve": {
+            "keys": [
+              {
+                "time": 0,
+                "value": 10,
+                "inTangent": 0.00625,
+                "outTangent": 0.00625
+              },
+              {
+                "time": 480,
+                "value": 13,
+                "inTangent": 0.00625,
+                "outTangent": 0.00625
+              }
+            ]
+          },
+          "ai": {
+            "behaviour": "MoveToPlayer",
+            "chanceToMoveToBuilding": 10
+          }
+        },
+        {
+          "monsterClass": "BloaterZombie",
+          "countPerMinute": 17.9817314,
+          "countPerMinuteFrom": 6,
+          "countPerMinuteTo": 18,
+          "useFromToCount": true,
+          "ai": {
+            "behaviour": "MoveToPlayer"
+          }
+        }
+      ],
+      "defaultSpawns": [
+        "zombie1",
+        "zombie2",
+        "zombie3"
+      ]
+    }
+  ],
+  "backgroundAttacks": {
+    "settings": [
+      {
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        },
+        "hasUpdateCurve": true,
+        "curve": {
+          "keys": [
+            {
+              "time": 0,
+              "value": 0,
+              "inTangent": 0,
+              "outTangent": 0
+            },
+            {
+              "time": 6025.12061,
+              "value": 61.7220154,
+              "inTangent": 0.0122859394,
+              "outTangent": 0.0122859394
+            },
+            {
+              "time": 7004.991,
+              "value": 70.9578247,
+              "inTangent": 0,
+              "outTangent": 0
+            }
+          ]
+        }
+      },
+      {
+        "monsterClass": "WeakZombie",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      },
+      {
+        "monsterClass": "Zombie",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      },
+      {
+        "monsterClass": "EnhancedZombie",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      },
+      {
+        "monsterClass": "BloaterZombie",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      },
+      {
+        "monsterClass": "Wolf",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      },
+      {
+        "monsterClass": "ArmoredSkeleton",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      },
+      {
+        "monsterClass": "Vampires",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      },
+      {
+        "monsterClass": "Dryads",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      },
+      {
+        "monsterClass": "Werewolf",
+        "wanderTowardsPlayerTilesPerSecond": 0.16,
+        "ai": {
+          "behaviour": "MoveToPlayer"
+        }
+      }
+    ],
+    "spawns": [
+      "zombie1",
+      "zombie2"
+    ]
+  }
+}

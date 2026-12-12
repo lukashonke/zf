@@ -17,6 +17,7 @@ Content/
   progress.json               experience needed per level; per unit prefab, the skills and entity upgrades it gets at which level
   pages/<Id>.json             one encyclopedia or popup page per file (header and sections); the file name is its id
   texts.json                  what the UI calls each prefab: name, short description, additional description
+  levels/<Scene>/waves.json   what attacks the level when, where and with what; the folder name is the scene name
 ```
 
 `prices.json` holds the only price of a prefab: every build menu item that builds it and every construction of it uses that entry, so items of the same prefab share it (the Vampire and Wood Demon attack baits build a `SkeletonBait` and cost what it costs). A prefab without an entry is free, builds at once from the menu and is never locked.
@@ -24,6 +25,28 @@ Content/
 `texts.json` holds the only name and descriptions of a prefab. Hover panels, the context menu and level-up notices show the name; the context menu shows both descriptions; the build menu tooltip shows the item's `label` as its title and the prefab's short description, and only for a prefab without an entry the item's own `description`. A prefab without an entry has no title, so hovering and clicking it show nothing. A build menu item's `description` is otherwise shown only where the item is offered outside the menu: as the tooltip of a build order's action button (the Barracks soldiers) and in the room wizard.
 
 `damage.json` gives a multiplier for each pair of the target's armor type and the attack type, as `"multipliers": { "<ArmorType>": { "<AttackType>": 0.25 } }`; a pair that is not listed is 1.
+
+## Attack waves
+
+`levels/<Scene>/waves.json` holds four lists. Times are seconds, on one of two clocks:
+
+- The **scenario clock** is the time of the level's Timeline (the `PlayableDirector` on the `Level` object, which still plays the messages, environment states such as the ATTACK banner, the game events that pause continuous attacks, and the win). It starts with the level and stands while a scripted wave is alive: a wave pauses the Timeline when it spawns and resumes it when `percentKilledToMarkAsKilled` of every group is dead (or after `autoCompleteAfterSeconds`). A level without a Timeline gets a clock of its own with the same rule. Timeline clips that belong with a wave (its ATTACK banner, the pause of continuous attacks before it) must sit at the same scenario time: moving a wave in JSON does not move them.
+- The **game clock** is `TimeManager`'s seconds since the level started (or its activity points), ticked once per game minute.
+
+| List | Clock | Class | What it is |
+|---|---|---|---|
+| `waves` | scenario | `ScenarioAttackWave` | A scripted wave: at `at` it spawns its `spawnedGroups` and stops the clock until they are dead. `notifyAboutAttackInAdvance` shows `messageInAdvance` `preAttackNotifySeconds` before. |
+| `continuousAttacks` | scenario | `ScenarioContinuousAttacks` | A window from `start` for `duration` seconds in which each setting spawns one monster of its `monsterClass` (the prefabs per class are in `ContinousAttacksPrefabSettings`) every 60 / `countPerMinute` seconds, at a random one of its `spawns` or the window's `defaultSpawns`. `useFromToCount` moves the rate from `countPerMinuteFrom` to `countPerMinuteTo` over the window. |
+| `backgroundAttacks` | `Time.time` | `ContinousAttackSettings` | Level-long continuous attacks at its `spawns`; a setting with `hasUpdateCurve` takes its rate from `curve` at `Time.time`. The in-game attacks panel changes these rates. No `spawns` turns them off. |
+| `timedWaves` | game | `AttackWave` | Waves by `durationSinceStart` seconds (or activity points), once or repeated; `isWaweTemplate` ones only appear as buttons in the attacks panel. Empty in both levels. |
+
+- Every entry of `waves` and `continuousAttacks` has an `id`, unique in the file.
+- A spawn point is the `name` of an entry in the scene's `ScenarioSettings.monsterSpawnPoints` (`"zombie1"`). The points themselves stay in the scene.
+- A group names each enemy by its `PrefabIds` name in `"enemy"`, resolved through `Gamesystem.GetPrefabById`. `minCount` and `maxCount` are passed to `Random.Range(int, int)`, which never returns the maximum unless both are equal: write the same number twice for an exact count.
+- A curve is `{ "keys": [{ "time": 0, "value": 8, "inTangent": 0.0119, "outTangent": 0.0119 }] }`, plus `inWeight`, `outWeight` and `weightedMode` for weighted keys and `preWrapMode` / `postWrapMode` when they are not `ClampForever`.
+- `AttackWaveGroupBehaviourStep` fields that point at scene objects (`moveToPoint`, `wanderToPoint`, `guardTarget`, `targetToAttack`) cannot be written: a `MoveToPoint` or `WanderToPoint` step without one stays where it is, and `Guard` and `AttackTarget` need code to set them.
+
+The level reads its file when it starts (`AttackSettings.Awake`), so an edit shows at the next start; `content.reload` only checks it. A bad file logs a `ContentException` naming the file and the JSON path of each problem and the level runs without waves. `ContentTests` checks every file without its scene (ids, times, enemy names, counts, curves); the spawn point names are checked against the scene when the level starts, which `LevelSmokeTest` does for Level1 and Level4.
 
 Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup page message in a scene or timeline a `popupPageId`.
 
@@ -80,4 +103,5 @@ Content came out of the former Odin-serialized ScriptableObjects one kind at a t
 | Prices | done; Price Settings overrode the build menu's own prices for the 63 items whose prefab it listed (39 of them differed) and won at runtime, so its 62 entries became `prices.json` and the menu's prices were dropped; a before/after dump of every menu item, every prefab's lock and build duration and every build order in Level1 and Level4 is identical |
 | Prefab names and descriptions | done; Name Settings' 157 entries became `texts.json`, with the "TODO" texts of 59 kept; their unused preview sprites were dropped. The build menu tooltip showed an item's own `description` only for a prefab without a Name Settings entry, so 57 of its 63 descriptions were never displayed and were removed; the 6 Barracks soldiers keep theirs, which their build orders show. A dump of every prefab's title and description and every build menu and order tooltip in Level1 is identical before and after |
 | Scenario settings (`ScenarioSettings` on each level's `Level` object) | done, but kept in Unity, not JSON: its monster spawn points are references to scene objects, which only the scene can hold. It is now a plain `MonoBehaviour`; spawn points are a list of named transforms, and victory conditions are Unity-serialized. |
+| Attack waves | done; each level's `Level` object and its Timeline held them: the Timeline's Attack Waves track (2 clips) became `waves`, its Continuous Attacks track (3 clips) `continuousAttacks`, `AttackSettings.continousAttacks` `backgroundAttacks`, and the empty `AttackSettings.attackWaves` `timedWaves`. Clip start and duration became `at`, `start` and `duration`, rounded to the millisecond. Level1 and Level4 play the same Timeline asset, so their files start out equal. A dump of every value that decides what spawns when and where (times, enemies and their resolved prefabs, counts, radii, behaviours, rates, curves sampled at 60 points, messages, spawn point names and positions), taken from the old data and from the JSON, is identical for both levels. The two tracks were deleted from all three Timeline assets and their scripts removed. Monster houses (`MonsterHouse`, spawning defenders when damaged) and the unused `SpawnerSettings` of four spawner prefabs stay in their prefabs. |
 | Settings dictionaries | not started |

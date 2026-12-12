@@ -21,8 +21,8 @@ Alternatives rejected:
 
 `ArenaTest` is the base class of every gameplay test. Before each test it loads Level1, waits until the level is ready, lets it run one second (Gamesystem applies level settings after one second) and calls `PrepareArena`, which:
 
-- freezes the scenario timeline and pauses its continuous attacks,
-- clears the level's `AttackSettings` waves and continuous attacks,
+- freezes the scenario timeline (messages, environment states, game events) and pauses continuous attacks,
+- replaces the level's `waves.json` schedule with an empty one on a clock of its own (`LoadLevelWaves` loads a test schedule),
 - unregisters the `ZombieHole` spawners (their transforms stay: they are the monster spawn points),
 - deletes every soldier, worker, zombie and trap, and despawns pooled projectiles.
 
@@ -68,7 +68,6 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `ContentTests.All_content_loads` | Every file in `Content/` loads through `ContentDatabase` without an error. |
 | `ContentTests.Broken_content_is_rejected(...)` | A file with an unknown field, `$type`, enum name, asset path or id, or a syntax error, fails to load with a message naming the file and the bad value. |
 | `ContentTests.Broken_texts_are_rejected(...)` | A `texts.json` entry with an unknown `PrefabIds` name, or a prefab listed twice, fails to load with a message naming the file and the JSON path. |
-| `TimeAndWaveTests.Attack_wave_spawns_its_enemies_when_its_time_comes` | `TimeManager` triggers a scheduled `AttackWave` on time, not before, with the exact enemy count. |
 | `BuildMenuTests.Soldier_from_the_menu_gets_the_type_its_item_names` | A soldier placed from the build menu gets the `soldierType` its item in `Content/build-menu.json` names. |
 | `BuildMenuTests.Horde_item_spawns_its_horde_around_the_first_enemy` | An admin horde item spawns its first enemy and `hordeSize` more. |
 | `DamageTests.Attack_type_multiplier_scales_damage_against_the_armor_type` | Damage of an attack type is scaled by the multiplier `Content/damage.json` gives it against the target's armor type, and an unlisted pair is 1. |
@@ -77,6 +76,9 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `PriceTests.Items_of_the_same_prefab_share_its_price` | A menu item that builds another item's prefab (Attack Bait (Vampire) builds a `SkeletonBait`) costs that prefab's price. |
 | `TextTests.Context_menu_shows_the_name_and_descriptions_of_the_prefab` | A unit's context menu shows the name, short and additional description `Content/texts.json` gives its prefab. |
 | `PageTests.Popup_page_renders_its_header_and_sections` | A page from `Content/pages` opens as a popup with its header and every section's text. |
-| `TimeAndWaveTests.Attack_wave_spawns_at_its_named_monster_spawn_point` | Level1 keeps its three named spawn points, and a wave group spawns at the one it names. |
+| `TimeAndWaveTests.Json_wave_spawns_its_enemies_at_its_named_spawn_point_when_its_time_comes` | A wave loaded as `waves.json` text spawns on time on the scenario clock, not before, the exact enemies, at the spawn point it names; Level1 keeps its three named spawn points. |
+| `TimeAndWaveTests.Scenario_clock_stands_while_a_wave_is_alive` | A later wave waits until the alive one is killed, as the Timeline's pause did. |
+| `TimeAndWaveTests.Json_wave_with_an_unknown_spawn_point_is_rejected` | A wave naming a spawn point the level lacks fails to load with the file and JSON path, and nothing spawns. |
+| `ContentTests.Broken_waves_are_rejected(...)` | A `levels/<scene>/waves.json` with a duplicate id, a negative time or an unknown enemy fails to load with the file and the JSON path. |
 
 Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), placing and paying for build menu items through the map editor's tools, worker jobs, fixed traps with trap triggers.
