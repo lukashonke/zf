@@ -115,14 +115,17 @@ namespace Zf.TestBridge
         /// <summary>Game clock in game seconds (TimeManager, 144 game seconds per simulated second).</summary>
         double GameTimeSeconds { get; }
 
-        /// <summary>Simulated seconds since the level started, as the attack wave schedule counts them.</summary>
+        /// <summary>Simulated seconds since the level started, as the timed waves (waves.json timedWaves) count them.</summary>
         double SecondsSinceLevelStart { get; }
 
+        /// <summary>Seconds on the level's scenario clock, the time base of waves and continuous attacks in waves.json.</summary>
+        double ScenarioSeconds { get; }
+
         /// <summary>
-        /// Adds a one-time attack wave to the level's AttackSettings that spawns the enemies at the named monster spawn
-        /// point (the level's first one when null) once <see cref="SecondsSinceLevelStart"/> reaches the given value.
+        /// Replaces the level's attack waves with this waves.json text, checked like the level's own file, and restarts
+        /// the scenario clock at 0 (on its own: the arena's Timeline stays frozen). Returns the error text, or null.
         /// </summary>
-        void ScheduleAttackWave(string enemyPrefabId, int count, int atSecondsSinceLevelStart, string spawnName = null);
+        string LoadLevelWaves(string json);
 
         /// <summary>The level's named monster spawn points (ScenarioSettings.monsterSpawnPoints) and their positions.</summary>
         IReadOnlyDictionary<string, Vector3> MonsterSpawnPoints { get; }

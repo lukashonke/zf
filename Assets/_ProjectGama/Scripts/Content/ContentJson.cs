@@ -40,6 +40,7 @@ namespace Assets._ProjectGama.Scripts.Content
                 new StatFieldConverter(),
                 new GameTypeConverter(),
                 new ItemCostsConverter(),
+                new AnimationCurveConverter(),
                 new Util.HashSetJsonConverter(), // IL2CPP cannot fill a HashSet<PrefabIds> through Newtonsoft's own path
             },
         };

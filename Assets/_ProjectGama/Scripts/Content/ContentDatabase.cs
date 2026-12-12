@@ -112,6 +112,7 @@ namespace Assets._ProjectGama.Scripts.Content
 
             var loadedSkills = LoadSkills(loaded, errors);
             var loadedProgress = LoadProgress(loaded, loadedSkills, errors);
+            CheckAllLevelWaves(errors);
 
             if (errors.Count > 0)
                 throw new ContentException($"Content in {Root} has {errors.Count} error(s):\n" + string.Join("\n", errors));

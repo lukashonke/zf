@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
@@ -11,8 +12,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     [Serializable]
     public class AttackWaveGroupEntity
     {
-        [Tooltip("Prefab to spawn")]
+        [Tooltip("Prefab to spawn (Unity data, such as a monster house); content names the enemy in 'enemy' instead.")]
         public GameObject prefab;
+
+        [Tooltip("The enemy to spawn by its PrefabIds name, when 'prefab' is empty (waves.json).")]
+        public PrefabIds enemy;
 
         [Tooltip("Minimum count of prefabs to spawn")]
         public int minCount;
@@ -33,6 +37,13 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public List<Zombie> SpawnEntity(Vector3 targetPosition, AttackWaveGroup group, int waweRepeatCount, Action<Zombie> onSpawnAction=null)
         {
+            var toSpawn = prefab != null ? prefab : Gamesystem.Instance.GetPrefabById((int) enemy);
+            if (toSpawn == null)
+            {
+                Debug.LogError($"Attack wave enemy {enemy} is not in Gamesystem's prefab list; nothing spawned.");
+                return new List<Zombie>();
+            }
+
             var count = Random.Range(minCount, maxCount) + waweRepeatCount * increaseWithRepetition;
 
             var retValue = new List<Zombie>();
@@ -41,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             for (int i = 0; i < count; i++)
             {
                 var pos = Utils.GenerateRandomPositionAround(targetPosition, radius, 0.1f);
-                var go = Gamesystem.CreateObject(prefab, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
+                var go = Gamesystem.CreateObject(toSpawn, pos, Quaternion.Euler(0, 0, Random.Range(0, 360)), true);
 
                 Zombie zombie = go.GetZombie();
                 

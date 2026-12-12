@@ -18,7 +18,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Tooltip("Simple = only one step, Complex = list of chained steps to do.")]
         public BehaviourType behaviourType;
 
-        public AttackWaveGroupBehaviourStep behaviour;
+        public AttackWaveGroupBehaviourStep behaviour = new AttackWaveGroupBehaviourStep();
 
         public List<AttackWaveGroupBehaviourStep> behaviourSteps;
 

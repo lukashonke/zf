@@ -9,18 +9,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
     {
         public AttackWaveGroupBehaviour behaviour;
 
-        public Transform moveToPoint;
+        // Scene objects, which waves.json cannot name: set only by code. MoveToPoint and WanderToPoint without one stay put.
+        [NonSerialized] public Transform moveToPoint;
 
-        public Transform wanderToPoint;
+        [NonSerialized] public Transform wanderToPoint;
 
-        public Transform guardTarget;
+        [NonSerialized] public Transform guardTarget;
 
         public float maxGuardDistance;
 
         [Tooltip("Will only attack player and nothing else.")]
         public bool attackOnlyPlayer;
 
-        public Entity targetToAttack;
+        [NonSerialized] public Entity targetToAttack;
 
         [Tooltip("Will only attack target and nothing else.")]
         public bool attackOnlyTarget;

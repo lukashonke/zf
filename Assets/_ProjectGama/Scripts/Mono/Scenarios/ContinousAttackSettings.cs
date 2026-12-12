@@ -11,12 +11,17 @@ using Random = UnityEngine.Random;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
+    /// <summary>The level-long attacks of waves.json (backgroundAttacks); AttackSettings runs them.</summary>
     [Serializable]
     public class ContinousAttackSettings
     {
         public List<ContinousAttackSettingsType> settings = new List<ContinousAttackSettingsType>();
 
-        public List<Transform> spawns = new List<Transform>();
+        [Tooltip("Names of the monster spawn points (ScenarioSettings.monsterSpawnPoints) to spawn at; none disables these attacks.")]
+        public List<string> spawns = new List<string>();
+
+        [NonSerialized] private List<Transform> spawnsInScene;
+        private List<Transform> SpawnsInScene => spawnsInScene ??= spawns.Select(Gamesystem.Instance.scenarioSettings.GetMonsterSpawn).ToList();
 
         public bool spawnOnAllSpawns;
 
@@ -68,7 +73,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                     {
                         if (spawnOnAllSpawns)
                         {
-                            foreach (var spawn in spawns)
+                            foreach (var spawn in SpawnsInScene)
                             {
                                 if (spawn.gameObject.GetEntity() is ZombieHole hole)
                                 {
@@ -81,7 +86,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
                         }
                         else
                         {
-                            SpawnSingle(spawns[Random.Range(0, spawns.Count)], kp, 1);
+                            SpawnSingle(SpawnsInScene[Random.Range(0, SpawnsInScene.Count)], kp, 1);
                         }
                     }
                 }
@@ -122,7 +127,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public bool hasUpdateCurve = false;
         
-        public AnimationCurve curve;
+        public AnimationCurve curve = new AnimationCurve();
 
         [HideInInspector][NonSerialized] public float nextSpawnTime;
         [HideInInspector][NonSerialized] public bool countPerMinuteFixed = false;
