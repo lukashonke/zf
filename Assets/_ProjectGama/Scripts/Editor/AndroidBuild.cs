@@ -27,7 +27,7 @@ namespace _ProjectGama.Scripts.Editor
             PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetIl2CppCompilerConfiguration(android, Il2CppCompilerConfiguration.Release);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            // Android 8.0 (2017): every phone sold in the last five years runs it or newer.
+            // Android 8.0.
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             // No custom keystore: Gradle signs with the debug keystore (~/.android/debug.keystore), enough for sideloading.

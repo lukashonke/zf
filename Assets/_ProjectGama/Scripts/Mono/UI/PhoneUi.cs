@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Assets._ProjectGama.Scripts.Common;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;

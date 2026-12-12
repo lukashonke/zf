@@ -9,8 +9,7 @@ namespace Assets._ProjectGama.Scripts.Util
         private static void Apply()
         {
             if (!Application.isMobilePlatform) return;
-            // Mobile players run at 30 fps unless told otherwise, and the screen dims while nobody touches it,
-            // which in a game the player mostly watches is most of the time.
+            // Mobile players default to 30 fps, and the screen would dim while the player only watches the game.
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
         }

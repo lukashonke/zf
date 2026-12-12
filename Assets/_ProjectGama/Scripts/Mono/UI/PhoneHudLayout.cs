@@ -54,7 +54,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         private float left, right, bottom, top;
         private float width, height;
 
-        private RectTransform right_;
+        private RectTransform rightPanel;
         private RectTransform orders;
         private RectTransform categories;
         private RectTransform minimap;
@@ -122,8 +122,6 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         private float SafeWidth => width - left - right;
         private float SafeHeight => height - top - bottom;
-
-        // Top bar.
 
         private void LayoutTop()
         {
@@ -199,8 +197,6 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             }
         }
 
-        // Bottom bar.
-
         private void LayoutBottom()
         {
             // The bottom panel's horizontal layout would put its children back; the phone places them itself.
@@ -255,12 +251,12 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                 }
             }
 
-            right_ = Find("Right");
-            if (right_ != null)
+            rightPanel = Find("Right");
+            if (rightPanel != null)
             {
-                Reparent(right_);
-                Place(right_, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-right, bottom), 1f);
-                orders = FindIn(right_, "OrdersPanelContainer");
+                Reparent(rightPanel);
+                Place(rightPanel, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-right, bottom), 1f);
+                orders = FindIn(rightPanel, "OrdersPanelContainer");
                 if (orders != null)
                 {
                     Place(orders, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, 1f);
@@ -315,7 +311,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         /// </summary>
         private void SizeOrders()
         {
-            if (right_ == null || orders == null) return;
+            if (rightPanel == null || orders == null) return;
             var count = 0;
             foreach (RectTransform slot in orders)
             {
@@ -331,7 +327,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             var size = count == 0
                 ? Vector2.zero
                 : new Vector2(10 + columns * (OrderCell + OrderSpacing) - OrderSpacing, 10 + rows * (OrderCell + OrderSpacing) - OrderSpacing);
-            if (right_.sizeDelta != size) right_.sizeDelta = size;
+            if (rightPanel.sizeDelta != size) rightPanel.sizeDelta = size;
         }
 
         /// <summary>The open category's items: a strip above the categories, as wide as the room between the minimap and the orders.</summary>
@@ -343,7 +339,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             var categoriesShown = categories != null && categories.gameObject.activeInHierarchy;
             var y = categoriesShown ? categories.anchoredPosition.y + categories.rect.height * CategoryScale + 2 : bottom;
             // Room for the orders only while they show (the game shows build categories and orders at different times).
-            var ordersWidth = right_ != null && right_.sizeDelta.x > 0 ? right_.sizeDelta.x : 0;
+            var ordersWidth = rightPanel != null && rightPanel.sizeDelta.x > 0 ? rightPanel.sizeDelta.x : 0;
             var available = width - x - right - ordersWidth - Margin;
 
             foreach (RectTransform panel in root)
@@ -479,8 +475,6 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                 if (System.Array.IndexOf(DeveloperCategories, menu.label) >= 0) Hide(menu.mainButton);
             }
         }
-
-        // Helpers.
 
         private void Place(RectTransform rect, Vector2 anchor, Vector2 pivot, Vector2 position, float scale, Vector2? size = null)
         {

@@ -182,7 +182,6 @@ public class PhoneUiTests : ArenaTest
 
     struct Control
     {
-        public string Name;
         public Transform Transform;
         public Rect Screen;
 
@@ -216,7 +215,7 @@ public class PhoneUiTests : ArenaTest
                 rect.GetWorldCorners(corners);
                 var screen = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
                 if (screen.width < 1 || screen.height < 1) continue;
-                result.Add(new Control { Name = selectable.name, Transform = selectable.transform, Screen = screen });
+                result.Add(new Control { Transform = selectable.transform, Screen = screen });
             }
         }
 
