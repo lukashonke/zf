@@ -129,7 +129,6 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private Dictionary<Vector3Int, BlockedPath> blockedPathsByPosition = new Dictionary<Vector3Int, BlockedPath>();
 
-        private GameObject[] allPrefabs;
         private bool initialEntitiesRegistered = false;
 
         public void OnEnable()
@@ -183,104 +182,8 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
 
-            //TODO replace with a more robust solution
-            allPrefabs = new GameObject[]
-            {
-                references.woodenWallPrefab, references.woodenBarricadeSeeThroughPrefab, references.arrowTrapPrefab, references.rotatingArrowTrapPrefab, references.rotatingGunTrap, references.zombieSpawnerPrefab,
-                references.zombiePrefab, references.soldierBowPrefab, references.workerPrefab,
-                references.zombieBaitPrefab, references.rotatingStunTrap, references.woodenDoor, references.stoneDoor, references.treePrefab, references.lampPrefab, references.rotateChainTrap,
-                references.shootingTargetPrefab, references.ammoBox, references.storageBox, references.largeStorageBox, references.largeWoodStorageBox, references.largeCorpseStorageBox,
-                references.woodResource, references.cctv, references.blockedPathPrefab, references.mudTrap, references.wallSpikesTrap, references.pushTrap,
-                references.workshopBench, references.defaultArrowResource, references.thinWoodenWall, references.piercingArrowResource, references.piercingStoneBulletResource,
-                references.stoneRockPrefab, references.explosiumRockPrefab,
-                references.soldierMachinegunPrefab,
-                references.miniObelisk,
-                references.ballistaTrap,
-                references.flamethrowerTrap,
-                references.soldierBlunderbussPrefab,
-                references.soldierKnightPrefab,
-                references.soldierSpearmanPrefab,
-                references.heroVanDinci,
-                references.stoneWallPrefab,
-                references.corpseStorageBox,
-                references.werewolfBaitPrefab,
-                references.skeletonBaitPrefab,
-                references.zombieWeakPrefab,
-                references.zombieCrippledPrefab, references.zombieCrippledFatPrefab, references.zombieCrippledSkinnyPrefab,
-                references.bed, references.warriorPortal, references.oven, references.cctvSmall, references.workerPortal,
-                references.fruitBushPrefab,
-                references.cropField,
-                references.gunTrap,
-                references.solarBurnerTrap,
-                references.shipCannonTrap,
-                references.blowupManTrap,
-                references.decoyTrap,
-                //references.woodenBarricade,
-                references.soldierMagePrefab,
-                references.leshyPrefab, references.vodyanoyPrefab, references.vodyanoyMiniBossPrefab,
-                references.werewolfPrefab, references.armoredSkeleton, references.foodResource, references.demonEssenceResource,
-                references.stoneResource, references.defaultStoneBulletResource, references.explosiumResource, references.wheatResource,
-                references.monsterExtractor,
-                references.corpseResource,
-                references.zombieRepulsor, references.werewolfRepulsor, references.skeletonRepulsor, references.vampireRepulsor, references.woodDemonRepulsor,
-                references.corpsePullTrap,
-                references.obelisk,
-                references.zombieHouse,
-                references.zombieHouseStrong,
-                references.zombieHouseVeryStrong,  
-                references.stairs,
-                references.woodenBunker,
-                references.thinStoneWall,
-                references.treasureChest,
-                references.tree2Prefab,
-                references.deadTreePrefab,
-                references.ironResource,
-                references.bloaterZombie, references.wolf, references.vampire, references.skeleton, references.dryad, references.ironRockPrefab, references.lycanSpreader,
-                references.bloaterZombieWeak,
-                references.cottage,
-                references.centralStorage, references.forge, references.heroPub, references.resourceCollectorBasic, references.resourceCollectorAdvanced,
-                references.machinegunTrap,
-                references.shotgunTrap,
-                
-                references.zombiePathBaitTileTrap,
-                references.zombiePathBaitTrap,
-                references.werewolfPathBaitTileTrap,
-                references.werewolfPathBaitTrap,
-                references.skeletonPathBaitTileTrap,
-                references.skeletonPathBaitTrap,
-                references.vampirePathBaitTileTrap,
-                references.vampirePathBaitTrap,
-                references.woodDemonPathBaitTileTrap,
-                references.woodDemonPathBaitTrap,
-            };
-            
-            prefabsById = new Dictionary<int, GameObject>();
-            prefabsByInstanceId = new Dictionary<string, GameObject>();
-
-            foreach (GameObject prefab in allPrefabs)
-            {
-                if (prefab.GetEntity() == null)
-                {
-                    Debug.LogWarning($"prefab {prefab} has null entity");
-                    continue;
-                }
-
-                if (prefabsById.ContainsKey((int) prefab.GetEntity().prefabId))
-                {
-                    Debug.LogError("duplicate prefab ID: " + prefab.name);
-                }
-
-                try
-                {
-                    prefabsByInstanceId.Add(prefab.GetEntity() + prefab.name, prefab);
-                    prefabsById.Add((int)prefab.GetEntity().prefabId, prefab);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogError($"Error adding prefab " + prefab.name);
-                    throw;
-                }
-            }
+            prefabsById = EntityPrefabs.ById(EntityPrefabs.All);
+            prefabsByInstanceId = prefabsById.Values.ToDictionary(prefab => prefab.GetEntity() + prefab.name);
 
             tilesById = new Dictionary<int, Tile>();
             tilesById.Add((int)TileIds.Grass, references.grassTile);
@@ -793,11 +696,6 @@ namespace Assets._ProjectGama.Scripts.Mono
                 this.callOnSceneLoaded();
                 this.callOnSceneLoaded = null;
             }
-        }
-
-        public GameObject[] GetAllPrefabs()
-        {
-            return allPrefabs;
         }
 
         /*private void CheckCollection(Character[] chars, ref int index, int count)

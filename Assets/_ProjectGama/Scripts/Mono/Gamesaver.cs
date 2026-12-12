@@ -244,21 +244,23 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             foreach (long id in ids)
             {
-                var prefabId = ES3.Load<int>($"{id}-prefabId", settings);
-                
-                //TODO use GetPrefabByInstanceId?
-                var prefab = Gamesystem.Instance.GetPrefabById(prefabId);
-
-                var go = Gamesystem.CreateObject(prefab, true, id);
-
-                go.transform.position = ES3.Load<Vector3>($"{id}-pos", settings);
-                go.transform.rotation = ES3.Load<Quaternion>($"{id}-rot", settings);
-
-                var json = ES3.Load<string>($"{id}-data", settings);
-
-                var comp = go.GetComponentInChildren<T>();
-                FromJson(json, comp);
+                LoadObject<T>(id, ES3.Load<int>($"{id}-prefabId", settings), ES3.Load<Vector3>($"{id}-pos", settings),
+                    ES3.Load<Quaternion>($"{id}-rot", settings), ES3.Load<string>($"{id}-data", settings));
             }
+        }
+
+        /// <summary>Creates one saved entity again from what SaveObjects wrote for it.</summary>
+        public GameObject LoadObject<T>(long id, int prefabId, Vector3 position, Quaternion rotation, string json)
+        {
+            var prefab = Gamesystem.Instance.GetPrefabById(prefabId);
+
+            var go = Gamesystem.CreateObject(prefab, true, id);
+
+            go.transform.position = position;
+            go.transform.rotation = rotation;
+
+            FromJson(json, go.GetComponentInChildren<T>());
+            return go;
         }
 
         private void SaveProperty(object owner)

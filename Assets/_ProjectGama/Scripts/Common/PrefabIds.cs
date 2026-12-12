@@ -225,6 +225,18 @@ namespace Assets._ProjectGama.Scripts.Common
         
         VampireRepulsor = 155,
         WoodDemonRepulsor = 156,
+
+        // Variants that shared the id of the prefab they copy; each keeps that prefab's kind and texts.
+        InvincibleZombie = 157,
+        ZombieCorpse = 158,
+        WorkerAdvanced = 159,
+        WorkerBag = 160,
+        WoodenBarricadeSolid = 161,
+        WoodenBarricadeAttackableAutomatically = 162,
+        Tree3 = 163,
+        LargeOven = 164,
+        BaseCenterHen = 165,
+        WoodenTower = 166,
     } // pro lepsi mergovani, na konci radku vzdy carku
 
     public enum PrefabIdType
@@ -246,6 +258,8 @@ namespace Assets._ProjectGama.Scripts.Common
             switch (id)
             {
                 case PrefabIds.Worker:
+                case PrefabIds.WorkerAdvanced:
+                case PrefabIds.WorkerBag:
                     return PrefabIdType.Worker;
                 case PrefabIds.Bowman:
                 case PrefabIds.Spearman:
@@ -261,7 +275,10 @@ namespace Assets._ProjectGama.Scripts.Common
                 case PrefabIds.StoneWall:
                 case PrefabIds.StoneThinWall:
                 case PrefabIds.WoodenBarricade:
+                case PrefabIds.WoodenBarricadeSolid:
+                case PrefabIds.WoodenBarricadeAttackableAutomatically:
                 case PrefabIds.WoodenBunker:
+                case PrefabIds.WoodenTower:
                 case PrefabIds.WoodenDoor:
                 case PrefabIds.WoodenWall:
                 case PrefabIds.ThinWoodenWall:
@@ -273,6 +290,7 @@ namespace Assets._ProjectGama.Scripts.Common
                 case PrefabIds.Forge:
                 case PrefabIds.CentralStorage:
                 case PrefabIds.BaseCenter:
+                case PrefabIds.BaseCenterHen:
                 case PrefabIds.Tavern:
                 case PrefabIds.HealingWell:
                 case PrefabIds.SmallObelisk:
@@ -318,6 +336,8 @@ namespace Assets._ProjectGama.Scripts.Common
                 case PrefabIds.ZombieBait:
                     return PrefabIdType.Bait;
                 case PrefabIds.Zombie:
+                case PrefabIds.InvincibleZombie:
+                case PrefabIds.ZombieCorpse:
                 case PrefabIds.Possessed:
                 case PrefabIds.ShootingTarget:
                 case PrefabIds.Infected:

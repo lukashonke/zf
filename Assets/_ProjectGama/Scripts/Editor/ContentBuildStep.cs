@@ -20,7 +20,9 @@ namespace _ProjectGama.Scripts.Editor
     ///   into the build; Addressables or a committed registry would need a package or a file to keep in sync by hand.
     ///   The folder is deleted after a successful build, on the next editor update after a failed one, and at editor start
     ///   if the editor quit first (a failed -quit batch build); .gitignore keeps it out of git in any case.
-    /// The build fails if the content does not load or a path-like string names no asset.
+    /// - Every entity prefab (EntityPrefabs.Scan) goes into the same registry, so a player builds Gamesystem's prefab lookup
+    ///   from the same list as the editor.
+    /// The build fails if the content does not load, a path-like string names no asset or EntityPrefabs.Validate reports a problem.
     /// </summary>
     public class ContentBuildStep : BuildPlayerProcessor, IPostprocessBuildWithReport
     {
@@ -75,15 +77,22 @@ namespace _ProjectGama.Scripts.Editor
             if (errors.Count > 0)
                 throw new BuildFailedException($"Content in {root} has {errors.Count} error(s):\n" + string.Join("\n", errors));
 
+            var prefabs = EntityPrefabs.Scan();
+            var byId = EntityPrefabs.ById(prefabs);
+            var prefabErrors = EntityPrefabs.Validate(prefabs, id => byId.TryGetValue(id, out var p) ? p : null);
+            if (prefabErrors.Count > 0)
+                throw new BuildFailedException($"Entity prefabs have {prefabErrors.Count} error(s):\n" + string.Join("\n", prefabErrors));
+
             DeleteTempFolder();
             AssetDatabase.CreateFolder("Assets", Path.GetFileName(TempFolder));
             AssetDatabase.CreateFolder(TempFolder, "Resources");
             var registry = ScriptableObject.CreateInstance<ContentAssetRegistry>();
             registry.entries = entries;
+            registry.entityPrefabs = prefabs;
             AssetDatabase.CreateAsset(registry, RegistryPath);
             AssetDatabase.SaveAssets();
             context.AddAdditionalPathToStreamingAssets(root, "Content");
-            Debug.Log($"ContentBuildStep: added {root} to StreamingAssets/Content and {entries.Count} asset path(s) to {RegistryPath}.");
+            Debug.Log($"ContentBuildStep: added {root} to StreamingAssets/Content and {entries.Count} asset path(s) and {prefabs.Count} entity prefab(s) to {RegistryPath}.");
 
             // A failed build never calls OnPostprocessBuild.
             DeleteAfterBuild();

@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Util
         private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox, PrefabIds.LargeCorpseStorageBox, PrefabIds.Lamp};
         private static List<PrefabIds> monsterExtractorAllowedStructures = new List<PrefabIds>() {PrefabIds.MonsterExtractor, PrefabIds.Lamp};
         private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.LargeOven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> heroLoungeAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> warriorPortalAllowedStructures = new List<PrefabIds>() {PrefabIds.Barracks, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
         private static List<PrefabIds> workerPortalAllowedStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };

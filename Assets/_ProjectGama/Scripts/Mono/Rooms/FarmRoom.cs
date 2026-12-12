@@ -37,7 +37,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             var structures = inBuildingWizard ? GetConstructionStructuresInRoom(true) : this.GetStructuresInRoom(true);
 
             bool hasCropField = structures.Any(s => s.prefabId == PrefabIds.CropField);
-            bool hasOven = structures.Any(s => s.prefabId == PrefabIds.Oven);
+            bool hasOven = structures.Any(s => s.prefabId == PrefabIds.Oven || s.prefabId == PrefabIds.LargeOven);
 
             if (!hasCropField || !hasOven)
             {

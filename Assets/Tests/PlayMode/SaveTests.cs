@@ -42,4 +42,19 @@ public class SaveTests : ArenaTest
         Assert.That(Game.Get(copy).Hp, Is.EqualTo(Game.Get(soldier).Hp), json);
         Assert.That(Game.ReadField(copy, "guardTarget"), Is.EqualTo("(1.50, -2.00, 0.00)"), json);
     }
+
+    [UnityTest]
+    public IEnumerator Variant_prefab_loads_back_as_itself([Values("DemonicLeshy", "StoneDoor", "ZombieCorpse")] string prefabId)
+    {
+        // These shared their prefabId with another prefab (Leshy, BearTrap, Zombie), and loading looks the prefab up by that id.
+        var entity = Game.Spawn(prefabId, At(0, 0));
+        yield return null;
+        var saved = Game.Get(entity);
+
+        var loaded = Game.SaveAndLoadEntity(entity);
+        yield return null;
+
+        Assert.That(Game.Get(loaded).PrefabId, Is.EqualTo(prefabId), Game.Get(loaded).ToString());
+        Assert.That(Game.Get(loaded).Prefab, Is.EqualTo(saved.Prefab), Game.Get(loaded).ToString());
+    }
 }

@@ -59,6 +59,7 @@ Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup
 - It loads all content and fails the build on any content error.
 - It adds `Content/` to the player's `StreamingAssets/Content`. The files go straight into the build output; nothing is copied into `Assets/`.
 - A player has no AssetDatabase, so it writes the assets the content names by path into a `ContentAssetRegistry` in `Assets/ContentBuild/Resources`. A string value shaped like `dir/file.ext` or `dir/file.ext#sub` counts as an asset path; one that names no asset fails the build. The folder is deleted after the build, after a failed build too, and is git-ignored.
+- The same registry lists every entity prefab under `Assets/_ProjectGama/Prefabs` (`EntityPrefabs`), from which `Gamesystem` builds its prefab lookup; the editor scans the folder instead. The player logs both counts when it first reads the registry. Any problem `PrefabTests` reports (see `CLAUDE.md`, Adding content) fails the build.
 
 ## Format
 
@@ -68,7 +69,7 @@ Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup
 - Fields follow Unity's rules: public fields and `[SerializeField]` fields of the class.
 - A missing field means the class's default: the value its field initializer gives (`public int baseSize = 24;`), or 0, false, empty for a field without one. Look at the class for it. Files are written with every field that equals that default left out, so a file shows only what differs. Missing strings and lists read back as empty, never null.
 - A reference to another content item is its id (file name without `.json`): `requiresPurchased` in a purchasable, `additionalSkillCalled` in a skill, `skill` in an `AddSkillUpgradeEffect`, `skillId` and `upgradeId` in `progress.json`. A soldier prefab's `skills` list, a Unity asset, holds a skill's id in `skillId`.
-- A reference to an entity prefab is its `PrefabIds` name. The build menu is the exception: an item places one exact prefab (several zombie variants share a `PrefabIds` value), so it names the prefab by asset path.
+- A reference to an entity prefab is its `PrefabIds` name. The build menu is the exception: an item names the prefab it places by asset path, and its own `id` (the key of its price and texts) need not be that prefab's: the admin items called `Zombie` place zombie variants.
 - A reference from one build menu item to another (a trap's `placeWallBelowItem`) is that item's `PrefabIds` name and means the first item with that id in the menu.
 - A class of the game (`requiredStructures`) is its bare name: `"Wall"`.
 - A reference to any other Unity asset (an icon, an effect prefab) is its path under `Assets/`: `"_ProjectGama/Prefabs/Effects/Ray.prefab"`. A sprite adds `#<sprite name>`, also when the texture holds one sprite: `"_ProjectGama/Sprites/grafika1/trap_18_preview.png#trap_18_preview"`.

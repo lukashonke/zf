@@ -5,6 +5,16 @@
     "buildDuration": 10
   },
   {
+    "prefabId": "WoodenBarricadeAttackableAutomatically",
+    "buyCosts": { "Wood": 2, "Money": 10 },
+    "buildDuration": 10
+  },
+  {
+    "prefabId": "WoodenBarricadeSolid",
+    "buyCosts": { "Wood": 2, "Money": 10 },
+    "buildDuration": 10
+  },
+  {
     "prefabId": "ThinWoodenWall",
     "buyCosts": { "Wood": 2 },
     "sellReceive": { "Wood": 1 },
@@ -139,12 +149,6 @@
   },
   {
     "prefabId": "WoodenFloor"
-  },
-  {
-    "prefabId": "StonePath"
-  },
-  {
-    "prefabId": "StoneBricks"
   },
   {
     "prefabId": "SolarBurner",
@@ -293,6 +297,16 @@
   },
   {
     "prefabId": "Worker",
+    "buyCosts": { "Money": 75 },
+    "buildDuration": 15
+  },
+  {
+    "prefabId": "WorkerBag",
+    "buyCosts": { "Money": 75 },
+    "buildDuration": 15
+  },
+  {
+    "prefabId": "WorkerAdvanced",
     "buyCosts": { "Money": 75 },
     "buildDuration": 15
   },

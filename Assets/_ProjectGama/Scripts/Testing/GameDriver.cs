@@ -193,7 +193,7 @@ namespace Assets._ProjectGama.Scripts.Testing
             var prefab = Gamesystem.Instance.GetPrefabById((int) id);
             if (prefab == null)
             {
-                throw new ArgumentException($"Prefab {prefabId} is not in Gamesystem's prefab list (References + allPrefabs in Gamesystem.OnEnable).");
+                throw new ArgumentException($"Prefab {prefabId} has no prefab: no entity prefab under Assets/_ProjectGama/Prefabs carries it.");
             }
 
             var go = Gamesystem.CreateObject(prefab, position, true);
@@ -219,12 +219,21 @@ namespace Assets._ProjectGama.Scripts.Testing
                 true,
                 IsRegistered(entity),
                 entity.prefabId.ToString(),
+                PrefabName(entity),
                 entity.team == Team.Player ? Side.Player : Side.Enemy,
                 entity.hp,
                 entity.maxHp,
                 entity.armor,
                 entity.isAlive,
                 entity.GetPosition());
+        }
+
+        // Instantiate names the copy of a prefab "<prefab>(Clone)"; the entity may sit on a child of it.
+        private static string PrefabName(Entity entity)
+        {
+            for (var t = entity.transform; t != null; t = t.parent)
+                if (t.name.EndsWith("(Clone)")) return t.name.Substring(0, t.name.Length - "(Clone)".Length);
+            return null;
         }
 
         public void Damage(long targetId, int amount, long dealerId = 0)
@@ -361,6 +370,18 @@ namespace Assets._ProjectGama.Scripts.Testing
         public string SaveEntityJson(long entityId) => Gamesystem.Instance.Gamesaver.ToJson(Require(entityId));
 
         public void LoadEntityJson(long entityId, string json) => Gamesystem.Instance.Gamesaver.FromJson(json, Require(entityId));
+
+        public long SaveAndLoadEntity(long entityId)
+        {
+            var entity = Require(entityId);
+            var saver = Gamesystem.Instance.Gamesaver;
+            var (prefabId, position, rotation, json) = ((int) entity.prefabId, entity.transform.position, entity.transform.rotation, saver.ToJson(entity));
+            entity.DeleteMe();
+            // A new id: the removed entity unregisters its own only when Unity destroys it at the end of the frame.
+            return saver.LoadObject<Entity>(Gamesystem.GetNextEntityId(), prefabId, position, rotation, json).GetEntity().GetEntityId();
+        }
+
+        public IReadOnlyList<string> ValidatePrefabs() => EntityPrefabs.Validate(EntityPrefabs.All, Gamesystem.Instance.GetPrefabById);
 
         public bool UseSkill(long entityId, string skillId)
         {

@@ -81,29 +81,21 @@
     "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
   },
   {
-    "prefabId": "Possessed",
-    "name": "Possessed",
-    "shortDescription": "(not used)"
+    "prefabId": "ZombieCorpse",
+    "name": "Zombie",
+    "shortDescription": "Basic zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
+  },
+  {
+    "prefabId": "InvincibleZombie",
+    "name": "Zombie",
+    "shortDescription": "Basic zombie. Fast and dangerous. Attacks in hordes.",
+    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
   },
   {
     "prefabId": "ShootingTarget",
     "name": "Shooting Target",
     "shortDescription": "You can hit with everything you got and it won't even flinch. "
-  },
-  {
-    "prefabId": "Infected",
-    "name": "Infected",
-    "shortDescription": "(not used)"
-  },
-  {
-    "prefabId": "InfectedRunner",
-    "name": "Infected Runner",
-    "shortDescription": "(not used)"
-  },
-  {
-    "prefabId": "InfectedArmored",
-    "name": "Infected Armored",
-    "shortDescription": "(not used)"
   },
   {
     "prefabId": "Werewolf",
@@ -207,12 +199,6 @@
     "additionalDescription": "- Rresistant to bullets and arrows, piercing attacks, stun, poison and fire. \n- Vulnerable to physical force, explosion and smashing attacks."
   },
   {
-    "prefabId": "BloaterZombie",
-    "name": "Zombie Bloater",
-    "shortDescription": "Giant bloated zombie with lots of health. ",
-    "additionalDescription": "- Resistant to poisons and stuns\n- No particular weakness"
-  },
-  {
     "prefabId": "Wolf",
     "name": "Wolf",
     "shortDescription": "Fast companion to usually more dangerous werewolves.",
@@ -266,6 +252,12 @@
   },
   {
     "prefabId": "BaseCenter",
+    "name": "Base Center",
+    "shortDescription": "A center of your base. Required to build workers.",
+    "additionalDescription": "Targeted by monsters."
+  },
+  {
+    "prefabId": "BaseCenterHen",
     "name": "Base Center",
     "shortDescription": "A center of your base. Required to build workers.",
     "additionalDescription": "Targeted by monsters."
@@ -336,22 +328,27 @@
     "shortDescription": "Weak protection against monsters. You can see and shoot through barricades."
   },
   {
+    "prefabId": "WoodenBarricadeAttackableAutomatically",
+    "name": "Wooden Barricade",
+    "shortDescription": "Weak protection against monsters. You can see and shoot through barricades."
+  },
+  {
+    "prefabId": "WoodenBarricadeSolid",
+    "name": "Wooden Barricade",
+    "shortDescription": "Weak protection against monsters. You can see and shoot through barricades."
+  },
+  {
     "prefabId": "StoneDoor",
     "name": "Stone Door",
     "shortDescription": "Strong protection against monsters. Monsters are less likely to punch through."
   },
   {
-    "prefabId": "WoodenPassage",
-    "name": "TODO",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "StonePassage",
-    "name": "TODO",
-    "shortDescription": "TODO"
-  },
-  {
     "prefabId": "WoodenBunker",
+    "name": "TODO",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "WoodenTower",
     "name": "TODO",
     "shortDescription": "TODO"
   },
@@ -369,11 +366,6 @@
     "prefabId": "ArrowTrap",
     "name": "Crossbow Trap",
     "shortDescription": "Basic ranged trap which shoots two arrows and cannot rotate."
-  },
-  {
-    "prefabId": "SpreadArrowTrap",
-    "name": "TODO",
-    "shortDescription": "TODO"
   },
   {
     "prefabId": "MudTrap",
@@ -513,17 +505,22 @@
     "shortDescription": "Required for gathering resources."
   },
   {
+    "prefabId": "WorkerBag",
+    "name": "Worker",
+    "shortDescription": "Required for gathering resources."
+  },
+  {
+    "prefabId": "WorkerAdvanced",
+    "name": "Worker",
+    "shortDescription": "Required for gathering resources."
+  },
+  {
     "name": "Unknown",
     "shortDescription": "TODO"
   },
   {
     "prefabId": "ZombieSpawner",
     "name": "Zombie Spawner",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "Soldier",
-    "name": "Soldier",
     "shortDescription": "TODO"
   },
   {
@@ -642,6 +639,11 @@
     "shortDescription": "TODO"
   },
   {
+    "prefabId": "LargeOven",
+    "name": "Unknown",
+    "shortDescription": "TODO"
+  },
+  {
     "prefabId": "WheatResource",
     "name": "Unknown",
     "shortDescription": "TODO"
@@ -653,21 +655,6 @@
   },
   {
     "prefabId": "CorpseStorageBox",
-    "name": "Unknown",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "StoneBricks",
-    "name": "Stone Bricks",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "StonePath",
-    "name": "Stone Path",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "Crossbowman",
     "name": "Unknown",
     "shortDescription": "TODO"
   },
@@ -746,6 +733,11 @@
   },
   {
     "prefabId": "Tree2",
+    "name": "Tree",
+    "shortDescription": "TODO"
+  },
+  {
+    "prefabId": "Tree3",
     "name": "Tree",
     "shortDescription": "TODO"
   },

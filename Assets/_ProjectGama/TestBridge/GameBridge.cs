@@ -24,6 +24,8 @@ namespace Zf.TestBridge
         /// <summary>True while the entity is listed in the game's registries (GameobjectHolder).</summary>
         public readonly bool IsRegistered;
         public readonly string PrefabId;
+        /// <summary>The name of the prefab asset the entity was instantiated from; null for an entity placed in the scene.</summary>
+        public readonly string Prefab;
         public readonly Side Side;
         public readonly int Hp;
         public readonly int MaxHp;
@@ -31,12 +33,13 @@ namespace Zf.TestBridge
         public readonly bool IsAlive;
         public readonly Vector3 Position;
 
-        public EntityState(long id, bool exists, bool isRegistered, string prefabId, Side side, int hp, int maxHp, int armor, bool isAlive, Vector3 position)
+        public EntityState(long id, bool exists, bool isRegistered, string prefabId, string prefab, Side side, int hp, int maxHp, int armor, bool isAlive, Vector3 position)
         {
             Id = id;
             Exists = exists;
             IsRegistered = isRegistered;
             PrefabId = prefabId;
+            Prefab = prefab;
             Side = side;
             Hp = hp;
             MaxHp = maxHp;
@@ -45,10 +48,10 @@ namespace Zf.TestBridge
             Position = position;
         }
 
-        public static EntityState Missing(long id) => new EntityState(id, false, false, null, Side.Player, 0, 0, 0, false, Vector3.zero);
+        public static EntityState Missing(long id) => new EntityState(id, false, false, null, null, Side.Player, 0, 0, 0, false, Vector3.zero);
 
         public override string ToString() => Exists
-            ? $"#{Id} {PrefabId} ({Side}) hp {Hp}/{MaxHp} armor {Armor} {(IsAlive ? "alive" : "dead")} at {Position}{(IsRegistered ? "" : " unregistered")}"
+            ? $"#{Id} {PrefabId} ({Prefab}, {Side}) hp {Hp}/{MaxHp} armor {Armor} {(IsAlive ? "alive" : "dead")} at {Position}{(IsRegistered ? "" : " unregistered")}"
             : $"#{Id} (destroyed)";
     }
 
@@ -163,6 +166,18 @@ namespace Zf.TestBridge
 
         /// <summary>Fills the entity from JSON of <see cref="SaveEntityJson"/> the way Gamesaver.Load does (Gamesaver.FromJson).</summary>
         void LoadEntityJson(long entityId, string json);
+
+        /// <summary>
+        /// Saves the entity the way Gamesaver.Save does (its prefabId, position and JSON), removes it and creates it again
+        /// the way Gamesaver.Load does (prefab looked up by that prefabId), under a new id, which it returns.
+        /// </summary>
+        long SaveAndLoadEntity(long entityId);
+
+        /// <summary>
+        /// Problems in the entity prefabs and in the content that names them (EntityPrefabs.Validate against Gamesystem's
+        /// prefab lookup), one line each naming the prefab or the file; empty when there are none.
+        /// </summary>
+        IReadOnlyList<string> ValidatePrefabs();
 
         /// <summary>
         /// Gives a player unit the skill (an id from Content/skills) if it lacks it, then triggers it the way its
