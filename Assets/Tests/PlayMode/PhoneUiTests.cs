@@ -247,7 +247,56 @@ public class PhoneUiTests : ArenaTest
                 }
             }
 
+            CheckTexts(label, controls, panels);
             SaveFrame($"phone-{shape.Name}-{state}.png");
+        }
+
+        /// <summary>
+        /// A control's label keeps clear of its frame; no text (labels, messages such as the build mode hint) lies
+        /// under a control or panel it does not belong to, or under another part of the HUD's text.
+        /// </summary>
+        void CheckTexts(string label, List<Control> controls, List<Control> panels)
+        {
+            // 4 dp between a label and its button's edge: the frames are drawn inside the button, some with cut corners.
+            var padding = 4 * shape.Dpi / 160f;
+            var texts = Texts();
+            foreach (var text in texts)
+            {
+                foreach (var control in controls)
+                {
+                    // A caption under an item's square is its label, not text inside its frame.
+                    if (text.Transform.IsChildOf(control.Transform) && control.Screen.Contains(text.Screen.center))
+                    {
+                        var inner = Rect.MinMaxRect(control.Screen.xMin + padding, control.Screen.yMin + padding, control.Screen.xMax - padding, control.Screen.yMax - padding);
+                        if (!Inside(text.Screen, inner)) problems.AppendLine($"{label}: text touches or leaves its control's frame: {text} in {control}");
+                    }
+                    // A text beside its widget's button (the danger level and the button over it) is that button's label.
+                    else if (control.Visible && !text.Transform.IsChildOf(control.Transform) && text.Transform.parent != control.Transform.parent && Overlap(text, control))
+                    {
+                        problems.AppendLine($"{label}: text under a control: {text} and {control}");
+                    }
+                }
+
+                foreach (var panel in panels)
+                {
+                    if (!text.Transform.IsChildOf(panel.Transform) && Overlap(text, panel)) problems.AppendLine($"{label}: text under a panel: {text} and {panel}");
+                }
+            }
+
+            for (var i = 0; i < texts.Count; i++)
+            {
+                for (var j = i + 1; j < texts.Count; j++)
+                {
+                    if (HudPart(texts[i].Transform) != HudPart(texts[j].Transform) && Overlap(texts[i], texts[j])) problems.AppendLine($"{label}: texts overlap: {texts[i]} and {texts[j]}");
+                }
+            }
+        }
+
+        /// <summary>The HUD part a text belongs to: the canvas child it sits under.</summary>
+        static Transform HudPart(Transform t)
+        {
+            while (t.parent != null && t.parent.parent != null) t = t.parent;
+            return t;
         }
 
         /// <summary>
@@ -355,6 +404,29 @@ public class PhoneUiTests : ArenaTest
         return result;
     }
 
+    /// <summary>The text a player can see now on the HUD and the touch toolbar, as the area its letters cover.</summary>
+    static List<Control> Texts()
+    {
+        var result = new List<Control>();
+        foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude))
+        {
+            if (!canvas.isRootCanvas || !canvas.enabled || (canvas.name != "EditorUI" && canvas.name != "TouchToolbar")) continue;
+            foreach (var text in canvas.GetComponentsInChildren<TMPro.TMP_Text>())
+            {
+                if (!text.enabled || string.IsNullOrWhiteSpace(text.text) || text.color.a < 0.05f) continue;
+                if (text.GetComponentsInParent<CanvasGroup>().Any(g => g.alpha < 0.01f)) continue;
+                var bounds = text.textBounds;
+                if (bounds.size.x <= 0 || bounds.size.y <= 0) continue;
+                var min = text.transform.TransformPoint(bounds.min);
+                var max = text.transform.TransformPoint(bounds.max);
+                var screen = Rect.MinMaxRect(Mathf.Min(min.x, max.x), Mathf.Min(min.y, max.y), Mathf.Max(min.x, max.x), Mathf.Max(min.y, max.y));
+                if (screen.width >= 1 && screen.height >= 1) result.Add(new Control(text.transform, screen));
+            }
+        }
+
+        return result;
+    }
+
     static void Add(List<Control> list, RectTransform rect)
     {
         var screen = Corners(rect);
@@ -409,11 +481,15 @@ public class PhoneUiTests : ArenaTest
         public Rect Screen;
         public string Path;
 
-        public Control(Transform transform, Rect screen)
+        /// <summary>Drawn, not only a hit area over something else (the danger level's button is invisible).</summary>
+        public bool Visible;
+
+        public Control(Transform transform, Rect screen, bool visible = true)
         {
             Transform = transform;
             Screen = screen;
             Path = PathOf(transform);
+            Visible = visible;
         }
 
         public override string ToString() => $"{Path} at {Screen.xMin:0},{Screen.yMin:0} size {Screen.width:0}x{Screen.height:0} px";
@@ -444,7 +520,7 @@ public class PhoneUiTests : ArenaTest
                 rect.GetWorldCorners(corners);
                 var screen = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
                 if (screen.width < 1 || screen.height < 1) continue;
-                result.Add(new Control(selectable.transform, screen));
+                result.Add(new Control(selectable.transform, screen, graphic != null && graphic.color.a >= 0.05f));
             }
         }
 
