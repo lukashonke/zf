@@ -229,7 +229,7 @@ MonoBehaviour:
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
   prefabId: VodyanoyMiniBoss
-  category: 0
+  category: 6
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

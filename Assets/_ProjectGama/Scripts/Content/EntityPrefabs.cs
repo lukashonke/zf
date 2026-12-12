@@ -5,7 +5,10 @@ using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Projectiles;
+using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
+using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 #if UNITY_EDITOR
@@ -100,9 +103,31 @@ namespace Assets._ProjectGama.Scripts.Content
 #endif
 
         /// <summary>
+        /// The category each entity class must have; an entity of a subclass must have its nearest listed base's.
+        /// Other classes may have any: structures are Building or Unknown case by case (the cctv of the Small Obelisk is a
+        /// Building, the Obelisk's is not), and natural objects, resources, projectiles and spawners are Unknown.
+        /// </summary>
+        private static readonly (Type type, EntityCategory category)[] CategoryOfClass =
+        {
+            (typeof(Soldier), EntityCategory.Soldier),
+            (typeof(Worker), EntityCategory.Worker),
+            (typeof(Zombie), EntityCategory.Monster),
+            (typeof(Trap), EntityCategory.Trap),
+            // Kept from the former id switch, which left it out: trap build speed upgrades do not shorten its build.
+            (typeof(SolarBurnerTrap), EntityCategory.Unknown),
+            (typeof(StationaryTrap), EntityCategory.Trap),
+            (typeof(ZombieBait), EntityCategory.Bait),
+            (typeof(PathBait), EntityCategory.Bait),
+            (typeof(PathBaitTileTrap), EntityCategory.Bait),
+            (typeof(Wall), EntityCategory.Wall),
+            (typeof(Door), EntityCategory.Wall),
+        };
+
+        /// <summary>
         /// Problems that break the prefab lookup or the UI, one line each naming the prefab: an empty prefabId on anything
         /// but a projectile (projectiles are pooled, never looked up by id), two prefabs with one prefabId, a prefab the
-        /// lookup does not return for its id, and a prefab of a category the player builds, recruits or fights without a texts.json entry.
+        /// lookup does not return for its id, an entity whose category does not fit its class (<see cref="CategoryOfClass"/>),
+        /// and a prefab of a category the player builds, recruits or fights without a texts.json entry.
         /// Content naming an unknown id fails when it loads (ContentJson's PrefabIdConverter).
         /// </summary>
         public static List<string> Validate(IReadOnlyList<GameObject> prefabs, Func<string, GameObject> lookup)
@@ -123,6 +148,14 @@ namespace Assets._ProjectGama.Scripts.Content
                 if (lookup(prefab.GetEntity().prefabId) != prefab)
                     errors.Add($"{Describe(prefab)}: Gamesystem.GetPrefabById({prefab.GetEntity().prefabId}) does not return it.");
 
+            foreach (var prefab in prefabs)
+            foreach (var entity in prefab.GetComponentsInChildren<Entity>(true))
+            {
+                var rule = CategoryOfClass.Where(r => r.type.IsInstanceOfType(entity)).OrderByDescending(r => Depth(r.type)).FirstOrDefault();
+                if (rule.type != null && entity.category != rule.category)
+                    errors.Add($"{Describe(prefab)}: {entity.name} is a {entity.GetType().Name}, so its category must be {rule.category}, not {entity.category}.");
+            }
+
             foreach (var prefab in registered)
             {
                 var entity = prefab.GetEntity();
@@ -130,6 +163,13 @@ namespace Assets._ProjectGama.Scripts.Content
                     errors.Add($"{Describe(prefab)}: {entity.prefabId} is a {entity.category} without an entry in texts.json, so the UI shows no name for it.");
             }
             return errors;
+        }
+
+        private static int Depth(Type type)
+        {
+            var depth = 0;
+            for (var t = type; t != null; t = t.BaseType) depth++;
+            return depth;
         }
 
         private static string Describe(GameObject prefab)
