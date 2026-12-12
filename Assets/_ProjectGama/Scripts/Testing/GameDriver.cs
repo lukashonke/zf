@@ -602,6 +602,12 @@ namespace Assets._ProjectGama.Scripts.Testing
             }
         }
 
+        public IReadOnlyList<string> ValidateSceneEntities()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            return EntityPrefabs.ValidateSceneEntities(scene.name, scene.GetRootGameObjects(), EntityPrefabs.All);
+        }
+
         private static T ParseEnum<T>(string name) where T : struct, Enum
         {
             if (Enum.TryParse<T>(name, false, out var value) && Enum.IsDefined(typeof(T), value))
