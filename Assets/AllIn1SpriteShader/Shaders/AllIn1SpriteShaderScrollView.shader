@@ -299,7 +299,7 @@
 				#pragma shader_feature BILBOARDY_ON
 
 				#include "UnityCG.cginc"
-				#include "AllIn1OneShaderFunctions.cginc"
+				#include "Assets/AllIn1SpriteShader/Resources/AllIn1OneShaderFunctions.cginc"
 
 				struct appdata
 				{
