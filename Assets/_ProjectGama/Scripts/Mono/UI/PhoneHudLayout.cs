@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.TouchInput;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -121,6 +122,14 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         private RectTransform orderTooltip;
         private RectTransform hoverPanel;
         private BuildMenuItem pinnedBuildItem;
+        private RectTransform buildTooltipText;
+        private float buildTooltipBarHeight;
+        private readonly Dictionary<RectTransform, TMP_Text> orderDescriptions = new Dictionary<RectTransform, TMP_Text>();
+
+        // Messages under the top bar.
+        private RectTransform buildingModeIndicator;
+        private RectTransform buildWizard;
+        private float messagesBottom;
 
         public PhoneHudLayout(RectTransform root, RectRecorder recorder)
         {
@@ -516,6 +525,8 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             var b = bottom + Margin;
             var toolbarLeft = width - right - Margin - TouchToolbar.ButtonWidth - Margin;
             var topLimit = height - Mathf.Max(stateBottom, top + topBarHeight) - Margin;
+            // The build mode hint and the room wizard sit under the top bar; the info slot stays below them.
+            if (IsShown(buildingModeIndicator) || IsShown(buildWizard)) topLimit = Mathf.Min(topLimit, height - messagesBottom - Margin);
 
             var leftColumnTop = LayoutMinimapButtons(l, b);
             var slotX = l + minimapSize.x + Margin;
@@ -559,7 +570,12 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                 PlaceUpgradeTooltip();
             }
 
-            if (tooltip != null) PlaceAt(tooltip, slot, FitScale(tooltip, slot, slotRight, topLimit));
+            if (tooltip != null)
+            {
+                FitTooltipHeight(tooltip);
+                PlaceAt(tooltip, slot, FitScale(tooltip, slot, slotRight, topLimit));
+            }
+
             if (hover) PlaceHoverPanel(slot, slotRight, topLimit);
 
             LayoutCategories(middleX, b);
@@ -750,6 +766,10 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             var editor = Editor;
             buildTooltip = editor != null && editor.buildTooltip != null ? (RectTransform) editor.buildTooltip.transform : null;
             orderTooltip = editor != null && editor.orderTooltip != null ? (RectTransform) editor.orderTooltip.transform : null;
+            buildTooltipText = buildTooltip != null ? FindIn(buildTooltip, "ContentText") : null;
+            var buildTooltipBar = buildTooltip != null ? FindIn(buildTooltip, "Bar") : null;
+            buildTooltipBarHeight = buildTooltipBar != null ? buildTooltipBar.rect.height : 0;
+            orderDescriptions.Clear();
             var hoverManager = Gamesystem.Instance != null ? Gamesystem.Instance.HoverSelectorManager : null;
             hoverPanel = hoverManager != null && hoverManager.unitInfoPanelTemplate != null ? (RectTransform) hoverManager.unitInfoPanelTemplate.transform : null;
             if (hoverManager != null && hoverPanel != null) StyleHoverPanel(hoverManager);
@@ -875,6 +895,55 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             }
         }
 
+        /// <summary>
+        /// A tooltip is as high as its text needs (the desktop's are fixed and mostly empty), so it stays low on the
+        /// bottom edge: a build item's lists its texts in a layout group under its title bar, an order's has one
+        /// description under its title.
+        /// </summary>
+        private void FitTooltipHeight(RectTransform tooltip)
+        {
+            float tooltipHeight;
+            if (tooltip == buildTooltip)
+            {
+                if (buildTooltipText == null) return;
+                tooltipHeight = buildTooltipBarHeight + LayoutUtility.GetPreferredHeight(buildTooltipText) + TextGap;
+            }
+            else
+            {
+                if (!orderDescriptions.TryGetValue(tooltip, out var description))
+                {
+                    var rect = FindIn(tooltip, "Description");
+                    description = rect != null ? rect.GetComponent<TMP_Text>() : null;
+                    orderDescriptions[tooltip] = description;
+                }
+
+                if (description == null) return;
+                var descriptionRect = description.rectTransform;
+                // An order without a description (Sell) is its title alone.
+                var textHeight = HasText(description) ? TextHeight(description) : 0;
+                tooltipHeight = textHeight > 0 ? OrderTitleHeight + textHeight + TextGap : OrderTitleHeight;
+                // The description is anchored to the tooltip's centre: put its top under the title.
+                var position = new Vector2(descriptionRect.anchoredPosition.x,
+                    tooltipHeight * (descriptionRect.anchorMin.y - 0.5f) + tooltipHeight / 2 - OrderTitleHeight - textHeight * (1 - descriptionRect.pivot.y));
+                var size = new Vector2(descriptionRect.sizeDelta.x, textHeight);
+                if (descriptionRect.anchoredPosition != position || descriptionRect.sizeDelta != size)
+                {
+                    recorder.Record(descriptionRect);
+                    descriptionRect.sizeDelta = size;
+                    descriptionRect.anchoredPosition = position;
+                }
+            }
+
+            if (Mathf.Approximately(tooltip.sizeDelta.y, tooltipHeight)) return;
+            recorder.Record(tooltip);
+            tooltip.sizeDelta = new Vector2(tooltip.sizeDelta.x, tooltipHeight);
+        }
+
+        /// <summary>An order tooltip's title bar and the gap under it.</summary>
+        private const float OrderTitleHeight = 36f;
+
+        private static bool IsShown(RectTransform rect) => rect != null && rect.gameObject.activeInHierarchy;
+
         /// <summary>Scale at which a tooltip fits the info slot: its full size where there is room.</summary>
         private static float FitScale(RectTransform tooltip, Vector2 slot, float slotRight, float topLimit)
         {
@@ -923,6 +992,10 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             public RectTransform Upgrades, Dropdowns, BuildingInfo, Description, Actions, ActionList, BuildingQueue;
             public RectTransform[] UpgradeRows, UpgradeTooltips, DropdownRows, DropdownControls;
 
+            /// <summary>The description's title bar height and its two texts, stacked from the top of its content.</summary>
+            public float DescriptionBarHeight, DescriptionTextTop;
+            public TMP_Text Brief, Additional;
+
             public static EntityInfoParts Of(RectTransform card)
             {
                 var parts = new EntityInfoParts
@@ -934,6 +1007,17 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                     Actions = FindIn(card, "EntityActions"),
                 };
                 parts.ActionList = parts.Actions != null ? FindIn(parts.Actions, "ItemActionsPanel") : null;
+                if (parts.Description != null)
+                {
+                    var bar = FindIn(parts.Description, "Bar");
+                    parts.DescriptionBarHeight = bar != null ? bar.rect.height : 0;
+                    var brief = FindIn(parts.Description, "ItemBriefDescription");
+                    var additional = FindIn(parts.Description, "ItemAdditionalDescription");
+                    parts.Brief = brief != null ? brief.GetComponent<TMP_Text>() : null;
+                    parts.Additional = additional != null ? additional.GetComponent<TMP_Text>() : null;
+                    parts.DescriptionTextTop = brief != null ? -brief.offsetMax.y : 0;
+                }
+
                 parts.BuildingQueue = parts.BuildingInfo != null ? FindIn(parts.BuildingInfo, "BuildingQueue") : null;
 
                 var rows = new List<RectTransform>();
@@ -978,7 +1062,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         /// <summary>What the card holds now, and the size it needs at a scale.</summary>
         private struct CardShape
         {
-            public float BaseHeight, DescriptionWidth, MiddleWidth, ActionCellWidth, ActionSpacing, ActionPadding, ActionPaddingVertical;
+            public float BuildingHeight, DescriptionHeight, DescriptionWidth, MiddleWidth, ActionCellWidth, ActionSpacing, ActionPadding, ActionPaddingVertical;
             public int Actions, ActionColumns, ActionRows, UpgradeRows;
             public float UpgradeRowHeight;
             public bool Dropdowns;
@@ -996,16 +1080,27 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
             public float ActionListHeight(float scale) => ActionPaddingVertical + ActionRows * ActionCell(scale) + Mathf.Max(0, ActionRows - 1) * ActionSpacing;
 
-            public float UpgradeHeight(float scale) => Mathf.Max(UpgradeRowHeight, Control(scale));
+            /// <summary>An upgrade's row: a finger high, with room around the desktop's content, which fills its 51 units.</summary>
+            public float UpgradeHeight(float scale) => Mathf.Max(UpgradeRowHeight + 2 * RowInset, Control(scale));
 
-            /// <summary>The card's own height (sections), without the dropdowns above it, in card units.</summary>
+            public float ActionsHeight(float scale) => Actions > 0 ? ActionListHeight(scale) + 2 * Margin : 0;
+
+            /// <summary>
+            /// The card's own height (sections), without the dropdowns above it, in card units: as high as its tallest
+            /// content (the description's text, the actions, the upgrades, a building's queue), not the desktop's fixed 205.
+            /// </summary>
             public float BodyHeight(float scale)
             {
-                var height = BaseHeight;
-                if (Actions > 0) height = Mathf.Max(height, ActionListHeight(scale) + 2 * Margin);
+                var height = Mathf.Max(MinCardHeight, DescriptionHeight, BuildingHeight, ActionsHeight(scale));
                 if (UpgradeRows > 0) height = Mathf.Max(height, UpgradeRows * UpgradeHeight(scale) + (UpgradeRows + 1) * Margin);
                 return height;
             }
+
+            /// <summary>
+            /// A framed section's height: its content's, docked to the card's bottom; the card's own when that is close,
+            /// so sections of nearly the same height line up.
+            /// </summary>
+            public static float SectionHeight(float content, float body) => content >= body * AlignSections ? body : Mathf.Max(MinCardHeight, content);
 
             public float DropdownsHeight(float scale) => Dropdowns ? Control(scale) + 8 : 0;
 
@@ -1014,6 +1109,15 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         }
 
         private const float CardGap = 4f;
+
+        /// <summary>The lowest a card's section gets: a title bar and two lines of text.</summary>
+        private const float MinCardHeight = 80f;
+
+        /// <summary>Sections at least this share of the card's height take its full height.</summary>
+        private const float AlignSections = 0.8f;
+
+        /// <summary>Space between the description's texts and under the last one.</summary>
+        private const float TextGap = 8f;
 
         /// <summary>Most actions (Kill, Delete, Rotate, ...) in one column of the card; more go into further columns.</summary>
         private const int ActionRowsPerColumn = 3;
@@ -1024,7 +1128,8 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             var parts = entityInfoParts;
             var shape = new CardShape
             {
-                BaseHeight = entityInfoHeight,
+                BuildingHeight = IsActive(parts.BuildingInfo) ? entityInfoHeight : 0,
+                DescriptionHeight = DescriptionHeight(parts),
                 DescriptionWidth = parts.Description != null ? parts.Description.rect.width : 0,
                 Dropdowns = HasActiveChild(parts.Dropdowns),
             };
@@ -1059,6 +1164,43 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             }
 
             return shape;
+        }
+
+        /// <summary>Height the description needs for its title bar and texts.</summary>
+        private static float DescriptionHeight(EntityInfoParts parts)
+        {
+            if (parts.Description == null || parts.Brief == null) return 0;
+            var height = parts.DescriptionBarHeight + parts.DescriptionTextTop + TextHeight(parts.Brief);
+            if (HasText(parts.Additional)) height += TextGap + TextHeight(parts.Additional);
+            return height + TextGap;
+        }
+
+        private static bool HasText(TMP_Text text) => text != null && text.gameObject.activeSelf && !string.IsNullOrEmpty(text.text);
+
+        private static float TextHeight(TMP_Text text) => Mathf.Max(18f, text.preferredHeight);
+
+        /// <summary>Stacks the description's texts from the top, each as high as its text.</summary>
+        private void StackDescription(EntityInfoParts parts)
+        {
+            if (parts.Brief == null) return;
+            var y = parts.DescriptionTextTop;
+            y = PlaceText(parts.Brief.rectTransform, y, TextHeight(parts.Brief));
+            if (HasText(parts.Additional)) PlaceText(parts.Additional.rectTransform, y + TextGap, TextHeight(parts.Additional));
+        }
+
+        /// <summary>Puts a top-anchored text <paramref name="top"/> units under its parent's top, <paramref name="textHeight"/> high. Returns its bottom.</summary>
+        private float PlaceText(RectTransform rect, float top, float textHeight)
+        {
+            var min = new Vector2(rect.offsetMin.x, -top - textHeight);
+            var max = new Vector2(rect.offsetMax.x, -top);
+            if (rect.offsetMin != min || rect.offsetMax != max)
+            {
+                recorder.Record(rect);
+                rect.offsetMin = min;
+                rect.offsetMax = max;
+            }
+
+            return top + textHeight;
         }
 
         /// <summary>The largest scale up to <paramref name="scale"/> at which the card fits under <paramref name="room"/> units.</summary>
@@ -1100,6 +1242,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                     var button = item.GetComponentInChildren<Button>(true);
                     if (button == null) continue;
                     var rect = (RectTransform) button.transform;
+                    PadLabel(button);
                     if (Mathf.Approximately(rect.sizeDelta.y, cell.y)) continue;
                     recorder.Record(rect);
                     rect.sizeDelta = new Vector2(rect.sizeDelta.x, cell.y);
@@ -1126,6 +1269,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                     if (row.sizeDelta != size) row.sizeDelta = size;
                     var position = new Vector2(row.anchoredPosition.x, -Margin - rowHeight * (1 - row.pivot.y) - i % 3 * (rowHeight + Margin));
                     if (row.anchoredPosition != position) row.anchoredPosition = position;
+                    InsetRow(row, parts.UpgradeTooltips[i], (rowHeight - RecordedHeight(row)) / 2);
                 }
             }
 
@@ -1142,12 +1286,13 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                 }
             }
 
-            // The sections left to right, each as high as the card.
+            // The sections left to right on the card's bottom edge, each as high as its content.
+            StackDescription(parts);
             var middleX = shape.DescriptionWidth + CardGap;
-            PlaceSection(parts.Description, shape.DescriptionWidth, 0, body);
+            PlaceSection(parts.Description, shape.DescriptionWidth, 0, CardShape.SectionHeight(shape.DescriptionHeight, body));
             PlaceSection(parts.Upgrades, parts.Upgrades != null ? parts.Upgrades.rect.width : 0, middleX, body);
             PlaceSection(parts.BuildingInfo, parts.BuildingInfo != null ? parts.BuildingInfo.rect.width : 0, middleX, body);
-            PlaceSection(parts.Actions, shape.ActionsColumnWidth, shape.Width - shape.ActionsColumnWidth, body);
+            PlaceSection(parts.Actions, shape.ActionsColumnWidth, shape.Width - shape.ActionsColumnWidth, CardShape.SectionHeight(shape.ActionsHeight(scale), body));
 
             // Role and policy: a finger high, above the card.
             if (shape.Dropdowns)
@@ -1176,14 +1321,63 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             }
         }
 
-        /// <summary>Puts a card section at <paramref name="x"/> from the card's left edge, as high as the card.</summary>
-        private void PlaceSection(RectTransform section, float sectionWidth, float x, float cardHeight)
+        /// <summary>
+        /// Keeps an upgrade row's content (title, level, costs) clear of its frame: the content anchored to the top moves
+        /// down, the one anchored to the bottom up, both in from the sides.
+        /// </summary>
+        private void InsetRow(RectTransform row, RectTransform tooltip, float vertical)
+        {
+            for (var i = 0; i < row.childCount; i++)
+            {
+                var child = (RectTransform) row.GetChild(i);
+                if (child == tooltip || child.anchorMin == Vector2.zero && child.anchorMax == Vector2.one) continue;
+                if (!originalPositions.TryGetValue(child, out var original))
+                {
+                    original = child.anchoredPosition;
+                    originalPositions[child] = original;
+                    recorder.Record(child);
+                }
+
+                var x = child.anchorMax.x <= 0.5f || child.anchorMin.x < child.anchorMax.x ? RowInset : child.anchorMin.x >= 0.5f ? -RowInset : 0;
+                var y = child.anchorMin.y >= 0.5f ? -vertical : vertical;
+                var position = original + new Vector2(x, y);
+                if (child.anchoredPosition != position) child.anchoredPosition = position;
+            }
+        }
+
+        /// <summary>Space between an upgrade row's frame and its content.</summary>
+        private const float RowInset = 5f;
+
+        private readonly Dictionary<RectTransform, Vector2> originalPositions = new Dictionary<RectTransform, Vector2>();
+
+        /// <summary>An action's label (Change trigger, Rotate right) keeps clear of its button's frame, on one line, shrinking to fit.</summary>
+        private void PadLabel(Button button)
+        {
+            if (!recordedOnce.Add(button)) return;
+            var label = button.GetComponentInChildren<TMP_Text>(true);
+            if (label == null) return;
+            var (margin, autoSize, min, max, wrapping) = (label.margin, label.enableAutoSizing, label.fontSizeMin, label.fontSizeMax, label.textWrappingMode);
+            recorder.OnRestore(() =>
+            {
+                if (label != null) (label.margin, label.enableAutoSizing, label.fontSizeMin, label.fontSizeMax, label.textWrappingMode) = (margin, autoSize, min, max, wrapping);
+            });
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.margin = new Vector4(LabelPadding, 0, LabelPadding, 0);
+            label.fontSizeMax = label.fontSize;
+            label.fontSizeMin = Mathf.Min(label.fontSize, 10f);
+            label.enableAutoSizing = true;
+        }
+
+        private const float LabelPadding = 6f;
+
+        /// <summary>Puts a card section at <paramref name="x"/> from the card's left edge, on its bottom edge.</summary>
+        private void PlaceSection(RectTransform section, float sectionWidth, float x, float sectionHeight)
         {
             if (section == null) return;
             recorder.Record(section);
-            var size = new Vector2(section.anchorMin.x == section.anchorMax.x ? sectionWidth : section.sizeDelta.x, cardHeight);
+            var size = new Vector2(section.anchorMin.x == section.anchorMax.x ? sectionWidth : section.sizeDelta.x, sectionHeight);
             if (section.sizeDelta != size) section.sizeDelta = size;
-            var position = new Vector2(PivotX(section, x, sectionWidth, entityInfo.sizeDelta.x), cardHeight * section.pivot.y);
+            var position = new Vector2(PivotX(section, x, sectionWidth, entityInfo.sizeDelta.x), sectionHeight * section.pivot.y);
             if (section.anchoredPosition != position) section.anchoredPosition = position;
         }
 
@@ -1268,6 +1462,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                 }
             }
 
+            messagesBottom = stateBottom + Margin;
             foreach (var name in new[] { "BuildWizard", "BuildingModeIndicator" })
             {
                 foreach (var bar in Children(name))
@@ -1275,6 +1470,9 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                     var room = SafeWidth - 2 * (TouchToolbar.ButtonWidth + 2 * Margin);
                     var scale = Mathf.Min(1f, room / bar.rect.width);
                     Place(bar, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2((left - right) / 2f, -stateBottom - Margin), scale);
+                    messagesBottom = Mathf.Max(messagesBottom, stateBottom + Margin + bar.rect.height * scale);
+                    if (name == "BuildWizard") buildWizard = bar;
+                    else buildingModeIndicator = bar;
                 }
             }
 
