@@ -113,8 +113,6 @@ namespace Assets._ProjectGama.Scripts.Content
             (typeof(Worker), EntityCategory.Worker),
             (typeof(Zombie), EntityCategory.Monster),
             (typeof(Trap), EntityCategory.Trap),
-            // Kept from the former id switch, which left it out: trap build speed upgrades do not shorten its build.
-            (typeof(SolarBurnerTrap), EntityCategory.Unknown),
             (typeof(StationaryTrap), EntityCategory.Trap),
             (typeof(ZombieBait), EntityCategory.Bait),
             (typeof(PathBait), EntityCategory.Bait),

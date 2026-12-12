@@ -353,7 +353,7 @@ MonoBehaviour:
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
   prefabId: SolarBurner
-  category: 0
+  category: 3
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
