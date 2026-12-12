@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Assets._ProjectGama.Scripts.Content
 {
     /// <summary>
-    /// The assets that content files name by path, for a player build, where there is no AssetDatabase.
+    /// The assets that content files name by path and every entity prefab (EntityPrefabs), for a player build, where there is no AssetDatabase.
     /// ContentBuildStep (editor) writes it into a Resources folder before each player build and deletes it after;
     /// it never exists in the project otherwise.
     /// </summary>
@@ -26,17 +26,30 @@ namespace Assets._ProjectGama.Scripts.Content
 
         public List<Entry> entries = new List<Entry>();
 
+        /// <summary>EntityPrefabs.Scan at build time.</summary>
+        public List<GameObject> entityPrefabs = new List<GameObject>();
+
+        private static ContentAssetRegistry loaded;
         private static Dictionary<string, UnityEngine.Object[]> byPath;
+
+        private static ContentAssetRegistry Loaded
+        {
+            get
+            {
+                if (loaded != null) return loaded;
+                loaded = Resources.Load<ContentAssetRegistry>(ResourceName);
+                if (loaded == null)
+                    throw new InvalidOperationException($"No {ResourceName} in Resources: this player was built without ContentBuildStep.");
+                Debug.Log($"{ResourceName}: {loaded.entries.Count} content asset path(s), {loaded.entityPrefabs.Count} entity prefab(s).");
+                return loaded;
+            }
+        }
+
+        public static IReadOnlyList<GameObject> EntityPrefabs => Loaded.entityPrefabs;
 
         public static UnityEngine.Object Find(string path, Type type)
         {
-            if (byPath == null)
-            {
-                var registry = Resources.Load<ContentAssetRegistry>(ResourceName);
-                if (registry == null)
-                    throw new InvalidOperationException($"No {ResourceName} in Resources: this player was built without ContentBuildStep.");
-                byPath = registry.entries.ToDictionary(e => e.path, e => e.assets);
-            }
+            byPath ??= Loaded.entries.ToDictionary(e => e.path, e => e.assets);
             return byPath.TryGetValue(path, out var assets) ? assets.FirstOrDefault(type.IsInstanceOfType) : null;
         }
     }
