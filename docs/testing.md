@@ -119,6 +119,7 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `TouchTests.Tapping_the_hud_does_not_reach_the_map` | A tap on a HUD panel neither deselects nor orders the selected unit. |
 | `TouchTests.Build_item_is_placed_only_when_the_player_confirms` | In build mode a tap only moves the ghost; the toolbar's Build places the item there, Cancel leaves build mode. |
 | `TouchTests.Wall_line_is_built_when_confirmed_and_dropped_when_cancelled` | A drawn wall line costs nothing until Build; Cancel drops it (Build hides, nothing paid) and keeps the tool; Build pays for every tile. |
+| `TouchTests.Drawn_wall_line_survives_a_two_finger_pan_and_is_built_on_confirm` | A drawn wall line still waits for Build after a two-finger pan, and Build then pays for every tile. |
 | `TouchTests.Aimed_skill_fires_at_the_tap_and_cancel_stops_aiming` | The toolbar's Cancel stops aiming a skill; a tap fires it without also ordering a move. |
 | `TouchTests.Tapping_the_minimap_moves_the_view` | A tap on the minimap moves the camera. |
 | `TouchTests.Mouse_takes_over_again_after_touch` | After touch, a mouse click selects again and the touch toolbar hides. |

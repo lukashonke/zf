@@ -120,6 +120,30 @@ public sealed class SimulatedTouch : IDisposable
         yield return null;
     }
 
+    /// <summary>
+    /// Two fingers, a frame apart as real fingers land, either side of the point, move together by the offset and lift.
+    /// </summary>
+    public IEnumerator TwoFingerPan(Vector2 from, Vector2 offset, int steps = 6)
+    {
+        var spread = new Vector2(60, 0);
+        var a = Down(from - spread);
+        yield return null;
+        var b = Down(from + spread);
+        yield return null;
+        for (var i = 1; i <= steps; i++)
+        {
+            var delta = offset * i / steps;
+            Move(a, from - spread + delta);
+            Move(b, from + spread + delta);
+            yield return null;
+        }
+
+        Up(a, from - spread + offset);
+        Up(b, from + spread + offset);
+        yield return null;
+        yield return null;
+    }
+
     /// <summary>Two fingers, either side of the centre, move from one distance apart to the other (both lift at the end).</summary>
     public IEnumerator Pinch(Vector2 center, float fromDistance, float toDistance, int steps = 6)
     {

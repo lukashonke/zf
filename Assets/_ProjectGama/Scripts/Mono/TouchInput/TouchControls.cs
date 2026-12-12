@@ -51,6 +51,7 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             LongPress,
             DragSelect,
             Ghost,
+            BuildDragUndecided,
             BuildDrag,
             TriggerPaint,
             Aim,
@@ -253,11 +254,6 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
                     return;
                 }
 
-                if (BuildDragPending)
-                {
-                    AbortPendingDrag();
-                }
-
                 primaryId = touch.touchId;
                 start = last = pos;
                 startTime = Time.unscaledTime;
@@ -276,8 +272,9 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
                         PressDragButton(pos);
                         break;
                     case Mode.BuildDrag:
-                        gesture = Gesture.BuildDrag;
-                        PressDragButton(pos);
+                        // Nothing is drawn until the finger moves or lifts: a second finger first makes this a pan or
+                        // pinch, which keeps a drawn line waiting for Build.
+                        gesture = Gesture.BuildDragUndecided;
                         break;
                     case Mode.BuildGhost:
                         gesture = Gesture.Ghost;
@@ -387,9 +384,20 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
                     aimMoved |= moved;
                     GamePointer.SetTouchPosition(pos);
                     break;
+                case Gesture.BuildDragUndecided:
+                    if (moved) StartBuildDrag();
+                    break;
             }
 
             last = pos;
+        }
+
+        /// <summary>A one-finger build drag commits: it replaces a drawn drag still waiting for Build.</summary>
+        private void StartBuildDrag()
+        {
+            if (BuildDragPending) AbortPendingDrag();
+            gesture = Gesture.BuildDrag;
+            PressDragButton(start);
         }
 
         /// <summary>Box select from where the long press started; with units selected, a formation line for them.</summary>
@@ -466,6 +474,11 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
                 case Gesture.TriggerPaint:
                     GamePointer.SetTouchPosition(pos);
                     dragButton.TouchRelease();
+                    break;
+                case Gesture.BuildDragUndecided:
+                    // A tap draws a one-tile drag.
+                    StartBuildDrag();
+                    BuildDragPending = true;
                     break;
                 case Gesture.BuildDrag:
                     GamePointer.SetTouchPosition(pos);

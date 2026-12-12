@@ -249,6 +249,29 @@ public class TouchTests : ArenaTest
     }
 
     [UnityTest]
+    public IEnumerator Drawn_wall_line_survives_a_two_finger_pan_and_is_built_on_confirm()
+    {
+        Game.RevealMap();
+        Game.AddResource("Wood", 200);
+        var row = BuildableRow();
+        yield return LookAt(row[1]);
+        var wood = Game.GetResource("Wood");
+
+        yield return touch.Tap(Game.BuildMenuButtonScreenPosition("Walls"));
+        yield return touch.Tap(Game.BuildMenuButtonScreenPosition("Walls", "Wooden Wall"));
+        yield return touch.Drag(OnScreen(row[0]), OnScreen(row[3]));
+
+        var holder = GameObject.Find("CameraHolder").transform;
+        var before = holder.position;
+        yield return touch.TwoFingerPan(new Vector2(Screen.width * 0.4f, Screen.height * 0.5f), new Vector2(0, 80));
+        Assert.That(Vector2.Distance(holder.position, before), Is.GreaterThan(0.1f), "Two fingers must pan the view in build mode.");
+        Assert.That(ToolbarShows("Confirm"), Is.True, "The drawn wall must still wait for Build after a two-finger pan.");
+
+        yield return TapToolbar("Confirm");
+        Assert.That(Game.GetResource("Wood"), Is.EqualTo(wood - 4 * 2), "Build after a pan must place, and pay for, the four drawn wall tiles (2 wood each).");
+    }
+
+    [UnityTest]
     public IEnumerator Aimed_skill_fires_at_the_tap_and_cancel_stops_aiming()
     {
         var vanDinci = Game.Spawn("VanDinci", At(0, 0));
