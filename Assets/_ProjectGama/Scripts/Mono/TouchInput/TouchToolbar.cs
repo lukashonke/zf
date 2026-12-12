@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.UI;
 using TMPro;
 using UnityEngine;
@@ -25,6 +26,8 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
         private CanvasScaler scaler;
         private RectTransform column;
         private readonly Dictionary<string, Button> buttons = new Dictionary<string, Button>();
+        private readonly Dictionary<string, TextMeshProUGUI> labels = new Dictionary<string, TextMeshProUGUI>();
+        private readonly List<Character> selected = new List<Character>();
         private Sprite sprite;
         private Image.Type spriteType;
         private TMP_FontAsset font;
@@ -121,6 +124,7 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             text.raycastTarget = false;
 
             buttons[name] = button;
+            labels[name] = text;
         }
 
         private void LateUpdate() => Refresh();
@@ -142,7 +146,8 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             var selector = Gamesystem.Instance.GameobjectSelector;
             var mode = Controls.CurrentMode;
             var building = mode == TouchControls.Mode.BuildGhost || mode == TouchControls.Mode.BuildDrag;
-            var anySelected = selector.GetSelectedCharacters().Count > 0 || selector.GetSingleSelectedEntity() != null;
+            selector.CollectSelectedCharacters(selected);
+            var anySelected = selected.Count > 0 || selector.GetSingleSelectedEntity() != null;
 
             Show("Confirm", building && (mode == TouchControls.Mode.BuildGhost || Controls.BuildDragPending)
                             || mode == TouchControls.Mode.Aim || mode == TouchControls.Mode.TrapTrigger,
@@ -151,7 +156,7 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             Show("Rotate", mode == TouchControls.Mode.BuildGhost && editor.placeholder != null);
             Show("Erase", building || mode == TouchControls.Mode.TrapTrigger, active: Controls.EraseMode);
             Show("Deselect", mode == TouchControls.Mode.Default && anySelected);
-            Show("Add", mode == TouchControls.Mode.Default && selector.GetSelectedCharacters().Count > 0, active: GamePointer.TouchModifier);
+            Show("Add", mode == TouchControls.Mode.Default && selected.Count > 0, active: GamePointer.TouchModifier);
             Show("Target", mode == TouchControls.Mode.Default && selector.GetSingleSelectedEntity() != null, active: Controls.CommandArmed);
         }
 
@@ -163,7 +168,7 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             ((Image) button.targetGraphic).color = active ? Active : Normal;
             if (label != null)
             {
-                var text = button.GetComponentInChildren<TextMeshProUGUI>();
+                var text = labels[name];
                 if (text.text != label) text.text = label;
             }
         }

@@ -516,6 +516,32 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
         
+        /// <summary>GetSelectedCharacters into the caller's list, without allocating (for code that asks every frame).</summary>
+        public void CollectSelectedCharacters(List<Character> into)
+        {
+            into.Clear();
+            var holder = GameobjectHolder.Instance;
+            if (isSelectingZombies)
+            {
+                foreach (var zombie in holder.zombies)
+                {
+                    if (zombie.IsSelectedByPlayer) into.Add(zombie);
+                }
+
+                return;
+            }
+
+            foreach (var soldier in holder.soldiers)
+            {
+                if (soldier.IsSelectedByPlayer) into.Add(soldier);
+            }
+
+            foreach (var worker in holder.workers)
+            {
+                if (worker.IsSelectedByPlayer && !holder.soldiers.Contains(worker)) into.Add(worker);
+            }
+        }
+
         public List<Entity> GetSelectedEntities()
         {
             return selectedEntities;

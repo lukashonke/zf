@@ -59,6 +59,11 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         private RectTransform categories;
         private RectTransform minimap;
         private RectTransform entityInfo;
+        private EntityInfoParts entityInfoParts;
+        private readonly List<RectTransform> orderSlots = new List<RectTransform>();
+        private int orderChildCount = -1;
+        private readonly List<GridLayoutGroup> itemPanels = new List<GridLayoutGroup>();
+        private int rootChildCount = -1;
         private HorizontalLayoutGroup categoryRow;
         private Vector2 timeControlsSize;
         private float topBarHeight;
@@ -94,7 +99,10 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             hidden.Clear();
         }
 
-        /// <summary>Follows what the game shows: panel sizes from the items and orders they hold, hidden objects stay hidden.</summary>
+        /// <summary>
+        /// Follows what the game shows: panel sizes from the items and orders they hold, hidden objects stay hidden.
+        /// Runs every frame, so it allocates nothing: it walks children by index and keeps what it looked up by name.
+        /// </summary>
         public void Update()
         {
             foreach (var go in hidden)
@@ -276,8 +284,9 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             var rowWidth = 0f;
             var rowHeight = 0f;
             var count = 0;
-            foreach (RectTransform child in categories)
+            for (var i = 0; i < categories.childCount; i++)
             {
+                var child = (RectTransform) categories.GetChild(i);
                 if (!child.gameObject.activeSelf) continue;
                 rowWidth += child.rect.width;
                 rowHeight = Mathf.Max(rowHeight, child.rect.height);
@@ -293,8 +302,9 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
             // The buttons hang below the row on the desktop; lift the row so their lower edge is on the safe area's.
             var lowest = float.MaxValue;
-            foreach (RectTransform child in categories)
+            for (var i = 0; i < categories.childCount; i++)
             {
+                var child = (RectTransform) categories.GetChild(i);
                 if (!child.gameObject.activeSelf) continue;
                 var min = categories.InverseTransformPoint(child.TransformPoint(child.rect.min)).y - categories.rect.yMin;
                 lowest = Mathf.Min(lowest, min);
@@ -312,10 +322,22 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         private void SizeOrders()
         {
             if (rightPanel == null || orders == null) return;
-            var count = 0;
-            foreach (RectTransform slot in orders)
+            if (orders.childCount != orderChildCount)
             {
-                if (!slot.name.StartsWith("Order") || !slot.gameObject.activeSelf) continue;
+                // Object.name allocates a string; read the slot names only when the container's children change.
+                orderChildCount = orders.childCount;
+                orderSlots.Clear();
+                for (var i = 0; i < orders.childCount; i++)
+                {
+                    var child = (RectTransform) orders.GetChild(i);
+                    if (child.name.StartsWith("Order")) orderSlots.Add(child);
+                }
+            }
+
+            var count = 0;
+            foreach (var slot in orderSlots)
+            {
+                if (slot == null || !slot.gameObject.activeSelf) continue;
                 recorder.Record(slot);
                 slot.anchorMin = slot.anchorMax = slot.pivot = new Vector2(0, 1);
                 slot.anchoredPosition = new Vector2(5 + count % OrderColumns * (OrderCell + OrderSpacing), -5 - count / OrderColumns * (OrderCell + OrderSpacing));
@@ -342,17 +364,31 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             var ordersWidth = rightPanel != null && rightPanel.sizeDelta.x > 0 ? rightPanel.sizeDelta.x : 0;
             var available = width - x - right - ordersWidth - Margin;
 
-            foreach (RectTransform panel in root)
+            if (root.childCount != rootChildCount)
             {
-                if (!panel.name.StartsWith("ItemSelectorPanel") || !panel.gameObject.activeSelf) continue;
-                var grid = panel.GetComponent<GridLayoutGroup>();
-                if (grid == null) continue;
+                // The game adds and removes item panels at the canvas root; find them again only when the root changes.
+                rootChildCount = root.childCount;
+                itemPanels.Clear();
+                for (var i = 0; i < root.childCount; i++)
+                {
+                    var child = root.GetChild(i);
+                    if (!child.name.StartsWith("ItemSelectorPanel")) continue;
+                    var found = child.GetComponent<GridLayoutGroup>();
+                    if (found != null) itemPanels.Add(found);
+                }
+            }
+
+            foreach (var grid in itemPanels)
+            {
+                if (grid == null || !grid.gameObject.activeSelf) continue;
+                var panel = (RectTransform) grid.transform;
                 recorder.Record(panel);
 
                 // The items are drawn at a smaller scale than their cells; grow the panel until an item is 60 units.
                 var itemScale = 1f;
-                foreach (Transform item in panel)
+                for (var i = 0; i < panel.childCount; i++)
                 {
+                    var item = panel.GetChild(i);
                     if (!item.gameObject.activeSelf) continue;
                     itemScale = item.localScale.x * ((RectTransform) item).rect.width / 60f;
                     break;
@@ -385,21 +421,50 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                 // Two objects share the name; the card is the one anchored to the bottom right.
                 if (info.anchorMin != new Vector2(1, 0)) continue;
                 entityInfo = info;
+                entityInfoParts = EntityInfoParts.Of(info);
                 recorder.Record(info);
                 entityInfoWidth = info.sizeDelta.x;
             }
         }
 
+        /// <summary>The card's parts the layout reads every frame, looked up by name once.</summary>
+        private struct EntityInfoParts
+        {
+            public RectTransform Upgrades, Dropdowns, BuildingInfo, Description, Actions;
+
+            public static EntityInfoParts Of(RectTransform card) => new EntityInfoParts
+            {
+                Upgrades = FindIn(card, "UpgradesContainer"),
+                Dropdowns = FindIn(card, "Dropdowns"),
+                BuildingInfo = FindIn(card, "BuildingInfo"),
+                Description = FindIn(card, "EntityDescription"),
+                Actions = FindIn(card, "EntityActions"),
+            };
+
+            /// <summary>A part found earlier has been destroyed since (the game rebuilt the card).</summary>
+            public bool AnyDestroyed => Destroyed(Upgrades) || Destroyed(Dropdowns) || Destroyed(BuildingInfo) || Destroyed(Description) || Destroyed(Actions);
+
+            private static bool Destroyed(Object part) => !ReferenceEquals(part, null) && part == null;
+        }
+
         private void PlaceEntityInfo()
         {
-            if (entityInfo == null) return;
+            if (entityInfo == null)
+            {
+                // Destroyed with its canvas: drop the references so nothing keeps the dead card or its parts.
+                entityInfo = null;
+                entityInfoParts = default;
+                return;
+            }
+
+            if (entityInfoParts.AnyDestroyed) entityInfoParts = EntityInfoParts.Of(entityInfo);
 
             // Without upgrades, dropdowns or building details the card's middle is empty: close the gap between the
             // description and the actions.
-            var compact = !HasActiveChild(FindIn(entityInfo, "UpgradesContainer")) && !HasActiveChild(FindIn(entityInfo, "Dropdowns"))
-                          && !IsActive(FindIn(entityInfo, "BuildingInfo"));
-            var description = FindIn(entityInfo, "EntityDescription");
-            var actions = FindIn(entityInfo, "EntityActions");
+            var parts = entityInfoParts;
+            var compact = !HasActiveChild(parts.Upgrades) && !HasActiveChild(parts.Dropdowns) && !IsActive(parts.BuildingInfo);
+            var description = parts.Description;
+            var actions = parts.Actions;
             var cardWidth = compact && description != null && actions != null ? description.rect.width + actions.rect.width + 4 : entityInfoWidth;
             if (!Mathf.Approximately(entityInfo.sizeDelta.x, cardWidth)) entityInfo.sizeDelta = new Vector2(cardWidth, entityInfo.sizeDelta.y);
 
@@ -556,21 +621,21 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
         private static bool HasActiveChild(Transform t)
         {
             if (t == null) return false;
-            foreach (Transform child in t)
+            for (var i = 0; i < t.childCount; i++)
             {
-                if (child.gameObject.activeSelf) return true;
+                if (t.GetChild(i).gameObject.activeSelf) return true;
             }
 
             return false;
         }
 
-        private static int ActiveChildren(Transform parent, string prefix = null)
+        private static int ActiveChildren(Transform parent)
         {
             var count = 0;
-            foreach (Transform child in parent)
+            for (var i = 0; i < parent.childCount; i++)
             {
+                var child = parent.GetChild(i);
                 if (!child.gameObject.activeSelf) continue;
-                if (prefix != null && !child.name.StartsWith(prefix)) continue;
                 var element = child.GetComponent<LayoutElement>();
                 if (element != null && element.ignoreLayout) continue;
                 count++;

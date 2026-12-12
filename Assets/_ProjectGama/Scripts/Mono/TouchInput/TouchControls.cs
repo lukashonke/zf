@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Util;
@@ -86,6 +87,9 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
         private float previousDistance;
         private readonly Queue<Action> queued = new Queue<Action>();
         private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
+        private readonly List<Character> selected = new List<Character>();
+        private readonly Collider2D[] pickHits = new Collider2D[32];
+        private PointerEventData uiPointer;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -209,12 +213,13 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             CurrentMode = mode;
         }
 
-        private static Mode ComputeMode()
+        private Mode ComputeMode()
         {
             var gamesystem = Gamesystem.Instance;
             if (gamesystem == null || gamesystem.MapEditor == null || gamesystem.GameobjectSelector == null) return Mode.Default;
 
-            foreach (var character in gamesystem.GameobjectSelector.GetSelectedCharacters())
+            gamesystem.GameobjectSelector.CollectSelectedCharacters(selected);
+            foreach (var character in selected)
             {
                 if (character != null && character.IsAiming) return Mode.Aim;
             }
@@ -514,21 +519,23 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             releaseFrame = Time.frameCount + 1;
         }
 
-        private static int SelectedCharacterCount()
+        private int SelectedCharacterCount()
         {
             var gamesystem = Gamesystem.Instance;
             if (gamesystem == null || gamesystem.GameobjectSelector == null) return 0;
-            return gamesystem.GameobjectSelector.GetSelectedCharacters().Count;
+            gamesystem.GameobjectSelector.CollectSelectedCharacters(selected);
+            return selected.Count;
         }
 
         /// <summary>The tap is on a unit the player can select (it selects it instead of ordering the selected ones there).</summary>
-        private static bool IsOnSelectableUnit(Vector2 screen)
+        private bool IsOnSelectableUnit(Vector2 screen)
         {
             var selector = Gamesystem.Instance.GameobjectSelector;
             var world = Utils.ScreenToWorldPos(screen);
-            foreach (var collider in Physics2D.OverlapCircleAll(world, GamePointer.PickRadius(0.1f), ~(1 << Utils.TRIGGER_TRAP_LAYER)))
+            var count = Physics2D.OverlapCircle(world, GamePointer.PickRadius(0.1f), Utils.LegacyContactFilter(~(1 << Utils.TRIGGER_TRAP_LAYER)), pickHits);
+            for (var i = 0; i < count; i++)
             {
-                var entity = collider.gameObject.GetEntity();
+                var entity = pickHits[i].gameObject.GetEntity();
                 if (entity == null) continue;
                 foreach (var selectable in selector.GetSelectableCharacters())
                 {
@@ -543,8 +550,10 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
         {
             var eventSystem = EventSystem.current;
             if (eventSystem == null) return false;
+            if (uiPointer == null || uiPointer.currentInputModule != eventSystem.currentInputModule) uiPointer = new PointerEventData(eventSystem);
+            uiPointer.position = screen;
             uiHits.Clear();
-            eventSystem.RaycastAll(new PointerEventData(eventSystem) { position = screen }, uiHits);
+            eventSystem.RaycastAll(uiPointer, uiHits);
             return uiHits.Count > 0;
         }
 
