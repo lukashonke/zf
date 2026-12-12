@@ -1,24 +1,14 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
     public class MenuHandler : MonoBehaviour
     {
-        public void OnLevelSelect(int level)
+        // By scene name, not build index, so reordering the build scene list cannot break the menu.
+        public void LoadLevel(string sceneName)
         {
-            switch (level)
-            {
-                case 0:
-                    SceneManager.LoadScene(1, LoadSceneMode.Single);
-                    break;
-                case 1:
-                    SceneManager.LoadScene(2, LoadSceneMode.Single);
-                    break;
-                case 2:
-                    throw new Exception("neexistuje tento level " + level);
-            }
+            SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
         }
     }
 }
