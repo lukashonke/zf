@@ -446,6 +446,18 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                     Place(bar, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -top - topBarHeight - 32), scale);
                 }
             }
+
+            // The build mode hint names the Esc key; a phone finishes with the touch toolbar's Cancel (or Back).
+            foreach (var indicator in Children("BuildingModeIndicator"))
+            {
+                foreach (var label in indicator.GetComponentsInChildren<TMPro.TMP_Text>(true))
+                {
+                    if (!label.text.Contains("Esc")) continue;
+                    var text = label.text;
+                    label.text = text.Replace("press Esc", "tap Cancel");
+                    recorder.OnRestore(() => label.text = text);
+                }
+            }
         }
 
         /// <summary>Centres a window in the safe area, shrunk if it is larger.</summary>
