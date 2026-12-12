@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
 using Zf.TestBridge;
 
 /// <summary>
@@ -94,6 +95,32 @@ public class InputTests : ArenaTest
 
         Assert.That(Game.ContextMenuEntityId, Is.EqualTo(trap), () => $"Clicking {Game.Get(trap)} must open its context menu.");
         Assert.That(Game.SelectedIds, Is.EqualTo(new[] { trap }), "Clicking a trap must select it.");
+    }
+
+    [UnityTest]
+    public IEnumerator Selected_trap_is_destroyed_after_its_trigger_tiles_without_an_exception()
+    {
+        // A level unload destroys objects in no set order; here the trap's trigger tiles go first, then the selected trap.
+        var trap = Game.Spawn("RotatingGunTrap", At(0, 0));
+        yield return LookAt(At(0, 0));
+        yield return Simulate(1f); // the trap draws its default trigger tiles half a second after it starts
+        yield return input.Click(OnScreen(Game.Get(trap).Position));
+        Assert.That(Game.SelectedIds, Is.EqualTo(new[] { trap }), "The click must select the trap.");
+
+        var triggerTiles = GameObject.Find("TrapTriggers").transform;
+        Assert.That(triggerTiles.childCount, Is.GreaterThan(0), "The trap must have drawn its trigger tiles.");
+        foreach (Transform tile in triggerTiles)
+        {
+            Object.Destroy(tile.gameObject);
+        }
+
+        yield return null;
+        Game.Remove(trap);
+        yield return null;
+        yield return null;
+
+        Assert.That(Game.Get(trap).Exists, Is.False, "The trap must be destroyed.");
+        // The tear-down fails the test if destroying the selected trap logged an exception.
     }
 
     [UnityTest]
