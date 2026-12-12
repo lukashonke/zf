@@ -42,7 +42,7 @@ namespace Assets._ProjectGama.Scripts.Data.Upgrades.StunTrap
                 var rot = wall.transform.rotation;
                 
                 ch.DeleteMe();
-                var newGo = Gamesystem.CreateObject(Gamesystem.Instance.references.stoneWallPrefab, pos, rot, true);
+                var newGo = Gamesystem.CreateObject(Gamesystem.Instance.GetPrefab(PrefabIds.StoneWall), pos, rot, true);
             }
         }
 

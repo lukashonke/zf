@@ -73,7 +73,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             UpdateSprite();
 
             List<Entity> res = new List<Entity>();
-            var go = Instantiate(Gamesystem.References.wheatResource, this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity() as Resource;
+            var go = Instantiate(Gamesystem.Instance.GetPrefab(PrefabIds.WheatResource), this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity() as Resource;
             go.amount = wheyAmount;
             res.Add(go);
 

@@ -80,7 +80,7 @@ namespace _ProjectGama.Scripts.Mono.Entities.Structures.Buildings
                 {
                     for (int i = workers.Count; i < workersCount; i++)
                     {
-                        var spawnedGo = Gamesystem.CreateObject(Gamesystem.References.workerPrefab, GetPosition(), true);
+                        var spawnedGo = Gamesystem.CreateObject(Gamesystem.Instance.GetPrefab(PrefabIds.Worker), GetPosition(), true);
                         var worker = spawnedGo.GetEntity() as Worker;
                         
                         workers.Add(worker);

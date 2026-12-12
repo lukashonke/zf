@@ -67,7 +67,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Environment
             StartCoroutine(Regrow());
 
             List<Entity> res = new List<Entity>();
-            var go = Instantiate(Gamesystem.References.foodResource, this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity() as Resource;
+            var go = Instantiate(Gamesystem.Instance.GetPrefab(PrefabIds.FoodResource), this.GetPosition(), Quaternion.identity)?.gameObject?.GetEntity() as Resource;
             go.amount = droppedFood;
             res.Add(go);
             

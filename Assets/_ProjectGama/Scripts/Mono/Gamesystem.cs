@@ -588,7 +588,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 {
                     var tileCenterPos = StructuresTilemap.CellToWorld(cellPos);
 
-                    var go = CreateObject(references.blockedPathPrefab, new Vector3(tileCenterPos.x + .5f, tileCenterPos.y + .5f), Quaternion.identity, true);
+                    var go = CreateObject(GetPrefab(PrefabIds.BlockedPath), new Vector3(tileCenterPos.x + .5f, tileCenterPos.y + .5f), Quaternion.identity, true);
                     var blockedPath = ((BlockedPath) go.GetEntity());
 
                     blockedPath.RegisterCharacterInPathblock(character, out pathBlockCanBeDeleted);
