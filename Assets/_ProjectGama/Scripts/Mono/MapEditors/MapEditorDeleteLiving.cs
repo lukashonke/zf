@@ -3,6 +3,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Environment;
 using DarkTonic.MasterAudio;
 using UnityEngine;
+using Assets._ProjectGama.Scripts.Common;
 
 namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 {
@@ -24,7 +25,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
                 if (entity is Character || entity is NaturalObject || entity is ZombieHole)
                 {
-                    if (Input.GetMouseButtonDown(0))
+                    if (GameInput.LeftButton.WasPressedThisFrame())
                     {
                         Gamesystem.Instance.MapEditor.UnmarkAll();
                         entity.DeleteMe();

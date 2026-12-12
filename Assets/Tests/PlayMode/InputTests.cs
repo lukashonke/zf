@@ -1,0 +1,118 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.TestTools;
+using Zf.TestBridge;
+
+/// <summary>
+/// Mouse and keyboard input, driven through a simulated mouse and keyboard (<see cref="SimulatedInput"/>), so the
+/// game's own input handling runs: GameInput actions in the game code and the UI input module for the HUD.
+/// </summary>
+public class InputTests : ArenaTest
+{
+    SimulatedInput input;
+
+    [SetUp]
+    public void AddDevices() => input = new SimulatedInput();
+
+    [TearDown]
+    public void RemoveDevices() => input?.Dispose();
+
+    /// <summary>
+    /// Centres the view on a world point the way the minimap does (moving the CameraHolder the camera hangs on) and
+    /// closes the level's intro window with Escape, so clicks around the point land on the map, not on the HUD.
+    /// </summary>
+    IEnumerator LookAt(Vector3 world)
+    {
+        var holder = GameObject.Find("CameraHolder").transform;
+        holder.position = new Vector3(world.x, world.y, holder.position.z);
+        yield return input.PressKey(Key.Escape);
+    }
+
+    static Vector3 CameraPosition => Camera.main.transform.position;
+
+
+    static Vector2 OnScreen(Vector3 world) => SimulatedInput.ScreenPoint(world);
+
+    [UnityTest]
+    public IEnumerator Clicking_a_unit_selects_it()
+    {
+        var soldier = Game.Spawn("Bowman", At(0, 0));
+        var other = Game.Spawn("Bowman", At(3, 0));
+        yield return LookAt(At(0, 0));
+
+        yield return input.Click(OnScreen(Game.Get(soldier).Position));
+
+        Assert.That(Game.SelectedIds, Is.EqualTo(new[] { soldier }), () => $"Clicking {Game.Get(soldier)} must select only it (the other is {other}).");
+    }
+
+    [UnityTest]
+    public IEnumerator Dragging_a_box_selects_the_units_inside_it()
+    {
+        var left = Game.Spawn("Bowman", At(-1, 0));
+        var right = Game.Spawn("Bowman", At(1, 0));
+        var outside = Game.Spawn("Bowman", At(4, 0));
+        yield return LookAt(At(0, 0));
+
+        var center = Game.ArenaCenter;
+        yield return input.Drag(OnScreen(center + new Vector3(-2.5f, -1.5f)), OnScreen(center + new Vector3(2.5f, 1.5f)));
+
+        Assert.That(Game.SelectedIds, Is.EquivalentTo(new[] { left, right }),
+            () => $"The box from {center + new Vector3(-2.5f, -1.5f)} to {center + new Vector3(2.5f, 1.5f)} must select the two units inside it: " +
+                  $"{Game.Get(left)}, {Game.Get(right)}; not {Game.Get(outside)}.");
+    }
+
+    [UnityTest]
+    public IEnumerator Arrow_keys_move_the_camera()
+    {
+        yield return LookAt(At(0, 0));
+        yield return input.MoveMouse(new Vector2(Screen.width / 2f, Screen.height / 2f)); // the camera ignores keys while the mouse is over the HUD
+        var start = CameraPosition;
+
+        yield return input.HoldKey(Key.RightArrow, 0.25f);
+        var afterRight = CameraPosition;
+        Assert.That(afterRight.x, Is.GreaterThan(start.x + 1f), "Holding the right arrow must move the camera right.");
+        Assert.That(afterRight.y, Is.EqualTo(start.y).Within(0.01f), "The right arrow must not move the camera vertically.");
+
+        yield return input.HoldKey(Key.UpArrow, 0.25f);
+        var afterUp = CameraPosition;
+        Assert.That(afterUp.y, Is.GreaterThan(afterRight.y + 1f), "Holding the up arrow must move the camera up.");
+        Assert.That(afterUp.x, Is.EqualTo(afterRight.x).Within(0.01f), "Releasing the right arrow must stop the camera moving right.");
+    }
+
+    [UnityTest]
+    public IEnumerator Clicking_a_trap_opens_its_context_menu()
+    {
+        var trap = Game.Spawn("RotatingGunTrap", At(0, 0));
+        yield return LookAt(At(0, 0));
+        Assert.That(Game.ContextMenuEntityId, Is.EqualTo(0), "No context menu may be open before the click.");
+
+        yield return input.Click(OnScreen(Game.Get(trap).Position));
+
+        Assert.That(Game.ContextMenuEntityId, Is.EqualTo(trap), () => $"Clicking {Game.Get(trap)} must open its context menu.");
+        Assert.That(Game.SelectedIds, Is.EqualTo(new[] { trap }), "Clicking a trap must select it.");
+    }
+
+    [UnityTest]
+    public IEnumerator Build_menu_item_is_placed_where_the_player_clicks()
+    {
+        // Admin / Crippled Zombie: free, no build time, no build checks, so it appears at once where the player clicks.
+        var target = At(3, 0);
+        yield return LookAt(At(0, 0));
+        var before = Game.AliveIds(Side.Enemy).ToList();
+
+        yield return input.Click(Game.BuildMenuButtonScreenPosition("Admin"));
+        yield return input.Click(Game.BuildMenuButtonScreenPosition("Admin", "Crippled Zombie"));
+        yield return input.Click(OnScreen(target));
+        yield return null;
+
+        var placed = Game.AliveIds(Side.Enemy).Except(before).ToList();
+        Assert.That(placed, Has.Count.EqualTo(1), () => $"One click on the map must place one Crippled Zombie at {target}.\n{Game.DescribeLevel()}");
+        var zombie = Game.Get(placed[0]);
+        Assert.That(zombie.PrefabId, Is.EqualTo("ZombieCrippled"));
+        Assert.That(Vector2.Distance(zombie.Position, target), Is.LessThan(0.5f), () => $"{zombie} must stand where the player clicked, {target}.");
+    }
+}

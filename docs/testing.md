@@ -41,6 +41,14 @@ Waiting: `Simulate(seconds)` and `SimulateUntil(condition, maxSimulatedSeconds, 
 - **Easy Save tracks assembly names** in `Assets/Plugins/Easy Save 3/Resources/ES3/ES3Defaults.asset`. The list is kept sorted and written only when it changes (a local patch in `ES3Postprocessor`), so only adding, removing or renaming an asmdef makes the next run rewrite that file; commit it with the asmdef change. Any other tracked file a run modifies is a side effect: `tools/test.sh` warns, restore it with `git checkout`.
 - **Stale script imports in a fresh worktree.** If `The referenced script on this Behaviour (Game Object 'Quantum Console') is missing!` appears and every frame throws in `MapEditor.Update` / `MoveSelectedToMouse.Update`, the worktree's `Library` has stale script imports. Force a reimport of `Assets/Plugins/QFSW` once (`AssetDatabase.ImportAsset(path, ImportRecursive | ForceUpdate)` from a throwaway `-executeMethod` editor script).
 
+## Mouse and keyboard
+
+`SimulatedInput` (in the test assembly) adds a virtual mouse and keyboard and queues their state through the Input System, so the game's own input code handles them: the `GameInput` actions in game code and `InputSystemUIInputModule` for clicks on the HUD. `InputTests` creates one per test. While it exists it disables the real pointers and keyboards and sets the Input System to take input without window focus (batch mode has no focused game view); `Dispose` restores both. Each step (`MoveMouse`, `Press`, `Release`, `Click`, `Drag`, `PressKey`, `HoldKey`) queues the new state and waits a frame, in which `WasPressedThisFrame` and friends see it.
+
+- **Aim at the map, not the HUD.** Level1 opens under its intro window, which covers the centre of the screen and makes the game ignore map clicks (`Gamesystem.MouseOverUi`). `InputTests.LookAt` closes it with Escape and centres the view by moving `CameraHolder` (the game positions the camera through it; moving `Camera.main` itself is undone). Convert world points with `SimulatedInput.ScreenPoint`; HUD buttons come from the driver (`BuildMenuButtonScreenPosition`).
+- **Batch mode renders at 640x480**, so a HUD element covers more of the screen than in the editor.
+- **Hold keys for simulated time, not frames.** Frame time varies; `HoldKey(key, seconds)` makes movement assertions stable.
+
 ## Adding a test
 
 See the recipe in `CLAUDE.md`. Put the test in the fixture of the system it covers (`EntityLifecycleTests`, `CombatTests`, `EconomyTests`, `TimeAndWaveTests`) or in a new `<System>Tests : ArenaTest` class. Extend `IGameDriver` when the test needs to do or see something new: one member per game action or observation, plain types only, documented in one line, implemented in `GameDriver` with the game's own code path (for example `Gamesystem.CreateObject`, `Entity.ReceiveDamage`, `Gamestatus.Pay`), never a re-implementation of the rule under test.
@@ -81,5 +89,10 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `TimeAndWaveTests.Json_wave_with_an_unknown_spawn_point_is_rejected` | A wave naming a spawn point the level lacks fails to load with the file and JSON path, and nothing spawns. |
 | `ContentTests.Broken_waves_are_rejected(...)` | A `levels/<scene>/waves.json` with a duplicate id, a negative time or an unknown enemy fails to load with the file and the JSON path. |
 | `MenuTests.Menu_button_starts_its_level(Level1/Level4)` | The build starts at `Menu`; its level button loads the level by name, the level becomes ready and leaves one EventSystem, without an exception. |
+| `InputTests.Clicking_a_unit_selects_it` | A left click on a soldier selects it and only it (GameobjectSelector). |
+| `InputTests.Dragging_a_box_selects_the_units_inside_it` | Dragging with the left button selects the soldiers inside the box and not one outside. |
+| `InputTests.Arrow_keys_move_the_camera` | Holding an arrow key moves the camera that way, and releasing it stops it. |
+| `InputTests.Clicking_a_trap_opens_its_context_menu` | A left click on a trap opens its context menu and selects it. |
+| `InputTests.Build_menu_item_is_placed_where_the_player_clicks` | Clicking a build menu category, then an item (HUD buttons, through the UI input module), then the map places the item at the clicked point. |
 
-Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), placing and paying for build menu items through the map editor's tools, worker jobs, fixed traps with trap triggers.
+Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), paying for build menu items placed through the map editor's tools (the input test places a free item), the middle-button camera drag and wheel zoom, worker jobs, fixed traps with trap triggers.

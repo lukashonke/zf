@@ -61,7 +61,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
             if (!consoleOpened)
             {
-                if (Input.GetKeyDown(KeyCode.S))
+                if (GameInput.StopUnits.WasPressedThisFrame())
                 {
                     var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
                     if (selected.Count > 0)
@@ -73,7 +73,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                     }
                 }
             
-                if (Input.GetKeyDown(KeyCode.H))
+                if (GameInput.HoldPosition.WasPressedThisFrame())
                 {
                     var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
                     if (selected.Count > 0)
@@ -83,19 +83,18 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                     }
                 }
                 
-                if (Input.GetKey(KeyCode.LeftControl))
+                if (GameInput.Modifier.IsPressed())
                 {
                     KeyCode code = 0;
 
-                    if (Input.GetKeyDown(KeyCode.Alpha1)) code = KeyCode.Alpha1;
-                    else if (Input.GetKeyDown(KeyCode.Alpha2)) code = KeyCode.Alpha2;
-                    else if (Input.GetKeyDown(KeyCode.Alpha3)) code = KeyCode.Alpha3;
-                    else if (Input.GetKeyDown(KeyCode.Alpha4)) code = KeyCode.Alpha4;
-                    else if (Input.GetKeyDown(KeyCode.Alpha5)) code = KeyCode.Alpha5;
-                    else if (Input.GetKeyDown(KeyCode.Alpha6)) code = KeyCode.Alpha6;
-                    else if (Input.GetKeyDown(KeyCode.Alpha7)) code = KeyCode.Alpha7;
-                    else if (Input.GetKeyDown(KeyCode.Alpha8)) code = KeyCode.Alpha8;
-                    else if (Input.GetKeyDown(KeyCode.Alpha9)) code = KeyCode.Alpha9;
+                    for (var i = 0; i < GameInput.Groups.Length; i++)
+                    {
+                        if (GameInput.Groups[i].WasPressedThisFrame())
+                        {
+                            code = KeyCode.Alpha1 + i;
+                            break;
+                        }
+                    }
 
                     if (code > 0)
                     {
@@ -112,21 +111,20 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 }
                 else
                 {
-                    if (Input.GetKeyDown(KeyCode.Alpha1)) QuickSelect(KeyCode.Alpha1);
-                    else if (Input.GetKeyDown(KeyCode.Alpha2)) QuickSelect(KeyCode.Alpha2);
-                    else if (Input.GetKeyDown(KeyCode.Alpha3)) QuickSelect(KeyCode.Alpha3);
-                    else if (Input.GetKeyDown(KeyCode.Alpha4)) QuickSelect(KeyCode.Alpha4);
-                    else if (Input.GetKeyDown(KeyCode.Alpha5)) QuickSelect(KeyCode.Alpha5);
-                    else if (Input.GetKeyDown(KeyCode.Alpha6)) QuickSelect(KeyCode.Alpha6);
-                    else if (Input.GetKeyDown(KeyCode.Alpha7)) QuickSelect(KeyCode.Alpha7);
-                    else if (Input.GetKeyDown(KeyCode.Alpha8)) QuickSelect(KeyCode.Alpha8);
-                    else if (Input.GetKeyDown(KeyCode.Alpha9)) QuickSelect(KeyCode.Alpha9);
+                    for (var i = 0; i < GameInput.Groups.Length; i++)
+                    {
+                        if (GameInput.Groups[i].WasPressedThisFrame())
+                        {
+                            QuickSelect(KeyCode.Alpha1 + i);
+                            break;
+                        }
+                    }
                 }
             }
 
             bool handleSelection = true;
 
-            if (Input.GetMouseButtonDown(1))
+            if (GameInput.RightButton.WasPressedThisFrame())
             {
                 var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
                 if (selected.Count > 0)
@@ -155,7 +153,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 }
                 
             }
-            else if (Input.GetMouseButtonDown(0))
+            else if (GameInput.LeftButton.WasPressedThisFrame())
             {
                 var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
                 if (selected.Count > 0)
@@ -174,15 +172,15 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             {
                 var selected = Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters();
 
-                foreach (int hotKey in Utils.hotKeys)
+                foreach (var hotkey in GameInput.Hotkey)
                 {
-                    if (Input.GetKeyDown((KeyCode) hotKey))
+                    if (hotkey.Value.WasPressedThisFrame())
                     {
                         foreach (Character character in selected)
                         {
                             if (character is Player player)
                             {
-                                player.OnHotkeyDown((Hotkeys) hotKey);
+                                player.OnHotkeyDown(hotkey.Key);
                             }
                         }
                     }
@@ -193,7 +191,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             {
                 Gamesystem.Instance.GameobjectSelector.Tick();
                 
-                if (Input.GetMouseButtonDown(0) ||Input.GetKeyDown(KeyCode.Escape))
+                if (GameInput.LeftButton.WasPressedThisFrame() ||GameInput.Cancel.WasPressedThisFrame())
                 {
                     if (isDragging)
                     {
@@ -213,14 +211,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 }
                 else
                 {
-                    if (Input.GetMouseButtonDown(1) && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
+                    if (GameInput.RightButton.WasPressedThisFrame() && Gamesystem.Instance.GameobjectSelector.GetSelectedCharacters().Count > 0)
                     {
                         if (!Gamesystem.Instance.MapEditor.IsEnabled() && !Gamesystem.Instance.MouseOverUi())
                         {
                             dragStart = Utils.GetMousePosition();
                         }
                     }
-                    else if (Input.GetMouseButtonUp(1))
+                    else if (GameInput.RightButton.WasReleasedThisFrame())
                     {
                         if (isDragging) // create formation
                         {
@@ -259,7 +257,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                             }
                         }
                     }
-                    else if (Input.GetMouseButton(1))
+                    else if (GameInput.RightButton.IsPressed())
                     {
                         if (isDragging)
                         {

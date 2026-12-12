@@ -17,19 +17,19 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
             var tilemap = Gamesystem.Instance.StructuresTilemap;
             var tilePos = tilemap.WorldToCell(mousePositionWorld);
 
-            if (Input.GetMouseButtonDown(0))
+            if (GameInput.LeftButton.WasPressedThisFrame())
             {
                 MapEditor.mouseClickFrom = mousePositionWorld;
                 MapEditor.isDragging = true;
                 MapEditor.isDeleteDragging = false;
             }
-            else if (Input.GetMouseButtonDown(1))
+            else if (GameInput.RightButton.WasPressedThisFrame())
             {
                 MapEditor.mouseClickFrom = mousePositionWorld;
                 MapEditor.isDragging = true;
                 MapEditor.isDeleteDragging = true;
             }
-            else if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
+            else if (GameInput.LeftButton.WasReleasedThisFrame() || GameInput.RightButton.WasReleasedThisFrame())
             {
                 if (MapEditor.isDragging)
                 {

@@ -206,6 +206,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
             this.go = go;
         }
 
+        /// <summary>The item's button in the build menu, or null before the map editor built the menu.</summary>
+        public GameObject GetGameObject() => go;
+
         public void SetHighlighted(bool b)
         {
             if (b != isHighlighted)

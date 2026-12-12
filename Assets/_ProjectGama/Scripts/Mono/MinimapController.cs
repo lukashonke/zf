@@ -4,6 +4,7 @@ using Assets._ProjectGama.Scripts.Util;
 using Shapes;
 using UnityEngine;
 using UnityEngine.UI;
+using Assets._ProjectGama.Scripts.Common;
 
 namespace Assets._ProjectGama.Scripts.Mono
 {
@@ -43,7 +44,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Update()
         {
-            if (Input.GetMouseButton(0) && Gamesystem.Instance.MouseOverUi())
+            if (GameInput.LeftButton.IsPressed() && Gamesystem.Instance.MouseOverUi())
             {
                 OnMinimapClick();
             }
@@ -51,9 +52,9 @@ namespace Assets._ProjectGama.Scripts.Mono
         public void OnMinimapClick()
         {
             if (RectTransformUtility.RectangleContainsScreenPoint(minicameraRawImage.rectTransform,
-                Input.mousePosition))
+                GameInput.MousePosition))
             {
-                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(minicameraRawImage.rectTransform, Input.mousePosition, null, out Vector2 localCursorPoint))
+                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(minicameraRawImage.rectTransform, GameInput.MousePosition, null, out Vector2 localCursorPoint))
                 {
                     Rect imageRectSize = minicameraRawImage.rectTransform.rect;
  

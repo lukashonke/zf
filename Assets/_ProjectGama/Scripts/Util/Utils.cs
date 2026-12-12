@@ -75,15 +75,6 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static int livingLayerMask = 1 << Utils.SOLDIERS_LAYER | 1 << Utils.ENEMIES_LAYER | 1 << Utils.DEADBODY_LAYER;
         
-        public static List<int> hotKeys;
-        static Utils()
-        {
-            hotKeys = new List<int>();
-            foreach (Hotkeys keys in Enum.GetValues(typeof(Hotkeys)))
-            {
-                hotKeys.Add((int)keys);
-            }
-        }
 
 
         /// <summary>
@@ -148,7 +139,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static GameObject GetObjectAtMousePosition()
         {
-            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
+            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(GameInput.MousePosition), Vector2.zero);
 
             if (hit.transform == null) return null;
 
@@ -171,7 +162,7 @@ namespace Assets._ProjectGama.Scripts.Util
         /// <returns></returns>
         public static Vector3 GetMousePosition()
         {
-            var v = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            var v = Camera.main.ScreenToWorldPoint(GameInput.MousePosition);
             return new Vector3(v.x, v.y);
         }
 
@@ -1632,10 +1623,9 @@ namespace Assets._ProjectGama.Scripts.Util
 
         public static bool IsAnyHotkeyButtonDown()
         {
-            for (var index = 0; index < hotKeys.Count; index++)
+            foreach (var action in GameInput.Hotkey.Values)
             {
-                var key = hotKeys[index];
-                if (Input.GetKeyDown((KeyCode) key))
+                if (action.WasPressedThisFrame())
                 {
                     return true;
                 }
