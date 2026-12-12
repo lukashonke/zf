@@ -11,16 +11,24 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
     /// <summary>
     /// The buttons a touch player needs where the mouse and keyboard need none: Build / Cancel / Rotate / Erase in
     /// build mode, Fire / Cancel while aiming a skill, Done / Erase while painting trap triggers, and Deselect / Add /
-    /// Target while something is selected. A column at the right edge of the safe area, shown only while the player
-    /// uses touch. Built in code on its own canvas, so no scene or HUD prefab carries it.
+    /// Target while something is selected. A column in the bottom right corner of the safe area, under the right thumb,
+    /// the first button lowest; the phone HUD layout keeps that column free (<see cref="PhoneHudLayout"/>). Shown only
+    /// while the player uses touch. Built in code on its own canvas, so no scene or HUD prefab carries it; its buttons
+    /// take the frame, colours and font of the HUD's build category buttons.
     /// </summary>
     public class TouchToolbar : MonoBehaviour
     {
-        /// <summary>Button size in canvas units (UiProfile scale: 0.8 dp per unit, so about 58 x 48 dp).</summary>
-        private static readonly Vector2 ButtonSize = new Vector2(72, 60);
+        /// <summary>Button width in canvas units (UiProfile scale: 0.8 dp per unit, so 58 dp).</summary>
+        public const float ButtonWidth = 72f;
 
-        private static readonly Color Normal = new Color(0.13f, 0.13f, 0.15f, 0.92f);
-        private static readonly Color Active = new Color(0.72f, 0.45f, 0.12f, 0.95f);
+        /// <summary>Gap between the buttons and from the safe area's edges, in canvas units.</summary>
+        public const float Margin = 6f;
+
+        /// <summary>Button size in canvas units: 58 x 48 dp.</summary>
+        private static readonly Vector2 ButtonSize = new Vector2(ButtonWidth, 60);
+
+        /// <summary>The background of an active toggle (Erase, Add, Target while on): the HUD's highlight amber.</summary>
+        private static readonly Color Active = new Color(0.72f, 0.45f, 0.12f, 1f);
 
         private Canvas canvas;
         private CanvasScaler scaler;
@@ -30,6 +38,10 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
         private readonly List<Character> selected = new List<Character>();
         private Sprite sprite;
         private Image.Type spriteType;
+        private Color normal = new Color(0.094f, 0.094f, 0.094f, 1f);
+        private Sprite borderSprite;
+        private Image.Type borderType;
+        private Color borderColor = new Color(1f, 1f, 1f, 0.475f);
         private TMP_FontAsset font;
 
         private TouchControls Controls => TouchControls.Instance;
@@ -49,11 +61,12 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
 
             column = new GameObject("Buttons", typeof(RectTransform)).GetComponent<RectTransform>();
             column.SetParent(go.transform, false);
-            column.anchorMin = column.anchorMax = new Vector2(1, 0.5f);
-            column.pivot = new Vector2(1, 0.5f);
+            column.anchorMin = column.anchorMax = new Vector2(1, 0);
+            column.pivot = new Vector2(1, 0);
             var layout = column.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.spacing = 10;
-            layout.childAlignment = TextAnchor.MiddleRight;
+            layout.spacing = Margin;
+            layout.reverseArrangement = true;
+            layout.childAlignment = TextAnchor.LowerRight;
             layout.childControlWidth = layout.childControlHeight = true;
             layout.childForceExpandWidth = layout.childForceExpandHeight = false;
             var fitter = column.gameObject.AddComponent<ContentSizeFitter>();
@@ -70,7 +83,7 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             Refresh();
         }
 
-        /// <summary>Use the HUD's button sprite and font, so the toolbar looks like the rest of the HUD.</summary>
+        /// <summary>Use a build category button's frame, colours and font, so the toolbar looks like the rest of the HUD.</summary>
         private void TakeHudStyle()
         {
             var editor = Gamesystem.Instance != null ? Gamesystem.Instance.MapEditor : null;
@@ -78,14 +91,22 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             {
                 foreach (var button in editor.GetComponentsInChildren<Button>(true))
                 {
-                    if (button.name != "CodexButton" || !(button.targetGraphic is Image image) || image.sprite == null) continue;
+                    if (!button.name.StartsWith("BuildMenu_") || !(button.targetGraphic is Image image) || image.sprite == null) continue;
                     sprite = image.sprite;
                     spriteType = image.type;
+                    normal = image.color;
+                    var border = button.transform.Find("Border");
+                    if (border != null && border.TryGetComponent<Image>(out var frame) && frame.sprite != null)
+                    {
+                        borderSprite = frame.sprite;
+                        borderType = frame.type;
+                        borderColor = frame.color;
+                    }
+
+                    var text = button.GetComponentInChildren<TextMeshProUGUI>(true);
+                    if (text != null) font = text.font;
                     break;
                 }
-
-                var text = editor.GetComponentInChildren<TextMeshProUGUI>(true);
-                if (text != null) font = text.font;
             }
 
             if (font == null) font = TMP_Settings.defaultFontAsset;
@@ -98,13 +119,26 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             var image = go.GetComponent<Image>();
             image.sprite = sprite;
             image.type = sprite != null ? spriteType : Image.Type.Simple;
-            image.color = Normal;
+            image.color = normal;
             var element = go.GetComponent<LayoutElement>();
             element.preferredWidth = element.minWidth = ButtonSize.x;
             element.preferredHeight = element.minHeight = ButtonSize.y;
             var button = go.GetComponent<Button>();
             button.targetGraphic = image;
             button.onClick.AddListener(onClick);
+
+            if (borderSprite != null)
+            {
+                var border = new GameObject("Border", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                border.transform.SetParent(go.transform, false);
+                border.rectTransform.anchorMin = Vector2.zero;
+                border.rectTransform.anchorMax = Vector2.one;
+                border.rectTransform.offsetMin = border.rectTransform.offsetMax = Vector2.zero;
+                border.sprite = borderSprite;
+                border.type = borderType;
+                border.color = borderColor;
+                border.raycastTarget = false;
+            }
 
             var text = new GameObject("Label", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
             text.transform.SetParent(go.transform, false);
@@ -115,10 +149,10 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             rect.offsetMax = new Vector2(-4, -2);
             text.font = font;
             text.text = label;
-            text.fontSize = 18;
+            text.fontSize = 17;
             text.enableAutoSizing = true;
-            text.fontSizeMin = 12;
-            text.fontSizeMax = 18;
+            text.fontSizeMin = 14;
+            text.fontSizeMax = 17;
             text.alignment = TextAlignmentOptions.Center;
             text.color = Color.white;
             text.raycastTarget = false;
@@ -140,7 +174,7 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             var scale = UiProfile.Scale;
             scaler.scaleFactor = scale;
             var safe = UiProfile.SafeArea;
-            column.anchoredPosition = new Vector2(-(Screen.width - safe.xMax) / scale - 12, 0);
+            column.anchoredPosition = new Vector2(-(Screen.width - safe.xMax) / scale - Margin, safe.yMin / scale + Margin);
 
             var editor = Gamesystem.Instance.MapEditor;
             var selector = Gamesystem.Instance.GameobjectSelector;
@@ -165,7 +199,9 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             var button = buttons[name];
             if (button.gameObject.activeSelf != visible) button.gameObject.SetActive(visible);
             if (!visible) return;
-            ((Image) button.targetGraphic).color = active ? Active : Normal;
+            var color = active ? Active : normal;
+            var image = (Image) button.targetGraphic;
+            if (image.color != color) image.color = color;
             if (label != null)
             {
                 var text = labels[name];
