@@ -62,7 +62,7 @@ A MapGraph `ScriptGraphRunner` paints the `MapGen` tilemap; `MapGenUtils.Process
 
 ## Scenes
 
-`Level4` (called `PoC2_current` until January 2022) is the full level and the one most development happened on; `Level1` is a cut-down first mission made from it. Both keep mountains and trees as marker tiles in the `MapGen` tilemap and turn them into objects at start (`MapgenSceneSettings.processOnStart` on `System/Level`). `ProjectSettings/EditorBuildSettings.asset` lists `Level4` (disabled) and `Level1` (enabled). `Menu`, `PoC2`, `PoC2_DEF`, `PoC2_current_backup` and `GraphicsAndAnimationsShowcase` are older prototypes and showcases outside the build; `MenuHandler` loads build indices 1 and 2, which no longer match.
+`Level4` (called `PoC2_current` until January 2022) is the full level and the one most development happened on; `Level1` is a cut-down first mission made from it. Both keep mountains and trees as marker tiles in the `MapGen` tilemap and turn them into objects at start (`MapgenSceneSettings.processOnStart` on `System/Level`). The build (`ProjectSettings/EditorBuildSettings.asset`) is `Menu` (index 0, the game starts there), `Level1` and `Level4`. The menu's buttons call `MenuHandler.LoadLevel` with a scene name, so reordering the build list cannot break them; a new level needs a build entry and a button. Nothing returns from a level to the menu. `PoC2`, `PoC2_DEF`, `PoC2_current_backup` and `GraphicsAndAnimationsShowcase` are older prototypes and showcases outside the build.
 
 ## Assemblies and vendor code
 
@@ -145,4 +145,3 @@ public class TrapTests : ArenaTest
 ## Known open issues
 
 - `PoC2`, `PoC2_DEF` and `PoC2_current_backup` no longer open cleanly: `Gamesystem.Awake` throws and gizmos then log `MissingReferenceException` for a destroyed `Tilemap` on every repaint.
-- The main menu flow is broken: only `Level1` is enabled in the build and `MenuHandler` loads build indices that no longer exist.
