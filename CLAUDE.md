@@ -13,12 +13,12 @@ Top-down 2D base-defense game in Unity. The player builds walls, doors, traps an
 
 All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets/` is vendor content.
 
-- `Mono/`: MonoBehaviours. Managers at the top level, `Entities/` (the class hierarchy below), `Rooms/`, `Scenarios/` (per-level settings and attack waves), `MapEditors/` + `Building/` (player build/upgrade tools), `Actions/` (context-menu orders), `UI/`.
+- `Mono/`: MonoBehaviours. Managers at the top level, `Entities/` (the class hierarchy below), `Rooms/`, `Scenarios/` (per-level settings and the attack wave runner), `MapEditors/` + `Building/` (player build/upgrade tools), `Actions/` (context-menu orders), `UI/`.
 - `Data/`: plain serialized classes: `Ai/` (modules, activities, worker orchestrators), `AmmoEffects/`, `Effects/` (buffs, debuffs, damage over time), `DamageModifiers/`.
 - `Scriptable/`: settings ScriptableObjects; `Upgrade/` keeps the stat changes and upgrade effects purchasables use.
 - `Content/`: loading of the JSON game content in `<project>/Content` (`ContentDatabase`) and its definition classes.
 - `Common/`: enums and constants (`PrefabIds`, `Pools`, `Team`, `SoldierType`, ...). `Util/`, `Extensions/`: helpers (`Utils` is the 1700-line grab bag).
-- `Timeline/`: custom Timeline tracks (attack waves, messages, environment state, game events).
+- `Timeline/`: custom Timeline tracks (messages, environment state, game events). Attack waves are not on the Timeline: they are `Content/levels/<scene>/waves.json`.
 - `Editor/`: the Prefab Spawner window (`Gama/Prefab Spawner...`: pick a `PrefabSpawners/` group, then click in the Scene view to place or delete prefabs), the `MapgenSceneSettings` inspector buttons and the content build step. One-off inspector actions are `[ContextMenu]` items in the component's menu.
 - Data assets: `Assets/_ProjectGama/Settings/{Gameplay,System,MapGen}` (settings SOs, including `System/References.asset`), `Prefabs/` (by kind: Soldiers, Enemies, Traps, Structures, Projectiles, Purchasables, Skills, ...), `PrefabSpawners/` (editor placement groups).
 - `Obsolete/` folders and `Data/Upgrades/` (71 code-defined `Upgrade` subclasses) look dead: nothing instantiates them; live upgrades are assets (see below). Do not extend them.
@@ -28,7 +28,7 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 - `Gamesystem` (`Mono/Gamesystem.cs`) is the hub singleton: `Gamesystem.Instance`, static `Gamesystem.References`. It is `[ExecuteInEditMode]`; `OnEnable` finds managers and tilemaps by GameObject name (`GameObject.Find("Gamestatus")`, `"Structures"`, `"Level"`, ...), so renaming scene objects breaks it. It holds every settings SO, builds the prefab-by-`PrefabIds` lookup from a hand-written array in `OnEnable`, and spawns entities.
 - Other singletons: `Gamestatus` (resources, storage, activity points, UI status), `GameobjectHolder` (registry of all live entities by type and id), `Gamesaver`. `TimeManager` is reached via `Gamesystem.Instance.timeManager`; it advances game time (144 game seconds per real second, from 06:00) and ticks `AttackSettings` and `ZombieHole`s once per game minute.
 - Spawn entities with `Gamesystem.CreateObject(prefab, ..., register: true)`, which assigns the entity id and registers it with `Gamestatus` and `GameobjectHolder`. Projectiles and hit effects are pooled instead: `PoolManager.Pools[Pools.Projectiles|Pools.Effects].Spawn/Despawn` (PathologicalGames PoolManager).
-- Level scenes carry a `Level` object with `AttackSettings` (waves), `StartSettings` (prebuilt rooms/upgrades) and `MapgenSceneSettings`.
+- Level scenes carry a `Level` object with `ScenarioSettings` (named monster spawn points, victory and lose conditions), a `PlayableDirector` playing the level's Timeline, `AttackSettings`, `StartSettings` (prebuilt rooms/upgrades) and `MapgenSceneSettings`. `AttackSettings` runs the attack waves of `Content/levels/<scene>/waves.json` (`docs/content.md`): it reads the file at level start, and a scripted wave pauses the Timeline until it is killed.
 
 ## Entity hierarchy
 
