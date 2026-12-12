@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Mono.UI;
 using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
 using Pathfinding;
@@ -532,6 +533,11 @@ namespace Assets._ProjectGama.Scripts.Testing
                        ?? throw new ArgumentException($"No item \"{label}\" in build menu category \"{category}\".");
             var tile = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(position), Gamesystem.Instance.StructuresTilemap);
             return editor.CanBuildOn(item, tile) && editor.CanBuildAtPosition(item, tile, false);
+        }
+
+        public void SetUiProfile(bool? phone, float dpi = 0, Rect? safeArea = null)
+        {
+            UiProfile.Force(phone, dpi > 0 ? dpi : (float?) null, safeArea);
         }
 
         private static Entity Find(long id)

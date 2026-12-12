@@ -242,6 +242,9 @@ namespace Zf.TestBridge
 
         /// <summary>The map editor would build the build menu item at the point now (MapEditor.CanBuildOn and CanBuildAtPosition): free, buildable ground in the base's building area.</summary>
         bool CanBuildMenuItemAt(string category, string label, Vector3 position);
+
+        /// <summary>Forces the UI profile (UiProfile.Force): phone true / false, null for what the platform says; a screen density (0: the screen's) and a safe area in pixels (null: the screen's).</summary>
+        void SetUiProfile(bool? phone, float dpi = 0, Rect? safeArea = null);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.
