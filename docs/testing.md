@@ -80,5 +80,6 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `TimeAndWaveTests.Scenario_clock_stands_while_a_wave_is_alive` | A later wave waits until the alive one is killed, as the Timeline's pause did. |
 | `TimeAndWaveTests.Json_wave_with_an_unknown_spawn_point_is_rejected` | A wave naming a spawn point the level lacks fails to load with the file and JSON path, and nothing spawns. |
 | `ContentTests.Broken_waves_are_rejected(...)` | A `levels/<scene>/waves.json` with a duplicate id, a negative time or an unknown enemy fails to load with the file and the JSON path. |
+| `MenuTests.Menu_button_starts_its_level(Level1/Level4)` | The build starts at `Menu`; its level button loads the level by name, the level becomes ready and leaves one EventSystem, without an exception. |
 
 Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), placing and paying for build menu items through the map editor's tools, worker jobs, fixed traps with trap triggers.
