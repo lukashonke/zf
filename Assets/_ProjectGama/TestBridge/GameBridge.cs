@@ -252,6 +252,12 @@ namespace Zf.TestBridge
         /// creates it again through Gamesaver (LoadPrefabId, LoadObject) under a new id, which it returns.
         /// </summary>
         long LoadEntityFromLegacySave(long entityId, int legacyPrefabNumber);
+
+        /// <summary>
+        /// Entities in the loaded level's scene that copy a prefab but carry another prefabId (EntityPrefabs.ValidateSceneEntities),
+        /// one line each; empty when there are none.
+        /// </summary>
+        IReadOnlyList<string> ValidateSceneEntities();
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.

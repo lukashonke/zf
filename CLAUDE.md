@@ -35,7 +35,7 @@ All game code is in `Assets/_ProjectGama/Scripts`; everything else under `Assets
 
 `Entity : MonoBehaviour` (hp, armor, `prefabId`, `category`, `team`, upgrades, sounds; 2500 lines) is the base of everything that lives in the world.
 
-`prefabId` is a string set on each prefab (`"Leshy"`); saves, `Content/` and `Gamesystem.GetPrefabById` name the prefab by it, and `PrefabIds` holds constants only for the ids code compares against. `category` (`EntityCategory`: Worker, Soldier, Trap, Wall, Building, Monster, Bait or Unknown) decides which build speed upgrade applies. Ids were a numbered enum until December 2026: saves from then hold the number, which `LegacyPrefabIds` maps to the id. That table is frozen.
+`prefabId` is a string set on each prefab (`"Leshy"`); saves, `Content/` and `Gamesystem.GetPrefabById` name the prefab by it, and `PrefabIds` holds constants only for the ids code compares against. `category` (`EntityCategory`: Worker, Soldier, Trap, Wall, Building, Monster, Bait or Unknown) decides which build speed upgrade applies. Ids were a numbered enum until December 2026: saves from then hold the number, which `LegacyPrefabIds` maps to the id. That table is frozen. An entity a scene keeps (a prefab instance, or a copy map generation left in Level1) must carry its prefab's id, or a save loads it back as another prefab; `SceneEntityTests` checks Level1 and Level4.
 
 - `Character : Entity`: AI (`BaseAi` + `AiModule`s), movement, skills, effects, `selectedAmmoEffect`.
   - `Player : Character` means a player-team unit, not the human: `Soldier` (combat chosen in `Awake` by `SoldierType`) and `Worker` (driven by `Data/Ai/Orchestrator`).

@@ -160,8 +160,42 @@ namespace Assets._ProjectGama.Scripts.Content
                 if (entity.category != EntityCategory.Unknown && ContentDatabase.GetText(entity.prefabId) == null)
                     errors.Add($"{Describe(prefab)}: {entity.prefabId} is a {entity.category} without an entry in texts.json, so the UI shows no name for it.");
             }
+
             return errors;
         }
+
+        /// <summary>
+        /// Entities a level holds in its scene that carry another id than the prefab they copy, one line each, so a save
+        /// would load them back as another prefab. A copy is a prefab instance or an object named like an entity prefab,
+        /// apart from "(Clone)" and " (2)" suffixes: map generation instantiates prefabs, and a level can keep what it generated.
+        /// </summary>
+        public static List<string> ValidateSceneEntities(string scene, IEnumerable<GameObject> roots, IReadOnlyList<GameObject> prefabs)
+        {
+            // A name two prefabs with different ids share says nothing.
+            var idByName = prefabs.GroupBy(p => p.name)
+                .Where(g => g.Select(p => p.GetEntity().prefabId).Distinct().Count() == 1)
+                .ToDictionary(g => g.Key, g => g.First());
+            var errors = new List<string>();
+            foreach (var go in roots.SelectMany(r => r.GetComponentsInChildren<Transform>(true)).Select(t => t.gameObject))
+            {
+                GameObject source = null;
+#if UNITY_EDITOR
+                if (PrefabUtility.IsAnyPrefabInstanceRoot(go)) source = PrefabUtility.GetCorrespondingObjectFromSource(go);
+#endif
+                if (source == null) idByName.TryGetValue(CopiedName(go.name), out source);
+                var entity = source != null ? go.GetEntity() : null;
+                if (entity == null || source.GetEntity() == null || string.IsNullOrEmpty(source.GetEntity().prefabId)) continue;
+                if (entity.prefabId != source.GetEntity().prefabId)
+                    errors.Add($"{scene}: {HierarchyPath(go)} copies {Describe(source)} but carries the prefabId {entity.prefabId}, not {source.GetEntity().prefabId}; a save would load it back as another prefab.");
+            }
+            return errors;
+        }
+
+        private static readonly System.Text.RegularExpressions.Regex CopySuffix = new System.Text.RegularExpressions.Regex(@"(\(Clone\)| \(\d+\))+$");
+
+        private static string CopiedName(string name) => CopySuffix.Replace(name, "");
+
+        private static string HierarchyPath(GameObject go) => go.transform.parent == null ? go.name : HierarchyPath(go.transform.parent.gameObject) + "/" + go.name;
 
         private static int Depth(Type type)
         {
