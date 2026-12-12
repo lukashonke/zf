@@ -210,7 +210,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 137
+  prefabId: ZombiePathBait
+  category: 7
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

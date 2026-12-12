@@ -382,7 +382,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 57
+  prefabId: Knight
+  category: 2
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

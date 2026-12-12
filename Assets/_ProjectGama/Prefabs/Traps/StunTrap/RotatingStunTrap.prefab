@@ -443,7 +443,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 92
+  prefabId: RotatingStunTrap
+  category: 3
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

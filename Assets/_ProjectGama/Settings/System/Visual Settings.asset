@@ -62,189 +62,189 @@ MonoBehaviour:
       value: {fileID: 21300000, guid: 99fc7713c3e831547967148be21db085, type: 3}
   prefabIcons:
     entries:
-    - key: 1
+    - key: WoodenWall
       value: {fileID: 21300000, guid: a79bbb6ffd8859348b54a5368a75edbe, type: 3}
-    - key: 32
+    - key: ThinWoodenWall
       value: {fileID: 21300000, guid: c74b2c0316a506d4b8d9997618a7a066, type: 3}
-    - key: 9
+    - key: WoodenDoor
       value: {fileID: 21300000, guid: 0c5901de8c795dd4bac67d47070544ca, type: 3}
-    - key: 37
+    - key: StoneWall
       value: {fileID: 21300000, guid: f5028f54730840040b5e866b872c8512, type: 3}
-    - key: 52
+    - key: StonePath
       value: {fileID: 21300000, guid: a2e60f45869cd454e89bd10c8c56cbed, type: 3}
-    - key: 51
+    - key: StoneBricks
       value: {fileID: 21300000, guid: 39c503d68792ed44195f514a5f6efcd0, type: 3}
-    - key: 11
+    - key: Lamp
       value: {fileID: 21300000, guid: c8f86ac2ad47b8c439e5b03ca9093e90, type: 3}
-    - key: 23
+    - key: Cctv
       value: {fileID: 21300000, guid: 5899a2c24b1b040469b74ee5510ffebd, type: 3}
-    - key: 49
+    - key: CctvSmall
       value: {fileID: 21300000, guid: cab4ee9c698cc524099e43d2d43fafcc, type: 3}
-    - key: 42
+    - key: Bed
       value: {fileID: 21300000, guid: a846972f8f936d247b71a244f3ed3c36, type: 3}
-    - key: 46
+    - key: Oven
       value: {fileID: 21300000, guid: 43d18d9337bcd3a4f90f2f6270599411, type: 3}
-    - key: 43
+    - key: Barracks
       value: {fileID: 21300000, guid: ee6c1469e13449948b1ad6d120f489b5, type: 3}
-    - key: 45
+    - key: CropField
       value: {fileID: 21300000, guid: b27bc4485b4ea5e4ebff887736cb2411, type: 3}
-    - key: 17
+    - key: StorageBox
       value: {fileID: 21300000, guid: ba676e28c730d344da625e760f2f9a64, type: 3}
-    - key: 18
+    - key: LargeStorageBox
       value: {fileID: 21300000, guid: d88115b685c6db540b648b0fcb4f282b, type: 3}
-    - key: 50
+    - key: CorpseStorageBox
       value: {fileID: 21300000, guid: 797d9dced30d8ca4185e5d640da0467c, type: 3}
-    - key: 22
+    - key: LargeCorpseStorageBox
       value: {fileID: 21300000, guid: 447e78261c017f743bbe0711118f00e5, type: 3}
-    - key: 30
+    - key: WorkshopBench
       value: {fileID: 21300000, guid: 8fe8e7b1bcf87b44ca4d366a6153539a, type: 3}
-    - key: 2
+    - key: ArrowTrap
       value: {fileID: 21300000, guid: c415a171466665e4c971647aa1a0cb86, type: 3}
-    - key: 48
+    - key: GunTrap
       value: {fileID: 21300000, guid: 3ed5db04f2485ad449ff323660e4e462, type: 3}
-    - key: 28
+    - key: PushTrap
       value: {fileID: 21300000, guid: 4888e0423977dfe489056d84c84b67ff, type: 3}
-    - key: 26
+    - key: MudTrap
       value: {fileID: 21300000, guid: 9b787e14f3d00e24b8df89afdb58e268, type: 3}
-    - key: 27
+    - key: WallSpikesTrap
       value: {fileID: 21300000, guid: 3e52b2c311c07c6438773b5af2f9dd09, type: 3}
-    - key: 8
+    - key: ZombieBait
       value: {fileID: 21300000, guid: 9210568527506fd4fbd63dbf4d210883, type: 3}
-    - key: 29
+    - key: RotateChainTrap
       value: {fileID: 21300000, guid: f320ec72c2e00fc4a9fc46954bf55251, type: 3}
-    - key: 53
+    - key: Spearman
       value: {fileID: 21300000, guid: a392653421fedc44285cea979ec5f1d6, type: 3}
-    - key: 56
+    - key: Gunman
       value: {fileID: 21300000, guid: 4e710e748264748489510b8f551615ec, type: 3}
-    - key: 57
+    - key: Knight
       value: {fileID: 21300000, guid: 660aabb96cd66af489d93984927f1dff, type: 3}
-    - key: 55
+    - key: Crossbowman
       value: {fileID: 0}
-    - key: 7
+    - key: Worker
       value: {fileID: 21300000, guid: 8bdb278832aca914f80d848ce8e29de8, type: 3}
-    - key: 54
+    - key: Bowman
       value: {fileID: 21300000, guid: 7e43d8d99d971a44abe09b41d2110948, type: 3}
-    - key: 58
+    - key: Machinegunman
       value: {fileID: 21300000, guid: 253ae4c868bb43c4890567ee3e28b02f, type: 3}
-    - key: 4
+    - key: Zombie
       value: {fileID: 21300000, guid: 416d4a063eca3b648b74ba26c6c415a0, type: 3}
-    - key: 38
+    - key: Werewolf
       value: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
-    - key: 39
+    - key: ArmoredSkeleton
       value: {fileID: 21300000, guid: 76722759954b2604e8c2c4b08d835c42, type: 3}
-    - key: 63
+    - key: WerewolfBait
       value: {fileID: 21300000, guid: 9210568527506fd4fbd63dbf4d210883, type: 3}
-    - key: 64
+    - key: SkeletonBait
       value: {fileID: 21300000, guid: 9210568527506fd4fbd63dbf4d210883, type: 3}
-    - key: 67
+    - key: WoodenBarricade
       value: {fileID: 21300000, guid: 223e015d7e914eb489287067a43cadcf, type: 3}
-    - key: 69
+    - key: DecoyTrap
       value: {fileID: 21300000, guid: 0102fb0b4af7b8f47813b99b18aaf412, type: 3}
-    - key: 59
+    - key: BlowupManTrap
       value: {fileID: 21300000, guid: 797285e3cd61aa248b4d48c64973992e, type: 3}
-    - key: 72
+    - key: StunTrap
       value: {fileID: 21300000, guid: 97430fed1d15eae41bb7713700f3cbc8, type: 3}
-    - key: 76
+    - key: ShipCannonTrap
       value: {fileID: 21300000, guid: 1de88375d47feac4987cba3f66548d34, type: 3}
-    - key: 77
+    - key: SoulExtractorTrap
       value: {fileID: 21300000, guid: b97369046f20f564389ef90dd95898c6, type: 3}
-    - key: 70
+    - key: MonsterExtractor
       value: {fileID: 21300000, guid: 8cbc469508174c24885a4eaffcc1091c, type: 3}
-    - key: 66
+    - key: Scientist
       value: {fileID: 21300000, guid: 80dc76ed57530ac44b04dff1a05e4752, type: 3}
-    - key: 84
+    - key: StoneDoor
       value: {fileID: 21300000, guid: b571e08ca54f1624cbf5e68113eb63ef, type: 3}
-    - key: 83
+    - key: BearTrap
       value: {fileID: 21300000, guid: 939f47275e0ddec48b17853c663eb875, type: 3}
-    - key: 88
+    - key: WoodenPassage
       value: {fileID: 21300000, guid: a79bbb6ffd8859348b54a5368a75edbe, type: 3}
-    - key: 89
+    - key: StonePassage
       value: {fileID: 21300000, guid: f27051abfc2f752468778ff76c75f67d, type: 3}
-    - key: 91
+    - key: RotatingGunTrap
       value: {fileID: 21300000, guid: f861b442126ca124c9157c26331c09ae, type: 3}
-    - key: 92
+    - key: RotatingStunTrap
       value: {fileID: 21300000, guid: 97430fed1d15eae41bb7713700f3cbc8, type: 3}
-    - key: 90
+    - key: RotatingArrowTrap
       value: {fileID: 21300000, guid: 35fd73cb004ef564ba8a66fab299d683, type: 3}
-    - key: 93
+    - key: WoodenFloor
       value: {fileID: 21300000, guid: 46567016285d4524cbc8f39db9b2b274, type: 3}
-    - key: 99
+    - key: Leshy
       value: {fileID: 21300000, guid: 5f1a5a0f738349e41830257f9b81d491, type: 3}
-    - key: 100
+    - key: Vodyanoy
       value: {fileID: 21300000, guid: 41e546dc527081b4eb4fa8a09569c71f, type: 3}
-    - key: 61
+    - key: ZombieFat
       value: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
-    - key: 62
+    - key: ZombieSkinny
       value: {fileID: 21300000, guid: 624835ec9bfa9024db716f680f40db97, type: 3}
-    - key: 106
+    - key: StoneThinWall
       value: {fileID: 21300000, guid: 06af050be7518b54081e0ff20df96d5c, type: 3}
-    - key: 103
+    - key: Farm
       value: {fileID: 21300000, guid: b27bc4485b4ea5e4ebff887736cb2411, type: 3}
-    - key: 107
+    - key: StoneBunker
       value: {fileID: 21300000, guid: 25a005a35966919418ddbde0e8d8ec92, type: 3}
-    - key: 108
+    - key: TreasureChest
       value: {fileID: 21300000, guid: b19e7d53ccaa2c245a0fce54a5c2ee35, type: 3}
-    - key: 109
+    - key: Tree2
       value: {fileID: 21300000, guid: 7d6c8ad4e4da3e84e94fdb58821d6510, type: 3}
-    - key: 110
+    - key: DeadTree
       value: {fileID: 21300000, guid: 080907a6fb980ed43a4bbe9b71cca99a, type: 3}
-    - key: 112
+    - key: Skeleton
       value: {fileID: 21300000, guid: bc343383031800a45b48f119cd01ce4d, type: 3}
-    - key: 82
+    - key: ZombieBloater
       value: {fileID: 21300000, guid: 5ab0b9d6f04439847b125dcf40720faf, type: 3}
-    - key: 118
+    - key: BloaterZombieEnhanced
       value: {fileID: 21300000, guid: 5ab0b9d6f04439847b125dcf40720faf, type: 3}
-    - key: 114
+    - key: Wolf
       value: {fileID: 21300000, guid: 639b86ee7e0670a43b5c3ff438ffc804, type: 3}
-    - key: 115
+    - key: Vampire
       value: {fileID: 21300000, guid: 467e14275db6fdf4fae5bf4ffb6c26b5, type: 3}
-    - key: 116
+    - key: Dryad
       value: {fileID: 21300000, guid: 8bc31ad43f37a7b4793922df0b26b8d2, type: 3}
-    - key: 119
+    - key: LycanSpreader
       value: {fileID: 21300000, guid: 69f43f55c35b88245b2993b8201aadf7, type: 3}
-    - key: 123
+    - key: BallistaTrap
       value: {fileID: 21300000, guid: 91e16aa82b1018a4c9dc745bbc5c613b, type: 3}
-    - key: 128
+    - key: Tavern
       value: {fileID: 21300000, guid: 6ade1591cf7d1ab42a2e4b440573c948, type: 3}
-    - key: 129
+    - key: ResourceCollectorBasic
       value: {fileID: 21300000, guid: e0d6a25a46afce64daeb9c9e0144b3c5, type: 3}
-    - key: 130
+    - key: ResourceCollectorAdvanced
       value: {fileID: 21300000, guid: 0efdc27e6a31a434fae1f21e842f2ebf, type: 3}
-    - key: 131
+    - key: SolarBurner
       value: {fileID: 21300000, guid: c7481413f0f34894e8fb1c77aba8561a, type: 3}
-    - key: 132
+    - key: VanDinci
       value: {fileID: 21300000, guid: fb4fb043590da694f93ffd19936a0497, type: 3}
-    - key: 127
+    - key: Forge
       value: {fileID: 21300000, guid: cdc56a87e29f06d478ed7f6dc15c8191, type: 3}
-    - key: 126
+    - key: CentralStorage
       value: {fileID: 21300000, guid: 35821b45928f86644a296b9beb41e442, type: 3}
-    - key: 125
+    - key: SmallObelisk
       value: {fileID: 21300000, guid: 8b4754e0243b2e14e8a368c61ae5b077, type: 3}
-    - key: 124
+    - key: Cottage
       value: {fileID: 21300000, guid: 78a862e77a172e14bb829bfd04590ba2, type: 3}
-    - key: 85
+    - key: WorkerPortal
       value: {fileID: 21300000, guid: 3a4290b053de6504fba346b568f21890, type: 3}
-    - key: 94
+    - key: BaseCenter
       value: {fileID: 21300000, guid: 65d4e6e922da2ac4da4f98efc4fbeb86, type: 3}
-    - key: 135
+    - key: ShotgunTrap
       value: {fileID: 21300000, guid: 06eab448811e2c84f91c018635840630, type: 3}
-    - key: 134
+    - key: MachinegunTrap
       value: {fileID: 21300000, guid: 17791a6d1ec8a64419ed7b04ac808a3b, type: 3}
-    - key: 0
+    - key: 
       value: {fileID: 21300000, guid: 0cffb32bb104fb84eb5f549ba0a87a32, type: 3}
-    - key: 138
+    - key: ZombiePathBaitTile
       value: {fileID: 21300000, guid: a2e60f45869cd454e89bd10c8c56cbed, type: 3}
-    - key: 137
+    - key: ZombiePathBait
       value: {fileID: 21300000, guid: ce72a30d364ba1749b65a4c40a5437ec, type: 3}
-    - key: 140
+    - key: ZombieBloaterWeak
       value: {fileID: 21300000, guid: dd6487bf31dd29b4e8a922949f7e9a0a, type: 3}
-    - key: 146
+    - key: VampirePathBait
       value: {fileID: 21300000, guid: ce72a30d364ba1749b65a4c40a5437ec, type: 3}
-    - key: 142
+    - key: SkeletonPathBait
       value: {fileID: 21300000, guid: ce72a30d364ba1749b65a4c40a5437ec, type: 3}
-    - key: 144
+    - key: WerewolfPathBait
       value: {fileID: 21300000, guid: ce72a30d364ba1749b65a4c40a5437ec, type: 3}
-    - key: 148
+    - key: WoodDemonPathBait
       value: {fileID: 21300000, guid: ce72a30d364ba1749b65a4c40a5437ec, type: 3}
   damageOverlay:
     entries:
@@ -255,7 +255,7 @@ MonoBehaviour:
       - {fileID: 21300000, guid: 9279f9418af79eb4398f44063a39b62c, type: 3}
   prefabVisualSettings:
     entries:
-    - key: 132
+    - key: VanDinci
       value:
         visuals:
           entries:

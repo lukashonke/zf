@@ -69,7 +69,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 150
+  prefabId: SkeletonPathVisualiser
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

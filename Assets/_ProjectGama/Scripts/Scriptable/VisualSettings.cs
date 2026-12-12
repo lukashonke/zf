@@ -34,13 +34,13 @@ namespace Assets._ProjectGama.Scripts.Scriptable
         public SerializableDictionary<FruitBushType, Sprite> fruitBushSprite = new SerializableDictionary<FruitBushType, Sprite>();
 
         [FormerlySerializedAs("prefabIconsNative")]
-        public SerializableDictionary<PrefabIds, Sprite> prefabIcons = new SerializableDictionary<PrefabIds, Sprite>();
+        public SerializableDictionary<string, Sprite> prefabIcons = new SerializableDictionary<string, Sprite>();
 
         [FormerlySerializedAs("damageOverlayNative")]
         public SerializableDictionary<DamageOverlayType, List<Sprite>> damageOverlay = new SerializableDictionary<DamageOverlayType, List<Sprite>>();
 
         [FormerlySerializedAs("prefabVisualSettingsNative")]
-        public SerializableDictionary<PrefabIds, PrefabVisualSettings> prefabVisualSettings = new SerializableDictionary<PrefabIds, PrefabVisualSettings>();
+        public SerializableDictionary<string, PrefabVisualSettings> prefabVisualSettings = new SerializableDictionary<string, PrefabVisualSettings>();
         
         [FormerlySerializedAs("environmentStateSettingsNative")]
         public SerializableDictionary<EnvironmentState, EnvironmentStateVisualSettings> environmentStateSettings = new SerializableDictionary<EnvironmentState, EnvironmentStateVisualSettings>();
@@ -63,7 +63,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
             }
         }
 
-        public Sprite GetPrefabIcon(PrefabIds id)
+        public Sprite GetPrefabIcon(string id)
         {
             if (prefabIcons.ContainsKey(id))
             {

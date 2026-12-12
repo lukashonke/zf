@@ -3056,13 +3056,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         [Command("unlockall")]
         public void UnlockAll()
         {
-            foreach (PrefabIds ids in Enum.GetValues(typeof(PrefabIds)))
-            {
-                if (Gamestatus.Instance.IsLocked(ids))
-                {
-                    Gamestatus.Instance.Unlock(ids);
-                }
-            }
+            Gamestatus.Instance.UnlockAll();
         }
 
         public void OpenCodex()
@@ -3135,7 +3129,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             Gamesystem.Instance.FogOfWar.SetFullyRevealed(!Gamesystem.Instance.FogOfWar.isFullyRevealed);
         }
 
-        public BuildMenuItem GetBuildMenuItem(PrefabIds id)
+        public BuildMenuItem GetBuildMenuItem(string id)
         {
             foreach (var mapEditorBuildMenu in Gamesystem.Instance.MapEditor.buildMenus)
             {

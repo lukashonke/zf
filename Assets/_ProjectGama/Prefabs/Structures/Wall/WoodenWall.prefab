@@ -166,7 +166,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 1
+  prefabId: WoodenWall
+  category: 4
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

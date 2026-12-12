@@ -80,7 +80,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
             return false;
         }
 
-        private (PrefabIds zombieClass, ZombieCorpseDamage damage) corpseBeingExtracted;
+        private (string zombieClass, ZombieCorpseDamage damage) corpseBeingExtracted;
 
         public override int Update(Character character)
         {

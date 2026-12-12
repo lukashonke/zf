@@ -530,7 +530,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 9
+  prefabId: WoodenDoor
+  category: 4
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

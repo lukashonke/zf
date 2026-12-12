@@ -127,7 +127,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 86
+  prefabId: PiercingArrowResource
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

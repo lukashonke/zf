@@ -174,7 +174,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 111
+  prefabId: IronResource
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Content;
 using Assets._ProjectGama.Scripts.Data.Ai.Orchestrator;
 using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono.Building;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Item;
@@ -301,13 +302,27 @@ namespace Assets._ProjectGama.Scripts.Mono
             //StructuresTilemap.gameObject.GetComponent<LightTilemapCollider2D>().Update();
         }
 
-        private Dictionary<int, GameObject> prefabsById;
+        private Dictionary<string, GameObject> prefabsById;
         private Dictionary<string, GameObject> prefabsByInstanceId;
         
-        public GameObject GetPrefabById(int id)
+        /// <summary>The entity prefab whose Entity.prefabId is <paramref name="id"/>, or null.</summary>
+        public GameObject GetPrefabById(string id)
         {
+            if (id == null) return null;
             prefabsById.TryGetValue(id, out var prefab);
             return prefab;
+        }
+
+        /// <summary>
+        /// The category of the prefab with this id. An id only a build menu item has (the Outpost's StoneBunker) takes the
+        /// category of the prefab its first item places.
+        /// </summary>
+        public EntityCategory GetCategory(string id)
+        {
+            var prefab = GetPrefabById(id);
+            if (prefab == null && buildingSettings.ItemsLookup != null)
+                prefab = buildingSettings.ItemsLookup[id].Select(i => i.entity is TiledBuildEntity t ? t.prefab : i.entity is SpawnBuildEntity s ? s.prefab : null).FirstOrDefault();
+            return prefab != null && prefab.GetEntity() is Entity entity ? entity.category : EntityCategory.Unknown;
         }
         
         public GameObject GetPrefabByInstanceId(string id)
@@ -360,9 +375,9 @@ namespace Assets._ProjectGama.Scripts.Mono
             return false;
         }
 
-        public Zombie GetZombiePrefab(PrefabIds prefabId)
+        public Zombie GetZombiePrefab(string prefabId)
         {
-            var prefab = GetPrefabById((int) prefabId);
+            var prefab = GetPrefabById(prefabId);
             if (prefab.GetZombie() is Zombie zombie)
             {
                 return zombie;

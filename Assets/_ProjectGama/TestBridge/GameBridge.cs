@@ -5,7 +5,7 @@ using UnityEngine;
 // The seam between the game (Assembly-CSharp, which no asmdef can reference) and the play mode tests.
 // This assembly has no game references: the game implements IGameDriver and registers it in GameBridge
 // at startup; tests reference this assembly and drive the game only through the interface.
-// Ids such as prefab and resource names are the names of the game's PrefabIds and GameResource enum values;
+// Ids such as prefab and resource names are the game's prefab ids (Entity.prefabId) and GameResource enum value names;
 // the driver throws on an unknown name, so a renamed value fails loudly instead of silently.
 namespace Zf.TestBridge
 {
@@ -245,6 +245,13 @@ namespace Zf.TestBridge
 
         /// <summary>Forces the UI profile (UiProfile.Force): phone true / false, null for what the platform says; a screen density (0: the screen's) and a safe area in pixels (null: the screen's).</summary>
         void SetUiProfile(bool? phone, float dpi = 0, Rect? safeArea = null);
+
+        /// <summary>
+        /// Saves the entity the way Gamesaver did before prefab ids were strings, with its prefab as the old PrefabIds
+        /// number <paramref name="legacyPrefabNumber"/> in a temporary Easy Save file and in its JSON, removes it and
+        /// creates it again through Gamesaver (LoadPrefabId, LoadObject) under a new id, which it returns.
+        /// </summary>
+        long LoadEntityFromLegacySave(long entityId, int legacyPrefabNumber);
     }
 
     // The driver is registered again on every play mode entry, so it must not be wiped by statics cleanup.

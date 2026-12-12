@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UI;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 
 namespace Assets._ProjectGama.Scripts.Mono.Building
 {
@@ -16,7 +17,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// <summary>
         /// Id of prefab built by this item
         /// </summary>
-        public PrefabIds id;
+        public string id;
 
         /// <summary>The purchasable this item buys, set at runtime from content.</summary>
         [NonSerialized] public PurchasableDef purchasable;
@@ -138,7 +139,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
         /// </summary>
         public bool buildOnGround;
 
-        public List<PrefabIds> upgrades;
+        [PrefabId] public List<string> upgrades;
 
         public int maxPerRoom;
 

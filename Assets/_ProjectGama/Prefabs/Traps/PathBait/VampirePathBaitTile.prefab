@@ -174,7 +174,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 147
+  prefabId: VampirePathBaitTile
+  category: 7
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

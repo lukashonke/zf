@@ -210,7 +210,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 50
+  prefabId: CorpseStorageBox
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

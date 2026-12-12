@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.Building;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 
 namespace Assets._ProjectGama.Scripts.Content
 {
@@ -12,7 +13,7 @@ namespace Assets._ProjectGama.Scripts.Content
     [Serializable]
     public class PriceDef
     {
-        public PrefabIds prefabId;
+        [PrefabId] public string prefabId;
 
         public List<ItemCost> buyCosts = new List<ItemCost>();
 

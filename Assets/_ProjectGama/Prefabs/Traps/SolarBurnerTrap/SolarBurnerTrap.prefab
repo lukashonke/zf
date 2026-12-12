@@ -352,7 +352,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 131
+  prefabId: SolarBurner
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
