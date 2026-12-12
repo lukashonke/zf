@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Extensions;
+using Assets._ProjectGama.Scripts.Mono;
+using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 
 namespace Assets._ProjectGama.Scripts.Content
@@ -35,9 +38,61 @@ namespace Assets._ProjectGama.Scripts.Content
             return waves;
         }
 
-        /// <summary>Checks every level's waves file without its scene: everything but the spawn point names.</summary>
+        public const string ContinuousAttacksFile = "continuous-attacks.json";
+
+        /// <summary>
+        /// The enemy prefab ids each monster class of continuous attacks spawns, read from the content files. Throws a
+        /// ContentException listing every problem.
+        /// </summary>
+        public static Dictionary<ContinousAttacksEnemyClass, List<string>> LoadContinuousAttackEnemies()
+        {
+            var errors = new List<string>();
+            var enemies = CheckContinuousAttackEnemies(errors);
+            if (errors.Count > 0)
+                throw new ContentException($"{ContinuousAttacksFile} has {errors.Count} error(s):\n" + string.Join("\n", errors));
+            return enemies;
+        }
+
+        /// <summary>Every monster class is listed once with at least one enemy, and every enemy is a Zombie prefab: SpawnSingle needs one.</summary>
+        private static Dictionary<ContinousAttacksEnemyClass, List<string>> CheckContinuousAttackEnemies(List<string> errors)
+        {
+            var result = new Dictionary<ContinousAttacksEnemyClass, List<string>>();
+            List<ContinuousAttackEnemiesDef> loaded;
+            try
+            {
+                loaded = ContentJson.Deserialize<List<ContinuousAttackEnemiesDef>>(Files.ReadText(ContinuousAttacksFile)) ?? throw new ContentException("the file is empty.");
+            }
+            catch (Exception e)
+            {
+                errors.Add($"{ContinuousAttacksFile}: {e.Message}");
+                return result;
+            }
+
+            var zombies = new HashSet<string>(EntityPrefabs.All.Select(p => p.GetEntity()).OfType<Zombie>().Select(z => z.prefabId));
+            for (var i = 0; i < loaded.Count; i++)
+            {
+                var def = loaded[i];
+                if (!result.TryAdd(def.monsterClass, def.enemies))
+                    errors.Add($"{ContinuousAttacksFile}: [{i}].monsterClass: {def.monsterClass} is already listed.");
+                if (def.enemies.Count == 0)
+                    errors.Add($"{ContinuousAttacksFile}: [{i}].enemies: {def.monsterClass} spawns nothing.");
+                for (var e = 0; e < def.enemies.Count; e++)
+                    if (!zombies.Contains(def.enemies[e]))
+                        errors.Add($"{ContinuousAttacksFile}: [{i}].enemies[{e}]: {def.enemies[e]} is not the id of an enemy prefab (a Zombie).");
+            }
+            foreach (ContinousAttacksEnemyClass monsterClass in Enum.GetValues(typeof(ContinousAttacksEnemyClass)))
+                if (!result.ContainsKey(monsterClass))
+                    errors.Add($"{ContinuousAttacksFile}: {monsterClass} is not listed; continuous attacks of that class would spawn nothing.");
+            return result;
+        }
+
+        /// <summary>
+        /// Checks every level's waves file without its scene (everything but the spawn point names), and the monster
+        /// classes their continuous attacks spawn from.
+        /// </summary>
         private static void CheckAllLevelWaves(List<string> errors)
         {
+            CheckContinuousAttackEnemies(errors);
             var files = Files;
             if (!files.FolderExists(LevelsFolder)) return;
             foreach (var level in files.Folders(LevelsFolder))

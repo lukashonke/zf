@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common.Attributes;
+using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -27,6 +29,18 @@ namespace Assets._ProjectGama.Scripts.Content
 
         /// <summary>Waves on the game clock (TimeManager): once or repeated, by time or activity points, or templates for the attacks panel.</summary>
         public List<AttackWave> timedWaves = new List<AttackWave>();
+    }
+
+    /// <summary>
+    /// The enemies continuous attacks of one monster class spawn, one picked at random per spawn:
+    /// an entry of Content/continuous-attacks.json.
+    /// </summary>
+    [Serializable]
+    public class ContinuousAttackEnemiesDef
+    {
+        public ContinousAttacksEnemyClass monsterClass;
+
+        [PrefabId] public List<string> enemies = new List<string>();
     }
 
     /// <summary>

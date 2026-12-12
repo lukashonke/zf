@@ -87,4 +87,27 @@ public class ContentTests
             Directory.Delete(folder, true);
         }
     }
+
+    [TestCase("[ { \"monsterClass\": \"Zombie\", \"enemies\": [\"Bowman\"] } ]", "[0].enemies[0]: Bowman is not the id of an enemy prefab", TestName = "Broken_continuous_attacks_are_rejected(not an enemy)")]
+    [TestCase("[ { \"monsterClass\": \"Zombie\", \"enemies\": [\"NoSuchPrefab\"] } ]", "NoSuchPrefab", TestName = "Broken_continuous_attacks_are_rejected(unknown prefab)")]
+    [TestCase("[ { \"monsterClass\": \"Zombie\", \"enemies\": [\"Zombie\"] } ]", "CrippledZombie is not listed", TestName = "Broken_continuous_attacks_are_rejected(missing class)")]
+    public void Broken_continuous_attacks_are_rejected(string json, string expectedInMessage)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "zf-content-test-" + Path.GetRandomFileName());
+        Directory.CreateDirectory(folder);
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, "continuous-attacks.json"), json);
+
+            var error = Game.ReloadContent(folder);
+
+            Assert.That(error, Is.Not.Null, "Broken continuous attacks loaded without an error.");
+            Assert.That(error, Does.Contain("continuous-attacks.json").And.Contain(expectedInMessage));
+            Assert.That(Game.ReloadContent(), Is.Null, "Content/ no longer loads after loading a broken folder.");
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
 }

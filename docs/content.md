@@ -18,6 +18,7 @@ Content/
   pages/<Id>.json             one encyclopedia or popup page per file (header and sections); the file name is its id
   texts.json                  what the UI calls each prefab: name, short description, additional description
   levels/<Scene>/waves.json   what attacks the level when, where and with what; the folder name is the scene name
+  continuous-attacks.json     the enemies continuous attacks spawn, per monster class
 ```
 
 `prices.json` holds the only price of a prefab: every build menu item that builds it and every construction of it uses that entry, so items of the same prefab share it (the Vampire and Wood Demon attack baits build a `SkeletonBait` and cost what it costs). A prefab without an entry is free, builds at once from the menu and is never locked.
@@ -36,11 +37,12 @@ Content/
 | List | Clock | Class | What it is |
 |---|---|---|---|
 | `waves` | scenario | `ScenarioAttackWave` | A scripted wave: at `at` it spawns its `spawnedGroups` and stops the clock until they are dead. `notifyAboutAttackInAdvance` shows `messageInAdvance` `preAttackNotifySeconds` before. |
-| `continuousAttacks` | scenario | `ScenarioContinuousAttacks` | A window from `start` for `duration` seconds in which each setting spawns one monster of its `monsterClass` (the prefabs per class are in `ContinousAttacksPrefabSettings`) every 60 / `countPerMinute` seconds, at a random one of its `spawns` or the window's `defaultSpawns`. `useFromToCount` moves the rate from `countPerMinuteFrom` to `countPerMinuteTo` over the window. |
+| `continuousAttacks` | scenario | `ScenarioContinuousAttacks` | A window from `start` for `duration` seconds in which each setting spawns one monster of its `monsterClass` (the enemies per class are in `continuous-attacks.json`) every 60 / `countPerMinute` seconds, at a random one of its `spawns` or the window's `defaultSpawns`. `useFromToCount` moves the rate from `countPerMinuteFrom` to `countPerMinuteTo` over the window. |
 | `backgroundAttacks` | `Time.time` | `ContinousAttackSettings` | Level-long continuous attacks at its `spawns`; a setting with `hasUpdateCurve` takes its rate from `curve` at `Time.time`. The in-game attacks panel changes these rates. No `spawns` turns them off. |
 | `timedWaves` | game | `AttackWave` | Waves by `durationSinceStart` seconds (or activity points), once or repeated; `isWaweTemplate` ones only appear as buttons in the attacks panel. Empty in both levels. |
 
 - Every entry of `waves` and `continuousAttacks` has an `id`, unique in the file.
+- `continuous-attacks.json` lists each `monsterClass` once with the prefab ids of its `enemies`; each spawn picks one of them at random. Every class must be listed, and every enemy must be a prefab whose entity is a `Zombie` (the spawn hands it the setting's `ai`). The game reads the file once, when the first level of the session starts its continuous attacks.
 - A spawn point is the `name` of an entry in the scene's `ScenarioSettings.monsterSpawnPoints` (`"zombie1"`). The points themselves stay in the scene.
 - A group names each enemy by its prefab id in `"enemy"`, resolved through `Gamesystem.GetPrefabById`. `minCount` and `maxCount` are passed to `Random.Range(int, int)`, which never returns the maximum unless both are equal: write the same number twice for an exact count.
 - A curve is `{ "keys": [{ "time": 0, "value": 8, "inTangent": 0.0119, "outTangent": 0.0119 }] }`, plus `inWeight`, `outWeight` and `weightedMode` for weighted keys and `preWrapMode` / `postWrapMode` when they are not `ClampForever`.
