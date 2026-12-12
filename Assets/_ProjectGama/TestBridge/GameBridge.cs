@@ -195,6 +195,18 @@ namespace Zf.TestBridge
         /// </summary>
         bool PayForMenuItem(string category, string label);
 
+        /// <summary>Ids of the entities the player has selected (GameobjectSelector): the selected units, or the one selected building or trap.</summary>
+        IReadOnlyList<long> SelectedIds { get; }
+
+        /// <summary>Id of the entity whose context menu (ContextMenuManager) is open, or 0 when none is.</summary>
+        long ContextMenuEntityId { get; }
+
+        /// <summary>
+        /// Screen position (pixels) of the centre of a build menu button: the button of the category when label is null,
+        /// otherwise the item's button in the category's panel. Throws when the category has no button in the level's UI.
+        /// </summary>
+        Vector2 BuildMenuButtonScreenPosition(string category, string label = null);
+
         /// <summary>Opens a page of Content/pages as a popup (MapEditor.OpenPopupPage), closes it again and returns its visible texts, header first.</summary>
         IReadOnlyList<string> ShowPopupPage(string pageId);
 

@@ -422,6 +422,38 @@ namespace Assets._ProjectGama.Scripts.Testing
                                                   string.Join("; ", menu.Select(c => $"{c.label}: {string.Join(", ", c.items.Select(i => i.label))}")));
         }
 
+        public IReadOnlyList<long> SelectedIds
+        {
+            get
+            {
+                var selector = Gamesystem.Instance.GameobjectSelector;
+                var selected = selector.GetSelectedEntities().Where(e => e != null).ToList();
+                var single = selector.GetSingleSelectedEntity();
+                if (single != null && !selected.Contains(single)) selected.Add(single);
+                return selected.Select(e => e.GetEntityId()).ToList();
+            }
+        }
+
+        public long ContextMenuEntityId => Gamesystem.Instance.ContextMenuManager.OpenEntity is Entity entity && entity != null ? entity.GetEntityId() : 0;
+
+        public Vector2 BuildMenuButtonScreenPosition(string category, string label = null)
+        {
+            var menu = Gamesystem.Instance.MapEditor.buildMenus.FirstOrDefault(c => c.label == category)
+                       ?? throw new ArgumentException($"No build menu category \"{category}\".");
+            var button = label == null
+                ? menu.mainButton
+                : (menu.items.FirstOrDefault(i => i.label == label) ?? throw new ArgumentException($"No item \"{label}\" in build menu category \"{category}\".")).GetGameObject();
+            if (button == null)
+            {
+                throw new InvalidOperationException($"Build menu {category}/{label} has no button in this level's UI.");
+            }
+
+            var rect = (RectTransform) button.transform;
+            var canvas = button.GetComponentInParent<Canvas>().rootCanvas;
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            return RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
+        }
+
         public IReadOnlyList<string> ShowPopupPage(string pageId)
         {
             var mapEditor = Gamesystem.Instance.MapEditor;

@@ -27,6 +27,9 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private List<Entity> selectedEntitiesViaRightClick = new List<Entity>();
         private Entity entityInfoOpen;
+
+        /// <summary>The entity whose context menu is open, or null.</summary>
+        public Entity OpenEntity => menuShown ? entityInfoOpen : null;
         private Vector3 menuPosition;
 
         public void Start()
