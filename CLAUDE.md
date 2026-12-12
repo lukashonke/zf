@@ -111,6 +111,16 @@ Batch mode cannot open the project while a GUI editor has it open, and `unity te
 - Read or change live state with `unity command script eval --file <.cs outside Assets/>`; `Zf.TestBridge.GameBridge.Driver` is available there in play mode. The `unity-pipeline` skill covers the rest of `unity command`.
 - `unity command console status` must report `consoleErrors: 0`. One error at editor start, "Insecure connection not allowed" from the A* update checker, is expected.
 
+## Android
+
+- `tools/build-android.sh [--development] [--install]` builds `Builds/Android/zf.apk` (git-ignored; `ZF_APK` overrides) in batch mode and prints the APK path and a PASS / FAIL verdict; the log is `Builds/Android/build.log`. It runs `AndroidBuild.BuildFromCommandLine` (`Scripts/Editor/AndroidBuild.cs`, also `Gama/Android/...` in the editor menu), which first applies the Android player settings: package `com.projectgama.zf`, IL2CPP, ARM64 only, API 26+, landscape either way up, signed with the debug keystore. A build takes about 5 minutes once the `Library` is on Android; the first one switches the worktree's `Library` to Android and reimports. `-buildTarget StandaloneOSX` switches back.
+- Android copies the desktop's compiler defines, .NET profile (.NET Framework) and stripping level from Standalone on every build, so code compiles alike on both. Under the default .NET Standard profile, `using System.Runtime.Remoting...` or `using System.Net.Configuration` (IDE auto-imports) do not compile.
+- Keep shaders that no material in the build uses out of `Resources/` folders. An Android build hung on `AllIn1SpriteShaderLight` (57 `shader_feature`s, in `Resources/`, used only by a demo material): Unity enumerated every keyword combination in batches of a million variants and never finished. It and `AllIn1SpriteShaderScrollView` now live in `AllIn1SpriteShader/Shaders/`. The symptom is a build log that stops after `Compiling shader "<name>"` while Unity runs at 100% CPU.
+- Install and run: `adb install -r Builds/Android/zf.apk`, `adb shell am start -n com.projectgama.zf/com.unity3d.player.UnityPlayerActivity`. The game opens in the menu; tap a level (`adb shell input tap <x> <y>`). Logs: `adb logcat -s Unity`; a frame: `adb exec-out screencap -p > <png>`.
+- Emulator: the AVD `hcv-phone` (arm64, API 34) runs the build only with `-gpu swiftshader_indirect`, which offers OpenGL ES 3.1. The default host GPU mode on this Mac offers ES 3.0 and Vulkan through lavapipe; Unity then warns "Your device does not match the hardware requirements" and stops with "Unable to initialize the Unity Engine Graphics API". A screen that went to sleep shows a black frame with a paused player: `adb shell input keyevent KEYCODE_WAKEUP` first.
+- `StreamingAssets` is inside the APK on Android, so `System.IO` cannot read it: content goes through `ContentFiles` (`docs/content.md`). Saves (`Application.persistentDataPath`) are ordinary files.
+- `MobilePlayerSettings` sets 60 fps and keeps the screen on in mobile players (they default to 30 fps).
+
 ## Adding a test for a new feature
 
 Every new feature gets a play mode test that asserts on game state. Full guide and gotchas: `docs/testing.md`.
