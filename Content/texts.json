@@ -344,13 +344,13 @@
   },
   {
     "prefabId": "WoodenBunker",
-    "name": "TODO",
-    "shortDescription": "TODO"
+    "name": "Outpost",
+    "shortDescription": "Object which allows your soldiers to shoot through walls."
   },
   {
     "prefabId": "WoodenTower",
-    "name": "TODO",
-    "shortDescription": "TODO"
+    "name": "Outpost",
+    "shortDescription": "Object which allows your soldiers to shoot through walls."
   },
   {
     "prefabId": "StoneThinWall",
@@ -404,8 +404,8 @@
   },
   {
     "prefabId": "StunTrap",
-    "name": "TODO",
-    "shortDescription": "- not used"
+    "name": "Triple Stun Trap",
+    "shortDescription": "Ranged trap which shoots three bullets that stun enemies and cannot rotate."
   },
   {
     "prefabId": "ShipCannonTrap",
@@ -429,8 +429,8 @@
   },
   {
     "prefabId": "RotatingGunTrap",
-    "name": "TODO",
-    "shortDescription": "Advanced ranged trap which shoots one bullet and cannot rotate."
+    "name": "Rotating Gun Trap",
+    "shortDescription": "Advanced ranged trap which shoots one bullet and can rotate."
   },
   {
     "prefabId": "RotatingStunTrap",
@@ -576,11 +576,6 @@
   {
     "prefabId": "BlockedPath",
     "name": "Blocked Path",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "WorkshopBench",
-    "name": "TODO",
     "shortDescription": "TODO"
   },
   {
@@ -770,26 +765,6 @@
   {
     "prefabId": "VeryStrongZombieHouse",
     "name": "Large Demonic Nest"
-  },
-  {
-    "prefabId": "SkeletonPathVisualiser",
-    "name": "TODO",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "WerewolfPathVisualiser",
-    "name": "TODO",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "VampirePathVisualiser",
-    "name": "TODO",
-    "shortDescription": "TODO"
-  },
-  {
-    "prefabId": "WoodDemonPathVisualiser",
-    "name": "TODO",
-    "shortDescription": "TODO"
   },
   {
     "prefabId": "VodyanoyMiniBoss",

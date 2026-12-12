@@ -125,7 +125,8 @@ namespace Assets._ProjectGama.Scripts.Content
         /// Problems that break the prefab lookup or the UI, one line each naming the prefab: an empty prefabId on anything
         /// but a projectile (projectiles are pooled, never looked up by id), two prefabs with one prefabId, a prefab the
         /// lookup does not return for its id, an entity whose category does not fit its class (<see cref="CategoryOfClass"/>),
-        /// and a prefab of a category the player builds, recruits or fights without a texts.json entry.
+        /// a prefab of a category the player builds, recruits or fights without a texts.json entry, and such a prefab or a build
+        /// menu item named "TODO" there.
         /// Content naming an unknown id fails when it loads (ContentJson's PrefabIdConverter).
         /// </summary>
         public static List<string> Validate(IReadOnlyList<GameObject> prefabs, Func<string, GameObject> lookup)
@@ -161,6 +162,12 @@ namespace Assets._ProjectGama.Scripts.Content
                     errors.Add($"{Describe(prefab)}: {entity.prefabId} is a {entity.category} without an entry in texts.json, so the UI shows no name for it.");
             }
 
+            // The player sees the name of what the build menu offers and of every kind with a category.
+            var shown = new HashSet<string>(registered.Select(p => p.GetEntity()).Where(e => e.category != EntityCategory.Unknown).Select(e => e.prefabId));
+            shown.UnionWith(BuildMenuItemIds());
+            foreach (var id in shown.OrderBy(i => i, StringComparer.Ordinal))
+                if (ContentDatabase.GetText(id)?.name == PlaceholderName)
+                    errors.Add($"texts.json: {id} is named \"{PlaceholderName}\", which the player sees as its title; give it a real name.");
             return errors;
         }
 
@@ -196,6 +203,8 @@ namespace Assets._ProjectGama.Scripts.Content
         private static string CopiedName(string name) => CopySuffix.Replace(name, "");
 
         private static string HierarchyPath(GameObject go) => go.transform.parent == null ? go.name : HierarchyPath(go.transform.parent.gameObject) + "/" + go.name;
+
+        private const string PlaceholderName = "TODO";
 
         private static int Depth(Type type)
         {
