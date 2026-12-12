@@ -112,6 +112,7 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `InputTests.Clicking_a_trap_opens_its_context_menu` | A left click on a trap opens its context menu and selects it. |
 | `InputTests.Selected_trap_is_destroyed_after_its_trigger_tiles_without_an_exception` | A selected trap destroyed after its trigger tiles (a level unload destroys objects in no set order) does not run its deselect visuals on the destroyed tiles. |
 | `InputTests.Build_menu_item_is_placed_where_the_player_clicks` | Clicking a build menu category, then an item (HUD buttons, through the UI input module), then the map places the item at the clicked point. |
+| `InputTests.Hovering_a_trap_after_its_trigger_tiles_are_destroyed_logs_no_exception` | Hovering a trap, and leaving it, after its trigger tiles were destroyed (a level unload destroys objects in no set order) does not show or hide the destroyed tiles. |
 | `TouchTests.Tapping_a_unit_selects_it` | A tap on a soldier selects it and only it. |
 | `TouchTests.Tapping_the_ground_moves_the_selected_unit_there` | With a unit selected, a tap on the ground orders it there and keeps it selected. |
 | `TouchTests.One_finger_drag_pans_the_map_with_the_finger` | The map point under the finger stays under it while one finger drags, and nothing is selected. |

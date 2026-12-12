@@ -386,6 +386,8 @@ namespace Assets._ProjectGama.Scripts.Mono.TrapTrigger
         {
             foreach (GameObject child in childs)
             {
+                // A level unload destroys the tiles in no set order, and hovering the trap may show them after that.
+                if (child == null) continue;
                 var spriteRenderer = child.GetComponent<SpriteRenderer>();
                 if(spriteRenderer != null)
                     spriteRenderer.enabled = val;
