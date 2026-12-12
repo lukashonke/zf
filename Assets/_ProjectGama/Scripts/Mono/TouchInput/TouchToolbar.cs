@@ -19,7 +19,10 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
     public class TouchToolbar : MonoBehaviour
     {
         /// <summary>Button width in canvas units (UiProfile scale: 0.8 dp per unit, so 58 dp).</summary>
-        public const float ButtonWidth = 72f;
+        public const float ButtonWidth = 80f;
+
+        /// <summary>Space between a label and its button's frame, on each side.</summary>
+        private const float LabelPadding = 10f;
 
         /// <summary>Gap between the buttons and from the safe area's edges, in canvas units.</summary>
         public const float Margin = 6f;
@@ -145,13 +148,15 @@ namespace Assets._ProjectGama.Scripts.Mono.TouchInput
             var rect = text.rectTransform;
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
-            rect.offsetMin = new Vector2(4, 2);
-            rect.offsetMax = new Vector2(-4, -2);
+            // The frame's corners are cut: the label keeps clear of them.
+            rect.offsetMin = new Vector2(LabelPadding, 4);
+            rect.offsetMax = new Vector2(-LabelPadding, -4);
             text.font = font;
             text.text = label;
             text.fontSize = 17;
             text.enableAutoSizing = true;
-            text.fontSizeMin = 14;
+            text.fontSizeMin = 12;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
             text.fontSizeMax = 17;
             text.alignment = TextAlignmentOptions.Center;
             text.color = Color.white;
