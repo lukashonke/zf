@@ -800,7 +800,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
             if (IsSelectedByPlayer)
             {
                 Gamesystem.Instance.GameobjectSelector.selectedEntities.Remove(this);
-                IsSelectedByPlayer = false;
+                // The field, not the property: deselect visuals (a trap's trigger tiles) may already be destroyed with the level.
+                isSelectedByPlayer = false;
             }
 
             CancelInvoke();

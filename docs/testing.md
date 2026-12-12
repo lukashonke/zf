@@ -93,6 +93,7 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `InputTests.Dragging_a_box_selects_the_units_inside_it` | Dragging with the left button selects the soldiers inside the box and not one outside. |
 | `InputTests.Arrow_keys_move_the_camera` | Holding an arrow key moves the camera that way, and releasing it stops it. |
 | `InputTests.Clicking_a_trap_opens_its_context_menu` | A left click on a trap opens its context menu and selects it. |
+| `InputTests.Selected_trap_is_destroyed_after_its_trigger_tiles_without_an_exception` | A selected trap destroyed after its trigger tiles (a level unload destroys objects in no set order) does not run its deselect visuals on the destroyed tiles. |
 | `InputTests.Build_menu_item_is_placed_where_the_player_clicks` | Clicking a build menu category, then an item (HUD buttons, through the UI input module), then the map places the item at the clicked point. |
 
 Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), paying for build menu items placed through the map editor's tools (the input test places a free item), the middle-button camera drag and wheel zoom, worker jobs, fixed traps with trap triggers.
