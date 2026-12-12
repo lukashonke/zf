@@ -18,8 +18,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
         public float maxZoom = 25;
 
         public float initialZoom = 8;
-        [Tooltip("Starting zoom on a phone (the phone UI profile): closer than initialZoom, so units are big enough to tap.")]
+        [Tooltip("Starting zoom on a phone (the phone UI profile) whose screen is 2.45 inches high (1080 px at 440 dpi): closer than initialZoom, so units are big enough to tap. Taller screens start further out, so units are the same size on every screen.")]
         public float phoneInitialZoom = 5;
+
+        /// <summary>Screen height <see cref="phoneInitialZoom"/> is for, in inches: a phone in landscape.</summary>
+        private const float PhoneReferenceInches = 1080f / 440f;
         public float initialCameraZ = -20;
         public float cameraZPerZoomUnit = 0.25f;
 
@@ -29,12 +32,17 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
         public void Awake()
         {
-            Camera.main.orthographicSize = UiProfile.IsPhone ? phoneInitialZoom : initialZoom;
+            Camera.main.orthographicSize = UiProfile.IsPhone
+                ? Mathf.Clamp(phoneInitialZoom * Screen.height / UiProfile.Dpi / PhoneReferenceInches, minZoom, maxZoom)
+                : initialZoom;
+            zoomedScreenHeight = Screen.height;
 			Camera.main.gameObject.transform.position = new Vector3(Camera.main.gameObject.transform.position.x, Camera.main.gameObject.transform.position.y, initialCameraZ);
 		}
 
         public void Update()
         {
+            KeepZoomOnResize();
+
             if (GamePointer.Source == PointerSource.Touch)
             {
                 MoveByTouch();
@@ -148,6 +156,28 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
                 var p = transform.position;
                 transform.position = new Vector3(Mathf.Clamp(p.x, b.min.x, b.max.x), Mathf.Clamp(p.y, b.min.y, b.max.y), p.z);
             }
+        }
+
+        /// <summary>Screen height the zoom was set for, in pixels.</summary>
+        private int zoomedScreenHeight;
+
+        /// <summary>
+        /// On a phone, keeps world units per pixel when the window height changes (fold, unfold, rotation, split
+        /// screen), so a larger window shows more of the map instead of larger units.
+        /// </summary>
+        private void KeepZoomOnResize()
+        {
+            var screenHeight = Screen.height;
+            if (screenHeight == zoomedScreenHeight) return;
+            var cam = Camera.main;
+            if (cam != null && zoomedScreenHeight > 0 && UiProfile.IsPhone)
+            {
+                var size = Mathf.Clamp(cam.orthographicSize * screenHeight / zoomedScreenHeight, minZoom, maxZoom);
+                cam.transform.position += new Vector3(0, 0, -(size - cam.orthographicSize) * cameraZPerZoomUnit);
+                cam.orthographicSize = size;
+            }
+
+            zoomedScreenHeight = screenHeight;
         }
 
         private Bounds? mapBounds;

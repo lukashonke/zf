@@ -5,7 +5,8 @@
         "UnityEditor.TestRunner",
         "Zf.TestBridge",
         "UnityEngine.UI",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

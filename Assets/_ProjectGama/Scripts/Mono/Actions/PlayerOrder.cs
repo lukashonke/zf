@@ -101,7 +101,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         public virtual void Activate()
         {
             actionPlaceholder.buttonGameobject.SetActive(true);
-            actionPlaceholder.tooltip.SetActive(false);
+            // The selection is redrawn every half second; an order already shown keeps the tooltip the pointer (or a
+            // finger holding it) opened.
+            if (!isBeingDisplayed) actionPlaceholder.tooltip.SetActive(false);
             actionPlaceholder.time.enabled = false;
             isBeingDisplayed = true;
 
