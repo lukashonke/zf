@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.UI;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement
 {
@@ -17,6 +18,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
         public float maxZoom = 25;
 
         public float initialZoom = 8;
+        [Tooltip("Starting zoom on a phone (the phone UI profile): closer than initialZoom, so units are big enough to tap.")]
+        public float phoneInitialZoom = 5;
         public float initialCameraZ = -20;
         public float cameraZPerZoomUnit = 0.25f;
 
@@ -26,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
         public void Awake()
         {
-            Camera.main.orthographicSize = initialZoom;
+            Camera.main.orthographicSize = UiProfile.IsPhone ? phoneInitialZoom : initialZoom;
 			Camera.main.gameObject.transform.position = new Vector3(Camera.main.gameObject.transform.position.x, Camera.main.gameObject.transform.position.y, initialCameraZ);
 		}
 
