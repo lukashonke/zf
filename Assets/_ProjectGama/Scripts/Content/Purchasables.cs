@@ -8,6 +8,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Scriptable.Upgrade;
 using Newtonsoft.Json;
 using UnityEngine;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 
 namespace Assets._ProjectGama.Scripts.Content
 {
@@ -24,13 +25,13 @@ namespace Assets._ProjectGama.Scripts.Content
         public Sprite icon;
 
         /// <summary>Prefabs the player must have unlocked.</summary>
-        public List<PrefabIds> requiresUnlocked = new List<PrefabIds>();
+        [PrefabId] public List<string> requiresUnlocked = new List<string>();
         /// <summary>Ids of purchasables; the player must own one of them.</summary>
         public List<string> requiresPurchased = new List<string>();
         /// <summary>Ids of purchasables; owning any of them locks this one.</summary>
         public List<string> disabledPurchases = new List<string>();
         /// <summary>Buildings the player must have built, all of them.</summary>
-        public List<PrefabIds> requiresBuiltBuildings = new List<PrefabIds>();
+        [PrefabId] public List<string> requiresBuiltBuildings = new List<string>();
 
         public virtual void Apply(Entity entity)
         {
@@ -45,13 +46,13 @@ namespace Assets._ProjectGama.Scripts.Content
     {
         public bool canBuyOnlyOneGlobally;
         /// <summary>Can be bought only while the player has one of these soldiers.</summary>
-        public List<PrefabIds> requiresBuiltSoldier = new List<PrefabIds>();
+        [PrefabId] public List<string> requiresBuiltSoldier = new List<string>();
         public UpgradeTarget target;
         /// <summary>When the target is not the buyer: the prefabs that receive the upgrade; empty means all.</summary>
-        public HashSet<PrefabIds> filterTargetPrefabIds = new HashSet<PrefabIds>();
+        [PrefabId] public HashSet<string> filterTargetPrefabIds = new HashSet<string>();
         public List<StatChange> statChanges = new List<StatChange>();
         public List<UpgradeEffect> upgradeEffects = new List<UpgradeEffect>();
-        public List<PrefabIds> unlocks = new List<PrefabIds>();
+        [PrefabId] public List<string> unlocks = new List<string>();
 
         public override void Apply(Entity entity)
         {
@@ -98,14 +99,14 @@ namespace Assets._ProjectGama.Scripts.Content
     [Serializable]
     public class BuildOrderDef : PurchasableDef
     {
-        public PrefabIds prefab;
+        [PrefabId] public string prefab;
     }
 
     /// <summary>Unlocks prefabs and does nothing else.</summary>
     [Serializable]
     public class UnlockDef : PurchasableDef
     {
-        public List<PrefabIds> unlocks = new List<PrefabIds>();
+        [PrefabId] public List<string> unlocks = new List<string>();
     }
 }
 
@@ -115,7 +116,7 @@ namespace Assets._ProjectGama.Scripts.Content
     [Serializable]
     public class PrefabPurchasablesDef
     {
-        public PrefabIds prefabId;
+        [PrefabId] public string prefabId;
         public List<PurchasableOfferDef> purchasables = new List<PurchasableOfferDef>();
     }
 

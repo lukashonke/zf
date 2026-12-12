@@ -41,7 +41,7 @@ namespace Assets._ProjectGama.Scripts.Content
                 new GameTypeConverter(),
                 new ItemCostsConverter(),
                 new AnimationCurveConverter(),
-                new Util.HashSetJsonConverter(), // IL2CPP cannot fill a HashSet<PrefabIds> through Newtonsoft's own path
+                new Util.HashSetJsonConverter(), // IL2CPP cannot fill a HashSet through Newtonsoft's own path
             },
         };
 
@@ -87,6 +87,7 @@ namespace Assets._ProjectGama.Scripts.Content
             property.Readable = true;
             property.Writable = true;
             var field = (FieldInfo) member;
+            if (field.GetCustomAttribute<PrefabIdAttribute>() != null) property.Converter = PrefabIdConverter.Instance;
             property.ShouldSerialize = o =>
             {
                 var initial = InitialInstance(o.GetType());
@@ -260,6 +261,49 @@ namespace Assets._ProjectGama.Scripts.Content
 
 namespace Assets._ProjectGama.Scripts.Content
 {
+    /// <summary>
+    /// A [PrefabId] field: a string, or a list or set of strings, each the id of an entity prefab or a build menu item
+    /// (EntityPrefabs.IsKnownId). An unknown id fails like an unknown enum name did, with its JSON path.
+    /// </summary>
+    public class PrefabIdConverter : JsonConverter
+    {
+        public static readonly PrefabIdConverter Instance = new PrefabIdConverter();
+
+        public override bool CanConvert(Type objectType) =>
+            objectType == typeof(string) || objectType == typeof(List<string>) || objectType == typeof(HashSet<string>);
+
+        public override bool CanWrite => false;
+
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer) => throw new NotSupportedException();
+
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            if (objectType == typeof(string)) return ReadId(reader);
+            if (reader.TokenType != JsonToken.StartArray)
+                throw Error(reader, "Expected a list of prefab ids.");
+            var ids = new List<string>();
+            while (reader.Read() && reader.TokenType != JsonToken.EndArray)
+                if (reader.TokenType != JsonToken.Comment) ids.Add(ReadId(reader));
+            return objectType == typeof(HashSet<string>) ? (object) new HashSet<string>(ids) : ids;
+        }
+
+        private static string ReadId(JsonReader reader)
+        {
+            if (reader.TokenType != JsonToken.String) throw Error(reader, $"Expected a prefab id string, not {reader.TokenType}.");
+            var id = (string) reader.Value;
+            if (id.Length > 0 && !EntityPrefabs.IsKnownId(id))
+                throw Error(reader, $"\"{id}\" is not a prefab id: no entity prefab under {EntityPrefabs.Folder} and no build menu item has it.");
+            return id;
+        }
+
+        // The same "Path '...', line n, position m." Newtonsoft adds to its own errors.
+        private static JsonSerializationException Error(JsonReader reader, string message) =>
+            new JsonSerializationException(reader is IJsonLineInfo line && line.HasLineInfo()
+                ? $"{message} Path '{reader.Path}', line {line.LineNumber}, position {line.LinePosition}."
+                : $"{message} Path '{reader.Path}'.");
+    }
+
     /// <summary>A class of the game written as its bare name, for example "Wall"; the name must be unique in the game assembly.</summary>
     public class GameTypeConverter : JsonConverter<Type>
     {

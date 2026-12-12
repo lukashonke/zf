@@ -6,10 +6,10 @@ Play mode tests in `Assets/Tests/PlayMode` (asmdef `Zf.PlayModeTests`). Run them
 
 Game code compiles into `Assembly-CSharp`, which no asmdef can reference, so a test assembly cannot call game code directly. The tests reach the game through two pieces:
 
-- `Assets/_ProjectGama/TestBridge` (asmdef `Zf.TestBridge`, auto-referenced, no references): `IGameDriver`, what a test may do and observe, in plain types (`long` entity ids, `string` names of `PrefabIds` / `GameResource` values, `Vector3`, `EntityState` snapshots), and the static `GameBridge.Driver` registry.
+- `Assets/_ProjectGama/TestBridge` (asmdef `Zf.TestBridge`, auto-referenced, no references): `IGameDriver`, what a test may do and observe, in plain types (`long` entity ids, `string` prefab ids and `GameResource` value names, `Vector3`, `EntityState` snapshots), and the static `GameBridge.Driver` registry.
 - `Assets/_ProjectGama/Scripts/Testing/GameDriver.cs` (in `Assembly-CSharp`): implements `IGameDriver` on top of `Gamesystem`, `Gamestatus`, `GameobjectHolder`, `TimeManager` and registers itself with `[RuntimeInitializeOnLoadMethod]` on every play mode entry. The game itself never calls it.
 
-Names cross the seam as strings so the bridge needs no copy of the game's enums; the driver throws on an unknown name and lists the valid ones, so a renamed `PrefabIds` value fails the test loudly.
+Names cross the seam as strings so the bridge needs no copy of the game's enums; the driver throws on an unknown name and lists the valid ones, so a renamed prefab id or enum value fails the test loudly.
 
 Alternatives rejected:
 
@@ -87,10 +87,12 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `SaveTests.Entity_with_upgrades_survives_a_save_and_load` | An entity's upgrades survive Gamesaver's JSON round trip, and sets keep the `{"$type", "$values"}` form existing save files have. |
 | `SaveTests.Soldier_survives_a_save_and_load` | A soldier saves (its `Vector3 guardTarget` as `{"x","y","z"}`) and a saved vector loads back. |
 | `SaveTests.Variant_prefab_loads_back_as_itself(DemonicLeshy/StoneDoor/ZombieCorpse)` | A prefab that used to share its `prefabId` with another (Leshy, BearTrap, Zombie) is saved and loaded back through Gamesaver's prefab lookup as the same prefab. |
-| `PrefabTests.Every_entity_prefab_has_its_own_id_and_the_lookup_and_content_agree` | `EntityPrefabs.Validate`: only projectiles leave `prefabId` at `Unknown`, no two prefabs share one, `GetPrefabById` returns each, every `PrefabIds` value in prices, texts, purchasable settings, progress, build orders and waves is a prefab (or a nested entity) or a build menu item, and every kind the player builds, recruits or fights has texts. |
+| `PrefabTests.Every_entity_prefab_has_its_own_id_and_the_lookup_and_content_agree` | `EntityPrefabs.Validate`: only projectiles leave `prefabId` empty, no two prefabs share one, `GetPrefabById` returns each, each soldier, worker, trap, monster, bait, wall and door has the category of its class, and every prefab with a category has texts. |
+| `PrefabIdTests.Prefab_named_only_in_data_spawns_and_saves_its_string_id` | A prefab whose id no code names (VodyanoyMiniBoss) spawns by its id, its saved JSON holds the id as a string, and it loads back as the same prefab. |
+| `PrefabIdTests.Entity_from_a_save_with_the_old_prefab_number_loads_back_as_its_prefab` | An entity saved with the old `PrefabIds` number (in the Easy Save key and in its JSON) loads back through Gamesaver as the prefab that number meant. |
 | `ContentTests.All_content_loads` | Every file in `Content/` loads through `ContentDatabase` without an error. |
 | `ContentTests.Broken_content_is_rejected(...)` | A file with an unknown field, `$type`, enum name, asset path or id, or a syntax error, fails to load with a message naming the file and the bad value. |
-| `ContentTests.Broken_texts_are_rejected(...)` | A `texts.json` entry with an unknown `PrefabIds` name, or a prefab listed twice, fails to load with a message naming the file and the JSON path. |
+| `ContentTests.Broken_texts_are_rejected(...)` | A `texts.json` entry with an unknown prefab id, or a prefab listed twice, fails to load with a message naming the file and the JSON path. |
 | `BuildMenuTests.Soldier_from_the_menu_gets_the_type_its_item_names` | A soldier placed from the build menu gets the `soldierType` its item in `Content/build-menu.json` names. |
 | `BuildMenuTests.Horde_item_spawns_its_horde_around_the_first_enemy` | An admin horde item spawns its first enemy and `hordeSize` more. |
 | `DamageTests.Attack_type_multiplier_scales_damage_against_the_armor_type` | Damage of an attack type is scaled by the multiplier `Content/damage.json` gives it against the target's armor type, and an unlisted pair is 1. |
@@ -110,6 +112,7 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `InputTests.Clicking_a_trap_opens_its_context_menu` | A left click on a trap opens its context menu and selects it. |
 | `InputTests.Selected_trap_is_destroyed_after_its_trigger_tiles_without_an_exception` | A selected trap destroyed after its trigger tiles (a level unload destroys objects in no set order) does not run its deselect visuals on the destroyed tiles. |
 | `InputTests.Build_menu_item_is_placed_where_the_player_clicks` | Clicking a build menu category, then an item (HUD buttons, through the UI input module), then the map places the item at the clicked point. |
+| `InputTests.Hovering_a_trap_after_its_trigger_tiles_are_destroyed_logs_no_exception` | Hovering a trap, and leaving it, after its trigger tiles were destroyed (a level unload destroys objects in no set order) does not show or hide the destroyed tiles. |
 | `TouchTests.Tapping_a_unit_selects_it` | A tap on a soldier selects it and only it. |
 | `TouchTests.Tapping_the_ground_moves_the_selected_unit_there` | With a unit selected, a tap on the ground orders it there and keeps it selected. |
 | `TouchTests.One_finger_drag_pans_the_map_with_the_finger` | The map point under the finger stays under it while one finger drags, and nothing is selected. |

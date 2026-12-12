@@ -174,7 +174,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 71
+  prefabId: CorpseResource
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -200,5 +201,5 @@ MonoBehaviour:
   builtByPlayer: 0
   pushedByTrapTime: 0
   amount: 1
-  zombieId: 0
+  zombieId: 
   corpseDamage: 0

@@ -13,7 +13,7 @@ namespace Assets._ProjectGama.Scripts.Content
         private static string pricesText;
 
         /// <summary>A new copy of the prices by prefab.</summary>
-        public static Dictionary<PrefabIds, PriceDef> CreatePrices()
+        public static Dictionary<string, PriceDef> CreatePrices()
         {
             if (pricesText == null) Load();
             return ContentJson.Deserialize<List<PriceDef>>(pricesText).ToDictionary(p => p.prefabId);

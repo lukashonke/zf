@@ -228,7 +228,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 154
+  prefabId: VodyanoyMiniBoss
+  category: 6
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

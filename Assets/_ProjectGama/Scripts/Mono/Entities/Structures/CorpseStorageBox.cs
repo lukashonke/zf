@@ -19,14 +19,14 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         public int zombieTakeCapacity = 100;
 
         [JsonProperty]
-        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
+        public Dictionary<(string, ZombieCorpseDamage), int> storedZombies = new Dictionary<(string, ZombieCorpseDamage), int>();
 
         public CorpseStorageBox()
         {
             width = 1;
         }
 
-        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
+        public Dictionary<(string, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
 
         public override void Awake()
         {
@@ -45,7 +45,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return storedZombies.Any(s => s.Value > 0);
         }
 
-        public int GetAmount(PrefabIds zombieClass)
+        public int GetAmount(string zombieClass)
         {
             int amount = 0;
 
@@ -94,7 +94,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             UpdatePermanentTextInfo();
         }
 
-        public override int RemoveZombieCorpseFromStorage(PrefabIds zombieId, ZombieCorpseDamage corpse, int count)
+        public override int RemoveZombieCorpseFromStorage(string zombieId, ZombieCorpseDamage corpse, int count)
         {
             if (!storedZombies.ContainsKey((zombieId, corpse))) return 0;
 

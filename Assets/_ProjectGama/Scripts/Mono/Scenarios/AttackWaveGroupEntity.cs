@@ -6,6 +6,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 
 namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 {
@@ -15,8 +16,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
         [Tooltip("Prefab to spawn (Unity data, such as a monster house); content names the enemy in 'enemy' instead.")]
         public GameObject prefab;
 
-        [Tooltip("The enemy to spawn by its PrefabIds name, when 'prefab' is empty (waves.json).")]
-        public PrefabIds enemy;
+        [Tooltip("The enemy to spawn by its prefab id, when 'prefab' is empty (waves.json).")]
+        [PrefabId] public string enemy;
 
         [Tooltip("Minimum count of prefabs to spawn")]
         public int minCount;
@@ -37,7 +38,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public List<Zombie> SpawnEntity(Vector3 targetPosition, AttackWaveGroup group, int waweRepeatCount, Action<Zombie> onSpawnAction=null)
         {
-            var toSpawn = prefab != null ? prefab : Gamesystem.Instance.GetPrefabById((int) enemy);
+            var toSpawn = prefab != null ? prefab : Gamesystem.Instance.GetPrefabById(enemy);
             if (toSpawn == null)
             {
                 Debug.LogError($"Attack wave enemy {enemy} is not in Gamesystem's prefab list; nothing spawned.");

@@ -48,7 +48,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         private List<UnitActionPlaceholder> actionPlaceholders;
         private Dictionary<Type, List<PlayerOrder>> actionsPerObjectType = new Dictionary<Type, List<PlayerOrder>>();
-        private Dictionary<PrefabIds, List<PlayerOrder>> actionsPerPrefab = new Dictionary<PrefabIds, List<PlayerOrder>>();
+        private Dictionary<string, List<PlayerOrder>> actionsPerPrefab = new Dictionary<string, List<PlayerOrder>>();
         private bool redrawSelected = false;
         private List<PlayerOrder> previousActions;
 
@@ -624,7 +624,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             actionsPerObjectType.Add(t, actions);
         }
         
-        private void BuildActionPanel(PrefabIds prefabId, List<PlayerOrder> actions)
+        private void BuildActionPanel(string prefabId, List<PlayerOrder> actions)
         {
             foreach (PlayerOrder action in actions)
             {

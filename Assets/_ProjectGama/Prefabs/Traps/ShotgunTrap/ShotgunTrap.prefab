@@ -447,7 +447,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 135
+  prefabId: ShotgunTrap
+  category: 3
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

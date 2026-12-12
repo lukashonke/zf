@@ -175,7 +175,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 45
+  prefabId: CropField
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

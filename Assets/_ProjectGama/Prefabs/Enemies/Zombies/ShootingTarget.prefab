@@ -142,7 +142,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 12
+  prefabId: ShootingTarget
+  category: 6
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

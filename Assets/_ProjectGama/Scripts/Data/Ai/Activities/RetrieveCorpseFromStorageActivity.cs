@@ -35,7 +35,7 @@ namespace Assets._ProjectGama.Scripts.Data.Ai.Activities
         /// specify which resources are to be retrieved.
         /// If null, retrieves any resource
         /// </summary>
-        public Dictionary<PrefabIds, int> preferredToRetrieve;
+        public Dictionary<string, int> preferredToRetrieve;
 
         // pick up resources from some storage and move them elsewhere - to main storage usually
         public RetrieveCorpseFromStorageActivity(Character character, IStoreZombies sourceStorageBox, int delayBetweenRetrieves=250)

@@ -47,7 +47,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         public List<ConstructionEntity> constructionEntities = new List<ConstructionEntity>();
         public List<Structure> buildings = new List<Structure>();
 
-        public Dictionary<PrefabIds, List<Entity>> entitiesByPrefabId = new Dictionary<PrefabIds, List<Entity>>();
+        public Dictionary<string, List<Entity>> entitiesByPrefabId = new Dictionary<string, List<Entity>>();
 
         public List<Character> movables = new List<Character>();
 
@@ -140,7 +140,7 @@ namespace Assets._ProjectGama.Scripts.Mono
         }
 
         //TODO - this method does not contain all entities (yet), for performance reasons, only those that call AddEntity
-        public List<Entity> GetEntitiesByPrefabId(PrefabIds id)
+        public List<Entity> GetEntitiesByPrefabId(string id)
         {
             if (entitiesByPrefabId.TryGetValue(id, out var entities)) return entities;
             return null;

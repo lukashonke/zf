@@ -226,7 +226,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 38
+  prefabId: Werewolf
+  category: 6
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

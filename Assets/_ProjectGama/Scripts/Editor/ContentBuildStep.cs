@@ -20,8 +20,8 @@ namespace _ProjectGama.Scripts.Editor
     ///   into the build; Addressables or a committed registry would need a package or a file to keep in sync by hand.
     ///   The folder is deleted after a successful build, on the next editor update after a failed one, and at editor start
     ///   if the editor quit first (a failed -quit batch build); .gitignore keeps it out of git in any case.
-    /// - Every entity prefab (EntityPrefabs.Scan) goes into the same registry, so a player builds Gamesystem's prefab lookup
-    ///   from the same list as the editor.
+    /// - Every entity prefab (EntityPrefabs.Scan) and the build menu item ids go into the same registry, so a player builds
+    ///   Gamesystem's prefab lookup and checks the prefab ids in content against the same lists as the editor.
     /// The build fails if the content does not load, a path-like string names no asset or EntityPrefabs.Validate reports a problem.
     /// </summary>
     public class ContentBuildStep : BuildPlayerProcessor, IPostprocessBuildWithReport
@@ -89,6 +89,7 @@ namespace _ProjectGama.Scripts.Editor
             var registry = ScriptableObject.CreateInstance<ContentAssetRegistry>();
             registry.entries = entries;
             registry.entityPrefabs = prefabs;
+            registry.buildMenuItemIds = EntityPrefabs.BuildMenuItemIds().OrderBy(i => i, System.StringComparer.Ordinal).ToList();
             AssetDatabase.CreateAsset(registry, RegistryPath);
             AssetDatabase.SaveAssets();
             context.AddAdditionalPathToStreamingAssets(root, "Content");

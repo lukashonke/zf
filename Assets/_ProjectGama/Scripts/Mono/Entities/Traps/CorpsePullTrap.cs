@@ -36,7 +36,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         public GameObject laserEffect;
         
         [JsonProperty]
-        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
+        public Dictionary<(string, ZombieCorpseDamage), int> storedZombies = new Dictionary<(string, ZombieCorpseDamage), int>();
 
         public int currentDeadBodies = 0;
 
@@ -59,7 +59,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
         {
             base.Awake();
 
-            if (storedZombies == null) storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
+            if (storedZombies == null) storedZombies = new Dictionary<(string, ZombieCorpseDamage), int>();
 
             storedZombies.Clear();
         }
@@ -150,7 +150,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             }
         }
 
-        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
+        public Dictionary<(string, ZombieCorpseDamage), int> GetStoredZombies() => storedZombies;
 
         static WaitForFixedUpdate fixedWaiter = new WaitForFixedUpdate();
         
@@ -271,7 +271,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return storedZombies.Any(s => s.Value > 0);
         }
 
-        public int GetAmount(PrefabIds zombieClass)
+        public int GetAmount(string zombieClass)
         {
             int amount = 0;
 
@@ -324,7 +324,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Traps
             return taken;
         }
 
-        public int RemoveZombieCorpseFromStorage(PrefabIds zombieId, ZombieCorpseDamage corpse, int count)
+        public int RemoveZombieCorpseFromStorage(string zombieId, ZombieCorpseDamage corpse, int count)
         {
             if (!storedZombies.ContainsKey((zombieId, corpse))) return 0;
 

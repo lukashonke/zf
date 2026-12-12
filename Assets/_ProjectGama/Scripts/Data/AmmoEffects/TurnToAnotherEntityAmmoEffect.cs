@@ -7,13 +7,14 @@ using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters.Combat;
 using UnityEngine;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 
 namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 {
     [Serializable]
     public class TurnToAnotherEntityAmmoEffect : BaseAmmoEffect
     {
-        public PrefabIds transformToType;
+        [PrefabId] public string transformToType;
         public float transformDelay;
 
         public override string GetDefaultName()
@@ -62,7 +63,7 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
                 
                 if (!target.isAlive)
                 {
-                    Gamesystem.CreateObject(Gamesystem.Instance.GetPrefabById((int) transformToType), target.GetPosition(), target.transform.rotation, true);
+                    Gamesystem.CreateObject(Gamesystem.Instance.GetPrefabById(transformToType), target.GetPosition(), target.transform.rotation, true);
                     target.DeleteMe();
                     transformed = true;
                 }
@@ -70,7 +71,7 @@ namespace Assets._ProjectGama.Scripts.Data.AmmoEffects
 
             if (!transformed && target != null)
             {
-                Gamesystem.CreateObject(Gamesystem.Instance.GetPrefabById((int) transformToType), target.GetPosition(), target.transform.rotation, true);
+                Gamesystem.CreateObject(Gamesystem.Instance.GetPrefabById(transformToType), target.GetPosition(), target.transform.rotation, true);
 
                 if (target.isAlive)
                 {

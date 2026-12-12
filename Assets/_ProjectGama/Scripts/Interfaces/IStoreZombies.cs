@@ -10,9 +10,9 @@ namespace Assets._ProjectGama.Scripts.Interfaces
 {
     public interface IStoreZombies
     {
-        Dictionary<(PrefabIds, ZombieCorpseDamage), int> GetStoredZombies();
+        Dictionary<(string, ZombieCorpseDamage), int> GetStoredZombies();
 
-        int RemoveZombieCorpseFromStorage(PrefabIds zombieId, ZombieCorpseDamage corpse, int count);
+        int RemoveZombieCorpseFromStorage(string zombieId, ZombieCorpseDamage corpse, int count);
 
         Vector3? GetCollectPosition();
 

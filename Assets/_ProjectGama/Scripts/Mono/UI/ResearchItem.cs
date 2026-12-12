@@ -169,7 +169,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
                 
                 if (Item.requiresBuiltBuildings != null && Item.requiresBuiltBuildings.Any())
                 {
-                    foreach (PrefabIds prefabIds in Item.requiresBuiltBuildings)
+                    foreach (string prefabIds in Item.requiresBuiltBuildings)
                     {
                         var entities = GameobjectHolder.Instance.GetEntitiesByPrefabId(prefabIds);
                         if (entities == null || !entities.Any() || entities.All(e => e == null || !e.isAlive))

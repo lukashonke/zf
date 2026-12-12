@@ -12,27 +12,27 @@ namespace Assets._ProjectGama.Scripts.Util
 {
     public static class RoomUtils
     {
-        private static List<PrefabIds> storageAllowedStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox, PrefabIds.LargeCorpseStorageBox, PrefabIds.Lamp};
-        private static List<PrefabIds> monsterExtractorAllowedStructures = new List<PrefabIds>() {PrefabIds.MonsterExtractor, PrefabIds.Lamp};
-        private static List<PrefabIds> workshopAllowedStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> farmAllowedStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.LargeOven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> heroLoungeAllowedStructures = new List<PrefabIds>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> warriorPortalAllowedStructures = new List<PrefabIds>() {PrefabIds.Barracks, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> workerPortalAllowedStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> woodcuttersHutAllowedStructures = new List<PrefabIds>() { PrefabIds.StorageBox, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
-        private static List<PrefabIds> minersHutAllowedStructures = new List<PrefabIds>() { PrefabIds.StorageBox, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<string> storageAllowedStructures = new List<string>() {PrefabIds.LargeStorageBox, PrefabIds.LargeCorpseStorageBox, PrefabIds.Lamp};
+        private static List<string> monsterExtractorAllowedStructures = new List<string>() {PrefabIds.MonsterExtractor, PrefabIds.Lamp};
+        private static List<string> workshopAllowedStructures = new List<string>() {PrefabIds.WorkshopBench, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<string> farmAllowedStructures = new List<string>() {PrefabIds.Oven, PrefabIds.LargeOven, PrefabIds.CropField, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<string> heroLoungeAllowedStructures = new List<string>() {PrefabIds.Bed, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<string> warriorPortalAllowedStructures = new List<string>() {PrefabIds.Barracks, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<string> workerPortalAllowedStructures = new List<string>() { PrefabIds.WorkerPortal, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<string> woodcuttersHutAllowedStructures = new List<string>() { PrefabIds.StorageBox, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
+        private static List<string> minersHutAllowedStructures = new List<string>() { PrefabIds.StorageBox, PrefabIds.WoodenDoor, PrefabIds.WoodenWall, PrefabIds.StoneWall, PrefabIds.Lamp };
 
-        private static List<PrefabIds> storageMinimumRequiredStructures = new List<PrefabIds>() {PrefabIds.LargeStorageBox, PrefabIds.LargeCorpseStorageBox };
-        private static List<PrefabIds> monsterExtractorRequiredStructures = new List<PrefabIds>() {PrefabIds.MonsterExtractor };
-        private static List<PrefabIds> workshopRequiredStructures = new List<PrefabIds>() {PrefabIds.WorkshopBench};
-        private static List<PrefabIds> farmRequiredStructures = new List<PrefabIds>() {PrefabIds.Oven, PrefabIds.CropField};
-        private static List<PrefabIds> heroLoungeRequiredStructures = new List<PrefabIds>() {PrefabIds.Bed};
-        private static List<PrefabIds> warriorPortalRequiredStructures = new List<PrefabIds>() {PrefabIds.Barracks};
-        private static List<PrefabIds> workerPortalRequiredStructures = new List<PrefabIds>() { PrefabIds.WorkerPortal };
-        private static List<PrefabIds> woodcuttersHutRequiredStructures = new List<PrefabIds>() { PrefabIds.StorageBox };
-        private static List<PrefabIds> minersHutRequiredStructures = new List<PrefabIds>() { PrefabIds.StorageBox };
+        private static List<string> storageMinimumRequiredStructures = new List<string>() {PrefabIds.LargeStorageBox, PrefabIds.LargeCorpseStorageBox };
+        private static List<string> monsterExtractorRequiredStructures = new List<string>() {PrefabIds.MonsterExtractor };
+        private static List<string> workshopRequiredStructures = new List<string>() {PrefabIds.WorkshopBench};
+        private static List<string> farmRequiredStructures = new List<string>() {PrefabIds.Oven, PrefabIds.CropField};
+        private static List<string> heroLoungeRequiredStructures = new List<string>() {PrefabIds.Bed};
+        private static List<string> warriorPortalRequiredStructures = new List<string>() {PrefabIds.Barracks};
+        private static List<string> workerPortalRequiredStructures = new List<string>() { PrefabIds.WorkerPortal };
+        private static List<string> woodcuttersHutRequiredStructures = new List<string>() { PrefabIds.StorageBox };
+        private static List<string> minersHutRequiredStructures = new List<string>() { PrefabIds.StorageBox };
 
-        public static List<PrefabIds> GetMinimumRequiredStructuresForRoom(RoomType roomType)
+        public static List<string> GetMinimumRequiredStructuresForRoom(RoomType roomType)
         {
             switch (roomType)
             {
@@ -61,7 +61,7 @@ namespace Assets._ProjectGama.Scripts.Util
             }
         }
 
-        public static List<PrefabIds> GetAllowedStructuresForRoom(RoomType roomType)
+        public static List<string> GetAllowedStructuresForRoom(RoomType roomType)
         {
             switch (roomType)
             {

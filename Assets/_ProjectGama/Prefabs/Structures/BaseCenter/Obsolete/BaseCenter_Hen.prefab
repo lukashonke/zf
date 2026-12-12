@@ -127,7 +127,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 95
+  prefabId: BaseCenterCctv
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -638,7 +639,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 165
+  prefabId: BaseCenterHen
+  category: 5
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

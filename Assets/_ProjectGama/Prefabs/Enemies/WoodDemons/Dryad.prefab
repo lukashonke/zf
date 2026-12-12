@@ -226,7 +226,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 116
+  prefabId: Dryad
+  category: 6
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

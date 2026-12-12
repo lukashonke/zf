@@ -128,7 +128,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 13
+  prefabId: AmmoBox
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

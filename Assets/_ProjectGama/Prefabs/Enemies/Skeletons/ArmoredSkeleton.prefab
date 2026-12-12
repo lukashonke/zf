@@ -145,7 +145,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 39
+  prefabId: ArmoredSkeleton
+  category: 6
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

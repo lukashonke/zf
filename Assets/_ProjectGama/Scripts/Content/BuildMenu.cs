@@ -13,15 +13,14 @@ namespace Assets._ProjectGama.Scripts.Content
     public class BuildMenuItemIdConverter : JsonConverter<BuildMenuItem>
     {
         public override void WriteJson(JsonWriter writer, BuildMenuItem value, JsonSerializer serializer) =>
-            writer.WriteValue(value.id.ToString());
+            writer.WriteValue(value.id);
 
         public override BuildMenuItem ReadJson(JsonReader reader, Type objectType, BuildMenuItem existingValue, bool hasExistingValue, JsonSerializer serializer)
         {
             if (reader.TokenType == JsonToken.Null) return null;
-            var name = reader.Value as string;
-            if (name == null || !Enum.IsDefined(typeof(PrefabIds), name))
-                throw new JsonSerializationException($"\"{reader.Value}\" is not a PrefabIds name of a build menu item.");
-            return new BuildMenuItem { id = (PrefabIds) Enum.Parse(typeof(PrefabIds), name) };
+            if (!(reader.Value is string id) || id.Length == 0)
+                throw new JsonSerializationException($"\"{reader.Value}\" is not the id of a build menu item.");
+            return new BuildMenuItem { id = id };
         }
     }
 }

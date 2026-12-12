@@ -197,7 +197,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
         /// remove zombies from storage, recalculate capacity and updates storage box UI indicators. 
         /// returns how many zombies have been actually removed (it will return less than desired 'ammount' if less resources is stored in the storage)
         /// </summary>
-        public virtual int RemoveZombieCorpseFromStorage(PrefabIds zombieId, ZombieCorpseDamage corpse, int count)
+        public virtual int RemoveZombieCorpseFromStorage(string zombieId, ZombieCorpseDamage corpse, int count)
         {
             return 0;
         }

@@ -142,4 +142,30 @@ public class InputTests : ArenaTest
         Assert.That(zombie.PrefabId, Is.EqualTo("ZombieCrippled"));
         Assert.That(Vector2.Distance(zombie.Position, target), Is.LessThan(0.5f), () => $"{zombie} must stand where the player clicked, {target}.");
     }
+
+    [UnityTest]
+    public IEnumerator Hovering_a_trap_after_its_trigger_tiles_are_destroyed_logs_no_exception()
+    {
+        // A level unload destroys objects in no set order; hovering a trap shows its trigger tiles, which may be gone.
+        var trap = Game.Spawn("RotatingGunTrap", At(0, 0));
+        yield return LookAt(At(0, 0));
+        yield return Simulate(1f); // the trap draws its default trigger tiles half a second after it starts
+        var away = OnScreen(At(-3, 0));
+        yield return input.MoveMouse(away);
+        yield return SimulateUntil(() => Game.HoveredEntityId == 0, 5f, () => $"Nothing may be hovered at {away}: #{Game.HoveredEntityId}.");
+
+        var triggerTiles = GameObject.Find("TrapTriggers").transform;
+        Assert.That(triggerTiles.childCount, Is.GreaterThan(0), "The trap must have drawn its trigger tiles.");
+        foreach (Transform tile in triggerTiles)
+        {
+            Object.Destroy(tile.gameObject);
+        }
+        yield return null;
+
+        yield return input.MoveMouse(OnScreen(Game.Get(trap).Position));
+        yield return SimulateUntil(() => Game.HoveredEntityId == trap, 5f, () => $"The trap must be hovered: #{Game.HoveredEntityId}.");
+        yield return input.MoveMouse(away);
+        yield return SimulateUntil(() => Game.HoveredEntityId == 0, 5f, () => $"The trap must no longer be hovered: #{Game.HoveredEntityId}.");
+        // The tear-down fails the test if showing or hiding the destroyed tiles logged an exception.
+    }
 }

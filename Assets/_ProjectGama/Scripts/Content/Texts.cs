@@ -1,5 +1,6 @@
 using System;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 
 namespace Assets._ProjectGama.Scripts.Content
 {
@@ -10,7 +11,7 @@ namespace Assets._ProjectGama.Scripts.Content
     [Serializable]
     public class TextDef
     {
-        public PrefabIds prefabId;
+        [PrefabId] public string prefabId;
 
         public string name;
 
