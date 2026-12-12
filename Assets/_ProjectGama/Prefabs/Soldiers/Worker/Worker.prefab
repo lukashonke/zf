@@ -696,7 +696,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 7
+  prefabId: Worker
+  category: 1
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

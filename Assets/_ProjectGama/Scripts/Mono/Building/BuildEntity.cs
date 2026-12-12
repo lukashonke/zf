@@ -14,6 +14,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 
 namespace Assets._ProjectGama.Scripts.Mono.Building
 {
@@ -156,6 +157,6 @@ namespace Assets._ProjectGama.Scripts.Mono.Building
 
     public class UnlockBuildEntity : BuildEntity
     {
-        public List<PrefabIds> unlocked;
+        [PrefabId] public List<string> unlocked;
     }
 }

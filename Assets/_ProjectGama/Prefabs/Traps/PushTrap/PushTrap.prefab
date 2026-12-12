@@ -510,7 +510,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 28
+  prefabId: PushTrap
+  category: 3
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

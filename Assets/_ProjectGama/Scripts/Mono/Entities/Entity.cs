@@ -83,8 +83,11 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         [SoundGroup] public string onGunHitWhenDeadSound;
         [SoundGroup] public string onChickenHitSound;
 
-        [JsonProperty][Tooltip("Required for save / load functionality. The enum is there only to reserve 'unique IDs' for prefabs. ")]
-        public PrefabIds prefabId;
+        [JsonProperty][JsonConverter(typeof(LegacyPrefabIdJsonConverter))] // saves before December 2026 hold the old number
+        [Tooltip("The prefab's own id, unique among entity prefabs: saves, content (Content/*.json) and Gamesystem.GetPrefabById name the prefab by it. A copy of a prefab needs a new one.")]
+        public string prefabId;
+        [Tooltip("What kind of thing this is; build speed upgrades go by it.")]
+        public EntityCategory category;
         [Tooltip("ID of the living entity")]
         public long entityId;
 

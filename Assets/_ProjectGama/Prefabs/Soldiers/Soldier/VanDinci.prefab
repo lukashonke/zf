@@ -291,7 +291,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 132
+  prefabId: VanDinci
+  category: 2
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

@@ -210,7 +210,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 148
+  prefabId: WoodDemonPathBait
+  category: 7
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

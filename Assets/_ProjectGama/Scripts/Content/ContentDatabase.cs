@@ -23,7 +23,7 @@ namespace Assets._ProjectGama.Scripts.Content
         public const string PurchasableSettingsFile = "purchasable-settings.json";
 
         private static Dictionary<string, PurchasableDef> purchasables;
-        private static Dictionary<Common.PrefabIds, PrefabPurchasablesDef> purchasableSettings;
+        private static Dictionary<string, PrefabPurchasablesDef> purchasableSettings;
 
         public static event Action Reloaded;
 
@@ -50,7 +50,7 @@ namespace Assets._ProjectGama.Scripts.Content
         }
 
         /// <summary>What each prefab offers to buy, by prefab; a prefab that offers nothing is absent.</summary>
-        public static IReadOnlyDictionary<Common.PrefabIds, PrefabPurchasablesDef> PurchasableSettings
+        public static IReadOnlyDictionary<string, PrefabPurchasablesDef> PurchasableSettings
         {
             get
             {

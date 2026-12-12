@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Common.Attributes;
 
 namespace Assets._ProjectGama.Scripts.Content
 {
@@ -16,9 +17,9 @@ namespace Assets._ProjectGama.Scripts.Content
         /// <summary>What each unit gets at which level; a prefab that is not listed only levels up.</summary>
         public List<ProgressInfo> progressInfo = new List<ProgressInfo>();
 
-        [NonSerialized] private Dictionary<PrefabIds, ProgressInfo> byPrefab;
+        [NonSerialized] private Dictionary<string, ProgressInfo> byPrefab;
 
-        public ProgressInfo GetProgressInfo(PrefabIds prefabId)
+        public ProgressInfo GetProgressInfo(string prefabId)
         {
             byPrefab = byPrefab ?? progressInfo.GroupBy(p => p.prefabId).ToDictionary(g => g.Key, g => g.First());
             return byPrefab.TryGetValue(prefabId, out var info) ? info : null;
@@ -28,7 +29,7 @@ namespace Assets._ProjectGama.Scripts.Content
     [Serializable]
     public class ProgressInfo
     {
-        public PrefabIds prefabId;
+        [PrefabId] public string prefabId;
 
         public List<SkillInfoUnlock> skillUnlocks = new List<SkillInfoUnlock>();
 

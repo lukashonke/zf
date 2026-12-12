@@ -15,7 +15,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
     [JsonObject(MemberSerialization.OptIn)]
     public class MonsterExtractor : WorkshopBench
     {
-        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
+        public Dictionary<(string, ZombieCorpseDamage), int> storedZombies = new Dictionary<(string, ZombieCorpseDamage), int>();
 
         public MonsterExtractor()
         {
@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return storedZombies.Any(s => s.Value > 0);
         }
 
-        public void AddZombieCorpse(PrefabIds zombieClass, ZombieCorpseDamage corpseDamage, int count)
+        public void AddZombieCorpse(string zombieClass, ZombieCorpseDamage corpseDamage, int count)
         {
             if (!storedZombies.ContainsKey((zombieClass, corpseDamage)))
             {
@@ -49,7 +49,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             storedZombies[(zombieClass, corpseDamage)] += count;
         }
 
-        public bool GetAnyZombieCorpse(out (PrefabIds zombieClass, ZombieCorpseDamage damage) corpse, bool removeFromStorage)
+        public bool GetAnyZombieCorpse(out (string zombieClass, ZombieCorpseDamage damage) corpse, bool removeFromStorage)
         {
             foreach (var kp in storedZombies)
             {
@@ -68,7 +68,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Structures
             return false;
         }
 
-        public int RemoveZombieCorpseFromStorage(PrefabIds zombieClass, ZombieCorpseDamage corpse, int count)
+        public int RemoveZombieCorpseFromStorage(string zombieClass, ZombieCorpseDamage corpse, int count)
         {
             if (!storedZombies.ContainsKey((zombieClass, corpse))) return 0;
 

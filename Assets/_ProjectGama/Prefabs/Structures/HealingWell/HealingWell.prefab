@@ -164,7 +164,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 139
+  prefabId: HealingWell
+  category: 5
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

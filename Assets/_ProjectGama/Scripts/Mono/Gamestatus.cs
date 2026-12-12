@@ -53,12 +53,12 @@ namespace Assets._ProjectGama.Scripts.Mono
         public Dictionary<GameResource, int> resourceLimits = new Dictionary<GameResource, int>();
         public Dictionary<GameResource, GameObject> resourceObjects = new Dictionary<GameResource, GameObject>();
 
-        public Dictionary<(PrefabIds, ZombieCorpseDamage), int> storedZombies = new Dictionary<(PrefabIds, ZombieCorpseDamage), int>();
+        public Dictionary<(string, ZombieCorpseDamage), int> storedZombies = new Dictionary<(string, ZombieCorpseDamage), int>();
 
         public List<Incomes> incomes = new List<Incomes>();
         
         /// <summary>This level's copy of Content/prices.json; research unlocks prefabs in it.</summary>
-        public Dictionary<PrefabIds, PriceDef> currentCosts = new Dictionary<PrefabIds, PriceDef>();
+        public Dictionary<string, PriceDef> currentCosts = new Dictionary<string, PriceDef>();
         
         private GameObject openedZombieStorageItem;
 
@@ -301,7 +301,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public void AddZombieCorpse(PrefabIds zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
+        public void AddZombieCorpse(string zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
         {
             if (!storedZombies.ContainsKey((zombieId, zombieCorpseDamageType)))
             {
@@ -313,7 +313,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             UpdateCurrentResources(false);
         }
 
-        public bool HasZombieCorpse(PrefabIds zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
+        public bool HasZombieCorpse(string zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
         {
             if (!storedZombies.ContainsKey((zombieId, zombieCorpseDamageType)))
             {
@@ -323,7 +323,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return storedZombies[(zombieId, zombieCorpseDamageType)] >= count;
         }
 
-        public void RemoveZombieCorpse(PrefabIds zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
+        public void RemoveZombieCorpse(string zombieId, ZombieCorpseDamage zombieCorpseDamageType, int count)
         {
             if (!storedZombies.ContainsKey((zombieId, zombieCorpseDamageType)))
             {
@@ -872,7 +872,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return true;
         }
 
-        public void Unlock(PrefabIds id)
+        public void Unlock(string id)
         {
             if (currentCosts.ContainsKey(id))
             {
@@ -891,7 +891,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             return appliedUpgradeIds.Contains(id);
         }
 
-        public bool IsLocked(PrefabIds id)
+        public bool IsLocked(string id)
         {
             if (Gamesystem.Instance.StartSettings.IsLockedInThisScene(id))
             {
@@ -917,7 +917,7 @@ namespace Assets._ProjectGama.Scripts.Mono
             }
         }
 
-        public float GetBaseItemBuildDuration(PrefabIds id)
+        public float GetBaseItemBuildDuration(string id)
         {
             if (Constants.InstantBuild) return 0.5f;
             
@@ -925,24 +925,24 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 var baseDuration = currentCosts[id].buildDuration;
                 
-                switch (id.GetPrefabIdType())
+                switch (Gamesystem.Instance.GetCategory(id))
                 {
-                    case PrefabIdType.Worker:
+                    case EntityCategory.Worker:
                         baseDuration *= Gamesystem.Instance.upgradableConstants.workerBuildSpeedMul;
                         break;
-                    case PrefabIdType.Soldier:
+                    case EntityCategory.Soldier:
                         baseDuration *= Gamesystem.Instance.upgradableConstants.soldierBuildSpeedMul;
                         break;
-                    case PrefabIdType.Trap:
+                    case EntityCategory.Trap:
                         baseDuration *= Gamesystem.Instance.upgradableConstants.trapBuildSpeedMul;
                         break;
-                    case PrefabIdType.Wall:
+                    case EntityCategory.Wall:
                         baseDuration *= Gamesystem.Instance.upgradableConstants.wallBuildSpeedMul;
                         break;
-                    case PrefabIdType.Building:
+                    case EntityCategory.Building:
                         baseDuration *= Gamesystem.Instance.upgradableConstants.buildingBuildSpeedMul;
                         break;
-                    case PrefabIdType.Bait:
+                    case EntityCategory.Bait:
                         baseDuration *= Gamesystem.Instance.upgradableConstants.baitBuildSpeedMul;
                         break;
                 }

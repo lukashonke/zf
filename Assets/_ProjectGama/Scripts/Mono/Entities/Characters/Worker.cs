@@ -377,7 +377,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
         public class CarryingInfo
         {
             public GameResource? resource;
-            public PrefabIds? zombieId;
+            public string zombieId;
 
             public int ammount;
             public GameObject go;

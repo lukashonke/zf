@@ -28,9 +28,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
 
         public int customPopulationLimitBoostValue = 10;
 
-        public List<PrefabIds> lockedBuilds = new List<PrefabIds>();
+        public List<string> lockedBuilds = new List<string>();
 
-        [NonSerialized] private HashSet<PrefabIds> lockedBuildsHashset;
+        [NonSerialized] private HashSet<string> lockedBuildsHashset;
 
         private List<AttackWave> attackWavesCopy;
 
@@ -81,7 +81,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Scenarios
             }
         }
 
-        public bool IsLockedInThisScene(PrefabIds prefabIds)
+        public bool IsLockedInThisScene(string prefabIds)
         {
             if (lockedBuildsHashset == null) lockedBuildsHashset = System.Linq.Enumerable.ToHashSet(lockedBuilds);
             

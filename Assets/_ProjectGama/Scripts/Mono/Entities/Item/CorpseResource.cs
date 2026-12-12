@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Item
     [JsonObject(MemberSerialization.OptIn)]
     public class CorpseResource : Resource
     {
-        public PrefabIds zombieId;
+        public string zombieId;
         public ZombieCorpseDamage corpseDamage;
 
         public override GameResource GetResourceType()

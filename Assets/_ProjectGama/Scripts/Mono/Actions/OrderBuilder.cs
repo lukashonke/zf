@@ -16,7 +16,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
 {
     public static class OrderBuilder
     {
-        public static List<PlayerOrder> BuildOrders(PrefabIds prefab)
+        public static List<PlayerOrder> BuildOrders(string prefab)
         {
             var settings = ContentDatabase.PurchasableSettings[prefab];
             return settings.purchasables.Select(OrderBuilder.CreateOrder).Where(su => su != null).ToList();
@@ -59,9 +59,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
         }
         
         private static PlayerBuyOrder CreateUnlockOrder(int slot, string label, string description,
-            List<string> additionalDescription, PurchasableDef purchasable, List<PrefabIds> unlock, List<ItemCost> cost,
-            float buyDuration, List<string> requiredUpgrades, List<PrefabIds> requiredUnlocks, Sprite sprite,
-            List<PrefabIds> requiresBuiltBuildings)
+            List<string> additionalDescription, PurchasableDef purchasable, List<string> unlock, List<ItemCost> cost,
+            float buyDuration, List<string> requiredUpgrades, List<string> requiredUnlocks, Sprite sprite,
+            List<string> requiresBuiltBuildings)
         {
             return new PlayerBuyOrder()
             {
@@ -95,7 +95,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                             
                             if (requiresBuiltBuildings != null && requiresBuiltBuildings.Any())
                             {
-                                foreach (PrefabIds prefabIds in requiresBuiltBuildings)
+                                foreach (string prefabIds in requiresBuiltBuildings)
                                 {
                                     var entities = GameobjectHolder.Instance.GetEntitiesByPrefabId(prefabIds);
                                     if (entities == null || !entities.Any() || entities.All(e => e == null || !e.isAlive))
@@ -119,8 +119,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
 
         public static PlayerBuyOrder CreateBuyUpgradeOrder(int slot, string label, string description, Sprite icon,
             List<string> additionalDescription, UpgradeDef upgrade, float buildDuration, List<ItemCost> cost,
-            List<string> requiredUpgrades = null, List<PrefabIds> requiredUnlocks = null,
-            List<PrefabIds> unlocks = null, List<PrefabIds> requiresBuiltBuildings = null)
+            List<string> requiredUpgrades = null, List<string> requiredUnlocks = null,
+            List<string> unlocks = null, List<string> requiresBuiltBuildings = null)
         {
             return new PlayerBuyOrder()
             {
@@ -154,7 +154,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Actions
                             
                             if (requiresBuiltBuildings != null && requiresBuiltBuildings.Any())
                             {
-                                foreach (PrefabIds prefabIds in requiresBuiltBuildings)
+                                foreach (string prefabIds in requiresBuiltBuildings)
                                 {
                                     var entities = GameobjectHolder.Instance.GetEntitiesByPrefabId(prefabIds);
                                     if (entities == null || !entities.Any() || entities.All(e => e == null || !e.isAlive))

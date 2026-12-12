@@ -81,8 +81,8 @@ namespace Assets._ProjectGama.Scripts.Content
                     {
                         var entity = group.entitiesToSpawn[e];
                         var ep = $"{gp}.entitiesToSpawn[{e}]";
-                        if (entity.prefab != null) Error($"{ep}.prefab", "name the enemy by its PrefabIds name in \"enemy\" instead.");
-                        if (entity.enemy == PrefabIds.Unknown) Error($"{ep}.enemy", "names no enemy.");
+                        if (entity.prefab != null) Error($"{ep}.prefab", "name the enemy by its prefab id in \"enemy\" instead.");
+                        if (string.IsNullOrEmpty(entity.enemy)) Error($"{ep}.enemy", "names no enemy.");
                         if (entity.minCount < 0 || entity.maxCount < entity.minCount)
                             Error(ep, $"minCount {entity.minCount} and maxCount {entity.maxCount} must satisfy 0 <= minCount <= maxCount.");
                     }

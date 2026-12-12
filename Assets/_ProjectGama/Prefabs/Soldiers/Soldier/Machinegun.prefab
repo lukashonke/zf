@@ -288,7 +288,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: ArrowFleshHitDead
   onGunHitWhenDeadSound: BulletFleshHitDead
   onChickenHitSound: 
-  prefabId: 58
+  prefabId: Machinegunman
+  category: 2
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

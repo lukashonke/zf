@@ -185,7 +185,7 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 ES3.Save($"{key}-pos", entity.gameObject.transform.position, settings);
                 ES3.Save($"{key}-rot", entity.gameObject.transform.rotation, settings);
-                ES3.Save($"{key}-prefabId", (int)entity.prefabId, settings);
+                ES3.Save($"{key}-prefabId", entity.prefabId, settings);
 
                 // serialize main object into json
                 var json = ToJson(o);
@@ -244,15 +244,24 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             foreach (long id in ids)
             {
-                LoadObject<T>(id, ES3.Load<int>($"{id}-prefabId", settings), ES3.Load<Vector3>($"{id}-pos", settings),
+                LoadObject<T>(id, LoadPrefabId($"{id}-prefabId", settings), ES3.Load<Vector3>($"{id}-pos", settings),
                     ES3.Load<Quaternion>($"{id}-rot", settings), ES3.Load<string>($"{id}-data", settings));
             }
         }
 
+        /// <summary>The prefab id saved under <paramref name="key"/>; saves before December 2026 hold the old PrefabIds number.</summary>
+        public static string LoadPrefabId(string key, ES3Settings settings)
+        {
+            var stored = ES3.Load(key, settings);
+            return stored is int number ? LegacyPrefabIds.Name(number) : (string) stored;
+        }
+
         /// <summary>Creates one saved entity again from what SaveObjects wrote for it.</summary>
-        public GameObject LoadObject<T>(long id, int prefabId, Vector3 position, Quaternion rotation, string json)
+        public GameObject LoadObject<T>(long id, string prefabId, Vector3 position, Quaternion rotation, string json)
         {
             var prefab = Gamesystem.Instance.GetPrefabById(prefabId);
+            if (prefab == null)
+                throw new InvalidOperationException($"Saved entity {id} has the prefab id \"{prefabId}\", which no entity prefab has.");
 
             var go = Gamesystem.CreateObject(prefab, true, id);
 

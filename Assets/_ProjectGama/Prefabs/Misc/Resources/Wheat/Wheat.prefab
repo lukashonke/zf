@@ -174,7 +174,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 47
+  prefabId: WheatResource
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0

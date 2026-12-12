@@ -8,21 +8,21 @@ namespace Assets._ProjectGama.Scripts.Content
     {
         public const string TextsFile = "texts.json";
 
-        private static Dictionary<PrefabIds, TextDef> texts;
+        private static Dictionary<string, TextDef> texts;
 
         /// <summary>The name and descriptions of a prefab, or null when texts.json has no entry for it.</summary>
-        public static TextDef GetText(PrefabIds id)
+        public static TextDef GetText(string id)
         {
             if (texts == null) Load();
             return texts.TryGetValue(id, out var text) ? text : null;
         }
 
-        private static Dictionary<PrefabIds, TextDef> LoadTexts(List<string> errors)
+        private static Dictionary<string, TextDef> LoadTexts(List<string> errors)
         {
             var loaded = LoadFile<List<TextDef>>(TextsFile, errors);
             if (loaded == null) return null;
-            var result = new Dictionary<PrefabIds, TextDef>();
-            var firstIndex = new Dictionary<PrefabIds, int>();
+            var result = new Dictionary<string, TextDef>();
+            var firstIndex = new Dictionary<string, int>();
             for (var i = 0; i < loaded.Count; i++)
             {
                 if (loaded[i] == null)

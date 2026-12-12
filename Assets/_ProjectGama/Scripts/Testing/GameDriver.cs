@@ -190,8 +190,7 @@ namespace Assets._ProjectGama.Scripts.Testing
 
         public long Spawn(string prefabId, Vector3 position)
         {
-            var id = ParseEnum<PrefabIds>(prefabId);
-            var prefab = Gamesystem.Instance.GetPrefabById((int) id);
+            var prefab = Gamesystem.Instance.GetPrefabById(prefabId);
             if (prefab == null)
             {
                 throw new ArgumentException($"Prefab {prefabId} has no prefab: no entity prefab under Assets/_ProjectGama/Prefabs carries it.");
@@ -219,7 +218,7 @@ namespace Assets._ProjectGama.Scripts.Testing
                 id,
                 true,
                 IsRegistered(entity),
-                entity.prefabId.ToString(),
+                entity.prefabId,
                 PrefabName(entity),
                 entity.team == Team.Player ? Side.Player : Side.Enemy,
                 entity.hp,
@@ -376,7 +375,7 @@ namespace Assets._ProjectGama.Scripts.Testing
         {
             var entity = Require(entityId);
             var saver = Gamesystem.Instance.Gamesaver;
-            var (prefabId, position, rotation, json) = ((int) entity.prefabId, entity.transform.position, entity.transform.rotation, saver.ToJson(entity));
+            var (prefabId, position, rotation, json) = (entity.prefabId, entity.transform.position, entity.transform.rotation, saver.ToJson(entity));
             entity.DeleteMe();
             // A new id: the removed entity unregisters its own only when Unity destroys it at the end of the frame.
             return saver.LoadObject<Entity>(Gamesystem.GetNextEntityId(), prefabId, position, rotation, json).GetEntity().GetEntityId();
@@ -578,6 +577,28 @@ namespace Assets._ProjectGama.Scripts.Testing
                 case Trap trap: return holder.traps.Contains(trap);
                 case Structure structure: return holder.structures.Values.Any(list => list.Contains(structure));
                 default: return holder.genericObjects.Values.Any(list => list.Contains(entity));
+            }
+        }
+
+        public long LoadEntityFromLegacySave(long entityId, int legacyPrefabNumber)
+        {
+            var entity = Require(entityId);
+            var saver = Gamesystem.Instance.Gamesaver;
+            var json = saver.ToJson(entity);
+            var idInJson = $"\"prefabId\":\"{entity.prefabId}\"";
+            if (!json.Contains(idInJson)) throw new InvalidOperationException($"The saved JSON has no {idInJson}: {json}");
+            json = json.Replace(idInJson, $"\"prefabId\":{legacyPrefabNumber}");
+            var (position, rotation) = (entity.transform.position, entity.transform.rotation);
+            var settings = new ES3Settings(System.IO.Path.Combine(Application.temporaryCachePath, "legacy-prefab-id-test.es3"));
+            try
+            {
+                ES3.Save("1-prefabId", legacyPrefabNumber, settings);
+                entity.DeleteMe();
+                return saver.LoadObject<Entity>(Gamesystem.GetNextEntityId(), Gamesaver.LoadPrefabId("1-prefabId", settings), position, rotation, json).GetEntity().GetEntityId();
+            }
+            finally
+            {
+                ES3.DeleteFile(settings);
             }
         }
 

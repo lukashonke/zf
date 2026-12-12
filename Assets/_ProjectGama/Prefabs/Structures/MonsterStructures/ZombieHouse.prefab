@@ -225,7 +225,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 101
+  prefabId: ZombieHouse
+  category: 0
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
@@ -285,6 +286,7 @@ MonoBehaviour:
   spawnEntitySettings:
   - entitiesToSpawn:
     - prefab: {fileID: 7315946960774672195, guid: 3d64177c212136f4eaa5046a20862aa5, type: 3}
+      enemy: 
       minCount: 1
       maxCount: 5
       increaseWithRepetition: 0

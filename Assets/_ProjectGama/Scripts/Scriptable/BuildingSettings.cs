@@ -18,7 +18,7 @@ namespace Assets._ProjectGama.Scripts.Scriptable
 
         [NonSerialized] public BuildMenuCategory[] Items;
 
-        [NonSerialized] public ILookup<PrefabIds, BuildMenuItem> ItemsLookup;
+        [NonSerialized] public ILookup<string, BuildMenuItem> ItemsLookup;
 
         /// <summary>
         /// Gives the level a fresh build menu from content, each item priced from Content/prices.json by its prefab.

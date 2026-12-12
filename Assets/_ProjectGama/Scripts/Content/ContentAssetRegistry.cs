@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Assets._ProjectGama.Scripts.Content
 {
     /// <summary>
-    /// The assets that content files name by path and every entity prefab (EntityPrefabs), for a player build, where there is no AssetDatabase.
+    /// The assets that content files name by path, every entity prefab and the build menu item ids (EntityPrefabs), for a player build, where there is no AssetDatabase.
     /// ContentBuildStep (editor) writes it into a Resources folder before each player build and deletes it after;
     /// it never exists in the project otherwise.
     /// </summary>
@@ -29,6 +29,9 @@ namespace Assets._ProjectGama.Scripts.Content
         /// <summary>EntityPrefabs.Scan at build time.</summary>
         public List<GameObject> entityPrefabs = new List<GameObject>();
 
+        /// <summary>EntityPrefabs.BuildMenuItemIds at build time: ids content may name besides the prefabs'.</summary>
+        public List<string> buildMenuItemIds = new List<string>();
+
         private static ContentAssetRegistry loaded;
         private static Dictionary<string, UnityEngine.Object[]> byPath;
 
@@ -46,6 +49,8 @@ namespace Assets._ProjectGama.Scripts.Content
         }
 
         public static IReadOnlyList<GameObject> EntityPrefabs => Loaded.entityPrefabs;
+
+        public static IReadOnlyList<string> BuildMenuItemIds => Loaded.buildMenuItemIds;
 
         public static UnityEngine.Object Find(string path, Type type)
         {

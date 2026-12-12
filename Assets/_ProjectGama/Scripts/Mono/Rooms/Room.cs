@@ -285,12 +285,12 @@ namespace Assets._ProjectGama.Scripts.Mono.Rooms
             return true;
         }
 
-        public virtual List<PrefabIds> GetRequiredStructures()
+        public virtual List<string> GetRequiredStructures()
         {
             return RoomUtils.GetMinimumRequiredStructuresForRoom(GetRoomType());
         }
 
-        public virtual List<PrefabIds> GetAllowedStructures()
+        public virtual List<string> GetAllowedStructures()
         {
             return RoomUtils.GetAllowedStructuresForRoom(GetRoomType());
         }

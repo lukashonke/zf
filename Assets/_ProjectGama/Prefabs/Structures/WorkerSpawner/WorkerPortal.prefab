@@ -242,7 +242,8 @@ MonoBehaviour:
   onArrowHitWhenDeadSound: 
   onGunHitWhenDeadSound: 
   onChickenHitSound: 
-  prefabId: 85
+  prefabId: WorkerPortal
+  category: 5
   entityId: 0
   isBuildingPlaceholder: 0
   isRegistered: 0
