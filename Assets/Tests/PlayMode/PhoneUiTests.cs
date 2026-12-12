@@ -515,10 +515,7 @@ public class PhoneUiTests : ArenaTest
                 var graphic = selectable.targetGraphic != null ? selectable.targetGraphic : selectable.GetComponent<Graphic>();
                 if (graphic != null && !graphic.enabled) continue;
                 if (selectable.GetComponentsInParent<CanvasGroup>().Any(g => g.alpha < 0.01f)) continue;
-                var rect = (RectTransform) selectable.transform;
-                var corners = new Vector3[4];
-                rect.GetWorldCorners(corners);
-                var screen = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
+                var screen = Corners((RectTransform) selectable.transform);
                 if (screen.width < 1 || screen.height < 1) continue;
                 result.Add(new Control(selectable.transform, screen, graphic != null && graphic.color.a >= 0.05f));
             }

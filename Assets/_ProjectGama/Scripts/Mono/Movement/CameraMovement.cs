@@ -162,9 +162,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
         private int zoomedScreenHeight;
 
         /// <summary>
-        /// A phone's window changes height when a foldable folds or unfolds, rotates or enters split screen: keep the
-        /// world's size on screen (world units per pixel), so a larger window shows more of the map instead of larger
-        /// units. The desktop keeps its zoom.
+        /// On a phone, keeps world units per pixel when the window height changes (fold, unfold, rotation, split
+        /// screen), so a larger window shows more of the map instead of larger units.
         /// </summary>
         private void KeepZoomOnResize()
         {

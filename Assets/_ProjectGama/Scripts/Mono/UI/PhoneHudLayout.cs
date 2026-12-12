@@ -836,8 +836,8 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
 
         private const float HoverPanelWidth = 200f;
         private const float HoverPadding = 8f;
-        private TMPro.TMP_Text hoverTitle;
-        private TMPro.TMP_Text hoverText;
+        private TMP_Text hoverTitle;
+        private TMP_Text hoverText;
         private string hoverTextShown;
 
         /// <summary>The long-press info's height follows its text: the title on top, the stats under it.</summary>
@@ -969,10 +969,9 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             recorder.Record(rect);
             if (rect.parent == root)
             {
-                var position = point;
                 if (rect.anchorMin != Vector2.zero || rect.anchorMax != Vector2.zero) rect.anchorMin = rect.anchorMax = Vector2.zero;
                 if (rect.pivot != Vector2.zero) rect.pivot = Vector2.zero;
-                if (rect.anchoredPosition != position) rect.anchoredPosition = position;
+                if (rect.anchoredPosition != point) rect.anchoredPosition = point;
             }
             else
             {
@@ -1479,7 +1478,7 @@ namespace Assets._ProjectGama.Scripts.Mono.UI
             // The build mode hint names the Esc key; a phone finishes with the touch toolbar's Cancel (or Back).
             foreach (var indicator in Children("BuildingModeIndicator"))
             {
-                foreach (var label in indicator.GetComponentsInChildren<TMPro.TMP_Text>(true))
+                foreach (var label in indicator.GetComponentsInChildren<TMP_Text>(true))
                 {
                     if (!label.text.Contains("Esc")) continue;
                     var text = label.text;

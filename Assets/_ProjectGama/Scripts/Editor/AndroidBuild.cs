@@ -40,16 +40,13 @@ namespace _ProjectGama.Scripts.Editor
             PlayerSettings.SetApiCompatibilityLevel(android, PlayerSettings.GetApiCompatibilityLevel(standalone));
             PlayerSettings.SetManagedStrippingLevel(android, PlayerSettings.GetManagedStrippingLevel(standalone));
 
-            // Fill any window: a resizable activity gets the whole display (a foldable's cover and inner screens,
-            // split screen) and follows fold, unfold and rotation without a restart. A non-resizable one is
-            // letterboxed on large screens and keeps the size of the display it started on. Android ignores the
+            // A resizable activity fills any window (foldable screens, split screen) and follows fold, unfold and
+            // rotation without a restart; a non-resizable one is letterboxed on large screens. Android ignores the
             // aspect ratio limits (Supported Aspect Ratio, min / max) of a resizable activity.
             PlayerSettings.Android.resizeableActivity = true;
 
-            // Landscape, either way up, in the manifest, so a phone never starts in portrait. These are shared with
-            // iOS; desktop players ignore them. On a large screen (a foldable's inner display, a tablet)
-            // MobilePlayerSettings also allows portrait at runtime, so a nearly square display is filled whichever
-            // way it is held.
+            // Landscape either way up in the manifest, so a phone never starts in portrait. Shared with iOS; desktop
+            // players ignore them. MobilePlayerSettings allows portrait at runtime on large screens.
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
             PlayerSettings.allowedAutorotateToLandscapeLeft = true;
             PlayerSettings.allowedAutorotateToLandscapeRight = true;
