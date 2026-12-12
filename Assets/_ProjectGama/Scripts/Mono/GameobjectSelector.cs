@@ -202,14 +202,14 @@ namespace Assets._ProjectGama.Scripts.Mono
                 singleSelectedEntity.UpdateWhilePlayerSelected();
             }
 
-            if (GameInput.Cancel.WasPressedThisFrame())
+            if (GamePointer.CancelWasPressedThisFrame())
             {
                 ClearSelected();
             }
 
             bool doubleClick = false;
 
-            if (GameInput.LeftButton.WasReleasedThisFrame())
+            if (GamePointer.Left.WasReleasedThisFrame())
             {
                 doubleClick = IsDoubleClick();
 
@@ -219,10 +219,17 @@ namespace Assets._ProjectGama.Scripts.Mono
 
                 if (!IsDragNDropSelecting())
                 {
-                    var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(GameInput.MousePosition), 0.1f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
+                    var colliders = Physics2D.OverlapCircleAll(Camera.main.ScreenToWorldPoint(GamePointer.Position), GamePointer.PickRadius(0.1f), ~(1 << Utils.TRIGGER_TRAP_LAYER));
                     if (colliders.Length > 0)
                     {
-                        var hitInfo = colliders.OrderByDescending(GetSelectPriority).First();
+                        var ordered = colliders.OrderByDescending(GetSelectPriority);
+                        if (GamePointer.Source == PointerSource.Touch)
+                        {
+                            // A finger covers several things: of equally important ones take the nearest.
+                            var tapped = (Vector2) Utils.GetMousePosition();
+                            ordered = ordered.ThenBy(c => Vector2.Distance(c.ClosestPoint(tapped), tapped));
+                        }
+                        var hitInfo = ordered.First();
                         //We check if we clicked on an object with a Selectable component
                         Entity entity = hitInfo.GetEntity();
                         //ConstructionEntity cEntity = hitInfo.GetConstructionEntity();
@@ -281,7 +288,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                                     {
                                         foundSelectable = true;
                                         //While holding the Modifier key, we can add and remove objects from our selection
-                                        if (GameInput.Modifier.IsPressed())
+                                        if (GamePointer.ModifierHeld)
                                         {
                                             //Toggle the selection
                                             UpdateSelection(character, !entity.IsSelectedByPlayer);
@@ -352,10 +359,10 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
             }
-            else if (GameInput.LeftButton.WasPressedThisFrame()) // prepsat na ButtomUp - ButtomDown bude jen na drag n drop
+            else if (GamePointer.Left.WasPressedThisFrame()) // prepsat na ButtomUp - ButtomDown bude jen na drag n drop
             {
                 //Storing these variables for the selectionBox
-                startScreenPos = GameInput.MousePosition;
+                startScreenPos = GamePointer.Position;
                 isSelecting = true;
             }
      
@@ -365,10 +372,10 @@ namespace Assets._ProjectGama.Scripts.Mono
             {
                 Bounds b = new Bounds();
                 //The center of the bounds is inbetween startpos and current pos
-                b.center = Vector3.Lerp(startScreenPos, GameInput.MousePosition, 0.5f);
+                b.center = Vector3.Lerp(startScreenPos, GamePointer.Position, 0.5f);
                 //We make the size absolute (negative bounds don't contain anything)
-                b.size = new Vector3(Mathf.Abs(startScreenPos.x - GameInput.MousePosition.x),
-                    Mathf.Abs(startScreenPos.y - GameInput.MousePosition.y),
+                b.size = new Vector3(Mathf.Abs(startScreenPos.x - GamePointer.Position.x),
+                    Mathf.Abs(startScreenPos.y - GamePointer.Position.y),
                     0);
      
                 //To display our selectionbox image in the same place as our bounds

@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Linq;
+using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Extensions;
 using Assets._ProjectGama.Scripts.Mono.Entities;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
@@ -42,7 +43,20 @@ namespace Assets._ProjectGama.Scripts.Mono
         {
             while (true)
             {
-                var pos = Utils.GetMousePosition();
+                if (!(GamePointer.HoverPosition is Vector3 hover))
+                {
+                    // A touch player hovers nothing outside a long press.
+                    if (currentlyHoverSelectedEntity != null)
+                    {
+                        currentlyHoverSelectedEntity.OnMouseHovered(false);
+                        currentlyHoverSelectedEntity = null;
+                    }
+
+                    yield return hoverSelectorWait;
+                    continue;
+                }
+
+                var pos = Utils.ScreenToWorldPos(hover);
                 var colliders = Physics2D.OverlapCircleAll(pos, 0.15f, ~(1 << Utils.TRIGGER_TRAP_LAYER));
 
                 if (colliders.Length > 0)
@@ -106,9 +120,13 @@ namespace Assets._ProjectGama.Scripts.Mono
                     yield return 0;
                 }
 
-                if (!Gamesystem.Instance.MouseOverUi())
+                if (!(GamePointer.HoverPosition is Vector3 hover))
                 {
-                    var mousePos = Utils.GetMousePosition();
+                    HideInfoPanel();
+                }
+                else if (!Gamesystem.Instance.MouseOverUi())
+                {
+                    var mousePos = Utils.ScreenToWorldPos(hover);
                     var hitInfoCount = Utils.GetObjectsAtPosition(mousePos, hoverSelectorBuffer, .15f);
                     if (hitInfoCount > 0)
                     {
