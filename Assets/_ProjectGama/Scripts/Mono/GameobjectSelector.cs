@@ -112,7 +112,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 tooltip.transform.localPosition = Vector3.zero;
                 buyTooltip.transform.localPosition = Vector3.zero;
 
-                tooltip.transform.parent = Gamesystem.Instance.MapEditor.topViewObject.transform;
+                tooltip.transform.SetParent(Gamesystem.Instance.MapEditor.topViewObject.transform, true);
                 tooltip.transform.position = order.transform.position;
                 
                 tooltip.SetActive(false);
