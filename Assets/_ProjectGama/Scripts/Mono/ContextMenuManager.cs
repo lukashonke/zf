@@ -55,13 +55,14 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (Gamesystem.Instance.MapEditor.IsEnabled()) return;
 
-            if (GameInput.LeftButton.WasPressedThisFrame())
+            // A click on a HUD panel that is no button must not open the menu of what lies under the panel.
+            if (GamePointer.Left.WasPressedThisFrame() && !Gamesystem.Instance.MouseOverUi())
             {
                 var pos = Utils.GetMousePosition();
 
                 selectedEntitiesViaRightClick.Clear();
 
-                var colliders = Physics2D.OverlapCircleAll(pos, 0.1f);
+                var colliders = Physics2D.OverlapCircleAll(pos, GamePointer.PickRadius(0.1f));
 
                 foreach (Collider2D collider1 in colliders)
                 {
@@ -70,6 +71,11 @@ namespace Assets._ProjectGama.Scripts.Mono
                     {
                         selectedEntitiesViaRightClick.Add(entity);
                     }
+                }
+
+                if (GamePointer.Source == PointerSource.Touch)
+                {
+                    selectedEntitiesViaRightClick.Sort((a, b) => Vector2.Distance(a.GetPosition(), pos).CompareTo(Vector2.Distance(b.GetPosition(), pos)));
                 }
 
                 if (selectedEntitiesViaRightClick.Any())
@@ -88,7 +94,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
 
-            /*if (menuShown && GameInput.LeftButton.WasPressedThisFrame())
+            /*if (menuShown && GamePointer.Left.WasPressedThisFrame())
             {
                 if (!Gamesystem.Instance.MouseOverUi()) // TODo filter this rect only
                 {

@@ -346,6 +346,12 @@ namespace Assets._ProjectGama.Scripts.Mono
                 return true;
             }*/
 
+            // A finger is "over the UI" for the whole touch that started on the HUD, not only while it is down there.
+            if (GamePointer.Source == PointerSource.Touch)
+            {
+                return GamePointer.TouchOverUi;
+            }
+
             if (EventSystem.current?.IsPointerOverGameObject() ?? false)
             {
                 return true;

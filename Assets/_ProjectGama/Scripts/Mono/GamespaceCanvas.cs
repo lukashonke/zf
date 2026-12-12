@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono.CanvasMessages;
+using Assets._ProjectGama.Scripts.Mono.UI;
 using Assets._ProjectGama.Scripts.Util;
 using TMPro;
 using UnityEngine;
@@ -89,6 +90,11 @@ namespace Assets._ProjectGama.Scripts.Mono
 
             if (messages.Count == 0) return;
 
+            // The phone profile scales IMGUI text like the canvases; positions below are divided back into GUI units.
+            var guiScale = UiProfile.Scale;
+            var previousMatrix = GUI.matrix;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(guiScale, guiScale, 1));
+
             List<GamespaceCanvasMessage> toRemove = new List<GamespaceCanvasMessage>();
 
             foreach (GamespaceCanvasMessage message in messages)
@@ -118,7 +124,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                         position += Vector3.up * lived * maxMove;
 
                         var textSize = GUI.skin.label.CalcSize(new GUIContent(message.Message));
-                        var rect = new Rect(position.x, Screen.height - position.y, textSize.x, textSize.y);
+                        var rect = new Rect(position.x / guiScale, (Screen.height - position.y) / guiScale, textSize.x, textSize.y);
 
                         //TODO add fading
                         //var style = new GUIStyle();
@@ -139,6 +145,8 @@ namespace Assets._ProjectGama.Scripts.Mono
                     ToggleScreenMessage(false);
                 }
             }
+
+            GUI.matrix = previousMatrix;
         }
 
         /// <summary>

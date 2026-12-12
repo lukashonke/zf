@@ -39,7 +39,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
 
         public static void Handle(BuildMenuItem activeBuildingItem, UnlockBuildEntity upgrade, Vector3 mousePositionWorld, ICanQueueBuild buildQueue, bool forceBuild)
         {
-            if (GameInput.LeftButton.WasPressedThisFrame() || forceBuild)
+            if (GamePointer.Left.WasPressedThisFrame() || forceBuild)
             {
                 if (!CanUse(activeBuildingItem, upgrade, buildQueue))
                 {

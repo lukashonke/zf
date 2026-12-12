@@ -49,6 +49,19 @@ Waiting: `Simulate(seconds)` and `SimulateUntil(condition, maxSimulatedSeconds, 
 - **Batch mode renders at 640x480**, so a HUD element covers more of the screen than in the editor.
 - **Hold keys for simulated time, not frames.** Frame time varies; `HoldKey(key, seconds)` makes movement assertions stable.
 
+## Touch
+
+`SimulatedTouch` adds a virtual touchscreen (and disables the other touchscreens) and queues `TouchState`s on it, so `TouchControls` and the UI input module handle them as a finger: `Down` / `Move` / `Up` by touch id, and `Tap`, `LongPress`, `Drag` (optionally holding first, which turns a drag into a box select) and `Pinch` built on them. `TouchTests` uses one per test, plus a `SimulatedInput` keyboard to close the intro window.
+
+- **Touch time is real time.** The long press (0.45 s) and the hover info's linger (1.5 s) count unscaled seconds, while the arena runs at 4x: wait with `WaitForSecondsRealtime`, not `Simulate`.
+- **A tap is two frames.** The game sees a click as a press in one frame and a release in the next (selection reacts to the release, building to the press); `Tap` waits two frames after lifting, so the click has landed when it returns.
+- **Toolbar actions wait for the finger to leave the HUD.** `TouchTests.TapToolbar` gives them four frames. Find toolbar buttons by name under `TouchToolbar/Buttons`; the canvas is disabled while the mouse is the pointer.
+- **Build lines need buildable ground.** Walls are only built in the base's building area; `Game.CanBuildMenuItemAt` finds tiles where the map editor would build.
+
+## Phone UI
+
+`PhoneUiTests` forces the phone profile through `Game.SetUiProfile(true, dpi, safeArea)`. To lay the HUD out at a phone's resolution it sets the editor's Game view to 2400 x 1080 (`GameViewResolution`, internal editor API through reflection; batch mode renders at 640 x 480 otherwise). The audit collects every visible Selectable on the HUD and the touch toolbar and fails on any outside the safe area, under 48 dp (except the `KnownSmall` paths) or overlapping another. It writes `Logs/phone-hud-build.png` and `Logs/phone-hud-selected.png`; read them after changing the HUD. Batch mode never reaches the end of a frame, so `WaitForEndOfFrame` throws there and the screenshot is the last frame drawn.
+
 ## Adding a test
 
 See the recipe in `CLAUDE.md`. Put the test in the fixture of the system it covers (`EntityLifecycleTests`, `CombatTests`, `EconomyTests`, `TimeAndWaveTests`) or in a new `<System>Tests : ArenaTest` class. Extend `IGameDriver` when the test needs to do or see something new: one member per game action or observation, plain types only, documented in one line, implemented in `GameDriver` with the game's own code path (for example `Gamesystem.CreateObject`, `Entity.ReceiveDamage`, `Gamestatus.Pay`), never a re-implementation of the rule under test.
@@ -97,5 +110,20 @@ Prove each new test fails for the right reason: break the behaviour it guards (c
 | `InputTests.Clicking_a_trap_opens_its_context_menu` | A left click on a trap opens its context menu and selects it. |
 | `InputTests.Selected_trap_is_destroyed_after_its_trigger_tiles_without_an_exception` | A selected trap destroyed after its trigger tiles (a level unload destroys objects in no set order) does not run its deselect visuals on the destroyed tiles. |
 | `InputTests.Build_menu_item_is_placed_where_the_player_clicks` | Clicking a build menu category, then an item (HUD buttons, through the UI input module), then the map places the item at the clicked point. |
+| `TouchTests.Tapping_a_unit_selects_it` | A tap on a soldier selects it and only it. |
+| `TouchTests.Tapping_the_ground_moves_the_selected_unit_there` | With a unit selected, a tap on the ground orders it there and keeps it selected. |
+| `TouchTests.One_finger_drag_pans_the_map_with_the_finger` | The map point under the finger stays under it while one finger drags, and nothing is selected. |
+| `TouchTests.Pinch_zooms_and_stops_at_the_zoom_limits` | Spreading two fingers 1.5 times zooms in 1.5 times; zoom stops at CameraHolder's minZoom and maxZoom. |
+| `TouchTests.Long_press_shows_what_is_under_the_finger_without_selecting_it` | Holding a finger on a unit hovers it, lifting selects nothing, and the hover goes away after its linger. |
+| `TouchTests.Long_press_then_drag_selects_the_units_in_the_box` | A long press then drag selects the units inside the box and not one outside. |
+| `TouchTests.Tapping_the_hud_does_not_reach_the_map` | A tap on a HUD panel neither deselects nor orders the selected unit. |
+| `TouchTests.Build_item_is_placed_only_when_the_player_confirms` | In build mode a tap only moves the ghost; the toolbar's Build places the item there, Cancel leaves build mode. |
+| `TouchTests.Wall_line_is_built_when_confirmed_and_dropped_when_cancelled` | A drawn wall line costs nothing until Build; Cancel drops it (Build hides, nothing paid) and keeps the tool; Build pays for every tile. |
+| `TouchTests.Drawn_wall_line_survives_a_two_finger_pan_and_is_built_on_confirm` | A drawn wall line still waits for Build after a two-finger pan, and Build then pays for every tile. |
+| `TouchTests.Aimed_skill_fires_at_the_tap_and_cancel_stops_aiming` | The toolbar's Cancel stops aiming a skill; a tap fires it without also ordering a move. |
+| `TouchTests.Tapping_the_minimap_moves_the_view` | A tap on the minimap moves the camera. |
+| `TouchTests.Mouse_takes_over_again_after_touch` | After touch, a mouse click selects again and the touch toolbar hides. |
+| `PhoneUiTests.Phone_hud_keeps_its_controls_in_the_safe_area_apart_and_finger_sized` | At 2400 x 1080 and 440 dpi with a cutout and a gesture bar, every visible HUD and toolbar control (nothing selected, a build category open, a unit selected) is inside the safe area, at least 48 dp (except known small ones) and apart from the others. |
+| `PhoneUiTests.Desktop_profile_keeps_the_hud_as_the_level_builds_it` | The desktop HUD keeps its scaler; switching to the phone profile and back leaves every HUD element where the level put it. |
 
-Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), paying for build menu items placed through the map editor's tools (the input test places a free item), the middle-button camera drag and wheel zoom, worker jobs, fixed traps with trap triggers.
+Not covered yet: a full save and load to a file (`Gamesaver` writes the real `SaveFile.es3` in the user's persistent data path and ignores its `name` argument, so a test would overwrite the developer's save), paying for build menu items placed through the map editor's tools (the input test places a free item), the middle-button camera drag and wheel zoom, worker jobs, fixed traps with trap triggers, touch painting of trap triggers, and the menu scene on the phone profile.

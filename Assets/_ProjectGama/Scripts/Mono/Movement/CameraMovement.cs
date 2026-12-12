@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using Assets._ProjectGama.Scripts.Common;
+using Assets._ProjectGama.Scripts.Mono.UI;
 
 namespace Assets._ProjectGama.Scripts.Mono.Movement
 {
@@ -17,6 +18,8 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
         public float maxZoom = 25;
 
         public float initialZoom = 8;
+        [Tooltip("Starting zoom on a phone (the phone UI profile): closer than initialZoom, so units are big enough to tap.")]
+        public float phoneInitialZoom = 5;
         public float initialCameraZ = -20;
         public float cameraZPerZoomUnit = 0.25f;
 
@@ -26,13 +29,19 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 
         public void Awake()
         {
-            Camera.main.orthographicSize = initialZoom;
+            Camera.main.orthographicSize = UiProfile.IsPhone ? phoneInitialZoom : initialZoom;
 			Camera.main.gameObject.transform.position = new Vector3(Camera.main.gameObject.transform.position.x, Camera.main.gameObject.transform.position.y, initialCameraZ);
 		}
 
         public void Update()
         {
-            if (freeView && (GameInput.LeftButton.IsPressed() || GameInput.RightButton.IsPressed()))
+            if (GamePointer.Source == PointerSource.Touch)
+            {
+                MoveByTouch();
+                return;
+            }
+
+            if (freeView && (GamePointer.Left.IsPressed() || GamePointer.Right.IsPressed()))
 			{
 				freeView = false;
 			}
@@ -43,7 +52,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
             }
 
             // prostredni tlacitko stisknuty
-			if (GameInput.MiddleButton.IsPressed())
+			if (GamePointer.Middle.IsPressed())
 			{
 				freeView = true;
 
@@ -103,6 +112,71 @@ namespace Assets._ProjectGama.Scripts.Mono.Movement
 					transform.Translate(Vector3.up * edgeScrollSpeed * Time.deltaTime);
 		        }
 	        }
+        }
+
+        /// <summary>
+        /// Touch: the map follows the fingers (the world point under them stays under them) and a pinch zooms around
+        /// its centre within minZoom..maxZoom. The view centre stays on the map.
+        /// </summary>
+        private void MoveByTouch()
+        {
+            var cam = Camera.main;
+            if (cam == null) return;
+
+            if (GamePointer.TryGetPan(out var delta))
+            {
+                var worldPerPixel = 2f * cam.orthographicSize / Screen.height;
+                transform.position -= new Vector3(delta.x, delta.y, 0) * worldPerPixel;
+            }
+
+            if (GamePointer.TryGetZoom(out var ratio, out var center))
+            {
+                var before = cam.ScreenToWorldPoint(center);
+                var size = Mathf.Clamp(cam.orthographicSize * ratio, minZoom, maxZoom);
+                var change = size - cam.orthographicSize;
+                cam.orthographicSize = size;
+                // The same camera height per zoom unit as the mouse wheel.
+                cam.transform.position += new Vector3(0, 0, -change * cameraZPerZoomUnit);
+                var after = cam.ScreenToWorldPoint(center);
+                transform.position += new Vector3(before.x - after.x, before.y - after.y, 0);
+            }
+
+            var bounds = MapBounds();
+            if (bounds.HasValue)
+            {
+                var b = bounds.Value;
+                var p = transform.position;
+                transform.position = new Vector3(Mathf.Clamp(p.x, b.min.x, b.max.x), Mathf.Clamp(p.y, b.min.y, b.max.y), p.z);
+            }
+        }
+
+        private Bounds? mapBounds;
+
+        private Bounds? MapBounds()
+        {
+            if (mapBounds.HasValue) return mapBounds;
+            var gamesystem = Gamesystem.Instance;
+            if (gamesystem == null) return null;
+
+            Bounds? result = null;
+            foreach (var tilemap in new[] { gamesystem.GroundTilemap, gamesystem.MapGenTilemap })
+            {
+                if (tilemap == null || tilemap.cellBounds.size.x <= 0) continue;
+                var world = new Bounds(tilemap.transform.TransformPoint(tilemap.localBounds.center), tilemap.transform.TransformVector(tilemap.localBounds.size));
+                if (result.HasValue)
+                {
+                    var r = result.Value;
+                    r.Encapsulate(world);
+                    result = r;
+                }
+                else
+                {
+                    result = world;
+                }
+            }
+
+            mapBounds = result;
+            return result;
         }
     }
 }

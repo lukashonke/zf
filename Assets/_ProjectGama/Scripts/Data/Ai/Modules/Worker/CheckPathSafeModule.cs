@@ -1,5 +1,4 @@
-﻿using System.Net.Configuration;
-using Assets._ProjectGama.Scripts.Common;
+﻿using Assets._ProjectGama.Scripts.Common;
 using Assets._ProjectGama.Scripts.Mono;
 using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Util;

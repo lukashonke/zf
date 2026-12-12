@@ -44,17 +44,23 @@ namespace Assets._ProjectGama.Scripts.Mono
 
         public void Update()
         {
-            if (GameInput.LeftButton.IsPressed() && Gamesystem.Instance.MouseOverUi())
+            // A finger on the HUD is no game click (the map ignores it), so the minimap reads it on its own.
+            if (GamePointer.UiTouchHeld)
             {
-                OnMinimapClick();
+                OnMinimapClick(GamePointer.UiTouchPosition);
+            }
+            else if (GamePointer.Left.IsPressed() && Gamesystem.Instance.MouseOverUi())
+            {
+                OnMinimapClick(GamePointer.Position);
             }
         }
-        public void OnMinimapClick()
+
+        public void OnMinimapClick(Vector2 screen)
         {
             if (RectTransformUtility.RectangleContainsScreenPoint(minicameraRawImage.rectTransform,
-                GameInput.MousePosition))
+                screen))
             {
-                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(minicameraRawImage.rectTransform, GameInput.MousePosition, null, out Vector2 localCursorPoint))
+                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(minicameraRawImage.rectTransform, screen, null, out Vector2 localCursorPoint))
                 {
                     Rect imageRectSize = minicameraRawImage.rectTransform.rect;
  

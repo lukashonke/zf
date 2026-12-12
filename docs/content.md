@@ -50,7 +50,7 @@ The level reads its file when it starts (`AttackSettings.Awake`), so an edit sho
 
 Assets keep pages by id: a codex entry in Pages Settings has a `pageId`, a popup page message in a scene or timeline a `popupPageId`.
 
-`Content/` is outside `Assets/`, so Unity does not import it and creates no `.meta` files. The editor and the play mode tests read it from the project root. A player build gets a copy in `StreamingAssets/Content` from a build step.
+`Content/` is outside `Assets/`, so Unity does not import it and creates no `.meta` files. The editor and the play mode tests read it from the project root. A player build gets a copy in `StreamingAssets/Content` from a build step. `ContentDatabase` reads the files only through `ContentFiles` (paths relative to the content root), never with `System.IO` directly: on Android `StreamingAssets` is not a folder but part of the APK.
 
 ## Player builds
 
@@ -88,6 +88,8 @@ Edit a file in `Content/`, open the in-game console (Quantum Console) and run `c
 Reload replaces the definitions in `ContentDatabase`, so every lookup after it sees the new files. It does not touch what was already applied: an upgrade bought before keeps the stats it gave, and an entity keeps the definitions it already holds. To see a changed upgrade effect, buy it again or restart the level. Code that caches definitions can listen to `ContentDatabase.Reloaded`.
 
 In a player build, `content.reload` reads `StreamingAssets/Content` inside the build, and asset paths resolve only to assets that were in the content at build time.
+
+On Android `StreamingAssets` sits inside the APK (`Application.streamingAssetsPath` is a `jar:file://<apk>!/assets` URL), which `System.IO` cannot open. There `ContentFiles` reads every file under `assets/Content/` out of the APK as a zip archive at the first load and keeps them for the run, so `content.reload` there loads the same files again.
 
 ## Migration status
 

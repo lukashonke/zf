@@ -172,6 +172,9 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities
         public Material defaultMaterial;
         
         protected PlayerAiming aiming;
+
+        /// <summary>The player is aiming one of this entity's skills.</summary>
+        public bool IsAiming => aiming != null;
         
         protected bool affectedCoroutineCheckActive = false;
         protected float affectedValidityCheckInterval = .5f;

@@ -12,7 +12,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
         public static void Handle()
         {
             // RIGHT CLICK - CLOSE MENU
-            if (GameInput.Cancel.WasPressedThisFrame())
+            if (GamePointer.CancelWasPressedThisFrame())
             {
                 MapEditor.ConfirmTrapTrigger();
                 return;
@@ -27,19 +27,19 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                 MapEditor.placeholder = MapEditor.CreatePlaceholder(Gamesystem.References.roomPlaceholder);
             }
 
-            if (GameInput.LeftButton.WasPressedThisFrame())
+            if (GamePointer.Left.WasPressedThisFrame())
             {
                 MapEditor.mouseClickFrom = mousePositionWorld;
                 MapEditor.isDragging = true;
                 MapEditor.isDeleteDragging = false;
             }
-            else if (GameInput.RightButton.WasPressedThisFrame())
+            else if (GamePointer.Right.WasPressedThisFrame())
             {
                 MapEditor.mouseClickFrom = mousePositionWorld;
                 MapEditor.isDragging = true;
                 MapEditor.isDeleteDragging = true;
             }
-            else if (GameInput.LeftButton.WasReleasedThisFrame())
+            else if (GamePointer.Left.WasReleasedThisFrame())
             {
                 if (MapEditor.isDragging)
                 {
@@ -55,7 +55,7 @@ namespace Assets._ProjectGama.Scripts.Mono.MapEditors
                 MapEditor.DeletePlaceholder();
                 MapEditor.DeletePlaceholders();
             }
-            else if (GameInput.RightButton.WasReleasedThisFrame())
+            else if (GamePointer.Right.WasReleasedThisFrame())
             {
                 if (MapEditor.isDragging)
                 {

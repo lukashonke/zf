@@ -1806,7 +1806,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 {
                     if (!trap.assignedWorkers.Any() || trap.assignedWorkers.Contains(this))
                     {
-                        bool ctrl = GameInput.Modifier.IsPressed();
+                        bool ctrl = GamePointer.ModifierHeld;
 
                         if (ForceReloadTrap(trap, !ctrl))
                         {
@@ -1873,7 +1873,7 @@ namespace Assets._ProjectGama.Scripts.Mono.Entities.Characters
                 }
                 else if (collider.GetConstructionEntity() is ConstructionEntity entity)
                 {
-                    bool ctrl = GameInput.Modifier.IsPressed();
+                    bool ctrl = GamePointer.ModifierHeld;
 
                     if (ForceClickConstructionEntity(entity, !ctrl))
                     {

@@ -291,7 +291,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 }
             }
             
-            if (GameInput.Cancel.WasPressedThisFrame())
+            if (GamePointer.CancelWasPressedThisFrame())
             {
                 MapEditorEscapeButton.OnClick();
 
@@ -329,7 +329,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 return;
             }
 
-            if (GameInput.LeftButton.WasPressedThisFrame())
+            if (GamePointer.Left.WasPressedThisFrame())
             {
                 CloseActiveMenu(false);
             }
@@ -351,7 +351,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 return;
             }
 
-            if (GameInput.RightButton.WasPressedThisFrame())
+            if (GamePointer.Right.WasPressedThisFrame())
             {
                 bool updated = false;
 
@@ -400,11 +400,7 @@ namespace Assets._ProjectGama.Scripts.Mono
                 // ROTATE PLACEHOLDER
                 if (GameInput.RotatePlaceholder.WasPressedThisFrame())
                 {
-                    if (this.placeholder != null)
-                    {
-                        this.placeholder.transform.Rotate(0, 0, -90);
-                        this.placeholderRotation = this.placeholder.transform.rotation;
-                    }
+                    RotatePlaceholder();
                 }
 
                 if (this.placeholder != null && nextPlaceholdersBuildabilityUpdate < Time.unscaledTime)
@@ -475,6 +471,25 @@ namespace Assets._ProjectGama.Scripts.Mono
                     }
                 }
             }
+        }
+
+        /// <summary>Turns the build ghost 90° clockwise (the R key, the touch toolbar's Rotate).</summary>
+        public void RotatePlaceholder()
+        {
+            if (this.placeholder != null)
+            {
+                this.placeholder.transform.Rotate(0, 0, -90);
+                this.placeholderRotation = this.placeholder.transform.rotation;
+            }
+        }
+
+        /// <summary>Drops a line, area or delete drag without building anything; the tool stays selected.</summary>
+        public void AbortDrag()
+        {
+            isDragging = false;
+            isDeleteDragging = false;
+            DeletePlaceholders();
+            UnmarkAll();
         }
 
         [NonSerialized] private float previousTimeScale = 1f;

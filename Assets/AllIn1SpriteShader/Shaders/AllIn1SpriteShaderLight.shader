@@ -294,7 +294,7 @@
 
 				#include "AutoLight.cginc"
 				#include "UnityPBSLighting.cginc"
-				#include "AllIn1OneShaderFunctions.cginc"
+				#include "Assets/AllIn1SpriteShader/Resources/AllIn1OneShaderFunctions.cginc"
 
 				struct appdata
 				{

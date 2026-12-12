@@ -13,6 +13,7 @@ using Assets._ProjectGama.Scripts.Mono.Entities.Characters;
 using Assets._ProjectGama.Scripts.Mono.Entities.Structures;
 using Assets._ProjectGama.Scripts.Mono.Entities.Traps;
 using Assets._ProjectGama.Scripts.Mono.Scenarios;
+using Assets._ProjectGama.Scripts.Mono.UI;
 using Assets._ProjectGama.Scripts.Util;
 using PathologicalGames;
 using Pathfinding;
@@ -506,6 +507,37 @@ namespace Assets._ProjectGama.Scripts.Testing
             {
                 menu.CloseOpenObjectContextMenu();
             }
+        }
+
+        public long HoveredEntityId
+        {
+            get
+            {
+                var hovered = Gamesystem.Instance.HoverSelectorManager.currentlyHoverSelectedEntity;
+                return hovered != null ? hovered.GetEntityId() : 0;
+            }
+        }
+
+        public bool IsAiming(long entityId) => Require(entityId).IsAiming;
+
+        public Vector3 BaseCenterPosition =>
+            (GameobjectHolder.Instance.structures.Values.SelectMany(s => s).OfType<BaseCenter>().FirstOrDefault()
+             ?? throw new InvalidOperationException("The level has no BaseCenter.")).GetPosition();
+
+        public bool CanBuildMenuItemAt(string category, string label, Vector3 position)
+        {
+            var editor = Gamesystem.Instance.MapEditor;
+            var menu = editor.buildMenus.FirstOrDefault(c => c.label == category)
+                       ?? throw new ArgumentException($"No build menu category \"{category}\".");
+            var item = menu.items.FirstOrDefault(i => i.label == label)
+                       ?? throw new ArgumentException($"No item \"{label}\" in build menu category \"{category}\".");
+            var tile = TilemapUtils.TileCenter(Gamesystem.Instance.StructuresTilemap.WorldToCell(position), Gamesystem.Instance.StructuresTilemap);
+            return editor.CanBuildOn(item, tile) && editor.CanBuildAtPosition(item, tile, false);
+        }
+
+        public void SetUiProfile(bool? phone, float dpi = 0, Rect? safeArea = null)
+        {
+            UiProfile.Force(phone, dpi > 0 ? dpi : (float?) null, safeArea);
         }
 
         private static Entity Find(long id)
